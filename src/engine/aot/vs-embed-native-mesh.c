@@ -557,7 +557,7 @@ static uint64_t mx_get(void) {
 }
 #ifndef _WIN32
 /* THE SNAPSHOT'S TAIL: the image is whole pages; after it each dep (vs-load.c hdep: its nine numbers, the path's length, the
- * path), what the host itself held of a program run from its records (MX: mrec_once, mrec_state), then the image's length, the
+ * path), what the host itself held of a program run from its records (MX: mrec_keep), then the image's length, the
  * deps' count and a mark. One file, so an image is never read with another's deps */
 enum { MSNAP_MARK = 0x33534e41 };
 static int mfull(int fd, const void *b, size_t n, off_t at) { return pwrite(fd, b, n, at) == (ssize_t) n; }
@@ -1043,14 +1043,39 @@ static int32_t mrec_ask(thr_t *th, vs_inst *I, const char *name, int32_t a, int3
   if (!pcall(th, func_ref(mmod, I, (uint32_t) fi), v, &out, &why)) mdie(1, name, why);
   return (int32_t) out;
 }
-/* an answer of the memory that $mrec_know asks for: with a boot snapshot it is the one the snapshot's launch was given, in the
- * same order, the memory being as it was after the question */
-static int32_t mrec_once(thr_t *th, vs_inst *I, const char *name, int32_t a, int32_t b) {
-  if (MX_IN) return (int32_t) mx_get();
-  int32_t v = mrec_ask(th, I, name, a, b);
-  mx_put((uint32_t) v);
-  return v;
+/* THE ANSWERS a boot snapshot's memory was asked for ($mrec_know), by what was asked: kind 'c' a closure's row by its name, 't' a
+ * text's value, 'f' the image's function of a call "<n> <name>". They are of that memory whichever program asks: a launch from the
+ * snapshot takes them, and asks the restored memory what they do not hold (THE FIRST RECORDS, mrun_main). A key is 128 bits of
+ * FNV-1a */
+typedef struct { uint64_t a, b; int32_t v; uint8_t used, known; } manswer_t;
+static manswer_t *mr_ans;
+static uint32_t mr_nans, mr_cans;
+static int mx_from;       /* the records whose run the snapshot in use holds: the first mx_from */
+static int32_t *mx_row;   /* their rows */
+static manswer_t *manswer_at(uint64_t a, uint64_t b) {   /* good until the next is made */
+  if (2 * mr_nans >= mr_cans) {
+    manswer_t *old = mr_ans;
+    uint32_t n = mr_cans;
+    mr_cans = n ? 2 * n : 1 << 14;
+    if (!(mr_ans = calloc(mr_cans, sizeof *mr_ans))) mdie(1, "out of memory", NULL);
+    mr_nans = 0;
+    for (uint32_t i = 0; i < n; i++) if (old[i].used) *manswer_at(old[i].a, old[i].b) = old[i];
+    free(old);
+  }
+  uint32_t i = (uint32_t) a & (mr_cans - 1);
+  while (mr_ans[i].used && (mr_ans[i].a != a || mr_ans[i].b != b)) i = (i + 1) & (mr_cans - 1);
+  if (!mr_ans[i].used) { mr_ans[i] = (manswer_t) {a, b, 0, 1, 0}; mr_nans++; }
+  return &mr_ans[i];
 }
+static manswer_t *manswer(char kind, const char *key) {
+  uint64_t x = (0xcbf29ce484222325u ^ (uint8_t) kind) * 0x100000001b3u, y = (0x84222325cbf29ce4u ^ (uint8_t) kind) * 0x10000000233u;
+  for (const uint8_t *p = (const uint8_t *) key; *p; p++) {
+    x = (x ^ *p) * 0x100000001b3u;
+    y = (y ^ (uint8_t) (*p + 0x9d)) * 0x10000000233u;
+  }
+  return manswer_at(x, y);
+}
+static int32_t manswer_is(manswer_t *q, int32_t v) { q->known = 1; return q->v = v; }
 /* the value of a text a record holds: a closure's is its row (THE LINK's closure ids, boot.vs §5.6b), else the text interned */
 static uint64_t *mrec_leaf(thr_t *th, vs_inst *I, const char *text) {
   mtext_t *t = mtext_at(&mr_leaves, text);
@@ -1058,8 +1083,9 @@ static uint64_t *mrec_leaf(thr_t *th, vs_inst *I, const char *text) {
   uint64_t *slot = t->slot = zalloc(1, sizeof *slot);
   uint32_t c = strncmp(text, "clo-", 4) ? 0 : mtext(&mr_names, text, 0);
   int32_t v;
+  manswer_t *q = c ? NULL : manswer('t', text);
   if (c) v = mr[mr_names.e[c - 1].ix - 1].row;
-  else if (MX_IN) v = (int32_t) mx_get();
+  else if (q->known) v = q->v;
   else {
     size_t len = strlen(text);
     char *plain = text_plain(text, &len);
@@ -1067,7 +1093,7 @@ static uint64_t *mrec_leaf(thr_t *th, vs_inst *I, const char *text) {
     if (at < 65536 || (uint64_t) at + len > msize()) mdie(1, "ThreadUnsafeLoadScratch: out of bounds", text);
     memcpy(mbase() + at, plain ? plain : text, len);
     free(plain);
-    v = mrec_once(th, I, "vs.load.intern", (int32_t) at, (int32_t) len);
+    v = manswer_is(q, mrec_ask(th, I, "vs.load.intern", (int32_t) at, (int32_t) len));
   }
   slot_set_i32(slot, v);
   return slot;
@@ -1087,7 +1113,9 @@ static mtext_t mrec_call(thr_t *th, vs_inst *I, const char *key) {
       if (mrec_isfn(&mr[i - 1]) && (mr[i - 1].arity & 65535) - 64 == n) { c->how = MB_ENTRY; c->ix = i - 1; break; }
     return *c;
   }
-  int32_t fi = mrec_once(th, I, "fn-fi", slot_i32(mrec_leaf(th, I, name)), n);
+  int32_t text = slot_i32(mrec_leaf(th, I, name));
+  manswer_t *q = manswer('f', key);
+  int32_t fi = q->known ? q->v : manswer_is(q, mrec_ask(th, I, "fn-fi", text, n));
   if (fi >= 0 && fi < 1 << 24) { c->how = MB_FUNC; c->ix = (uint32_t) fi; }   /* above: a rest parameter's place, for the member to pack */
   return *c;
 }
@@ -1100,7 +1128,10 @@ static void mrec_know(thr_t *th, vs_inst *I) {
     for (int i = 0; i < mr_n; i++) {
       mrec_t *r = &mr[i];
       if (!mrec_isfn(r) || r->row >= 0 || (!pass && !mrec_isclosure(r))) continue;
-      r->row = mrec_once(th, I, "vr-row-alloc", base, 0);
+      manswer_t *q = pass ? NULL : manswer('c', r->name);
+      if (i < mx_from) r->row = mx_row[i];
+      else r->row = q && q->known ? q->v : mrec_ask(th, I, "vr-row-alloc", base, 0);
+      if (q) manswer_is(q, r->row);
       if (r->row < base) mdie(1, "no table row for", r->name);
       if (r->row >= mr_rows) mr_rows = r->row + 1;
       if (!pass) for (uint32_t j = r->same; j; j = mr[j - 1].same) mr[j - 1].row = r->row;   /* one closure's arities, one row */
@@ -1111,7 +1142,7 @@ static void mrec_know(thr_t *th, vs_inst *I) {
     r->bind = zalloc(d->nimports, sizeof *r->bind);
     if (mrec_isfn(r) && !mrec_isclosure(r)) {   /* its name and its count, which its publication reads */
       int32_t nm = slot_i32(mrec_leaf(th, I, r->name));
-      if (!MX_IN) {
+      if (i >= mx_from) {
         mrec_ask(th, I, "vs.load.rowname", 1000000 + i, nm);
         mrec_ask(th, I, "vs.load.rowarity", 1000000 + i, r->arity);
       }
@@ -1230,10 +1261,35 @@ static void mrec_globals(const module *m, vs_inst *I) {
       else mx_put(*s);
     }
 }
-static void mrec_state(vs_inst *image) {
+/* what the host holds of a program whose first `from` records have run, into MX: `from`, their rows, the answers, the globals */
+static void mrec_keep(vs_inst *image, int from) {
+  MXN = 0;
+  mx_put((uint64_t) from);
+  mx_put(mr_nans);
+  for (int i = 0; i < from; i++) mx_put((uint32_t) mr[i].row);
+  for (uint32_t i = 0; i < mr_cans; i++)
+    if (mr_ans[i].used) {
+      mx_put(mr_ans[i].a);
+      mx_put(mr_ans[i].b);
+      mx_put((uint32_t) mr_ans[i].v);
+    }
   mrec_globals(mmod, image);
-  for (int i = 0; i < mr_n; i++) mrec_globals(mr[i].mod, mr_inst[0][i]);
+  for (int i = 0; i < from; i++) mrec_globals(mr[i].mod, mr_inst[0][i]);
 }
+/* and out of it, before the memory is asked for anything: all but the records' globals, which mrec_took sets once they are installed */
+static void mrec_take(vs_inst *image) {
+  mx_from = (int) mx_get();
+  uint32_t n = (uint32_t) mx_get();
+  if (mx_from < 0 || mx_from > mr_n) mdie(1, "snapshot: not this program's", NULL);
+  mx_row = zalloc((size_t) mx_from + 1, sizeof *mx_row);
+  for (int i = 0; i < mx_from; i++) mx_row[i] = (int32_t) mx_get();
+  while (n--) {
+    uint64_t a = mx_get(), b = mx_get();
+    manswer_is(manswer_at(a, b), (int32_t) mx_get());
+  }
+  mrec_globals(mmod, image);
+}
+static void mrec_took(void) { for (int i = 0; i < mx_from; i++) mrec_globals(mr[i].mod, mr_inst[0][i]); }
 /* the program run from its record i on, up to record `to`, on main -> as mcall. to = mr_n + 2: to its end, the records, then the
  * test summary and the exit hook. cur: the word that tells the boot's host which statement runs (HOST_CUR_AT) */
 static int mrec_run(thr_t *th, vs_inst *image, int i, int to, volatile int32_t *cur, char **why, int *code) {
@@ -1386,8 +1442,66 @@ static void mprime(void) {
   free(ev);
 #endif
 }
-/* ONE KEPT BOOT A PROGRAM: every edit is another run list, so another snapshot (60 to 120 MB on disk), and the one before it is of a
- * text that is gone. The run list's neighbour `<run list>.snap` names the program's last, `<its name less what it was given>\n<its
+#ifndef _WIN32
+/* THE FIRST RECORDS: a program's boot is the run of its first k records, and its snapshot is named by them: k and the hash of their
+ * lines, <module>-p<k>-<hash>-snap3-<environment>.snap. What stands after them in the run list is none of the boot's, so every
+ * program that begins with the same records starts from it: the one that was edited, another over the same libraries.
+ * MEASURED before (2026-12-31, usermanager, 10,922 records, its boot the first 7,956, all of them its libraries'): the name was of
+ * the whole list, so the launch after an edit of one function ran them again, 12 of its 30 s */
+enum { MFIRST_MAX = 64 };
+/* the hash of the list's first k[j] records, for each j */
+static void mfirst_keys(int n, const int *k, char (*key)[17]) {
+  FILE *f = fopen(mr_list, "r");
+  char *l = NULL, hex[65];
+  size_t cap = 0;
+  int at = 0;
+  sha256_t s;
+  if (!f) mdie(1, "cannot read the run list", mr_list);
+  sha_init(&s);
+  for (;;) {
+    for (int j = 0; j < n; j++)
+      if (k[j] == at) {
+        sha256_t t = s;
+        sha_hex(&t, hex);
+        snprintf(key[j], 17, "%.16s", hex);
+      }
+    do if (getline(&l, &cap, f) <= 0) { free(l); fclose(f); return; }
+    while (!strncmp(l, "objects ", 8) || !strcmp(l, "program\n"));
+    sha_add(&s, (const uint8_t *) l, strlen(l) + 1);
+    at++;
+  }
+}
+/* the kept boot of the most of this program's first records, at most `most` -> how many, their hash in key; -1: none */
+static int mfirst_find(const char *ek, int most, char key[17]) {
+  int k[MFIRST_MAX], n = 0, got = -1;
+  char h[MFIRST_MAX][17], want[MFIRST_MAX][17], tail[40];
+  size_t l = strlen(m_sha), t = (size_t) snprintf(tail, sizeof tail, "-snap3-%s", ek);
+  DIR *d = opendir(m_dir);
+  if (!d) return -1;
+  for (struct dirent *e; n < MFIRST_MAX && (e = readdir(d));) {
+    const char *p = e->d_name;
+    int c = 0, at = 0;
+    size_t z = strlen(p);
+    if (strncmp(p, m_sha, l) || strncmp(p + l, "-p", 2) || z < 5 || strcmp(p + z - 5, ".snap")) continue;
+    if (sscanf(p + l + 2, "%d-%16[0-9a-f]%n", &c, h[n], &at) < 2 || !at || strncmp(p + l + 2 + at, tail, t) || c < 1 || c > most) continue;
+    k[n++] = c;
+  }
+  closedir(d);
+  if (!n) return -1;
+  mfirst_keys(n, k, want);
+  for (int j = 0; j < n; j++) if (k[j] > got && !strcmp(h[j], want[j])) { got = k[j]; memcpy(key, h[j], 17); }
+  return got;
+}
+/* the name of the boot of its first k records; key: their hash, when it is known */
+static void mfirst_name(char *out, size_t cap, const char *ek, int k, const char *key) {
+  char h[1][17];
+  if (!key) mfirst_keys(1, &k, h), key = h[0];
+  snprintf(out, cap, "%s/%s-p%d-%s-snap3-%s.snap", m_dir, m_sha, k, key, ek);
+}
+#endif
+static char m_cutp[4400];   /* the boot whose .cut is this program's: its own list's, whatever the snapshot is named by */
+/* ONE KEPT BOOT A PROGRAM: a boot that had to be run again leaves another snapshot (60 to 120 MB on disk), and the one before it is of a
+ * text that is gone (another program that began with the same records runs its boot once more). The run list's neighbour `<run list>.snap` names the program's last, `<its name less what it was given>\n<its
  * file>\n`; the one it named before goes, with its .given and .cut. A launch that runs from it has it mapped and keeps its pages */
 static void msnap_one(const char *snap, const char *file) {
   char p[4400], tmp[4430], old[2][4400] = {"", ""}, q[4420];
@@ -1428,7 +1542,7 @@ static void msettle(const char *snap, char *snapg, size_t cap) {
 #endif
   }
   else if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: no snapshot kept: %s, form %d\n", no, HOST_CUT);
-  if (HOST_TOUCHED && HOST_CUT >= 0) { mcut_write(snap, HOST_CUT, HDEP_OFF[0] ? HDEP_OFF : m_changed); mprime(); }
+  if (HOST_TOUCHED && HOST_CUT >= 0) { mcut_write(m_cutp[0] ? m_cutp : snap, HOST_CUT, HDEP_OFF[0] ? HDEP_OFF : m_changed); mprime(); }
   if (m_prime) _exit(0);
 }
 static void *mrun_main(void *arg) {
@@ -1442,24 +1556,32 @@ static void *mrun_main(void *arg) {
   int32_t n = m_nworkers;
   m_t_inst = now_ns();
   const char *snap = getenv("VS_MESH_SNAP");
-  char snapp[4400], snapg[4400] = "";   /* snapg: the snapshot of a boot that read what it was given (HOST_GIVEN) */
+  int first = -1, most = -1;   /* THE FIRST RECORDS the snapshot in use is of; those the program's own is to be of */
+  char cutdep[4096] = "";
+  int32_t cut = -1;
+  char ek[17], snapp[4400], snapg[4400] = "";   /* snapg: the snapshot of a boot that read what it was given (HOST_GIVEN) */
   if ((snap && !strcmp(snap, "0")) || mboot_encrypts()) snap = NULL;
   else if (!(snap && *snap)) {
     snap = NULL;
     if (m_sha[0] && m_dir[0] && mkdirs_m(m_dir)) {
-      char ek[17];
       mboot_env_key(ek);
 #ifdef _WIN32   /* THE PACKED SNAPSHOT (snap3p, msnap_write_packed); the mapped view's own (snap2s, sparse) when it is on */
       snprintf(snapp, sizeof snapp, "%s/%s-%s-%s.snap", m_dir, m_sha, msnap_view_on() ? "snap2s" : "snap3p", ek);
 #else
-      char mk[90];
-      snprintf(mk, sizeof mk, "%s%s%s", m_sha, mr_list ? "-" : "", mr_list ? mr_key : "");   /* a program's records: their run list too */
-      snprintf(snapp, sizeof snapp, "%s/%s-snap3-%s.snap", m_dir, mk, ek);
+      snprintf(snapp, sizeof snapp, "%s/%s-snap3-%s.snap", m_dir, m_sha, ek);
+      if (mr_list) {
+        char key[17];
+        snprintf(m_cutp, sizeof m_cutp, "%s/%s-%s-snap3-%s.snap", m_dir, m_sha, mr_key, ek);
+        cut = mcut_read(m_cutp, cutdep, sizeof cutdep);
+        most = cut >= 0 && cut < mr_own ? cut : mr_own;
+        first = mfirst_find(ek, most, key);
+        mfirst_name(snapp, sizeof snapp, ek, first < 0 ? most : first, first < 0 ? NULL : key);
+      }
       {
         char gk[17];
         mgiven_read(snapp);
         mgiven_key(gk);
-        if (HOST_GIVEN[0]) snprintf(snapg, sizeof snapg, "%s/%s-snap3-%s-%s.snap", m_dir, mk, ek, gk);
+        if (HOST_GIVEN[0]) snprintf(snapg, sizeof snapg, "%.*s-%s.snap", (int) strlen(snapp) - 5, snapp, gk);
       }
 #endif
       snap = snapp;
@@ -1481,11 +1603,14 @@ static void *mrun_main(void *arg) {
   int k;
   volatile int32_t *stop = (volatile int32_t *) (mbase() + m_tcb_base + m_tcb_size - 16);   /* STOP, CUR, START (boot.vs $lk_mesh_forms) */
   if (split && !restored) {
-    char dep[4096];
-    int32_t cut = mcut_read(snap, dep, sizeof dep);
+#ifndef _WIN32
+    if (most < 0) cut = mcut_read(snap, cutdep, sizeof cutdep);
+    else if (first >= 0 && first != most) { mfirst_name(snapp, sizeof snapp, ek, most, NULL); snapg[0] = 0; }   /* what that boot read is not so now */
+    first = -1;
+#endif
     if (m_changed[0]) {
-      if (!strcmp(dep, m_changed)) snprintf(HDEP_OFF, sizeof HDEP_OFF, "%s", dep);
-      else mcut_write(snap, cut, m_changed);
+      if (!strcmp(cutdep, m_changed)) snprintf(HDEP_OFF, sizeof HDEP_OFF, "%s", cutdep);
+      else mcut_write(m_cutp[0] ? m_cutp : snap, cut, m_changed);
     }
     stop[0] = recs ? -1 : cut;   /* the core's own forms all run; the cut is the records' */
     HOST_CUR_AT = recs ? 0 : (uint32_t) (m_tcb_base + m_tcb_size - 12);
@@ -1505,23 +1630,48 @@ static void *mrun_main(void *arg) {
     int from = 0;
     free(why);
     why = NULL;
-    if (recs && restored) { MX_IN = 1; from = (int) mx_get(); }
-    else if (recs) {
-      char dep[4096];
-      int32_t cut = mcut_read(snap, dep, sizeof dep);
-      from = cut >= 0 && cut < mr_own ? cut : mr_own;
-      mx_put((uint32_t) from);
+    if (recs && restored) {
+      MX_IN = 1;
+      mrec_take(I);
+      from = mx_from;
+      if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: from the kept boot of the first %d of %d records\n", from, mr_n);
     }
+    else if (recs) from = most >= 0 ? most : mr_own;
     mrec_ready(th, I);
-    if (recs && restored) mrec_state(I);
+    if (recs && restored) mrec_took();
     else if (recs) {
       stop[1] = 0;
       if (!HOST_TOUCHED) HOST_CUR_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
       k = mrec_run(th, I, 0, from, &stop[1], &why, &code);
-      if (k == 0) { mrec_state(I); msettle(snap, snapg, sizeof snapg); }
+      if (k == 0) { mrec_keep(I, from); msettle(snap, snapg, sizeof snapg); }
       HOST_BOOT = 0;
       if (m_prime) _exit(0);
     }
+#ifndef _WIN32
+    if (recs && restored) {
+      /* another program's boot, or this one's before an edit, that ends before this one's own may: the records between are run
+       * under the boot's rules, so the next launch starts after them too. Where the first of them is what ended that boot, the
+       * kept one stays this program's (HOST_CUT == from: nothing to make again) */
+      if (k == 0 && from < most) {
+        stop[1] = 0;
+        HOST_BOOT = 1;
+        HOST_CUR_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
+        MX_IN = 0;
+        k = mrec_run(th, I, from, most, &stop[1], &why, &code);
+        if (k == 0) {
+          if (HOST_TOUCHED && HOST_CUT == from) { mcut_write(m_cutp, from, ""); HOST_BOOT = 0; }
+          else {
+            mfirst_name(snapp, sizeof snapp, ek, most, NULL);
+            mrec_keep(I, most);
+            msettle(snapp, snapg, sizeof snapg);
+          }
+        }
+        HOST_BOOT = 0;
+        from = most;
+      }
+      if (m_prime) _exit(0);
+    }
+#endif
     if (k == 0) k = mrec_run(th, I, from, mr_n + 2, NULL, &why, &code);
   }
   fflush(stdout);

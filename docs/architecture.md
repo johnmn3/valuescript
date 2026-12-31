@@ -57,6 +57,9 @@ against, and what its load did. A launch goes:
    A call by name is bound once, to the program's own function of that name and count, else the core's (`fn-fi`), else to the
    call through its member that the record itself carries (a name the program redefines, a rest parameter). These are
    the link's own rules. Then the list runs from top to bottom.
+   What its first records leave in memory is kept (`vs-embed-native-mesh.c` THE BOOT SNAPSHOT), up to the first that asks
+   the machine for something, under those records' own hash (THE FIRST RECORDS): the next start, an edited program's start
+   and another program's over the same libraries take it up and run only the records after them.
 
 A launch with nothing changed stats the files the last launch named and goes straight to 4 (`~/.cache/vs/run-launch/`).
 
