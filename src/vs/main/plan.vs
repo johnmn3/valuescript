@@ -524,8 +524,20 @@
   (let [spaces (set spaces)]
     (reduce (fn [out s] (reduce (fn [out [n q]] (if (and n (contains? spaces n)) (conj out q) out)) out (get shorts s))) [] asked)))
 
+(defn- referring
+  "text t with only those names left that keep? takes, of the default core's that the front itself refers into its ns form (compose.vs
+   core-surface-text): no word of the author's, and each file has all of them. MEASURED before (2026-12-31, one function of
+   usermanager edited): every core function counted as named by the file, so 1,728 definitions of the core were installed for it,
+   and each of 13 files read again for what it says of its definitions took 0.1 s to refer 518 names, of which it held 0 to 18"
+  [t keep?]
+  (let [lead (str c/core-surface-marker " (:require [cohost.core :refer [") i (records/find-bytes t lead 0)]
+    (if (neg? i)
+      t
+      (let [a (+ i (.-length lead)) b (records/find-bytes t "]" a)]
+        (str (.slice t 0 a) (str/join " " (filterv keep? (str/split (.slice t a b) #" "))) (.slice t b (.-length t)))))))
+
 (defn said
-  "a text read once: {:text :forms (a delay) [{:text a top-level form :toks (a delay) #{its tokens}} ...] :toks (a delay) those of all
+  "a text read once (less what the front wrote into it: referring): {:text :forms (a delay) [{:text a top-level form :toks (a delay) #{its tokens}} ...] :toks (a delay) those of all
    of it, of what stands between its forms too}, itself when it is one. MEASURED before (2026-12-29, usermanager's first launch, no library
    stored: 155 files loaded): every word of every file was collected, 17.3 s, and no launch in which a macro looks a name up asks
    for them (reach: it is given everything)"
@@ -536,7 +548,7 @@
                         (if (nil? fs)
                           {:forms forms :rest (str/join " " (conj rest-of (.slice t p (.-length t))))}
                           (let [f (first fs) i (records/find-bytes t f p)]
-                            (recur (next fs) (+ i (.-length f)) (conj forms {:text f :toks (delay (tokens f))}) (conj rest-of (.slice t p i)))))))]
+                            (recur (next fs) (+ i (.-length f)) (conj forms {:text f :toks (delay (tokens (if (ns-form? f) (referring f (fn [_] false)) f)))}) (conj rest-of (.slice t p i)))))))]
       {:text t :forms (delay (:forms @read)) :toks (delay (reduce into (tokens (:rest @read)) (map (fn [f] @(:toks f)) (:forms @read))))})))
 
 (defn- some-forms "forms of a text (said), as one" [forms]
@@ -783,7 +795,18 @@
                    (recur (into near more) (vec (filter read? more))))))
         marks (vec (filter read? near))   ;; (a macro with a rest arm is compiled: the cache does not answer it)
         by (reduce (fn [m d] (update m (:part d) (fn [v] (conj (or v #{}) (:dig (or (form d) d)))))) {} (filter stood? (mapcat (fn [x] (defs-of ix x)) near)))
-        source (fn [nsf ts] (when (seq ts) (str nsf "\n" (str/join "\n" ts) "\n")))]
+        ;; the words of the macros these texts may call, and of those they may: an expansion may hold a name of the core that no text does
+        macro-words (delay (loop [work (filterv (fn [x] (some-def (fn [d] (and (stood? d) (macro? d))) x)) (into near (naming marks stood-name?))) seen #{} ws #{}]
+                             (if (empty? work)
+                               ws
+                               (let [x (peek work) work (pop work)]
+                                 (if (contains? seen x)
+                                   (recur work seen ws)
+                                   (recur (into work (naming [x] (fn [y] (some-def (fn [d] (and (stood? d) (macro? d))) y)))) (conj seen x)
+                                          (reduce (fn [m d] (if-let [f (form d)] (into m (tokens (:text f))) m)) ws (defs-of ix x))))))))
+        source (fn [nsf ts] (when (seq ts)
+                              (let [t (str/join "\n" ts) ws (reduce into (tokens t) [(tokens (referring nsf (fn [_] false))) @macro-words])]
+                                (str (referring nsf (fn [n] (contains? ws n))) "\n" t "\n"))))]
     {:names (into near (naming marks stood-name?))
      :marks (vec (sort (distinct (mapcat (fn [x] (map :name (filter fact? (defs-of ix x)))) marks))))
      :facts (into {} (keep (fn [[i want]]
