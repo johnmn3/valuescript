@@ -10,7 +10,13 @@
    <store>/<the file, `/` spelled `%`>/<its mark, 16 digits>/<version>/ holds the definitions' directories and `meta`.
    <store> is of the compiler's image (run.vs's records key). A version is named by the file's text and by the stamps that
    name another file's records, so two versions of a library stand side by side; a version is written beside its place and
-   renamed into it, and never changed after."
+   renamed into it, and never changed after.
+
+   Beside them, `parts/` holds what plan.vs keep-unit! made of the file's records (its run lines, what a launch judges it by, its
+   types), which are of the records alone: a program all of whose libraries stand here is planned from these (whole), and
+   opens no record of theirs. MEASURED before (2026-12-31, usermanager's copy in another folder, its libraries in the store, 4
+   cores): 13.6 s to copy and judge 5,500 records, 11.9 s to make 151 files' parts again, equal byte for byte, 11.8 s to
+   read the records twice more after the session, of 123.9 s to the first page."
   (:require [clojure.string :as str]
             [vs.main.fs :as fs]
             [vs.toolchain.records :as records]
@@ -21,6 +27,8 @@
 (defn- form-digest "the digest of the form a record comes from, or nil" [r]
   (when-let [s (or (:span r) (:of r))] (after s ":")))
 
+(def ^:private part-ends "the files keep-unit! writes of one file, by their ends" [".run" ".deps" ".types"])
+
 (defn- copy-dir! [from to]
   (fs/mkdirs to)
   (doseq [n (or (fs/list-names from) [])]
@@ -30,7 +38,7 @@
         (when-not (fs/copy-file a z) (throw (ex-info (str "library store: cannot copy " a " to " z) {})))))))
 
 (defn- read-meta
-  "a version's `meta`: {:form #{digest} :empty [digest] :stamp #{stamp} :name [stamp] :def [[digest path]]}"
+  "a version's `meta`: {:text digest :form #{digest} :empty [digest] :stamp #{stamp} :name [stamp] :def [[digest path]]}"
   [f]
   (reduce (fn [m l]
             (let [i (.indexOf l " ") k (subs l 0 i) v (subs l (inc i))]
@@ -38,6 +46,7 @@
                 "form" (update m :form conj v)
                 "empty" (update m :empty conj v)
                 "stamp" (update m :stamp conj v)
+                "text" (assoc m :text v)
                 "name" (update m :name conj v)
                 "def" (let [j (.indexOf v " ")] (update m :def conj [(subs v 0 j) (subs v (inc j))]))
                 m)))
@@ -71,6 +80,48 @@
             (recur (rest us) (into have (:name m)) (conj taken logical)
                    (into empties (map (fn [d] (str d " " logical)) (filter (fn [d] (contains? now d)) (:empty m)))))))))))
 
+(defn whole
+  "units ([{:logical :mark :text}], in load order: library files) where each stands in the store as one version, its records and
+   its parts: {logical {:at its folder :meta its meta}}; nil when one of which the store has a version does not (take! may still
+   have records of it). A file the store knows nothing of is left out. A version stands when its text is the file's and each
+   record of another file it was built against is one of a version that stands: that is what partition-set asks of every record,
+   its form in the source and its stamps those of the tree, answered from `meta`. A file is asked again after the others: one
+   may be built against a file that comes after it (a require inside a function)"
+  ([store units] (whole store units #{}))
+  ([store units had]
+   (loop [us units have had out {} later []]
+     (if (empty? us)
+       (cond (empty? later) out
+             (= (count later) (count units)) nil
+             :else (when-let [more (whole store later have)] (into out more)))
+       (let [{:keys [logical mark text]} (first us)
+             base (str store "/" logical "/" (subs mark 0 16))
+             sha (ses/sha text)
+             vs (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names base) [])))
+             found (some (fn [v] (let [at (str base "/" v)]
+                                   (when (and (str/starts-with? v (str (subs sha 0 16) "-")) (fs/directory? (str at "/parts")))
+                                     (let [m (read-meta (str at "/meta"))]
+                                       (when (and (= sha (:text m)) (every? have (:stamp m))) {:at at :meta m})))))
+                         vs)]
+         (cond found (recur (rest us) (into have (:name (:meta found))) (assoc out logical found) later)
+               (seq vs) (recur (rest us) have out (conj later (first us)))
+               :else (recur (rest us) have out later)))))))
+
+(defn lay!
+  "the versions whole found put into a program's tree: their records into rec, their parts into the folder units ->
+   [\"<digest> <logical>\"], the forms of theirs that make no code"
+  [stands rec units]
+  (fs/mkdirs units)
+  (vec (mapcat (fn [[logical {:keys [at] m :meta}]]
+                 (doseq [[_ rel] (:def m)]
+                   (let [to (str rec "/" rel)]
+                     (when-not (and (str/starts-with? rel "_/clo-") (fs/file? (str to "/record"))) (copy-dir! (str at "/" rel) to))))
+                 (doseq [e part-ends]
+                   (when-not (fs/copy-file (str at "/parts/" e) (str units "/" logical e))
+                     (throw (ex-info (str "library store: cannot copy " at "/parts/" e) {}))))
+                 (map (fn [d] (str d " " logical)) (:empty m)))
+               stands)))
+
 (defn- closures
   "the lifted closures the records rs name, and those these name -> {path form-digest}, the form the one of rs comes from.
    A closure's record is named by its content and says one file; two files with one closure have one record of it, which
@@ -95,8 +146,9 @@
 
 (defn give!
   "the records of units ([{:logical :mark :text :forms}]: library files every form of which rec holds, or empty says makes
-   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is"
-  [store rec empty units]
+   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is. parts: the folder
+   of the files' parts (plan.vs keep-unit!), made of these records; a file that has none there is kept without them"
+  [store rec empty parts units]
   (let [defs (mapv (fn [[rel dir raw]] [rel dir (records/read-record raw)]) (if (seq units) (records/all-defs rec) []))
         by-path (into {} (map (fn [[rel _ r]] [rel r]) defs))
         by-src (group-by (fn [[_ _ r]] (:source r)) defs)]
@@ -119,8 +171,14 @@
                   (doseq [[rel d] clos]
                     (copy-dir! (str rec "/" rel) (str tmp "/" rel))
                     (fs/write-file (str tmp "/" rel "/record") (said-of (:raw (get by-path rel)) logical d)))
+                  (when (every? (fn [e] (fs/file? (str parts "/" logical e))) part-ends)
+                    (fs/mkdirs (str tmp "/parts"))
+                    (doseq [e part-ends]
+                      (when-not (fs/copy-file (str parts "/" logical e) (str tmp "/parts/" e))
+                        (throw (ex-info (str "library store: cannot copy " parts "/" logical e) {})))))
                   (fs/write-file (str tmp "/meta")
-                                 (str (str/join "\n" (concat (map (fn [d] (str "form " d)) digs)
+                                 (str (str/join "\n" (concat [(str "text " (ses/sha text))]
+                                                             (map (fn [d] (str "form " d)) digs)
                                                              (map (fn [d] (str "empty " d)) (filter (fn [d] (contains? empty d)) digs))
                                                              (map (fn [s] (str "stamp " s)) stamps)
                                                              (map (fn [[_ _ r]] (str "name " (ses/esc (:name r)) "@" (subs (records/record-digest (:raw r)) 0 12))) own)

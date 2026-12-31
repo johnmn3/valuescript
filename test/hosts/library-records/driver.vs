@@ -7,7 +7,9 @@
    copy under a path of its own, so no earlier run has compiled it.
    - a's first launch compiles the library and itself; b's compiles b alone, and answers the same (shelf/local.vs has a
      letfn, whose functions are named by their form, so another program's are never taken for them);
-   - one function of the library edited: c compiles that one form of it, and answers with the edit;
+   - one function of the library edited: c compiles that one form of it, and answers with the edit; b, launched again, which
+     was started from what the store keeps of the library's files, compiles that form too;
+   - the library as it was before: i takes the versions of its files that were built against each other, and compiles i alone;
    - d and e launched at once with a library no program has compiled: both answer; f then compiles f alone;
    - h has a file of its own, which loads before the library's protocol, and a type of that protocol: with the protocol's file
      compiled for g it compiles its own two files, and every record it makes is kept (it is not linked whole)."
@@ -40,36 +42,54 @@
     (mapv (fn [n id] (let [r (h/proc-wait id)] (swap! said assoc n (:err r)) (when (not= 0 (:exit r)) (println (:err r))) (str/trim (:out r)))) ns ids)))
 (defn launch [n lib] (first (launches [n] lib)))
 
-(defn compiled
-  "{file forms} of n's last harvest; the cache is outside what a program may open, so `find` and `cat` read it"
-  [n]
+(defn kept
+  "the text of the file f of n's run folder, or \"\"; the cache is outside what a program may open, so `find` and `cat` read it"
+  [n f]
   (let [sh (fn [& a] (:out (h/proc-run (vec a) {:in :null :out :capture :err :capture})))
         cache (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache"))
-        f (str/trim (sh "find" (str cache "/vs/run-records") "-path" (str "*" stamp "%" n "%" n ".vs/harvest.loaded")))]
-    (into {} (map (fn [l] (let [[k v] (str/split l #" ")] [(last (str/split v #"%")) (parse-long k)]))
-                  (remove str/blank? (str/split-lines (if (= f "") "" (sh "cat" f))))))))
+        p (str/trim (sh "find" (str cache "/vs/run-records") "-path" (str "*" stamp "%" n "%" n ".vs/" f)))]
+    (if (= p "") "" (sh "cat" p))))
+
+(defn laid-out? "was n's last launch started from what the store keeps of the library's files, none of their records read"
+  [n] (str/includes? (kept n "steps") "library files laid out"))
+
+(defn compiled
+  "{file forms} of n's last harvest"
+  [n]
+  (into {} (map (fn [l] (let [[k v] (str/split l #" ")] [(last (str/split v #"%")) (parse-long k)]))
+                (remove str/blank? (str/split-lines (kept n "harvest.loaded"))))))
 
 (def right "[[A! A!] [B! B!] [C! C!]] 6 true")
 (def edited "[[A? A?] [B? B?] [C? C?]] 6 true")
 
-(doseq [n ["a" "b" "c" "d" "e" "f"]] (program! n))
+(doseq [n ["a" "b" "c" "d" "e" "f" "i"]] (program! n))
 (library! "one" identity)
 (let [o (launch "a" "one") c (compiled "a")]
   (check! "a answers" (= o right) o)
   (check! "a compiles the library and itself" (= (set (keys c)) #{"util.vs" "top.vs" "local.vs" "a.vs"}) c))
 (let [o (launch "b" "one") c (compiled "b")]
   (check! "b answers" (= o right) o)
-  (check! "b compiles b alone" (= (set (keys c)) #{"b.vs"}) c))
+  (check! "b compiles b alone" (= (set (keys c)) #{"b.vs"}) c)
+  (check! "b starts from the library's kept parts" (laid-out? "b") (kept "b" "steps")))
 (library! "one" (fn [t] (str/replace t "\"!\"" "\"?\"")))
 (let [o (launch "c" "one") c (compiled "c")]
   (check! "c answers with the edit" (= o edited) o)
   (check! "c compiles one form of the edited file" (= 1 (get c "util.vs")) c)
   (check! "c compiles no form of the other for its text" (= 0 (get c "top.vs" 0)) c))
+(let [o (launch "b" "one") c (compiled "b")]
+  (check! "b answers with the edit" (= o edited) o)
+  (check! "b compiles one form of the edited file" (= 1 (get c "util.vs")) c))
+(library! "one" identity)
+(let [o (launch "i" "one") c (compiled "i")]
+  (check! "i answers as before the edit" (= o right) o)
+  (check! "i compiles i alone" (= (set (keys c)) #{"i.vs"}) c)
+  (check! "i starts from the library's kept parts" (laid-out? "i") (kept "i" "steps")))
 (library! "two" identity)
 (let [[d e] (launches ["d" "e"] "two") o (launch "f" "two") c (compiled "f")]
   (check! "d and e at once" (= [d e] [right right]) [d e])
   (check! "f answers" (= o right) o)
-  (check! "f compiles f alone" (= (set (keys c)) #{"f.vs"}) c))
+  (check! "f compiles f alone" (= (set (keys c)) #{"f.vs"}) c)
+  (check! "f starts from the library's kept parts" (laid-out? "f") (kept "f" "steps")))
 (doseq [n ["g" "h"]] (own-file-first! n))
 (let [o (launch "g" "two")] (check! "g answers" (= o "42") o))
 (let [o (launch "h" "two") c (compiled "h")]
