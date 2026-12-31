@@ -878,6 +878,13 @@
     (when nsp
       (vs.core/prog-h-var-intern (vs.core/prog-h-ns-create! nsp) (symbol base) true v))))
 
+;; a `(def x)` that gives its var no root, mirrored: the var interned Unbound (core.vs prog-h-unbound), a root it has kept —
+;; as a compiled def's. MEASURED before (2026-12-30): `(.hasRoot (def x))` answered true, so Clojure's own defonce,
+;; `(let [v (def x)] (when-not (.hasRoot v) (def x 6)))`, never defined x and x read nil
+(defn- mirror-unbound! [qn]
+  (let [[nsp base] (split-name qn)]
+    (when nsp (vs.core/prog-h-var-intern (vs.core/prog-h-ns-create! nsp) (symbol base) false nil))))
+
 (defn- c-def [n]
   (let [qn (def-name n)]
     ;; the var exists from here on (Clojure interns at analysis): the init's own references to it — a
@@ -895,7 +902,7 @@
           (swap! ctx dissoc :fn-name)
           (swap! globals assoc qn v)
           (when roots? (swap! rooted conj qn))
-          (when @mirror-defs? (mirror-def! qn v))
+          (when @mirror-defs? (if (contains? @rooted qn) (mirror-def! qn v) (mirror-unbound! qn)))
           ;; the def answers its var: the program's own when the table holds it (ONE REGISTRY) — stock defonce reads
           ;; `(.hasRoot (def name))` of it — else the REPL's mark
           (let [pv (program-var qn)] (if (nil? pv) (var-mark qn) pv)))))))
