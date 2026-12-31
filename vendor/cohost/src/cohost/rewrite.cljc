@@ -1424,6 +1424,16 @@
              (let [special (:special (get policy/host-overrides (host/host-name)))]
                (and special (contains? special 'fn))))))
 
+(defn- host-special?
+  "Is the qualified symbol h one of the host's own special forms (policy
+   host-overrides :special) named in a core namespace, the host's or the
+   booted one: what a stock macro's `fn is on such a host. It binds what the
+   bare name binds."
+  [h]
+  (boolean (when (and (contains? core-ns-names (namespace h)) (host/installed?))
+             (let [special (:special (get policy/host-overrides (host/host-name)))]
+               (and special (contains? special (symbol (name h))))))))
+
 (defn- fn-form-arities
   "The arities of an `fn` form: ([params] body...) or ([params] body...)+
    after an optional name."
@@ -3008,7 +3018,7 @@
     form
     (let [h (declass (canon-head (*plain* (first form))))
           args (rest form)
-          hn (when (and (symbol? h) (nil? (namespace h))) (name h))
+          hn (when (and (symbol? h) (or (nil? (namespace h)) (host-special? h))) (name h))
           ;; (memoized by hand: a delay made in a clojurust fn compiled to its
           ;; IR throws)
           inst-c (let [v (volatile! nil) done? (volatile! false)]
