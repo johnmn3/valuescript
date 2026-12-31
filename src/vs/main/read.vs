@@ -293,8 +293,10 @@
 (defn code-lines
   "The text of `src` outside strings and comments, line by line (a string's text and a `;` comment dropped, a `\\x`
    escape skipped with the byte after it) — vs-wasm-leg code_text: one line per line of the source (a last line with
-   no newline is a line), a string's state carried across lines, an escape never across one."
-  [src]
+   no newline is a line), a string's state carried across lines, an escape never across one.
+   mark: what is left where a string or a `\\x` stood, nothing when nil."
+  ([src] (code-lines src nil))
+  ([src mark]
   (let [n (.-length src)]
     (loop [i 0 ins false line [] out []]
       (if (>= i n)
@@ -308,14 +310,14 @@
                                       ins line out)
                       (= c 34) (recur (inc i) false line out)
                       :else (recur (inc i) true line out))
-            (= c 34) (recur (inc i) true line out)
+            (= c 34) (recur (inc i) true (if mark (conj line mark) line) out)
             (= c 59) (let [j (line-end src i n)] (recur j false line out))
             (= c 92) (recur (if (and (< (inc i) n) (not= 10 (.charCodeAt src (inc i)))) (+ i 2) (inc i))
-                            false line out)
+                            false (if mark (conj line mark) line) out)
             :else (let [j (loop [j (inc i)]
                             (if (and (< j n) (let [d (.charCodeAt src j)] (not (or (= d 10) (= d 34) (= d 59) (= d 92)))))
                               (recur (inc j)) j))]
-                    (recur j false (conj line (.slice src i j)) out))))))))
+                    (recur j false (conj line (.slice src i j)) out)))))))))
 
 ;; ── vs-wasm-leg ns_requires_raw's top-level require scan ─────────────────────────────────────────────────────────────
 
@@ -378,17 +380,19 @@
   [src]
   (boolean (some (fn [w] (str/includes? src w)) ["(require" "(use" "(clojure.core/require" "(clojure.core/use"])))
 
+(declare lf-ws-end lf-form)
+
 (defn- never-read?
-  "is the form at `i` one that is not evaluated: a `(comment …)`, or one behind `#_`"
+  "is the form at `i` one that is not evaluated, a `(comment …)`"
   [s i n]
   (let [h (inc i)
         h (if (starts-at? s h "clojure.core/") (+ h 13) h)
         e (+ h 7)]
-    (or (and (starts-at? s h "comment") (or (>= e n) (= 41 (.charCodeAt s e)) (contains? space-bytes (.charCodeAt s e))))
-        (loop [b (dec i)]
-          (cond (< b 1) false
-                (contains? space-bytes (.charCodeAt s b)) (recur (dec b))
-                :else (and (= 95 (.charCodeAt s b)) (= 35 (.charCodeAt s (dec b)))))))))
+    (and (starts-at? s h "comment") (or (>= e n) (= 41 (.charCodeAt s e)) (contains? space-bytes (.charCodeAt s e))))))
+
+(defn- drops? "is there a `#_` at `i`, one that begins a form and is no part of a word before it" [s i n]
+  (and (= 35 (.charCodeAt s i)) (< (inc i) n) (= 95 (.charCodeAt s (inc i)))
+       (or (= i 0) (let [c (.charCodeAt s (dec i))] (or (contains? space-bytes c) (contains? #{40 41 44 91 93 123 125} c))))))
 
 (defn- form-end "past the bracket that closes the one at `i`; n when none does" [s i n]
   (loop [j (inc i) depth 1]
@@ -405,12 +409,13 @@
    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
    `(quote a.b)`, `(quote [a.b …])`."
   [src]
-  (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src))) "")
+  (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src "\"\""))) "")
         n (.-length s)]
     (loop [i 0 out []]
       (if (>= i n)
         out
-        (cond (not= 40 (.charCodeAt s i)) (recur (inc i) out)
+        (cond (drops? s i n) (recur (lf-form s (lf-ws-end s (+ i 2) n) n (atom {})) out)   ;; the form it drops, of two in a row both
+              (not= 40 (.charCodeAt s i)) (recur (inc i) out)
               (never-read? s i n) (recur (form-end s i n) out)
               :else (if-let [e (require-form-end s i n)]
                       (recur e (into out (quoted-libs (.slice s i e))))
@@ -433,7 +438,7 @@
   (boolean (and t (str/includes? t "(defmacro")
                 (some (fn [l] (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" l)) (source-lines t)))))
 
-(declare lf-ws-end lf-tok-end lf-form)
+(declare lf-tok-end)
 
 (defn form-ns-name
   "the namespace an `(ns ...)` form names, or nil: the name after the metadata before it, which may be a map over several
