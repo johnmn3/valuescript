@@ -1240,15 +1240,17 @@
                  (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
                                            (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
             parts (reduce (fn [parts [m mod lv sites]]
-                            (let [nm (mod-name m r)]
-                              (into parts
-                                    (concat [(b/uleb 1) (if form (b/uleb form) :form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                            (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
-                                            [(b/uleb (count mod)) mod]
-                                            (if (present m "arity")
-                                              [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
-                                              [])
-                                            (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (if form (b/uleb (or (:load r) 0)) [(or (:load r) 0)])] [])))))
+                            (let [nm (mod-name m r)
+                                  out (loop [i 0 out [(b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]]
+                                        (if (= i (count lv))
+                                          out
+                                          (let [leaf (nth lv i) ss (nth sites i)]
+                                            (recur (inc i) (reduce (fn [out s] (conj out (b/uleb s))) (conj out (b/uleb (count leaf)) leaf (b/uleb (count ss))) ss)))))
+                                  out (conj out (b/uleb (count mod)) mod)
+                                  out (if (present m "arity") (conj out (b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))) out)
+                                  load? (and loads (contains? #{0 2} (get m "kind")))
+                                  parts (conj parts (b/uleb 1) (if form (b/uleb form) :form) (b/join-bytes (if load? (conj out (b/uleb 12)) out)))]
+                              (if load? (conj parts (if form (b/uleb (or (:load r) 0)) [(or (:load r) 0)])) parts)))
                           [] mods)
             parts (reduce (fn [parts [m _ _ _]]
                             (if (present m "cid")
@@ -3187,12 +3189,11 @@
   (reset! vs-dir vsdir)
   (let [e (install-entries root #{} true true nil n)
         _ (link-flavored! (:lf e))
-        segs (reduce (fn [segs x]
-                       (cond (= x :form) (conj segs ["f" []])
-                             (vector? x) (conj segs [(str (first x)) []])
-                             :else (let [[k ps] (peek segs)] (conj (pop segs) [k (conj ps x)]))))
-                     [["-" []]] (:parts e))
-        texts (mapv (fn [[k ps]] [k (b/join-bytes ps)]) segs)]
+        texts (loop [xs (seq (:parts e)) k "-" ps [] out []]
+                (let [x (first xs)]
+                  (cond (nil? xs) (conj out [k (b/join-bytes ps)])
+                        (string? x) (recur (next xs) k (conj ps x) out)
+                        :else (recur (next xs) (if (= x :form) "f" (str (first x))) [] (conj out [k (b/join-bytes ps)])))))]
     (b/join-bytes (concat [head] (mapcat (fn [[k t]] [" " k " " (str (count t))]) texts) ["\n"] (map second texts)))))
 
 (defn entry-parts
