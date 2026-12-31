@@ -673,7 +673,10 @@
         moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)
         put! (fn [m] (when (fs/write-file (str f ".tmp") (str/join (map (fn [[l m]] (str m " " l "\n")) (sort-by first m))))
                        (fs/rename (str f ".tmp") f)))
-        own (fn [d] (map :logical (filter (fn [u] (= d (ses/esc (:ns u)))) units)))
+        ;; the units of a folder, found once for all. MEASURED before (2026-12-30, usermanager's first launch, 155 files): each
+        ;; folder asked every unit for its folder's name, 8,266 and 11,460 ms to lay the files out; 2,816 to 3,480 before that
+        by-dir (delay (group-by (fn [u] (ses/esc (:ns u))) units))
+        own (fn [d] (map :logical (get @by-dir d)))
         marks (fn [m ls] (when (every? m ls) (str/join (map (fn [l] (str (m l) " " l "\n")) ls))))
         back (when (seq moved)
                (put! (apply dissoc old (map :logical moved)))
