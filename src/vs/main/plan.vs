@@ -228,28 +228,35 @@
    modules stand under besides [name …]} :clo {closure {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def {:part :name :rec :dig :sha :flags :deps :code :classes :inlines}"
   [parts]
   (let [split (fn [t from to] (str/split (.slice t from to) "\t" -1))   ;; no field is empty (records/tab-line). A string: a pattern is compiled at each call
-        more (fn [m k x] (assoc m k (if-let [v (get m k)] (conj v x) [x])))]
-    ;; d: the definition being read, deps and inl its rows so far. Each table is its own of the loop's, put together at the end
-    (loop [i 0 p 1 d nil deps [] inl [] defs [] at {} in {} clo {}]
-      (let [end? (>= i (count parts)) t (if end? "" (second (nth parts i))) n (.-length t) p-end? (>= p n)
+        more (fn [m k x] (assoc m k (if-let [v (get m k)] (conj v x) [x])))
+        parts (vec parts) np (count parts)
+        text (fn [i] (if (< i np) (nth (nth parts i) 1) ""))]
+    ;; d: the words of the definition's own line, code, classes, deps and inl its rows so far: its map is made once, when it is whole.
+    ;; t: part i's text, asked once a part. MEASURED before (2026-12-31, usermanager after an edit, 22,078 names, a sampler in the
+    ;; front): 3.6 s, of it 1.1 the text asked by `second` at every line, 0.8 the map added to at each kind of row
+    ;; Each table is its own of the loop's, put together at the end
+    (loop [i 0 t (text 0) p 1 d nil code [] classes [] deps [] inl [] defs [] at {} in {} clo {}]
+      (let [end? (>= i np) n (.-length t) p-end? (>= p n)
             e (if p-end? n (let [e (records/find-bytes t "\n" p)] (if (< e 0) n e)))
             k (if p-end? 78 (.charCodeAt t p))]
-        (if (and d (or p-end? (= k 78) (= k 75)))
-          (recur i p nil [] [] (conj defs (assoc d :deps deps :inlines inl)) (more at (:name d) (count defs)) in clo)   ;; it is whole
+        (if (and d (or p-end? (= k 78) (= k 75)))   ;; it is whole
+          (let [nm (nth d 4)]
+            (recur i t p nil [] [] [] []
+                   (conj defs {:part i :name nm :rec (nth d 5) :dig (nth d 2) :sha (nth d 3) :flags (subs (nth d 1) 1) :deps deps :code code :classes classes :inlines inl})
+                   (more at nm (count defs)) in clo))
           (cond
             end? (let [ix {:parts parts :defs defs :at at :in in :clo clo}] (assoc ix :naming (delay (name-tables ix))))
-            p-end? (recur (inc i) 1 nil [] [] defs at in clo)
-            (= k 78) (let [[_ kind dig sha nm rec] (str/split (.slice t p e) "\t" 6)]
-                       (recur i (inc e) {:part i :name nm :rec rec :dig dig :sha sha :flags (subs kind 1) :deps [] :code [] :classes [] :inlines []} [] [] defs at in clo))
-            (= k 68) (recur i (inc e) d (conj deps (.slice t (+ p 2) e)) inl defs at in clo)
-            (= k 73) (recur i (inc e) d deps (conj inl (.slice t (+ p 2) e)) defs at in clo)
-            (= k 76) (recur i (inc e) (assoc d :code (split t (+ p 2) e)) deps inl defs at in clo)
-            (= k 67) (recur i (inc e) (assoc d :classes (split t (+ p 2) e)) deps inl defs at in clo)
-            (= k 82) (recur i (inc e) d deps inl defs at (reduce (fn [m x] (more m x (:name d))) in (split t (+ p 2) e)) clo)
-            (= k 75) (let [[c & ns] (split t (+ p 2) e)]
+            p-end? (recur (inc i) (text (inc i)) 1 nil [] [] [] [] defs at in clo)
+            (= k 78) (recur i t (inc e) (str/split (.slice t p e) "\t" 6) [] [] [] [] defs at in clo)
+            (= k 68) (recur i t (inc e) d code classes (conj deps (.slice t (+ p 2) e)) inl defs at in clo)
+            (= k 73) (recur i t (inc e) d code classes deps (conj inl (.slice t (+ p 2) e)) defs at in clo)
+            (= k 76) (recur i t (inc e) d (split t (+ p 2) e) classes deps inl defs at in clo)
+            (= k 67) (recur i t (inc e) d code (split t (+ p 2) e) deps inl defs at in clo)
+            (= k 82) (let [nm (nth d 4)] (recur i t (inc e) d code classes deps inl defs at (reduce (fn [m x] (more m x nm)) in (split t (+ p 2) e)) clo))
+            (= k 75) (let [w (split t (+ p 2) e) c (nth w 0)]
                        ;; a closure is named by its content: one the served stream holds as well is the stream's, which stands first
-                       (recur i (inc e) nil [] [] defs at in (if (or (contains? at c) (contains? clo c)) clo (assoc clo c {:part i :names (vec ns)}))))
-            :else (recur i (inc e) d deps inl defs at in clo)))))))
+                       (recur i t (inc e) nil [] [] [] [] defs at in (if (or (contains? at c) (contains? clo c)) clo (assoc clo c {:part i :names (vec (rest w))}))))
+            :else (recur i t (inc e) d code classes deps inl defs at in clo)))))))
 
 ;; What is asked of every definition and every name it holds is asked by a loop, never by a lazy sequence of a few items: MEASURED
 ;; before (2026-12-31, a second program over usermanager's libraries, 22,078 names, 39,613 edges): what stands under a name

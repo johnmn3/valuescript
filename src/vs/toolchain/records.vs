@@ -1186,9 +1186,14 @@
     (second (reduce (fn [acc n] (order-visit deps acc n)) [{} []] (sort-strs (vec names))))))
 
 (defn- template-names
-  "THE TEMPLATE INPUT: the definitions some record of the tree inlines (its `inline` lines)"
+  "THE TEMPLATE INPUT: the definitions some record of the tree inlines (its `inline` lines). MEASURED before (2026-12-31, usermanager
+   after an edit): every line of its records was made to look for these, 1.4 s of the launch"
   [root]
-  (reduce (fn [t [_ _ raw]] (reduce (fn [t l] (if (starts? l "inline ") (conj t (subs l 7)) t)) t (lines raw))) #{} (all-defs root)))
+  (reduce (fn [t [_ _ raw]]
+            (let [n (.-length raw) from (fn [p] (let [i (if (< p n) (find-bytes raw "\ninline " p) -1)] (if (< i 0) -1 (inc i))))]
+              (loop [t t i (if (starts? raw "inline ") 0 (from 0))]
+                (if (< i 0) t (let [e (find-bytes raw "\n" i) e (if (< e 0) n e)] (recur (conj t (.slice raw (+ i 7) e)) (from e)))))))
+          #{} (all-defs root)))
 
 (defn- declare-store?
   "a `(declare x)`'s value module in a record that also carries x's fn: its frame stores nil under the name
