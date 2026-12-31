@@ -52,12 +52,15 @@ ARGLISTS = os.path.join(HERE, "arglists.tsv")
 EXPAND = 5
 VS_MAX_FIXED = 7
 # char-escape-string / char-name-string are clojure.core's maps (UP1 A1), values with no arglists
-KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-escape-string", "char-name-string"}
+KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "char-escape-string", "char-name-string"}
 # VS's own arities where they differ from Clojure's: `bytes` builds a byte string from any number of parts (bytes and
 # strings — vs/docs/abi.md, Bytes); Clojure's is a one-argument cast to byte[]. Names babashka does not carry:
 # find-keyword (clojure.core's, absent from babashka) and keyword-identical? (ClojureScript's) — UP1 A1's keyword fns;
-# with-precision* (VS's own)
-VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "name"]],
+# with-precision* (VS's own). vswap!: a macro in Clojure, so read_arglists gives none, and a function here (core.vs).
+# MEASURED before (2026-12-30, the REPL): kept as a value, `(vswap! v assoc :x 1)` and `(vswap! v assoc :k 1 :l 2)` threw
+# "Wrong number of args (4) passed to a fn" / "(6)"; at two and three arguments it answered
+VS_ARGLISTS = {"vswap!": [["vol", "f"], ["vol", "f", "x"], ["vol", "f", "x", "y"], ["vol", "f", "x", "y", "&", "args"]],
+               "bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "name"]],
                "keyword-identical?": [["x", "y"]],
                # the function `with-precision` expands to (macros.vs with-precision-core): the body as a thunk under
                # a MathContext (UP1 A2; a pass-through before it, left out of the vocabulary then)

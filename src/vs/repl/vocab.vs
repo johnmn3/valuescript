@@ -1030,7 +1030,7 @@
    "vs.interop/line-seq" (fn ([a0] (vs.interop/line-seq a0)))
    "vs.interop/supers" (fn ([a0] (vs.interop/supers a0)))
    "vs.interop/type-of" (fn ([a0] (vs.interop/type-of a0)))
-   "vswap!" vswap!
+   "vswap!" (fn ([a0 a1] (vswap! a0 a1)) ([a0 a1 a2] (vswap! a0 a1 a2)) ([a0 a1 a2 a3] (vswap! a0 a1 a2 a3)) ([a0 a1 a2 a3 a4] (vswap! a0 a1 a2 a3 a4)) ([a0 a1 a2 a3 a4 a5] (vswap! a0 a1 a2 a3 a4 a5)) ([a0 a1 a2 a3 a4 a5 a6 & more] (apply vswap! (cons a0 (cons a1 (cons a2 (cons a3 (cons a4 (cons a5 (cons a6 more))))))))))
    "wait-all" (fn ([a0] (wait-all a0)))
    "wait-any" (fn ([a0] (wait-any a0)))
    "waitable-set" (fn ([a0] (waitable-set a0)))
@@ -2044,6 +2044,7 @@
    "vs.interop/line-seq" {1 (fn [a0] (vs.interop/line-seq a0))}
    "vs.interop/supers" {1 (fn [a0] (vs.interop/supers a0))}
    "vs.interop/type-of" {1 (fn [a0] (vs.interop/type-of a0))}
+   "vswap!" {2 (fn [a0 a1] (vswap! a0 a1)) 3 (fn [a0 a1 a2] (vswap! a0 a1 a2))}
    "wait-all" {1 (fn [a0] (wait-all a0))}
    "wait-any" {1 (fn [a0] (wait-any a0))}
    "waitable-set" {1 (fn [a0] (waitable-set a0))}
@@ -3177,6 +3178,7 @@
    "vs.interop/line-seq" "([rdr])"
    "vs.interop/supers" "([c])"
    "vs.interop/type-of" "([x])"
+   "vswap!" "([vol f] [vol f x] [vol f x y] [vol f x y & args])"
    "wait-all" "([ws])"
    "wait-any" "([ws])"
    "waitable-set" "([members])"

@@ -15,3 +15,10 @@
     (is (= {:a 2} (ev "(update-vals {:a 1} inc)")))
     (is (= {:b 1} (ev "(update-keys {:a 1} (fn [k] :b))")))
     (is (= [[1 2] [3]] (ev "(partitionv-all 2 [1 2 3])")))))
+
+;; `vswap!` is a macro in Clojure and a function here, and the generator had it down as a value with no arglists.
+;; MEASURED before (2026-12-30, the REPL): `(vswap! v assoc :x 1)` threw "Wrong number of args (4) passed to a fn"
+(deftest vswap-takes-arguments-in-the-repl
+  (is (= [1 {:x 1} {:x 1 :k 1 :l 2}]
+         (ev "(let [n (volatile! 0) v (volatile! {})]
+                [(vswap! n inc) (vswap! v assoc :x 1) (vswap! v assoc :k 1 :l 2)])"))))
