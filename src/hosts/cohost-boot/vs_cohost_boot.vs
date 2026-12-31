@@ -4,7 +4,14 @@
   (:require [cohost.hosts.vs]
             [cohost.adapter :as host]
             [cohost.policy :as policy]
-            [vs.reader :as rdr]))
+            [vs.reader :as rdr]
+            ;; the classes core.clj calls: a program that spells a class has its file compiled in, and core.clj is read
+            ;; at run time here
+            [clojure.lang.RT] [clojure.lang.Util] [clojure.lang.ASeq] [clojure.lang.APersistentVector]
+            [clojure.lang.APersistentMap] [clojure.lang.APersistentSet] [clojure.lang.Symbol] [clojure.lang.Keyword]
+            [clojure.lang.Var] [clojure.lang.Murmur3] [clojure.lang.ExceptionInfo] [clojure.lang.LazySeq])
+  ;; eve's serializer makes one as it loads, and the class comes with a program only when a text of its own names it
+  (:import [java.util.concurrent ConcurrentHashMap]))
 (println "VS-COHOST: host" (host/host-name) "core-ns" (host/core-ns-sym))
 
 ;; ── the bench's native side (src/hosts/cohost-boot/bench.repl): each workload compiled here, the same text bench.repl evals over

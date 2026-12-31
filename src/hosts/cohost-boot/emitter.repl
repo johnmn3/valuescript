@@ -46,6 +46,10 @@
             arities' (map (fn [a] (apply list (vec (drop 2 (first a))) (rest a))) arities)]
         (apply list 'defmacro nm arities')))))
 (def rw-ctx (cohost.boot/make-ctx))
+;; a rewrite reads the current namespace (a head's var, boot.cljc head-resolver): cohost.core's, as in the recorded run.
+;; MEASURED before (2026-12-30): from the emitter's own namespace `instance?` was clojure.core's, and none of the 44
+;; is$<class> tests was emitted
+(defn rw-core [f] (cohost.adapter/with-ns 'cohost.core (fn [] (cohost.rewrite/rewrite rw-ctx f))))
 (defn mx-all [f]
   (cond
     (and (seq? f) (= 'quote (first f))) f
@@ -63,7 +67,7 @@
                        (cohost.adapter/with-ns 'cohost.core (fn [] (macroexpand-1 f'))))]
                (if (= e f')
                  (with-meta (apply list (map mx-all f)) (meta f))
-                 (mx-all (cohost.rewrite/rewrite rw-ctx e))))
+                 (mx-all (rw-core e))))
     (vector? f) (with-meta (mapv mx-all f) (meta f))
     (map? f) (with-meta (into {} (map (fn [e] [(mx-all (key e)) (mx-all (val e))]) f)) (meta f))
     (set? f) (with-meta (set (map mx-all f)) (meta f))
@@ -87,10 +91,10 @@
   (cond
     (setmacro-name f) nil
     (defonce-form? f)
-    (pr-m (q (list 'clojure.core/defonce (second f) (drop-setmacro (cohost.rewrite/rewrite rw-ctx (mx-all (nth f 2)))))))
+    (pr-m (q (list 'clojure.core/defonce (second f) (drop-setmacro (rw-core (mx-all (nth f 2)))))))
     (and (seq? f) (= 'def (first f)) (contains? setmacro-names (bare (second f))) (seq? (nth f 2 nil)) (fn-head? (first (nth f 2))))
     (let [m (to-defmacro f)] (when m (pr-m (q m))))
-    :else (pr-m (q (drop-setmacro (strip-inline-arities (cohost.rewrite/rewrite rw-ctx (mx-all f))))))))
+    :else (pr-m (q (drop-setmacro (strip-inline-arities (rw-core (mx-all f))))))))
 ;; USE BEFORE DEF. A module's ns excludes from its clojure.core refer every name it (or, for a program, the core) defines;
 ;; in the recorded run a form that used such a name BEFORE the module defined it reached the host's var, referred into
 ;; the namespace until the stock def replaced it. So the AOT module spells exactly those uses clojure.core/<name> — the

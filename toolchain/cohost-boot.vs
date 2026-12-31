@@ -82,17 +82,18 @@
     (spit (str w "/slice.log") (str (str/join "\n" (persistent! lines)) "\n"))
     0))
 
-;; ── build: the session compile through the frozen leg ──────────────────────────────────────────────────────────────
+;; ── build: the session compile through the launcher ──────────────────────────────────────────────────────────────
 (defn- build! [vs w]
   (let [roots (str vs "/vendor/cohost/src")
         out (str w "/vs_cohost_boot.wasm")
         log (str w "/build.log")
-        r (host/proc-run ["bash" (str vs "/scripts/vs-wasm-leg") "--cli" "compile" "--repl" "--debug" "vs_cohost_boot.vs"
+        ;; the native front, not scripts/vs-wasm-leg: the leg takes src/edit's routes for Java shims (java.vs shim-trees has the
+        ;; rule and its measure), and the module failed on veil.app.server's js/JSON.stringify (2026-12-24, 2026-12-30)
+        r (host/proc-run [(str vs "/bin/vs") "compile" "--repl" "vs_cohost_boot.vs"
                           "-o" out]
                          {:cwd (str vs "/src/hosts/cohost-boot") :in :null :out :file :out-file log :err :file :err-file (str w "/build.err")
-                          :env {"VS_CLI_HOST" "embed" "VS_CLI_COMPILE" "session"
-                                "VS_CLJ_ROOTS" roots "VS_HOST_ROOTS" roots
-                                "VS_COMPILE_WINDOW_BYTES" "120000" "VS_JAVA_QUOTED" "0"}})]
+                          :env {"VS_CORE" "vs" "VS_CLJ_ROOTS" roots "VS_HOST_ROOTS" roots
+                                "VS_COMPILE_WINDOW_BYTES" "120000"}})]
     (if (and (= 0 (:exit r)) (> (mp/file-size out) 0))
       (do (println "cohost-boot: built" (mp/file-size out) "B") 0)
       (let [err (str (slurp log) (slurp (str w "/build.err")))
