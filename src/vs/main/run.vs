@@ -810,6 +810,7 @@
   (let [units (:units pl) own (:logical (peek units))
         parts (if (seq edited) (mapv (fn [u] [(:logical u) (plan/deps-part rd (:logical u))]) units) [])
         part-of (into {} parts)
+        _ (when (seq edited) (step! rd "parts read"))
         gone (vec (mapcat (fn [[l u]] (let [now (set (:digs u))] (map :name (remove (fn [d] (contains? now (:dig d))) (plan/defs-in (get part-of l)))))) edited))
         callers (into #{} (mapcat (fn [[l u]] (let [ds (group-by :dig (plan/defs-in (get part-of l))) now (set (:digs u))]
                                                 (plan/callers (:forms u) (fn [f] (map :name (get ds (ses/sha f))))
@@ -820,6 +821,7 @@
         ;; and those a form added or taken away above them, or above what they call, makes to be built otherwise
         turned (let [now (fn [l] (or (fs/read-text (str lay "/" l)) ""))]
                  (plan/turned parts (set (keys edited)) (fn [l] (if-let [u (get edited l)] (:old u) (now l))) (fn [l] (if-let [u (get edited l)] (:text u) (now l)))))
+        _ (when (seq edited) (step! rd "what the edits reach"))
         stale (-> (set gone) (into callers) (into (keys against)) (into (keys turned)))
         had (fn [l] (into none (map :dig (plan/defs-in (get part-of l)))))
         new? (fn [[l u]] (some (complement (had l)) (:digs u)))
@@ -850,6 +852,7 @@
                                                twice (ses/twice-defined (or (:forms (get edited l)) (ses/split-forms (or (fs/read-text (str lay "/" l)) ""))))]
                                            (keep (fn [d] (when (and (= "f" (:kind d)) (not (contains? stale (:name d))) (not (contains? twice (:dig d))) (or (nil? now) (contains? now (:dig d)))) (:name d)))
                                                  (plan/defs-in (get part-of l))))]) loaded))
+            _ (step! rd "files to load")
             ;; the names each loaded file has now; every definition built against a name that came, went or came
             ;; out other than it was is stamped again
             stamp! (fn []
@@ -914,6 +917,7 @@
         {:keys [key rd lay rec]} (when (and img (fs/file? img) (fs/file? abs)) (run-tree ctx0 img abs))
         pl (when (and rd (not (fs/file? (str rd "/session.unfit"))) (not (fs/file? (str rd "/harvest.unplaced")))) (plan/read-plan rd (plan-vars ctx0)))
         core (when pl (b/run-core ctx0))]
+    (when pl (step! nil "plan read"))
     (when core
       (let [ctx (plan/context (b/table-ctx ctx0) pl)
             sig-of (memo1 (fn [p] (or (fs/stat-sig p) "-")))
@@ -946,6 +950,7 @@
                                ;; a program that called no macro of its served stream, and calls one now, takes the stream another way
                                (or (:session pl) (nil? (:use pl)) (not (b/calls-served-macro? (:use pl) (fs/absolute (:pwd ctx0) p)))))))]
             (when (every? same? (vals edited))
+              (when (seq edited) (step! rd "changed files read"))
               (from-parts {:ctx0 ctx0 :ctx ctx :abs abs :key key :rd rd :lay lay :rec rec :img img :core core :pl pl :edited edited :none none
                            :moved moved :sig-of sig-of :dir-of dir-of :seat? (fn [] true)} workers args capture))))))))
 
