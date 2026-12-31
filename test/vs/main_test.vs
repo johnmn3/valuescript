@@ -719,7 +719,11 @@
   (let [src "(ns a.b)\n(def x 1)\n(defn f [] x)\n(defn- g [] 2)\n(println (f))\n(zzz)\n(when x (yyy))\n(www)\n"]
     (is (= ["(ns a.b)" "(def x 1)" "(defn f [] x)" nil "(defn- g [] 2)" nil "(println (f))" "(zzz)" nil nil]
            (map (fn [k] (b/root-form src k)) (range 10))))
-    (is (nil? (b/root-form "" 0)))))
+    (is (nil? (b/root-form "" 0)))
+    ;; a definition answered from its records has as many roots as records, and a defn its Var's store after them
+    (let [kept (b/kept-roots ["V 4 0 541 13276 8049 46283 -" "C 4 1 1 0 8049 12 a.b/x" "C 4 2 2 1 8049 12 a.b/f" "C 5 0 9 1 8049 12 c/d" "E 4 5 2 13279 8065 905 no"] "4")]
+      (is (= {1 1 2 2} kept))
+      (is (= ["(ns a.b)" "(def x 1)" "(defn f [] x)" nil nil "(defn- g [] 2)" nil "(println (f))"] (map (fn [k] (b/root-form src k kept)) (range 8)))))))
 
 (deftest a-read-errors-place-is-counted-from-the-end
   (let [at (fn [line col & texts] (b/read-rest (str "X 1 0 785 Unmatched delimiter: ) (line " line ", col " col ")") texts))]

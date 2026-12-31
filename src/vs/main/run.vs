@@ -269,6 +269,38 @@
 (defn- writing "the file that names the callers (plan/callers) a harvest writes anew; it is there while it writes" [rd] (str rd "/writing"))
 (defn- cut-off "what a run that was ended while it wrote had left to be written anew: names with their namespace, since every file has a __form0" [rd] (vec (remove str/blank? (str/split-lines (or (fs/read-text (writing rd)) "")))))
 
+(defn- shown-path
+  "the file `f` as clojure.main names a source: under a library root its path there, else under the working directory"
+  [ctx f]
+  (let [f (b/path ctx f)
+        under (fn [r] (let [r (str (b/path ctx r) "/")] (when (str/starts-with? f r) (subs f (count r)))))]
+    (or (some under (c/lib-roots ctx)) (under (:pwd ctx)) f)))
+
+(defn- script-name
+  "the program's own file `f` as clojure.main names a script: its path under the working directory, not under the library root that its folder is"
+  [ctx f]
+  (let [f (b/path ctx f) d (str (:pwd ctx) "/")] (if (str/starts-with? f d) (subs f (count d)) f)))
+
+(defn- as-clojure
+  "what clojure.main says of the compile error a compile's `log` holds (clj/compile-error), its place in one of `sources`, or nil"
+  [log sources]
+  (try (when-let [t (clj/compile-error log sources)] (first (clj/error-report t))) (catch :default _ nil)))
+
+(defn- refused-at
+  "the first of the session's E rows (`E <request> <root> <stage> ...`) that is of a file it was given, as clojure.main says it, with the
+   file, line and column, or nil. mapping: run-requests'. A library's logical name is its path (run-incremental's libs), the
+   program's own path is its folder's name (run-tree)"
+  [ctx rd lay mapping rows erows]
+  (let [files (into {} (map (fn [m] (let [i (.indexOf m "=")] [(.slice m 0 i) (.slice m (inc i) (str/last-index-of m ":"))])) mapping))]
+    (some (fn [row]
+            (let [[_ req root stage] (re-find #"^E ([0-9]+) ([0-9]+) ([^ ]+) " row) l (get files req)]
+              (when l
+                (let [path (str/replace (if (str/starts-with? l "lib") (subs l 3) (fs/basename rd)) "%" "/")
+                      form (when-not (= stage "1") (b/root-form (or (fs/read-text (str lay "/" l)) "") (parse-long root) (b/kept-roots rows req)))]
+                  (as-clojure (str "vs: compile: session: E row fails the compile: " row "\n" (if form (str "vs: compile: session: form " (pr-str form) "\n") ""))
+                              [{:name ((if (str/starts-with? l "lib") shown-path script-name) ctx path) :text (fs/read-text path)}])))))
+          erows)))
+
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
@@ -330,7 +362,11 @@
        (if again
         {:more again}
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
-          (do (fs/write-file (str rd "/harvest.refused")
+          (do ;; said at once: MEASURED before (2026-12-31, a defn of usermanager's without parameters): the session knew the reason after
+              ;; 20 s, and the file compiled whole after it said none 95 s later
+              (when-let [t (let [rs (vec (apply concat rows))] (refused-at ctx rd lay mapping rs (ses/e-rows rs)))]
+                (b/err! ctx (str (str/trim t) "\nvs: compiling the whole program to be sure\n")))
+              (fs/write-file (str rd "/harvest.refused")
                              (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
                                   (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"
                                   "session exit " (:exit r) (if (:signal r) (str " signal " (:signal r)) "") "\n"
@@ -586,31 +622,30 @@
   [ctx abs]
   (c/core-surface-text ctx abs (or (fs/read-text abs) "")))
 
-(defn- shown-path
-  "the file `f` as clojure.main names a source: under a library root its path there, else under the working directory"
-  [ctx f]
-  (let [f (b/path ctx f)
-        under (fn [r] (let [r (str (b/path ctx r) "/")] (when (str/starts-with? f r) (subs f (count r)))))]
-    (or (some under (c/lib-roots ctx)) (under (:pwd ctx)) f)))
-
 (defn- not-compiled
   "a run of `file` whose compile `c` ({:exit :log}) failed. A reported run's error is the compile's, as clojure.main
    reports it (clj/compile-error), and what the compile's session wrote goes to <cache>/vs/compile-error.log; any other
-   run prints the log. MEASURED before (2026-12-25): `vs -M -e '(+ 1 undefined-sym)'` printed the session's rows, about
+   run prints the log and then the same error's text. MEASURED before (2026-12-31, `vs run` of a file whose defn has no
+   parameters): `X 2 0 881 defn expects parameter vector or arity list` was all it said, no file and no line. MEASURED before (2026-12-25): `vs -M -e '(+ 1 undefined-sym)'` printed the session's rows, about
    12,000 lines"
   [ctx cctx file c]
-  (if-not (:report ctx)
-    (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
-    (let [log (or (:log c) "") f (str (b/cache-home ctx) "/vs/compile-error.log")
-          sources (concat (:sources ctx)
-                          (map (fn [p] {:name (shown-path cctx p) :text (fs/read-text (b/path cctx p))}) (c/lib-chain cctx (b/path cctx file))))]
+  (let [log (or (:log c) "") f (str (b/cache-home ctx) "/vs/compile-error.log")
+        ;; lib-chain leaves the file itself out; a reported run's is in :sources
+        sources (concat (or (:sources ctx) [{:name (script-name ctx file) :text (fs/read-text (b/path cctx file))}])
+                        (map (fn [p] {:name (shown-path cctx p) :text (fs/read-text (b/path cctx p))}) (c/lib-chain cctx (b/path cctx file))))]
+    (if-not (:report ctx)
+     (let [mark? (fn [l] (or (str/starts-with? l "vs: compile: session: form ") (str/starts-with? l "vs: compile: session: rest ")))]
+      (b/err! ctx (str (str/join "\n" (remove mark? (str/split log "\n" -1)))
+                       (if-let [t (as-clojure log sources)] (str (str/trim t) "\n") "")))
+      {:exit (:exit c) :out ""})
+     (do
       (fs/mkdirs (fs/dirname f))
       (fs/write-file f log)
       (if-let [t (clj/compile-error log sources)]
         (reset! (:report ctx) t)
         (b/err! ctx (str (str/join (map (fn [l] (str l "\n")) (filter (fn [l] (str/starts-with? l "vs: ")) (str/split-lines log))))
                          "vs: the compile's log is " f "\n")))
-      {:exit 1 :out ""})))
+      {:exit 1 :out ""}))))
 
 (def ^:private names-forms
   "the top-level forms that say what a name means, beside the definitions"
@@ -1166,7 +1201,7 @@
                         cctx (-> ctx (assoc :inst-bundle (when (seq defs) bundle) :mesh-only true :sink-out cout :sink-err cerr)
                                  (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
                                  (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] abs)
-                                 (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
+                                 (assoc :placed true) (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
                         rc (try (if dump (b/session-link! cctx dump src) (b/compile-here cctx src))
                                 (catch :default e
                                   (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))
@@ -1862,7 +1897,7 @@
           ;; engine cannot load; validating the plain <stem>.wasm as well was a second native build of the same code
           ;; (528 C files). MEASURED 2026-12-10 (fresh clone, the pack of cec0f2b7a38): file-run, run, eval-file and
           ;; the -e tier-up each failed on that build alone ("does not validate ... exited 69"; the tier-up "refused").
-          (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base)
+          (let [cctx (-> ctx (assoc :placed true) (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base)
                          (assoc-in [:env "VS_COMPILE_CACHE"] "0") (assoc-in [:env "VS_COMPILE_VALIDATE"] "0"))
                 c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
                 tw (str t "/" stem ".threads.wasm")

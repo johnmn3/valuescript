@@ -1914,13 +1914,23 @@
   "the text of `text`'s top-level form that THE SESSION's root `k` (from 0) is of. The session counts roots, the forms it
    makes of the program's: a bare defn is two (its definition and its Var's store: analyzer.vs ses-defn-store), a `do` or
    a macro's call any number. nil when a form before it could be either, or when no form starts at `k`.
-   Taken for the k-th form, a root after a defn names a later form than the one that failed"
-  [text k]
-  (loop [fs (seq (session/split-forms text)) at 0]
-    (cond (or (nil? fs) (> at k)) nil
-          (= at k) (first fs)
-          :else (when-let [[_ h] (re-find #"^\((ns|def|declare|let|println|print|prn|require|defn-?)[ \n\t\r]" (first fs))]
-                  (recur (next fs) (+ at (if (str/starts-with? h "defn") 2 1)))))))
+   Taken for the k-th form, a root after a defn names a later form than the one that failed.
+   `kept` {root n}: the definitions the session answered from their records (kept-roots), whose n records keep their roots
+   (boot.vs THE CACHE). MEASURED before (2026-12-31): after an edit, a defn that failed below an unedited one was given no line"
+  ([text k] (root-form text k nil))
+  ([text k kept]
+   (loop [fs (seq (session/split-forms text)) at 0]
+     (cond (or (nil? fs) (> at k)) nil
+           (= at k) (first fs)
+           :else (let [n (get kept at)
+                       [_ h] (re-find (if n #"^\(([^ \n\t\r]+)[ \n\t\r]" #"^\((ns|def|declare|let|println|print|prn|require|defn-?)[ \n\t\r]") (first fs))]
+                   (when h (recur (next fs) (+ at (or n 1) (if (or (= h "defn") (= h "defn-")) 1 0)))))))))
+
+(defn kept-roots
+  "{root records} of the load `id`'s C rows (`C <id> <root> <records> …`): the definitions answered from their records"
+  [rows id]
+  (let [p (str "C " id " ")]
+    (into {} (keep (fn [l] (when (str/starts-with? l p) (let [[_ k n] (re-find #"^C [0-9]+ ([0-9]+) ([0-9]+) " l)] [(parse-long k) (parse-long n)]))) rows))))
 
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
@@ -1987,13 +1997,13 @@
             (errln! ctx (str "vs: session compile of " src " produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)")))
           (err! ctx (render-lines (map (fn [l] (str "vs: compile: session: E row fails the compile: " l))
                                        (filter (fn [l] (str/starts-with? l "E ")) (concat rows erows)))))
-          ;; a reported run's (vs.main.run/reported): the failed form's own text, which says where the error is
+          ;; a run's (vs.main.run/not-compiled: :report, :placed): the failed form's own text, which says where the error is
           ;; (vs.main.clj/compile-error)
-          (when (:report ctx)
+          (when (or (:report ctx) (:placed ctx))
             (when-let [[row load root stage] (some (fn [l] (re-find #"^E ([15]) ([0-9]+) ([0-9]+) .*$" l)) (concat rows erows))]
               ;; the prelude's (load 5) is none of the program's forms: "" says so
               (let [t (or (fs/read-text (str ses "/" stem ".vs")) "")
-                    f (cond (= load "5") "" (= stage "1") nil :else (root-form t (parse-long root)))]
+                    f (cond (= load "5") "" (= stage "1") nil :else (root-form t (parse-long root) (kept-roots rows "1")))]
                 (when f (err! ctx (str "vs: compile: session: form " (pr-str f) "\n")))
                 (when-let [r (when (= load "1") (read-rest row [t]))] (err! ctx (str "vs: compile: session: rest " r "\n"))))))
           (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|E|X|D) " l)) rows)))
@@ -2119,8 +2129,8 @@
               (if-let [[s] (some (fn [w] (when (some (fn [l] (str/starts-with? l "X ")) (lines-of (rd! (first w) "err.txt"))) w)) wins)]
                 (do (out! ctx (rd! s "out.txt"))
                     (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|X) " l)) (lines-of (rd! s "err.txt")))))
-                    ;; a reported run's: the failed form's own text, as a session's E row has it (compile-here)
-                    (when (:report ctx)
+                    ;; a run's: the failed form's own text, as a session's E row has it (compile-here)
+                    (when (or (:report ctx) (:placed ctx))
                       (when-let [f (some (fn [l] (row-form l [pre-text src])) (lines-of (rd! s "err.txt")))]
                         (err! ctx (str "vs: compile: session: form " (pr-str f) "\n")))
                       (when-let [r (some (fn [l] (when (str/starts-with? l "X 1 ") (read-rest l [pre-text src]))) (lines-of (rd! s "err.txt")))]

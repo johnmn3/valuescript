@@ -59,6 +59,18 @@
   (check! "after a run that was ended while it wrote" "20.0 6" (run! f (text "cut" body "2.0")))
   (check! "and the mark is gone" "" (:out (sh ["find" (fs/dirname (records f)) "-maxdepth" "1" "-name" "writing"]))))
 
+;; an edit that does not compile says where, in the file's own lines, before the program is compiled whole; and what it was is run again.
+;; MEASURED before (2026-12-31, usermanager with a defn without parameters): 115 s, and no file, line or reason
+(let [f "broken.vs" at (fn [x] (str "(ns broken)\n(defn other [x] (* 3 x))\n\n(defn asked \"all\"\n" x "\n(println (asked 1) (other 2))\n"))
+      said (fn [t] (fs/write-file (str dir "/" f) t)
+                   (let [r (sh (into vs ["run" (str dir "/" f)])) e (:err r) end (subs e (or (str/last-index-of e "Syntax error") 0))]
+                                 {:again (boolean (re-find #"[(][^()]*broken[.]vs:[0-9]+:[0-9]+[)]" end)) :exit (:exit r) :place (second (re-find #"\(([^()]*broken[.]vs:[0-9]+:[0-9]+)\)" e)) :early (str/includes? e "\nvs: compiling the whole program to be sure\n")
+                                  :why (boolean (some (fn [w] (str/includes? e w)) ["parameter vector" "Unable to resolve symbol: nowhere in this context"]))}))]
+  (check! "a file that compiles" "2 6" (run! f (at "  [x]\n  (+ x 1))")))
+  (check! "a defn without parameters" {:again true :exit 1 :place (str dir "/" f ":4:1") :early true :why true} (said (at "  \"twice\"\n  (+ 1 1))")))
+  (check! "an unknown name" {:again true :exit 1 :place (str dir "/" f ":6:3") :early true :why true} (said (at "  [x]\n  (nowhere x))")))
+  (check! "and as it was" "2 6" (run! f (at "  [x]\n  (+ x 1))"))))
+
 ;; a `(declare …)` over definitions the edit leaves as they are: each name's definition and its declaration have records of their own.
 ;; MEASURED before (2026-12-31): `RECORDS-LOST declared.vs declared/e`, nothing written, the program compiled whole at every edit
 (let [f "declared.vs" at (fn [n] (str "(ns declared)\n(declare b d e g)\n(defn a [x] (if (pos? x) (b (dec x)) x))\n(defn b [x] (a x))\n(defn c [] " n ")\n(defn d [] (e 1))\n(defn e [x] (g x))\n(defn g [x] (+ x 1))\n(println (a 3) (c) (d))\n"))
