@@ -615,7 +615,20 @@
          ;; THE REPL MODE's map of the program reads clojure.test's runtime too when the prelude composes it: `is`
          ;; expands to bare report-pass! / report-fail!, which the REPL reads as user/<name> (stream 8, 2026-11-23)
          [libs rstart] (if repl?
-                         (let [udefs (program-defs ctx (vec (concat (when names-test [ctest]) libs [file])))
+                         (let [;; the namespaces the artifact carries and the libraries THE SERVED STREAM carries are the
+                               ;; program's too: the chain above leaves them out, being compiled already. MEASURED before
+                               ;; (2026-12-30, src/hosts/cohost-boot's program): its REPL knew cohost.policy and
+                               ;; cohost.vs-boot alone, and `(require 'cohost.hosts.vs)` answered "Could not locate
+                               ;; vs/reader.vs on the classpath"
+                               served (when (env ctx "VS_EVE_STREAM_USE")
+                                        (remove (fn [l] (some (fn [x] (= x l)) libs))
+                                                (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file)))
+                               ;; but cohost.core's: its names are the language's, the REPL's vocabulary answers them, and the program
+                               ;; carries only the rows it calls. MEASURED before (2026-12-30): listed, `(eval '(bound? v))`
+                               ;; and `(eval '(deref a))` answered "nil cannot be called as a function"
+                               core (str v "/vendor/cohost-core/src/cohost/core.vs")
+                               udefs (program-defs ctx (vec (remove (fn [l] (= l core))
+                                                                    (concat (when names-test [ctest]) carried served libs [file]))))
                                embed (str v "/src/vs/repl/embed.vs")
                                ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.http"))
                                libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
