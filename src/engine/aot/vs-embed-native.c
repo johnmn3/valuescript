@@ -270,6 +270,7 @@ static int libjvm_path(char *out, size_t cap) {
   return access(out, R_OK) == 0;
 }
 static void layer_open(void);
+static int st_saving;   /* --save-start (below) */
 static void toolchain_init(const char *self) {
   {
     ssize_t k = vs_self_exe(self_dir, sizeof self_dir);
@@ -286,6 +287,10 @@ static void toolchain_init(const char *self) {
     if (up) *up = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
   }
   cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : VS_DEFAULT_CC;
+  /* A SAVED START loads no record, so it asks for no cache law and starts no emitter. The law holds the C compiler's
+   * version: on a fresh install asking for it made the C compiler first, every core for 28 s, while the launch waited
+   * for a start that takes 1.5 s (MEASURED 2027-01-01, usermanager's first launch on an empty home) */
+  if (st_saving) return;
   /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */
   char law[8400], *a1, *a2;
   char *lav[] = {engine_path, "--law", NULL};
@@ -2115,10 +2120,9 @@ static void feed(const void *b, size_t n, int close_after) {
 #define ST_MAGIC 0x3154535353565356ull
 #define ST_MEM ((off_t) 1 << 20)
 typedef struct { uint64_t magic, mem; uint32_t nfuncs, nglobals, main, trip, names, pad; } st_head;
-static int st_saving;
 static char st_path[4600], st_names[4096];
 static st_head st_h;
-static void st_no(const char *why) { fprintf(stderr, "vs-embed-native: no saved start: %s\n", why); exit(1); }
+static void st_no(const char *why) { fprintf(stderr, "vs-embed-native: no saved start: %s\n", why); _exit(1); }
 static int32_t st_other(void) { st_no("the image's init asks the host for more than a variable"); return 0; }
 static uint32_t st_mutable(uint64_t *at, int in) {
   const vsmod_desc *d = img_mod->d;
@@ -2189,7 +2193,7 @@ static int32_t st_save(vs_inst *I, int32_t a, int32_t b) {
     if (memcmp(img_mem->base + o, zero, 4096)) ok = pwrite(fd, img_mem->base + o, 4096, ST_MEM + (off_t) o) == 4096;
   ok = ok && !ftruncate(fd, ST_MEM + (off_t) st_h.mem) && !close(fd) && !rename(tmp, st_path);
   if (!ok) { int e = errno; unlink(tmp); st_no(strerror(e)); }
-  exit(0);
+  _exit(0);   /* not exit: it waits for stdin's lock, which the main thread holds while it reads (the row loop) */
 }
 /* the boot main and the driver's catch by the image's name table: `_start` names both the boot main and, after it, the driver */
 static void st_functions(const char *image) {

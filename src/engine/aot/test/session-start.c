@@ -81,8 +81,12 @@ int main(int argc, char **argv) {
   fclose(f);
 
   expect(!session("-u VS_EEK", "own") && same("own", "own"), "no file: the session runs its own init and answers");
-  expect(!sh("env MADE_UP_KEY=zebra-in-the-file \"$OUT/vs-embed-native\" --so $T/module.so --save-start --dir $T/work::/ \"$IMG\" session < /dev/null 2> err%s%s", "", ""),
-         "--save-start writes the file");
+  /* THE INSTALL'S STEP: a home with no cache, a C compiler that says when it is asked, and an input nobody closes */
+  sh("printf '#!/bin/sh\\n: > %s/asked\\nexec cc \"$@\"\\n' > cc && chmod +x cc%s", T, "");
+  expect(!sh("mkfifo open && timeout 15 env MADE_UP_KEY=zebra-in-the-file CC=$T/cc VS_AOT_CACHE=$T/cache \"$OUT/vs-embed-native\""
+             " --so $T/module.so --save-start --dir $T/work::/ \"$IMG\" session 0<> open 2> err%s%s", "", ""),
+         "--save-start writes the file, and ends though its input stays open");
+  expect(!sh("test -e module.so.start && ! test -e asked%s%s", "", ""), "and asks nothing of the C compiler");
   size_t n;
   char *s = text("module.so.start", &n);
   expect(n > 1 << 20 && !memmem(s, n, "zebra-in-the-file", 17) && !memmem(s, n, "MADE_UP_KEY", 11), "the file holds nothing of the environment it was made under");
