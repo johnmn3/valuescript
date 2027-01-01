@@ -502,7 +502,17 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
     mkdirs(ttmp);
   }
   setenv("TMPDIR", ttmp, 1);   /* Windows: the host's C:/…; vs-load hands the guest /C:/… (vs_guest_env) */
+  /* THE FRONT IS THE LANGUAGE'S PROGRAM, as `vs build` and the tools are (build.vs vs-tool-src, run.vs edit-compile): it
+   * compiles on the language's core (VS_CORE=vs), whatever core the programs it serves run on. MEASURED (2026-12-31, this branch, the same
+   * sources, native code for both): on the default core the front was 190 source files (14 of cohost's, 119 Java classes), 39.2 MB,
+   * `vs --help` 1,129-1,269 ms, usermanager after one edited line 11,490 and 11,098 ms; on the language's core 34 files, 25.1 MB,
+   * 344-467 ms, 9,451 and 8,813 ms, and its own build took 8 min 23 s instead of 17 min 10 s. */
+  const char *ocore = getenv("VS_CORE");
+  char core[64];
+  snprintf(core, sizeof core, "%s", ocore ? ocore : "");
+  setenv("VS_CORE", "vs", 1);
   int built = rebuild_in(tmp, builder, entry, list, log, wasm);
+  if (ocore) setenv("VS_CORE", core, 1); else unsetenv("VS_CORE");
   if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
   rm_tree(ttmp);
   if (!built) return 0;
