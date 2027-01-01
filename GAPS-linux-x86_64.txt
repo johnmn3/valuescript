@@ -1,15 +1,23 @@
+GAP: fixture run of toolchain/engine-prebuilt/gate/eve.vs (deltas 1) failed
+GAP: fixture run of toolchain/engine-prebuilt/gate/eve.vs (deltas 0) failed
+  both: the program is compiled, linked and packed; it ends at its second form by the known gap EVE-ATOM-1 (docs/maintenance.md): a
+  map cannot be read back from an atom of eve. The fixture is left as it is.
+GAP: the fresh-clone gate's row eve-first is red: another program over vs.atom is compiled for longer than its 900 s, 2,957 of its 8,207 C files
+  are not in this pack (a C file holds table positions as plain numbers, and they move with the number of a program's definitions), and it
+  ends at its first read by EVE-ATOM-1. Without the limit, at 65,530 memory maps: 1,206 s, linked and run, at most 79 maps (PIN.md).
 GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
-GAP: AOT failed for /tmp/engine-prebuilt-compile-1828/vs/cc-wasm/llvm-x86_64-o2.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798295590411-4/hello.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798295594193-5/hello.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297567909-7/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297125881-6/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798295585194-5/hello.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798295538513-5/hello.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798295575714-4/hello.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297584787-6/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297483317-7/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297500214-7/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297151850-6/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297156894-9/e.wasm
-GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-1828/run-keep/1798297614816-6/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798808960607-4/hello.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811286258-7/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811017974-5/hello.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798810074779-5/hello.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811214871-9/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798808954703-5/hello.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811316495-6/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811304408-7/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811204783-6/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798810078819-4/hello.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811322565-6/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798810081824-4/eve.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798808965629-194/eve.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811211085-6/e.wasm
+GAP: -e tier-up objects: engine-prebuilt-compile-32196/run-keep/1798811273907-7/e.wasm

@@ -24,7 +24,7 @@ engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  test-list  exit 0
   PASS  build-help  exit 0
   PASS  build-usage  exit 2
-  PASS  edit  started (killed after 20s); no compile
+  PASS  edit  exit 0
   SKIP  inspect  atom.broker not checked out (dependency)
   PASS  nrepl-help  exit 0
   PASS  vs-repl-help  exit 0
@@ -32,8 +32,58 @@ engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  vs-aot-toolchain-id  exit 0
   PASS  vs-aot-build-eval-any  exit 0
   PASS  vs-load-help  usage printed
-PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 122 ms (at most 1500), its compile's run 199.4 s
-PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 174 ms (at most 1500), its compile's run 78.4 s
-PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 123 ms (at most 1500), its compile's run 123.2 s
-PASS  define-e: 5a. src/vs/repl/vocab.vs edited: right answer, interpreted, and the file named; it said: run interpreted, which is slow: src/vs/repl/vocab.vs is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run.
-PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 128 ms (at most 1500), its compile's run 77.4 s
+PASS  define-e: 0. no kit and no wasmtime: the right answer, interpreted, and one line that says what to install (0.5 s)
+PASS  define-e: 0a. no kit: the machine's first new function compiles the C compiler, says so once, and answers in 34.7 s (at most 300)
+PASS  define-e: 0b. no kit: the next new function in 0.6 s (at most 10), and it says nothing
+PASS  define-e: 1a. a clean tree: a function's first run in 0.7 s (at most 10)
+PASS  define-e: 1b. a clean tree: (gate-fib-a 27) in 138 ms (at most 1500)
+PASS  define-e: 1c. one definition with two endings: 2 evaluator image(s) after the first line, 2 after the second
+PASS  define-e: 1d. and then (+ 1 2 3) in 25 ms (at most 50), nothing on stderr
+PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 20), its first run, in 0.5 s (at most 10)
+PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 145 ms (at most 1500)
+PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 20), its first run, in 0.5 s (at most 10)
+PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 139 ms (at most 1500)
+PASS  define-e: 4a. src/vs/repl/vocab.vs edited: right answer, interpreted, and the file named; it said: run interpreted, which is slow: src/vs/repl/vocab.vs is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run.
+PASS  define-e: 4b. the edit undone: the same function: (gate-fib-d 20), its first run, in 1.0 s (at most 10)
+PASS  define-e: 4b. the edit undone: the same function: (gate-fib-d 27) in 153 ms (at most 1500)
+PASS  no-java: the recorder: a java that is started is seen (java -version)
+PASS  no-java: the first vs -e: answers right
+PASS  no-java: the first vs -e: starts Java 0 times
+PASS  no-java: the first vs -e with a new definition: answers right
+PASS  no-java: the first vs -e with a new definition: starts Java 0 times
+PASS  no-java: vs run of a new program: answers right
+PASS  no-java: vs run of a new program: starts Java 0 times
+PASS  no-java: vs compile of a new program: answers right
+PASS  no-java: vs compile of a new program: starts Java 0 times
+PASS  no-java: that module translated to C: answers right
+PASS  no-java: that module translated to C: starts Java 0 times
+PASS  no-java: vs run of the compiled program: answers right
+PASS  no-java: vs run of the compiled program: starts Java 0 times
+PASS  no-java: vs run of a program with a macro: answers right
+PASS  no-java: vs run of a program with a macro: starts Java 0 times
+PASS  no-java: what they left building in the background: starts Java 0 times
+PASS  session-native: the engine as it is: the program compiles
+PASS  session-native: the engine as it is: a hot record became machine code
+PASS  session-native: the engine as it is: no "vsmod.h" in the session's err
+snap-of: snap-of-test: 0 failed (rc 0)
+PASS  upgrade-e: the last release (958fa00a9e2), installed: (+ 1 2 3) is 6
+FAIL  upgrade-e: after the pull, before `vs upgrade`: 6
+FAIL  upgrade-e: vs upgrade: rc 69, 7 s
+FAIL  upgrade-e: the next `vs -e '(+ 1 2 3)'`: 6 in 7659 ms (bound 50)
+FAIL  upgrade-e: and it builds nothing and has nothing to say
+FAIL  upgrade-e: a start image is of this commit and the evaluator the upgrade installed: 7f1f985ff18 by an evaluator of 0 bytes; installed is one of 19665240 bytes
+FAIL  upgrade-e: and a start uses one of these: with the others gone 6 in 7553 ms (bound 50), nothing said, 0 kept and 1 after it
+PASS  eve-first: the install puts eve's stream into the cache: 1 there
+FAIL  eve-first: a new program over eve:  in 900.1 s, at most 64 C files compiled
+PASS  eve-first: it makes no stream: 1 in the cache, 1 before
+FAIL  eve-first: the same program again: 900.0 s
+e-line: 667 passed, 0 failed (rc 0)
+
+The disk of the machine that ran this gate was full in the row upgrade-e. The same row again, alone, with room, the same day:
+PASS  upgrade-e: the last release (958fa00a9e2), installed: (+ 1 2 3) is 6
+PASS  upgrade-e: after the pull, before `vs upgrade`: 6
+PASS  upgrade-e: vs upgrade: rc 0, 74 s
+PASS  upgrade-e: the next `vs -e '(+ 1 2 3)'`: 6 in 26 ms (bound 50)
+PASS  upgrade-e: and it builds nothing and has nothing to say
+PASS  upgrade-e: a start image is of this commit and the evaluator the upgrade installed: 07bffa6c22a by an evaluator of 24332824 bytes (this one), ba48160dc74 by an evaluator of 0 bytes, 07bffa6c22a by an evaluator of 24332824 bytes (this one); installed is one of 24332824 bytes
+PASS  upgrade-e: and a start uses one of these: with the others gone 6 in 25 ms (bound 50), nothing said, 2 kept and 2 after it
