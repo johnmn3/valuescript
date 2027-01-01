@@ -1287,7 +1287,7 @@
 
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
-   (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
+   (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines, or those of the set it is; keep-drophc: a library's
    drop-hc records too, and a link-flavored fn module refused -> 0; types: THE TYPE TABLE (U1 §2.6), one tag 11
    entry per record of the tree with a type line, after the install entries — every record, not only the installed
    ones, so a summary never depends on which records a session installed; type-limit: only texts of at most that many
@@ -1296,7 +1296,7 @@
    base: the first entry's form number (0)"
   [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit loads base]}]
   (reset! vs-dir vsdir)
-  (let [tset (if templates (template-names root) #{})
+  (let [tset (cond (set? templates) templates templates (template-names root) :else #{})
         es (vec (keep (fn [[form n]] (install-entries root tset keep-drophc loads form n))
                       (map-indexed (fn [i n] [(+ (or base 0) i) n]) (if keep-order names (order-defs root names)))))
         sum (fn [k] (reduce + 0 (map k es)))]
@@ -3458,6 +3458,17 @@
                         (if (nil? j) m (assoc m j (conj (get m j #{}) (or order 0))))))
             {} us)))
 
+(defn heads
+  "what write asks of the records a tree holds before it writes: {:home {name [source span order form]} :src {definition directory: source}}.
+   A launch reads them while its session runs, when it has nothing else to do, and hands them to write. MEASURED before (2026-12-31,
+   usermanager, one line edited): 640 ms of the 1,284 of its write, after the 1,860 it had waited for the session"
+  [root]
+  (if (dir? root)
+    (let [hs (mapv (fn [[rel _ raw]] [rel (read-head raw)]) (all-defs root))]
+      {:home (reduce (fn [m [_ r]] (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m)) {} hs)
+       :src (reduce (fn [m [rel r]] (assoc m rel (:source r))) {} hs)})
+    {:home {} :src {}}))
+
 (defn write
   "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
    [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
@@ -3467,8 +3478,9 @@
    with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
    form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
    that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
-   installed records after the first mapped one"
-  [vsdir sdir out root pairs vanames-file]
+   installed records after the first mapped one. had: (heads root) of the tree as it is, or nil"
+  ([vsdir sdir out root pairs vanames-file] (write vsdir sdir out root pairs vanames-file nil))
+  ([vsdir sdir out root pairs vanames-file had]
   (reset! vs-dir vsdir)
   (reset! plast (System/currentTimeMillis))
   (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
@@ -3488,14 +3500,9 @@
                 [(om) nil false nil] pairs)
         minter (if (and (some? minter) (not= minter "")) minter (System/getenv "VS_RECORDS_MINTER"))
         ;; each definition directory's record source as this write knows it (the deletion pass reads no record twice)
-        src-of (atom {})
-        home-of (if (dir? root)
-                  (reduce (fn [m [rel _ raw]]
-                            (let [r (read-head raw)]
-                              (swap! src-of assoc rel (:source r))
-                              (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m)))
-                          {} (all-defs root))
-                  {})
+        had (or had (heads root))
+        src-of (atom (:src had))
+        home-of (:home had)
         _ (trace "write: home-of")
         held (set (keys home-of))
         snap (atom {}) touched (atom #{})
@@ -3658,7 +3665,7 @@
       (doseq [[src nr kinds] skipped]
         (println (cat* "RECORDS-SKIPPED " (py-text src) ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
                                 "] — no directory (the layout's rule)")))
-      0))))))
+      0)))))))
 
 ;; ── verify: a sealed artifact against the root ──────────────────────────────────────────────────────────────────
 

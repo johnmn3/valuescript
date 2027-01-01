@@ -305,31 +305,51 @@
             (= k 82) (recur (inc e) at d code classes deps inl (split (+ p 2) e) out)
             :else (recur (inc e) at d code classes deps inl also out)))))))
 
+(defn- put-under "m with x at the end of what stands under k" [m k x] (assoc m k (if-let [v (get m k)] (conj v x) [x])))
+
+(defn- stand-at
+  "where text t of part i says in [from to) what each definition of namespace k is, read from their first lines alone, onto {:at {name [[part from to]
+   …]}, places for defs-at, :in {a name of k modules stand under besides [name …]}}"
+  [i t k from to {:keys [at in]}]
+  (let [s (.slice t from to) n (- to from) next-of (fn [x p] (let [q (find-in s x p)] (if (< q 0) n q)))]   ;; a search ends with the slice, not with the stream
+    (loop [p (next-of "\nN\t" 0) r (next-of "\nR " 0) at at in in]
+      (cond
+        (>= p n) {:at at :in in}
+        (< r p) (recur p (next-of "\nR " (inc r)) at in)
+        :else
+        (let [e (line-to s (inc p)) nm (defined-at s e) q (next-of "\nN\t" e) at (put-under at nm [i (+ from p) (+ from q)])]
+          (if (< r q)
+            (let [[r in] (loop [r r in in]
+                           (if (< r q)
+                             (let [l (line-to s (inc r))]
+                               (recur (next-of "\nR " l) (reduce (fn [m x] (if (= k (space-key x)) (put-under m x nm) m)) in (str/split (.slice s (+ r 3) l) "\t" -1))))
+                             [r in]))]
+              (recur q r at in))
+            (recur q r at in)))))))
+
 (defn- lines-of "what follows each of text t's lines that begin with w (`\nX `)" [t w]
   (let [k (.-length w)] (loop [p (find-in t w 0) out []] (if (< p 0) out (let [e (line-to t (inc p))] (recur (find-in t w e) (conj out (.slice t (+ p k) e))))))))
 
 (defn index
   "what parts ([[logical deps-part] …], in load order) define, a namespace's read when a name of it is first asked for:
-   {:parts :who {namespace [part …]} :in-space (a function: a namespace -> {:at {name [def …]} :in {a name modules stand under besides
-   [name …]}}) :part-defs (a function: a part's number -> its definitions, in its order) :sides {:run :rest [[part name] …]}, the top-level forms that are run and the others
+   {:parts :who {namespace [part …]} :in-space (a function: a namespace -> stand-at's) :named (a function: a name -> the definitions
+   that have it, in load order) :part-defs (a function: a part's number -> its definitions, in its order) :sides {:run :rest [[part name] …]}, the top-level forms that are run and the others
    that take the rest of their arguments, :wide {name of another namespace than its definition's [name …]} :inlined (a delay) #{every name a definition inlines} :clo (a delay) {closure
    {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def (defs-at).
    MEASURED before (2026-12-31, usermanager after an edit of one function): the 22,078 definitions of all parts read for the 300 asked for, 1.7 to 2.0 s,
-   and their names put by what they are less their namespace, 0.9 s; 19,165 of them are of the served stream, which no edit changes"
+   and their names put by what they are less their namespace, 0.9 s; 19,165 of them are of the served stream, which no edit changes. Of a
+   namespace asked for, every definition was made, the core's 1,700 for the few a file calls: 0.45 s of the same launch"
   [parts]
   (let [parts (vec parts) np (count parts) text (fn [i] (nth (nth parts i) 1))
         ps (mapv (fn [i] (places (text i))) (range np)) spaces (mapv :spaces ps)
-        more (fn [m k x] (assoc m k (if-let [v (get m k)] (conj v x) [x])))
         pick (fn [w] (reduce (fn [v i] (reduce (fn [v l] (conj v [i l])) v (lines-of (:sides (nth ps i)) w))) [] (range np)))
-        who (reduce (fn [m i] (reduce (fn [m k] (more m k i)) m (keys (nth spaces i)))) {} (range np))
-        in-space (memo1 (fn [k] (let [ds (reduce (fn [v i] (reduce (fn [v [a z]] (into v (defs-at i (text i) a z))) v (get (nth spaces i) k))) [] (get who k))]
-                                  {:defs ds
-                                   :at (reduce (fn [m d] (more m (:name d) d)) {} ds)
-                                   :in (reduce (fn [m d] (reduce (fn [m x] (if (= k (space-key x)) (more m x (:name d)) m)) m (:also d))) {} ds)})))
+        who (reduce (fn [m i] (reduce (fn [m k] (put-under m k i)) m (keys (nth spaces i)))) {} (range np))
+        in-space (memo1 (fn [k] (reduce (fn [m i] (reduce (fn [m [a z]] (stand-at i (text i) k a z m)) m (get (nth spaces i) k))) {:at {} :in {}} (get who k))))
         ix {:parts parts :who who :in-space in-space
-            :part-defs (memo1 (fn [i] (vec (sort-by :pos (mapcat (fn [k] (filterv (fn [d] (= i (:part d))) (:defs (in-space k)))) (keys (nth spaces i)))))))
+            :named (memo1 (fn [nm] (reduce (fn [v [i a z]] (into v (defs-at i (text i) a z))) [] (get (:at (in-space (space-key nm))) nm))))
+            :part-defs (memo1 (fn [i] (vec (sort-by :pos (reduce (fn [v [a z]] (into v (defs-at i (text i) a z))) [] (mapcat val (nth spaces i)))))))
             :sides {:run (pick "\nS ") :rest (pick "\nV ")}
-            :wide (reduce (fn [m [_ l]] (let [i (.indexOf l "\t")] (more m (.slice l 0 i) (.slice l (inc i) (.-length l))))) {} (pick "\nW "))
+            :wide (reduce (fn [m [_ l]] (let [i (.indexOf l "\t")] (put-under m (.slice l 0 i) (.slice l (inc i) (.-length l))))) {} (pick "\nW "))
             :inlined (delay (reduce (fn [s i] (into s (lines-of (text i) "\nI "))) #{} (range np)))
             ;; a closure is named by its content: one the served stream holds as well is the stream's, which stands first
             :clo (delay (reduce (fn [m i] (reduce (fn [m l] (let [w (str/split l "\t" -1) c (nth w 0)] (if (contains? m c) m (assoc m c {:part i :names (vec (rest w))})))) m (lines-of (text i) "\nK ")))
@@ -337,7 +357,7 @@
     (assoc ix :naming (delay (name-tables ix)))))
 
 (defn part-defs "the definitions of part i of ix, in its order" [ix i] ((:part-defs ix) i))
-(defn- defs-of "the definitions of ix named nm, in load order" [ix nm] (get (:at ((:in-space ix) (space-key nm))) nm []))
+(defn- defs-of "the definitions of ix named nm, in load order" [ix nm] ((:named ix) nm))
 (defn- defined? [ix nm] (contains? (:at ((:in-space ix) (space-key nm))) nm))
 (defn- under "the definitions whose modules stand under nm besides" [ix nm] (let [v (get (:in ((:in-space ix) (space-key nm))) nm) w (get (:wide ix) nm)] (if v (if w (into v w) v) w)))
 (defn- clo-of "the closure n of a part, or nil; one that is a definition is none" [ix n]
@@ -1038,6 +1058,9 @@
 (defn stream-part "the served stream's bundle f as a deps-part, by namespace (grouped): made once and kept beside it" [f bytes]
   (let [k (str f ".names")]
     (or (fs/read-text k) (let [t (grouped (str "\n" (records/bundle-deps bytes)))] (put! k t) t))))
+
+(defn taken-in "the names that some definition of ix, or of the other deps-parts, takes in whole" [ix others]
+  (reduce (fn [s t] (into s (lines-of t "\nI "))) @(:inlined ix) others))
 
 (defn lacking
   "of the names a session's new records name (names), the definitions of the parts that stand it was not given (r: reach's) and

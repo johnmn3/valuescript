@@ -108,12 +108,14 @@
 
 (def ^:private session-words ["lazy" "macros" "library"])
 
-;; THE SESSION AHEAD: a launch after an edit starts its session before it has planned what that is given, with the served stream's
-;; bundle of the launch before (<rd>/ahead.vsrb; <rd>/ahead.takes says what is in it). The harvest gives it what the plan asks for
-;; besides (plan/takes-lacking); more than the plan asks for changes no record, as everything would not (reach-harvest!). A plan that
-;; asks a definition to run that was given as a fact ends it, and the harvest starts its own. MEASURED before (2026-12-31, usermanager, one line of a controller
-;; edited): the session's 3.4 s began when the plan was made, and half of them went to this bundle
-(def ^:private ahead "the session started ahead: {:w :had :sent :ph}, or nil" (atom nil))
+;; THE SESSION AHEAD: a launch after an edit starts its session before it has planned what that is given, with what the harvest after the
+;; last edit of the same files gave its own before the first file it compiled (<rd>/ahead/<those files>/): the served stream's bundle
+;; (eve.vsrb; takes says what is in it), the type table, the bundles of the files that stand and the texts that are analysed again. The
+;; harvest gives it what the plan asks of the stream besides (plan/takes-lacking); more than the plan asks for changes no record, as
+;; everything would not (reach-harvest!). A plan whose other steps are not the same, or that asks a definition to run that was given as a
+;; fact, ends it, and the harvest starts its own. MEASURED before (2026-12-31, usermanager, one line of a controller edited): the
+;; session's 3.4 s began when the plan was made; 1.5 s of them went to the stream's bundle, 1.9 s to the rest, 0.2 s to the file itself
+(def ^:private ahead "the session started ahead: {:w :had :given :before :ph}, or nil" (atom nil))
 
 (defn- ahead-end! "ends the session started ahead, if one runs" []
   (when-let [{:keys [w ph]} @ahead]
@@ -122,31 +124,48 @@
     (fs/rm-rf w)
     nil))
 
-(defn- ahead-start! "starts the session of the harvest to come into the tree rd, when the one before left its first bundle" [ctx img rd]
+(defn- ahead-dir "where what is given a harvest after an edit of files (their names) is kept" [rd files]
+  (str rd "/ahead/" (.slice (ses/sha (str/join "\n" (sort files))) 0 16)))
+
+(defn- ahead-start! "starts the session of the harvest to come into the tree rd after an edit of files, when one before left what it was given" [ctx img rd files]
   (when (empty? (b/ovf-words ctx))
-    (when-let [[eve had] (let [e (fs/read-text (str rd "/ahead.vsrb")) h (fs/read-text (str rd "/ahead.takes"))] (when (and e h) [e h]))]
-      (let [w (str rd "/work")]
+    (let [d (str (ahead-dir rd files) "/") eve (fs/read-text (str d "eve.vsrb")) had (fs/read-text (str d "takes"))
+          given (mapv (fn [l] (let [i (.indexOf l " ") f (.slice l (inc i) (.-length l))] [(if (= "load" (.slice l 0 i)) :load :inst) f (fs/read-text (str d f))]))
+                      (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (str d "steps")) ""))))
+          w (str rd "/work")]
+      (when (and eve had (seq given) (every? (fn [[_ _ b]] (some? b)) given))
         (fs/rm-rf w)
         (fs/mkdirs w)
-        (when (fs/write-file (str w "/eve.vsrb") eve)
-          (let [sent (:stream (ses/run-requests [[:inst "eve.vsrb"]] nil false))
+        (when (every? (fn [[_ f b]] (fs/write-file (str w "/" f) b)) (cons [:inst "eve.vsrb" eve] given))
+          (let [before (ses/run-requests (into [[:inst "eve.vsrb"]] (map (fn [[op f]] [op f]) given)) nil false)
                 ph (h/proc-open (session-argv ctx img w session-words) {:in :pipe :out :capture :err :capture})]
-            (reset! ahead {:w w :had had :sent sent :ph ph})
-            (h/net-write (:in ph) sent :text)))))
+            (reset! ahead {:w w :had had :given given :before before :ph ph})
+            (h/net-write (:in ph) (:stream before) :text)))))
     nil))
 
+(defn- ahead-keep!
+  "keeps in the tree rd what the session after an edit of files was given before the first file it compiled, for ahead-start!: the
+   stream's bundle eve, its takes (plan/takes-text) and the steps after it, [[op name bytes] …]. Of four edits at most"
+  [rd files eve takes given]
+  (let [d (ahead-dir rd files) all (or (fs/list-names (str rd "/ahead")) [])]
+    (if (and (> (count all) 3) (not (fs/dir? d))) (fs/rm-rf (str rd "/ahead")) (fs/rm-rf d))
+    (fs/mkdirs d)
+    (when (and (every? (fn [[_ f b]] (fs/write-file (str d "/" f) b)) (into [[:inst "eve.vsrb" eve] [:text "takes" takes]] given)))
+      (fs/write-file (str d "/steps") (str/join (map (fn [[op f]] (str (name op) " " f "\n")) given))))))
+
 (defn- inc-session!
-  "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out. One started ahead in `work`
-   is given what it was not given yet"
-  [ctx img work words stream]
+  "THE SESSION over a request stream, `work` its first preopen -> proc-run's map, rows in :out. To one started ahead in `work` the
+   stream is what it was not given yet. meanwhile: done while it runs, nothing of it asked of the session"
+  [ctx img work words stream meanwhile]
   (let [a @ahead
         id (if a
              (do (reset! ahead nil)
-                 (h/net-write (:in (:ph a)) (.slice stream (.-length (:sent a)) (.-length stream)) :text)
+                 (h/net-write (:in (:ph a)) stream :text)
                  (h/net-close (:in (:ph a)))
                  (:id (:ph a)))
              (h/proc-spawn (session-argv ctx img work words) {:in :text :in-text stream :out :capture :err :capture}))]
     (when-let [f @beside] (reset! beside nil) (f))
+    (meanwhile)
     (h/proc-wait id)))
 
 (defn- lost-lines
@@ -171,12 +190,12 @@
 (defn- fresh-bundle!
   "the bundle of a file's fresh fn definitions (names), deps first, with the closures they name that have (an atom) does
    not hold, for the session image img -> its file under rd, or nil for none"
-  [rd lay rec img logical names have]
+  [rd lay rec img logical names have taken]
   (when (seq names)
     (let [all (records/with-closures (vec names) @have (closures-of rec))
           f (str rd "/bundle-fresh-" (.slice (ses/sha logical) 0 16) ".vsrb")]
       (swap! have into all)
-      (with-out-str (records/bundle lay rec f f all {:templates (ses/builder-templates? img) :keep-drophc true}))
+      (with-out-str (records/bundle lay rec f f all {:templates (when (ses/builder-templates? img) @taken) :keep-drophc true}))
       f)))
 
 (defn- type-bundle!
@@ -256,6 +275,11 @@
                             classes (fn [d] (= 0 (:part d))) (boolean said)))))
         _ (step! rd "  reach")
         given (when ix (plan/install-parts rd rec ix r stand? stream))
+        ;; what any record takes in whole, for the bundles of the loaded files' own: their parts say it. MEASURED before (2026-12-31,
+        ;; usermanager, one line edited): every record of the tree was read for it, 0.23 s
+        taken (delay (if (seq stand)
+                       (let [in? (set (map :logical part))] (plan/taken-in ix (keep (fn [f] (when-not (in? (:logical f)) (plan/deps-part rd (:logical f)))) files)))
+                       true))
         _ (step! rd "  install parts")]
     {:stream (when stream (get given 0 (records/install-bundle [])))
      :takes (when-not (= more :all) (:takes given)) :bundle-of (fn [takes] (plan/stream-bundle-of stream takes))
@@ -274,7 +298,7 @@
                   (if (contains? changed l)
                     (recur (inc i) []
                            (-> (into out facts)
-                               (into (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]))
+                               (into (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have taken)] [[:inst b]]))
                                (conj [:file l (:nsf f) l])))
                     (recur (inc i)
                            (into facts (keep (fn [[k t]] (when t [:load (str "facts-" i k ".src") t])) (map vector ["v" ""] (get-in need [:facts (inc i)]))))
@@ -357,10 +381,18 @@
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream takes bundle-of lacks callers] known :first} eve whole? stamp!]
+  [ctx img key lay rec {:keys [steps types stream takes bundle-of lacks callers edited] known :first} eve whole? stamp!]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
         base stream   ;; the stream's bundle; `stream` is the requests' below
-        more (when (and @ahead takes (empty? known) (= w (:w @ahead))) (plan/takes-lacking (:had @ahead) (fs/stat-sig eve) takes))]
+        ;; what comes before the first file it compiles, after the stream's bundle: the session started ahead was given these of the
+        ;; launch before, and stands when they are the first of this one's
+        start (when (and types takes (empty? known) (seq edited))
+                (into [[:inst "types.vsrb" types]] (map (fn [[op f b]] [(if (= op :body) :inst op) f b]) (take-while (fn [[op]] (or (= op :body) (= op :load))) steps))))
+        given (when (and @ahead start (= w (:w @ahead))) (:given @ahead))
+        more (when (and given (<= (count given) (count start)) (every? true? (map = given start)))
+               (plan/takes-lacking (:had @ahead) (fs/stat-sig eve) takes))
+        before (when more (:before @ahead))
+        has (if more (set (map second given)) #{})]
     (when-not more
       (ahead-end!)
       (fs/rm-rf w))
@@ -371,29 +403,30 @@
         (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "bundle-") (not (contains? used o))) (fs/rm-rf (str rd "/" o)))))
       (doseq [[op f b] steps]
         (when (= op :file) (fs/copy-file (str lay "/" f) (str w "/" f)))
-        (when (or (= op :body) (= op :load)) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
+        (when (and (or (= op :body) (= op :load)) (not (contains? has f))) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
       (let [ovf (b/ovf-words ctx)
             ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
             pre (concat known
-                        (when (and eve (cond more true stream (fs/write-file (str w "/eve.vsrb") stream) :else (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
+                        (when (and eve (not more) (cond stream (fs/write-file (str w "/eve.vsrb") stream) :else (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
                         (when (seq more) (fs/write-file (str w "/eve-more.vsrb") (bundle-of more)) [[:inst "eve-more.vsrb"]])
                         (if types
-                          (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
+                          (when (and (not more) (fs/write-file (str w "/types.vsrb") types)) [[:inst "types.vsrb"]])
                           (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]])))
             steps (vec (concat pre (map (fn [[op f & more :as s]]
                                           (case op
                                             :inst (do (fs/copy-file f (str w "/" (fs/basename f))) [:inst (fs/basename f)])
                                             :body [:inst f]
                                             s))
-                                        steps)))
+                                        (remove (fn [[_ f]] (contains? has f)) steps))))
             ;; `lazy` with an `emit` before the dump, as the compile's session runs (build.vs compile-session) and a
             ;; mint does: without them a library's form compiled against a closure the session had not yet emitted.
             ;; MEASURED (2026-12-19 10:30 AM ET, usermanager's 143 libraries): `macros library` answered E rows
             ;; `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same
             ;; stream under `lazy macros library` with the emit answered none
-            {:keys [stream mapping reqs insts]} (ses/run-requests steps)
+            {:keys [stream mapping reqs insts]} (ses/run-requests steps before true)
             _ (step! rd "session's input written")
-            r (inc-session! ctx img w (into session-words ovf) stream)
+            heads (atom nil)   ;; of the records as they are: nothing writes one until this session's answers are read
+            r (inc-session! ctx img w (into session-words ovf) stream (fn [] (reset! heads (records/heads rec))))
             _ (step! rd "session")
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
             bad? (or missing (seq (ses/e-rows (vec (apply concat rows)))))
@@ -423,7 +456,7 @@
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
-                                                        nil))
+                                                        nil @heads))
                     _ (step! rd "records written")
                     lost (lost-lines report)
                     gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
@@ -446,9 +479,9 @@
                  (fs/unlink (writing rd))
                  (fs/unlink (str rd "/harvest.refused"))
                  (step! rd "records stamped")
-                 (when (and takes (not whole?) (or (nil? more) (seq more)))   ;; kept as asked for, not as given: it grows with no edit
-                   (fs/unlink (str rd "/ahead.takes"))
-                   (when (fs/write-file (str rd "/ahead.vsrb") base) (fs/write-file (str rd "/ahead.takes") (plan/takes-text (fs/stat-sig eve) takes))))
+                 ;; kept as asked for, not as given: it grows with no edit
+                 (when (and start (not whole?) (or (nil? more) (seq more) (not= (count given) (count start))))
+                   (ahead-keep! rd edited base (plan/takes-text (fs/stat-sig eve) takes) start))
                  (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
                           (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
                           (fs/rename w dumped))
@@ -916,7 +949,7 @@
             hv (if (empty? loaded) (do (ahead-end!) true)
                    (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                              (filter loaded (map :logical units)))))
-                       (reach-harvest! ctx img key lay rec (fn [more] (assoc (inc-steps rd lay rec img files loaded fns whole (stream-bundle ctx) (j/java-builtin ctx) more) :callers callers)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                       (reach-harvest! ctx img key lay rec (fn [more] (assoc (inc-steps rd lay rec img files loaded fns whole (stream-bundle ctx) (j/java-builtin ctx) more) :callers callers :edited (keys edited))) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
             _ (when (string? hv) (fs/rm-rf hv))
             _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
             none (none-of rd)
@@ -987,7 +1020,7 @@
                           (when-not (= (:tsha u) (ses/sha t)) (assoc u :text t))))
             old-text (fn [u] (some (fn [f] (let [t (fs/read-text f)] (when (and t (= (:tsha u) (ses/sha t))) t)))
                                    [(str lay "/" (:logical u)) (str rd "/units/" (:logical u) ".src")]))]
-        (when (and (seq moved) (every? (fn [f] (contains? by-path f)) moved)) (ahead-start! ctx img rd))
+        (when (and (seq moved) (every? (fn [f] (contains? by-path f)) moved)) (ahead-start! ctx img rd (map (fn [f] (:logical (get by-path f))) moved)))
         (when (and (every? (fn [f] (and (contains? by-path f) (fs/file? f))) moved) (every? (fn [[s _ d]] (= s (dir-of d))) (:dirs pl)))
           (let [_ (step! nil "files and folders looked at") edited (into {} (keep (fn [f] (when-let [u (read-unit (get by-path f))]
                                                 (let [fs (ses/split-forms (:text u)) nsf (ses/ns-form fs)]
