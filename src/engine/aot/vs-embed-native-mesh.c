@@ -1613,7 +1613,8 @@ static void *mrun_main(void *arg) {
       else mcut_write(m_cutp[0] ? m_cutp : snap, cut, m_changed);
     }
     stop[0] = recs ? -1 : cut;   /* the core's own forms all run; the cut is the records' */
-    HOST_CUR_AT = recs ? 0 : (uint32_t) (m_tcb_base + m_tcb_size - 12);
+    HOST_FORM_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
+    HOST_CUR_AT = recs ? 0 : HOST_FORM_AT;
     HOST_BOOT = 1;
   }
   if (!split) k = mcall(th, I, "_start", NULL, 0, NULL, &why, &code);
@@ -1655,7 +1656,7 @@ static void *mrun_main(void *arg) {
       if (k == 0 && from < most) {
         stop[1] = 0;
         HOST_BOOT = 1;
-        HOST_CUR_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
+        HOST_CUR_AT = HOST_FORM_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
         MX_IN = 0;
         k = mrec_run(th, I, from, most, &stop[1], &why, &code);
         if (k == 0) {

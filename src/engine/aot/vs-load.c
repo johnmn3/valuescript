@@ -263,6 +263,7 @@ static const char *volatile HOST_TOUCHED;
 static volatile int HOST_BOOT;
 static char HOST_GIVEN[4096];
 static uint32_t HOST_CUR_AT;
+static uint32_t HOST_FORM_AT;   /* the CUR word, whichever forms HOST_CUR_AT counts: the core's own before a program's records too */
 static int32_t HOST_CUT = -1;
 static void host_touched(vs_inst *I, const char *who) {
   if (!HOST_BOOT || HOST_TOUCHED) return;
@@ -311,9 +312,11 @@ static int32_t w_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) 
 
 /* which variable a boot is after: program_runtime.vs getenv writes "\1getenv=NAME\0" into the buffer it hands over, which
  * the environment then overwrites (another host just overwrites it). Before the first form the reader is boot.vs's walk for
- * its switches, each a VS_ name, and mboot_env_key keys every VS_ variable; any other reader reads them all */
+ * its switches, each a VS_ name, and mboot_env_key keys every VS_ variable; any other reader reads them all. MEASURED before
+ * (2026-12-31): a program started from its records had no word to tell the first form by, so every boot of one was keyed by the
+ * whole environment: usermanager's in another folder, or in another terminal, ran its libraries' forms again, 12 s */
 static void host_given_env(vs_inst *I, uint32_t b) {
-  if (!HOST_BOOT || (HOST_CUR_AT && !get32(I, HOST_CUR_AT))) return;
+  if (!HOST_BOOT || (HOST_FORM_AT && !get32(I, HOST_FORM_AT))) return;
   uint32_t size = 0;
   for (int i = 0; i < GENVC; i++) size += (uint32_t) strlen(GENV[i]) + 1;
   if (span(I, b, size) && size > 8 && !memcmp(I->mem + b, "\1getenv=", 8)) {
