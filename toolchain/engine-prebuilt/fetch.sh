@@ -224,6 +224,12 @@ done
 for b in vs-aot vs-load vs-aot.exe vs-load.exe; do
   if [ -e "$out/$b" ]; then chmod +x "$out/$b"; fi
 done
+# The installed front goes with its pack (vs.c pack_front_install lays the new one): its machine code left with the old
+# prebuilt/, and `vs upgrade` hydrates on it, where 958fa00a9e2's called a script this tree no longer has: refused (2027-01-01).
+if [ -f "$aot/prebuilt/front/front.wasm" ]; then
+  here=$(cd "$tree" && pwd -P | tr / %)
+  rm -rf "${VS_AOT_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/aot}/front/${here:?}"
+fi
 printf '%s\n' "$ENGINE_PREBUILT_SHA256" > "$out/pin.unpacked"   # what this clone holds: bin/vs compares pin.h with it
 for b in vs.exe vs; do
   if [ -e "$unp/out/$b" ]; then chmod +x "$unp/out/$b"; mv -f "$unp/out/$b" "$out/$b"; fi

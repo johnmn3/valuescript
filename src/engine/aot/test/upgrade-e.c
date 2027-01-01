@@ -127,6 +127,10 @@ int main(int argc, char **argv) {
   }
   vs("-e '(+ 1 2 3)'", was, &rc);
   row(rc == 0 && !strcmp(OUT, "6\n"), "the last release (%.11s), installed: (+ 1 2 3) is 6", argv[2]);
+  /* a command of the front's installs the last release's front, which every user of `vs run` has. `vs upgrade` hydrates on the
+   * installed front, and 958fa00a9e2's called a script the next tree no longer had: rc 1, and this row, which ran `vs -e` alone, was green */
+  vs("--version", was, &rc);
+  row(rc == 0 && OUT[0], "and its front, by `vs --version`");
   /* the pull: every tracked file of the new tree, none of the old one's others; the installed engine stays where it is */
   if (sh("cd '%s/src' && git rm -rq --ignore-unmatch . && git -C '%s' archive HEAD | tar -x -C '%s/src' && git add -A . >/dev/null 2>&1 "
          "&& %s commit -q -m new", W, argv[3], W, git) != 0) {
@@ -137,6 +141,8 @@ int main(int argc, char **argv) {
   row(rc == 0 && !strcmp(OUT, "6\n"), "after the pull, before `vs upgrade`: 6");
   double ms = vs("upgrade", now, &rc);
   row(rc == 0, "vs upgrade: rc %d, %.0f s", rc, ms / 1e3);
+  ms = vs("--version", now, &rc);
+  row(rc == 0 && OUT[0] && !ERR[0], "the next `vs --version`, this release's front: rc %d, %.1f s, nothing said%s%.200s", rc, ms / 1e3, ERR[0] ? ", but: " : "", ERR);
   ms = vs("-e '(+ 1 2 3)'", now, &rc);
   row(rc == 0 && !strcmp(OUT, "6\n") && ms <= FIRST_MS, "the next `vs -e '(+ 1 2 3)'`: 6 in %.0f ms (bound %.0f)", ms, FIRST_MS);
   row(!ERR[0], "and it builds nothing and has nothing to say");
