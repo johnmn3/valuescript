@@ -1137,9 +1137,12 @@
     (into {:takes takes :units units}
           (map (fn [[i u]] [i (unit-bundle-of rd rec u)]) units))))
 
-(defn stream-part "the served stream's bundle f as a deps-part, by namespace (grouped): made once and kept beside it" [f bytes]
+(defn stream-part
+  "the served stream's bundle f as a deps-part, by namespace (grouped): made once and kept beside it, of what stands there as its
+   bundle-deps (served.vs writes it with the bundle), else of its bytes"
+  [f bytes]
   (let [k (str f ".names")]
-    (or (fs/read-text k) (let [t (grouped (str "\n" (records/bundle-deps bytes)))] (put! k t) t))))
+    (or (fs/read-text k) (let [t (grouped (str "\n" (or (fs/read-text (str f ".deps")) (records/bundle-deps bytes))))] (put! k t) t))))
 
 (defn taken-in "the names that some definition of ix, or of the other deps-parts, takes in whole" [ix others]
   (reduce (fn [s t] (into s (lines-of t "\nI "))) @(:inlined ix) others))
