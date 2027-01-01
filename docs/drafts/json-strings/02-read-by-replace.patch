@@ -1,0 +1,43 @@
+--- a/src/vs/cljs/json.vs	2026-12-30 16:35:40.457360219 +0000
++++ b/src/vs/cljs/json.vs	2026-12-30 16:35:40.459732086 +0000
+@@ -79,6 +79,29 @@
+                  (next-of "\\" q)
+                  (conj (conj parts (subs s from bm)) e)))))))
+ 
++(defn- string-close
++  "the index of the quote that ends the string token whose text begins at `from` and whose first quote is at q (nil when
++   it has none): the first one with an even run of backslashes before it"
++  [s from q]
++  (loop [q q]
++    (if (nil? q)
++      nil
++      (let [r (loop [i (dec q)] (if (and (>= i from) (= (.charCodeAt s i) 92)) (recur (dec i)) i))]
++        (if (= 0 (rem (- (dec q) r) 2)) q (recur (clojure.string/index-of s "\"" (inc q))))))))
++
++(defn- swap-all [v a b] (if (nil? (clojure.string/index-of v a)) v (clojure.string/replace v a b)))
++
++(defn- unescape-long
++  "a long token's text by the runtime's own search and replace, one pass an escape the text holds; nil when it holds an
++   escaped backslash, a \\uXXXX or an escape JSON has not: read-string-escaped reads those. With no two backslashes side
++   by side each one begins its own escape, and no replacement writes one"
++  [v]
++  (if (nil? (clojure.string/index-of v "\\\\"))
++    (let [v (swap-all (swap-all (swap-all (swap-all v "\\\"" "\"") "\\n" "\n") "\\t" "\t") "\\r" "\r")
++          v (swap-all (swap-all (swap-all v "\\/" "/") "\\b" "\b") "\\f" "\f")]
++      (if (nil? (clojure.string/index-of v "\\")) v nil))
++    nil))
++
+ (defn- read-string-at
+   "a string token from its opening quote at p: [value end]. A token with no escape — the base64 body a host frame
+    carries, most keys — is the text up to the next quote, found and cut by the runtime string search
+@@ -92,7 +115,9 @@
+       (let [v (subs s (inc p) e)]
+         (if (nil? (clojure.string/index-of v "\\"))
+           [v (inc e)]
+-          (read-string-escaped s p))))))
++          (let [z (string-close s (inc p) e)
++                u (if (or (nil? z) (< (- z p) 129)) nil (unescape-long (subs s (inc p) z)))]
++            (if (nil? u) (read-string-escaped s p) [u (inc z)])))))))
+ 
+ (defn- number-end [s p]
+   (loop [q p]

@@ -1,0 +1,201 @@
+== a3 7b174cfe60108016 round 1
+1000 all :allocs 4865 :us [1764 1692 2002 3906 1563 1745 1694]
+1000 half :allocs 2502 :us [1008 3484 859 833 852 1034 846]
+1000 last100 :allocs 626 :us [346 332 331 512 311 358 342]
+65536 all :allocs 374824 :us [142397 142771 144666 140063 142408 146429 159553]
+65536 half :allocs 186410 :us [85213 81966 83665 78015 77192 76116 78327]
+65536 last100 :allocs 2709 :us [6365 6174 6314 6104 6118 6375 5823]
+1000000 all :allocs 7676277 :us [2315092 2311406 2287399 2333692 2296536 2407897 2459578]
+1000000 half :allocs 3785656 :us [1216810 1176902 1182004 1225738 1200559 1231108 1330571]
+1000000 last100 :allocs 32855 :us [106055 99808 89334 93217 101166 106216 111233]
+exit 0
+== a3 7741c96927ecb319 round 1
+1000 all :allocs 52 :us [157 150 160 179 151 155 190]
+1000 half :allocs 56 :us [104 100 94 102 88 97 94]
+1000 last100 :allocs 56 :us [59 45 40 43 37 49 41]
+65536 all :allocs 163 :us [14604 15008 15105 21378 18040 14310 14628]
+65536 half :allocs 112 :us [10496 9774 10625 12440 9805 9559 10427]
+65536 last100 :allocs 57 :us [47 82 64 44 41 42 42]
+1000000 all :allocs 1769 :us [225349 239753 222006 227421 228795 237445 226358]
+1000000 half :allocs 919 :us [148072 147047 147019 145806 147423 151231 149263]
+1000000 last100 :allocs 159 :us [61 53 49 49 49 49 49]
+exit 0
+== a3 7b174cfe60108016 round 2
+1000 all :allocs 4865 :us [1764 1994 2033 3872 1591 1602 1632]
+1000 half :allocs 2502 :us [1017 3552 845 860 860 2131 1691]
+1000 last100 :allocs 626 :us [533 581 545 492 560 525 543]
+65536 all :allocs 374824 :us [160479 153936 150615 157059 190308 229896 228872]
+65536 half :allocs 186410 :us [125249 125044 123932 94416 75871 75360 76839]
+65536 last100 :allocs 2709 :us [6060 7081 7568 6244 5891 6380 7494]
+1000000 all :allocs 7676277 :us [2610258 2839817 3778526 3845051 2935546 3316001 5559349]
+1000000 half :allocs 3785656 :us [1718807 1911311 1979517 1907550 1972337 1932419 2087646]
+1000000 last100 :allocs 32855 :us [126690 126135 133734 128273 120338 129397 130502]
+exit 0
+== a3 7741c96927ecb319 round 2
+1000 all :allocs 52 :us [405 323 281 245 247 293 268]
+1000 half :allocs 56 :us [153 151 143 197 164 151 251]
+1000 last100 :allocs 56 :us [67 67 53 127 63 98 54]
+65536 all :allocs 163 :us [14615 14772 14695 15139 14969 18039 17886]
+65536 half :allocs 112 :us [10008 9423 10180 9561 9636 9554 9533]
+65536 last100 :allocs 57 :us [46 41 43 42 41 70 42]
+1000000 all :allocs 1769 :us [225181 226769 241099 230981 251568 266978 285608]
+1000000 half :allocs 919 :us [150216 167853 175562 168412 181913 146153 147676]
+1000000 last100 :allocs 159 :us [84 53 49 49 59 50 48]
+exit 0
+== trap 7b174cfe60108016 run 1
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+wasm backtrace:
+    0: 0x17215f - <wasm function 4943>
+    1: 0x56307 - <wasm function 3479>
+    2: 0x56378 - <wasm function 3480>
+    3: 0x2a0fb0 - <wasm function 15413>
+    4: 0x3f53b0 - <wasm function 30053>
+    5: 0x41e9ae - <wasm function 31425>
+    6: 0x1792a2 - <wasm function 5349>
+    7: 0x5975c - <wasm function 3681>
+    8: 0x2919a8 - <wasm function 15101>
+    9: 0x29862e - <wasm function 15146>
+    10: 0x29bf64 - <wasm function 15156>
+    11: 0x38659c - <wasm function 26587>
+    12: 0x387917 - <wasm function 26635>
+    13: 0x40bec0 - <wasm function 30506>
+    14: 0x41a9a9 - <wasm function 30529>
+    15: 0x41bb1e - <wasm function 30667>
+    16: 0x17923e - <wasm function 5348>
+    17: 0x5dd61 - <wasm function 3856>
+    18: 0x414dd9 - <wasm function 30519>
+    19: 0x41a926 - <wasm function 30528>
+    20: 0x4ec062 - <wasm function 31430>
+vs: the trap's frames in the source:
+  0: - · <wasm function 4943>
+  1: - · <wasm function 3479>
+  2: - · <wasm function 3480>
+  3: - · vs.core/prog--vec--1
+  4: - · java.lang.String/new-string
+  5: - · ROW/fnv-1
+  6: - · closures/clo-invoke1
+  7: - · <wasm function 3681>
+  8: - · vs.core/prog-h-hof-applyn
+  9: - · vs.core/prog-h-hof-apply-eager
+  10: - · vs.core/prog--apply--2
+  11: - · vs.interop/construct*
+  12: - · vs.interop/construct
+  13: string_ctor_trap.vs:20:3 · census.string-ctor-trap/run
+  14: - · clo-ccd8f49c8568447f
+  15: - · ROW/clo-0
+  16: - · closures/clo-invoke0
+  17: - · program/leg:utility.apply-value-0
+  18: string_ctor_trap.vs:41:3 · census.string-ctor-trap/measure
+  19: string_ctor_trap.vs:45:21 · form579
+  20: - · vs_run
+exit 134
+== trap 7b174cfe60108016 run 2
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+wasm backtrace:
+    0: 0x17215f - <wasm function 4943>
+    1: 0x56307 - <wasm function 3479>
+    2: 0x56378 - <wasm function 3480>
+    3: 0x2a0fb0 - <wasm function 15413>
+    4: 0x3f53b0 - <wasm function 30053>
+    5: 0x41e9ae - <wasm function 31425>
+    6: 0x1792a2 - <wasm function 5349>
+    7: 0x5975c - <wasm function 3681>
+    8: 0x2919a8 - <wasm function 15101>
+    9: 0x29862e - <wasm function 15146>
+    10: 0x29bf64 - <wasm function 15156>
+    11: 0x38659c - <wasm function 26587>
+    12: 0x387917 - <wasm function 26635>
+    13: 0x40bec0 - <wasm function 30506>
+    14: 0x41a9a9 - <wasm function 30529>
+    15: 0x41bb1e - <wasm function 30667>
+    16: 0x17923e - <wasm function 5348>
+    17: 0x5dd61 - <wasm function 3856>
+    18: 0x414dd9 - <wasm function 30519>
+    19: 0x41a926 - <wasm function 30528>
+    20: 0x4ec062 - <wasm function 31430>
+vs: the trap's frames in the source:
+  0: - · <wasm function 4943>
+  1: - · <wasm function 3479>
+  2: - · <wasm function 3480>
+  3: - · vs.core/prog--vec--1
+  4: - · java.lang.String/new-string
+  5: - · ROW/fnv-1
+  6: - · closures/clo-invoke1
+  7: - · <wasm function 3681>
+  8: - · vs.core/prog-h-hof-applyn
+  9: - · vs.core/prog-h-hof-apply-eager
+  10: - · vs.core/prog--apply--2
+  11: - · vs.interop/construct*
+  12: - · vs.interop/construct
+  13: string_ctor_trap.vs:20:3 · census.string-ctor-trap/run
+  14: - · clo-ccd8f49c8568447f
+  15: - · ROW/clo-0
+  16: - · closures/clo-invoke0
+  17: - · program/leg:utility.apply-value-0
+  18: string_ctor_trap.vs:41:3 · census.string-ctor-trap/measure
+  19: string_ctor_trap.vs:45:21 · form579
+  20: - · vs_run
+exit 134
+== trap 7b174cfe60108016 run 3
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+wasm backtrace:
+    0: 0x17215f - <wasm function 4943>
+    1: 0x56307 - <wasm function 3479>
+    2: 0x56378 - <wasm function 3480>
+    3: 0x2a0fb0 - <wasm function 15413>
+    4: 0x3f53b0 - <wasm function 30053>
+    5: 0x41e9ae - <wasm function 31425>
+    6: 0x1792a2 - <wasm function 5349>
+    7: 0x5975c - <wasm function 3681>
+    8: 0x2919a8 - <wasm function 15101>
+    9: 0x29862e - <wasm function 15146>
+    10: 0x29bf64 - <wasm function 15156>
+    11: 0x38659c - <wasm function 26587>
+    12: 0x387917 - <wasm function 26635>
+    13: 0x40bec0 - <wasm function 30506>
+    14: 0x41a9a9 - <wasm function 30529>
+    15: 0x41bb1e - <wasm function 30667>
+    16: 0x17923e - <wasm function 5348>
+    17: 0x5dd61 - <wasm function 3856>
+    18: 0x414dd9 - <wasm function 30519>
+    19: 0x41a926 - <wasm function 30528>
+    20: 0x4ec062 - <wasm function 31430>
+vs: the trap's frames in the source:
+  0: - · <wasm function 4943>
+  1: - · <wasm function 3479>
+  2: - · <wasm function 3480>
+  3: - · vs.core/prog--vec--1
+  4: - · java.lang.String/new-string
+  5: - · ROW/fnv-1
+  6: - · closures/clo-invoke1
+  7: - · <wasm function 3681>
+  8: - · vs.core/prog-h-hof-applyn
+  9: - · vs.core/prog-h-hof-apply-eager
+  10: - · vs.core/prog--apply--2
+  11: - · vs.interop/construct*
+  12: - · vs.interop/construct
+  13: string_ctor_trap.vs:20:3 · census.string-ctor-trap/run
+  14: - · clo-ccd8f49c8568447f
+  15: - · ROW/clo-0
+  16: - · closures/clo-invoke0
+  17: - · program/leg:utility.apply-value-0
+  18: string_ctor_trap.vs:41:3 · census.string-ctor-trap/measure
+  19: string_ctor_trap.vs:45:21 · form579
+  20: - · vs_run
+exit 134
+== trap 7741c96927ecb319 run 1
+[14624862 "0,0,ID-0,EVEN\n1,1,ID-1,ODD\n2,4,ID-2,EVEN" 1000]
+#museum units 500000 allocs 20140826 ns 11200165310
+exit 0
+== trap 7741c96927ecb319 run 2
+[14624862 "0,0,ID-0,EVEN\n1,1,ID-1,ODD\n2,4,ID-2,EVEN" 1000]
+#museum units 500000 allocs 20140826 ns 10706784049
+exit 0
+== trap 7741c96927ecb319 run 3
+[14624862 "0,0,ID-0,EVEN\n1,1,ID-1,ODD\n2,4,ID-2,EVEN" 1000]
+#museum units 500000 allocs 20140826 ns 10789196593
+exit 0
+ALLDONE

@@ -1,0 +1,46 @@
+out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+wasm backtrace:
+    0: 0x171f98 - <wasm function 4943>
+    1: 0x56186 - <wasm function 3479>
+    2: 0x561f7 - <wasm function 3480>
+    3: 0x29e900 - <wasm function 15413>
+    4: 0x3f2cb6 - <wasm function 30053>
+    5: 0x4199a5 - <wasm function 31421>
+    6: 0x1790db - <wasm function 5349>
+    7: 0x595db - <wasm function 3681>
+    8: 0x28f620 - <wasm function 15101>
+    9: 0x2962a6 - <wasm function 15146>
+    10: 0x299bdc - <wasm function 15156>
+    11: 0x383ea2 - <wasm function 26587>
+    12: 0x38521d - <wasm function 26635>
+    13: 0x4097c6 - <wasm function 30506>
+    14: 0x415987 - <wasm function 30524>
+    15: 0x416b15 - <wasm function 30663>
+    16: 0x179077 - <wasm function 5348>
+    17: 0x5dbe0 - <wasm function 3856>
+    18: 0x410be0 - <wasm function 30512>
+    19: 0x415904 - <wasm function 30523>
+    20: 0x4e6e17 - <wasm function 31426>
+vs: the trap's frames in the source:
+  0: - · <wasm function 4943>
+  1: - · <wasm function 3479>
+  2: - · <wasm function 3480>
+  3: - · vs.core/prog--vec--1
+  4: - · java.lang.String/new-string
+  5: - · ROW/fnv-1
+  6: - · closures/clo-invoke1
+  7: - · <wasm function 3681>
+  8: - · vs.core/prog-h-hof-applyn
+  9: - · vs.core/prog-h-hof-apply-eager
+  10: - · vs.core/prog--apply--2
+  11: - · vs.interop/construct*
+  12: - · vs.interop/construct
+  13: string_ctor_trap.vs:20:3 · census.string-ctor-trap/run
+  14: - · clo-ccd8f49c8568447f
+  15: - · ROW/clo-0
+  16: - · closures/clo-invoke0
+  17: - · program/leg:utility.apply-value-0
+  18: string_ctor_trap.vs:41:3 · census.string-ctor-trap/measure
+  19: string_ctor_trap.vs:45:21 · form579
+  20: - · vs_run

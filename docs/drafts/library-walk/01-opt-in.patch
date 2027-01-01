@@ -1,0 +1,54 @@
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -7176,7 +7176,11 @@
+ ;;     scope: a def's init, a do's forms) and the macro expansions in it are not walked again — VSv1 walked the raw
+ ;;     top-level form only. (An atom, as def-meta-kind: the analyzer runs single-threaded at compile time.)
+ ;;   - the compiler's own namespaces (vs.*) are never walked: the chain compiles the corpus through this same analyzer,
+-;;     and a walked jit_wasm.vs is a different compiler. A namespace opts out with ^{:vs/auto-walk false} on its ns form.
++;;     and a walked jit_wasm.vs is a different compiler. A namespace opts out with {:vs/auto-walk false} in its ns form's
++;;     attribute map.
++;;     A vs. LIBRARY, which programs call and the compiler is not made of, opts in: {:vs/auto-walk true} there. MEASURED
++;;     before (b1e98b21a83): (loop … (recur (inc i) (conj v i))) in a vs. namespace 4.06 allocations a conj, the same text
++;;     in any other namespace none.
+ ;;   - only a form that holds a `->>` / `->` is walked, and ns / require / defmacro forms never: a walk rebuilds every list
+ ;;     it passes through (the reader's source locations go with them), which a form with nothing to rewrite does not need.
+ ;;   - a `(quote …)`, a `(syntax-quote …)` and a `(no-fuse …)` form are not entered (vs.macros/auto-walk-list).
+@@ -7213,19 +7217,25 @@
+       (let [n (form-count form)]
+         (loop [i 0] (if (< i n) (if (auto-walk-has? (form-nth form i)) true (recur (+ i 1))) false)))
+       false)))
+-;; the namespace's ns-form metadata says ^{:vs/auto-walk false}
+-(defn auto-walk-off? [ns]
++;; the namespace's ns-form metadata says {:vs/auto-walk v}, v true or false. The key is read as nsc-lang? reads :vs/lang,
++;; by its name and its namespace: until b1e98b21a83 its text was compared with "vs/auto-walk", which no such key's name is
++;; ("auto-walk"), so the opt-out was never honoured (MEASURED: {:a/vs/auto-walk false} was, {:vs/auto-walk false} was not).
++(defn auto-walk-mark? [ns v]
+   (let [m (vs.analyzer-scope/nsc-meta ns)]
+     (if (if (nil? m) false (form-map? m))
+       (let [n (form-count m)]
+         (loop [i 0]
+           (if (< (+ i 1) n)
+             (let [k (form-nth m i)]
+-              (if (if (reader-keyword? k) (= (vs-kw-text k) "vs/auto-walk") false)
+-                (if (= (form-nth m (+ i 1)) false) true (recur (+ i 2)))
++              (if (if (reader-keyword? k) (if (= (.-name k) "auto-walk") (= (vs.reader/keyword-ns k) "vs") false) false)
++                (if (= (form-nth m (+ i 1)) v) true (recur (+ i 2)))
+                 (recur (+ i 2))))
+             false)))
+       false)))
++(defn auto-walk-off? [ns] (auto-walk-mark? ns false))
++;; is ns one the walks read: every program namespace, and a vs. one that opts in
++(defn auto-walk-ns? [ns]
++  (if (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.") (auto-walk-mark? ns true) true))
+ ;; ══ F1 — THE FUSED FOLD: the trigger, the symbol check and the purity gate (c-speed Unit 1; vs/bench/runs-2026-11-05/
+ ;; cspeed/PLAN.md §2.C F1, §3 Unit 1). The emitter is vs.macros/auto-walk-fold (its SPEC and the site it writes are
+ ;; described there). The hook below walks a top-level form that holds a (reduce …) / (transduce …) call (f1-has?) once,
+@@ -20349,7 +20359,7 @@
+   (if (if (form-list? form) true (form-vector? form))
+     (if (nil? (vs.analyzer-scope/sc-parent scope))
+       (if (opt-allow-unresolved opts)
+-        (if (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")
++        (if (not (auto-walk-ns? ns))
+           false
+           ;; F1: every root-scope defn of a program namespace is noted (its verdict), walked form or not, busy or not —
+           ;; a top-level do's defns and arm 1's generated defns reach here as root-scope forms while the walk is busy

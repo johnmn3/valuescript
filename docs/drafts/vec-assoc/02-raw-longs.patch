@@ -1,0 +1,26 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -23863,6 +23863,11 @@
+          v))
+      (wasm/defn- accvec [h]
+        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
++         ;; a transient vector's raw longs ($tv_raw): value slots back, in the handle that holds them, so the one-call
++         ;; build below takes them. A Java array (kind not 0) and a SEQ view (@+20) are never rewritten here
++         (wasm/when (wasm/= (acc_rawk h) 1)
++           (wasm/when (wasm/zero? (wasm/bit-or (wasm/i32-load h :offset 12) (wasm/i32-load h :offset 20)))
++             (wasm/drop (acc_unraw h))))
+          (wasm/set! g (pm_enter))
+          (wasm/block out
+            (wasm/loop again
+@@ -30364,6 +30369,11 @@
+          ;; array's elements (core coerces before it stores, so none reaches here from `aset`) gives the handle value
+          ;; slots back first, and the store below is the store it always was
+          (wasm/when (acc_rawk b)
++           ;; a transient vector's raw longs ($tv_raw): its own guard, by class. $lngp answers 1 for 1.0 and for 1N, which
++           ;; an array's store has coerced and a vector must keep
++           (wasm/when (wasm/zero? (wasm/bit-or (wasm/i32-load b :offset 12) (wasm/i32-load b :offset 20)))
++             (tv_set b j (acc_len b) x)
++             (wasm/return x))
+            (wasm/when (wasm/if (wasm/= (acc_rawk b) 1) (lngp x) (wasm/>= (nkind x) 0))
+              (wasm/if (wasm/= (acc_rawk b) 1)
+                (wasm/i64-store (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 3)) (lngv x))

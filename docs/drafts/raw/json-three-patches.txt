@@ -1,0 +1,21 @@
+each pair: main, then 01+02+03
+5,000 numbers 23891 chars, equal true true
+  write 122 37 read 97 89
+  write 116 37 read 97 88
+  write 110 35 read 97 89
+  allocs write 68283 38022 read 69127 69127
+1,000 rows 67540 chars, equal true false
+  write 513 326 read 317 324
+  write 545 326 read 323 389
+  write 754 338 read 349 340
+  allocs write 301157 215413 read 208463 211440
+2,000-key object 23781 chars, equal true true
+  write 126 72 read 78 87
+  write 133 72 read 83 94
+  write 132 73 read 104 94
+  allocs write 74849 48649 read 54591 54529
+log text in a vector 173134 chars, equal true true
+  write 577 6 read 160 43
+  write 506 6 read 158 42
+  write 511 5 read 157 42
+  allocs write 302854 135 read 143272 29696

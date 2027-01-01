@@ -1,0 +1,19 @@
+-- str_join_build
+str 2 pieces                           1.00  97930
+str 7 pieces (the line)                4.99  482194
+str/join of a literal vector           9.99  482194
+apply str (interpose nl lines)        22.53  502193
+str/join nl lines                      0.00  502193
+str/upper-case text                   26.29  147829
+-- split_parse
+str of the pair                        4.00  127830
+str/join ; kvs                         0.00  147829
+str/split text #;                      1.25  20000
+str/split kv #=                       19.00  40000
+reduce update fnil parse-long         10.29  9
+-- format_pad
+format %08d                           53.44  160000
+format %-6s                           38.00  120000
+format %10.2f                         74.68  200000
+format %x                             29.36  75632
+format, the row                      179.60  615632

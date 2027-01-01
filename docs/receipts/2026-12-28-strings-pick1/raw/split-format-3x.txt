@@ -1,0 +1,30 @@
+[2026-12-28 06:40:53 PM ET] START builder 7b174cfe60108016 tree /tmp/claude-0/s/511435110100/scratchpad/p1/oldtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:41:09 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 17719 load1 0.82 rc 0
+[2026-12-28 06:41:42 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 115730 load1 1.56 rc 0
+[2026-12-28 06:41:42 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:41:42 PM ET] END builder 7b174cfe60108016
+[2026-12-28 06:41:42 PM ET] START builder 7741c96927ecb319 tree /tmp/claude-0/s/511435110100/scratchpad/p1/newtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:42:04 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 26683 load1 1.39 rc 0
+[2026-12-28 06:43:16 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 133598 load1 1.28 rc 0
+[2026-12-28 06:43:16 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:43:16 PM ET] END builder 7741c96927ecb319
+[2026-12-28 06:43:16 PM ET] START builder 7b174cfe60108016 tree /tmp/claude-0/s/511435110100/scratchpad/p1/oldtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:43:33 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 18483 load1 1.73 rc 0
+[2026-12-28 06:44:05 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 117975 load1 1.57 rc 0
+[2026-12-28 06:44:05 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:44:05 PM ET] END builder 7b174cfe60108016
+[2026-12-28 06:44:05 PM ET] START builder 7741c96927ecb319 tree /tmp/claude-0/s/511435110100/scratchpad/p1/newtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:44:20 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 16583 load1 1.39 rc 0
+[2026-12-28 06:44:50 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 111589 load1 1.33 rc 0
+[2026-12-28 06:44:50 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:44:50 PM ET] END builder 7741c96927ecb319
+[2026-12-28 06:44:50 PM ET] START builder 7b174cfe60108016 tree /tmp/claude-0/s/511435110100/scratchpad/p1/oldtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:45:05 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 17195 load1 1.20 rc 0
+[2026-12-28 06:45:41 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 135521 load1 1.14 rc 0
+[2026-12-28 06:45:41 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:45:41 PM ET] END builder 7b174cfe60108016
+[2026-12-28 06:45:41 PM ET] START builder 7741c96927ecb319 tree /tmp/claude-0/s/511435110100/scratchpad/p1/newtree sizes 'm' sets base only 'split_parse|format_pad' workers '1'
+[2026-12-28 06:45:57 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 21503396 (43.01/unit) ns/unit 17992 load1 1.08 rc 0
+[2026-12-28 06:46:30 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 122425 load1 0.99 rc 0
+[2026-12-28 06:46:30 PM ET] SCOREBOARD.md rendered
+[2026-12-28 06:46:30 PM ET] END builder 7741c96927ecb319

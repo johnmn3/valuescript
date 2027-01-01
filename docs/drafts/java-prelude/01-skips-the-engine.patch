@@ -1,0 +1,13 @@
+diff --git a/src/vs/main/java.vs b/src/vs/main/java.vs
+index 2e490dfe7..49425af2a 100644
+--- a/src/vs/main/java.vs
++++ b/src/vs/main/java.vs
+@@ -691,7 +691,7 @@
+   [ctx root]
+   (c/memo ctx [:shim-trees root]
+           (fn []
+-            (vec (filter (fn [d] (and (not= "vs" (fs/basename d))
++            (vec (filter (fn [d] (and (not (contains? #{"vs" "engine"} (fs/basename d)))
+                                       (some (fn [f] (not (neg? (.indexOf (text ctx f) "register-class!")))) (vs-files-under ctx d))))
+                          (fs/glob-dirs (:pwd ctx) root ""))))))
+ 

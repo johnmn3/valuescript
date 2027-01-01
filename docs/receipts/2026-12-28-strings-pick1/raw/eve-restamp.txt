@@ -1,0 +1,11 @@
+Mon Dec 28 21:49:29 UTC 2026
+eve-mint: 149 sources, 4414 requests · image /home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm · work /tmp/claude-0/s/511435110100/scratchpad/p1/eve4 · start 16:49:32 ET
+eve-mint: session rc 0 · 6185 s · V 7612 · E 0
+eve-mint: 10931 records of the list's sources removed from /home/user/valuescript/records before the write
+RECORDS-WRITE: units 11085 · records changed 11085 · diverged 0
+eve-mint: provenance carried over 10856 re-written records
+RECORDS-STAMPS: 61398 stamps over 23839 definitions
+RECORDS-CHECK-KERNEL: 3976 kernel-port records · layout kernel · minter 1419dcc7c9b5e783 3359 779e4339841e6054 513 7c781f158d7e89af 82 f04a6068f4169ec9 22
+RECORDS-CHECK: definitions 23839 · stale 0 · doubled 0 · layout value 17634 collection 2131 none 2229 · untagged 0 · unpriced 0 · minter 7741c96927ecb319 19863
+rc 0
+Mon Dec 28 23:39:05 UTC 2026

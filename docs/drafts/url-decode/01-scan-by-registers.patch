@@ -1,0 +1,35 @@
+diff --git a/src/vs/http/url.vs b/src/vs/http/url.vs
+--- a/src/vs/http/url.vs
++++ b/src/vs/http/url.vs
+@@ -57,6 +57,16 @@
+             (recur (inc k) (+ (* cp 64) (bit-and b 63)))
+             nil))))))
+ 
++;; The byte scan below spells its arithmetic vs.core/num-*: in a language namespace a bare `inc` / `=` keeps the counter a
++;; JavaScript number, boxed at each `=` and call (docs/semantics.md); under these names it is a 64-bit integer in a register.
++(defn- -next-pct
++  "the first index from i of a % in s, n when there is none"
++  [s i n]
++  (loop [i i]
++    (cond (vs.core/num-ge i n) n
++          (vs.core/num-equals 37 (.charCodeAt s i)) i
++          :else (recur (vs.core/num-inc i)))))
++
+ (defn decode
+   "decodeURIComponent of s (see the namespace doc)"
+   [s]
+@@ -64,12 +74,12 @@
+         n (count s)]
+     (if (not (str/includes? s "%"))
+       s
+-      (loop [i 0 from 0 out []]
++      (loop [i (-next-pct s 0 n) from 0 out []]
+         (if (>= i n)
+           (apply str (conj out (subs s from n)))
+           (let [b (-escape-at s i)]
+             (cond
+-              (< b 0) (recur (inc i) from out)
++              (< b 0) (recur (-next-pct s (inc i) n) from out)
+               (< b 128) (recur (+ i 3) (+ i 3) (conj out (subs s from i) (str (char b))))
+               :else
+               (let [len (-utf8-len b)

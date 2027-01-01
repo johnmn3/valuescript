@@ -1,0 +1,15 @@
+[2026-12-27 04:09:05 PM ET] START builder 7b174cfe60108016 tree /home/user/valuescript sizes 's m' sets base only 'str_join_build|split_parse|format_pad|leibniz_pi|trapezoid|kahan_mean_var' workers '1'
+[2026-12-27 04:11:26 PM ET] str_join_build s n=50000 [VS_F6=0] w=1: hash yes (6e539bf1d93a9da3) allocs 7173253 (143.47/unit) ns/unit 28234 load1 0.58 rc 0
+[2026-12-27 04:11:44 PM ET] str_join_build m n=500000 [VS_F6=0] w=1: hash yes (ad92efac20d250aa) allocs 82573149 (165.15/unit) ns/unit 33563 load1 5.79 rc 0
+[2026-12-27 04:14:12 PM ET] split_parse s n=50000 [VS_F6=0] w=1: hash yes (7d1318a7faf2157e) allocs 2145373 (42.91/unit) ns/unit 21436 load1 4.43 rc 0
+[2026-12-27 04:14:28 PM ET] split_parse m n=500000 [VS_F6=0] w=1: hash yes (3e8ef638e4f4ccaa) allocs 22503394 (45.01/unit) ns/unit 24861 load1 9.84 rc 0
+[2026-12-27 04:15:46 PM ET] format_pad s n=20000 [VS_F6=0] w=1: hash yes (803b1786b19857c2) allocs 3707794 (185.39/unit) ns/unit 146525 load1 9.82 rc 0
+[2026-12-27 04:16:17 PM ET] format_pad m n=200000 [VS_F6=0] w=1: hash yes (77b19b6f7d924495) allocs 38052909 (190.26/unit) ns/unit 142036 load1 10.88 rc 0
+[2026-12-27 04:17:15 PM ET] leibniz_pi s n=100000 [VS_F6=0] w=1: hash yes (c33a96f13e280798) allocs 78 (0.00/unit) ns/unit 4 load1 10.14 rc 0
+[2026-12-27 04:17:17 PM ET] leibniz_pi m n=1000000 [VS_F6=0] w=1: hash yes (9669784e9f2c3691) allocs 78 (0.00/unit) ns/unit 4 load1 10.08 rc 0
+[2026-12-27 04:18:42 PM ET] trapezoid s n=100000 [VS_F6=0] w=1: hash yes (ea04bd462cd1ef28) allocs 696002 (6.96/unit) ns/unit 886 load1 10.08 rc 0
+[2026-12-27 04:18:46 PM ET] trapezoid m n=1000000 [VS_F6=0] w=1: hash yes (fd2adf456b0df9ac) allocs 6996002 (7.00/unit) ns/unit 1382 load1 7.99 rc 0
+[2026-12-27 04:19:41 PM ET] kahan_mean_var s n=100000 [VS_F6=0] w=1: hash yes (809a5815ae5625a8) allocs 138 (0.00/unit) ns/unit 7 load1 7.91 rc 0
+[2026-12-27 04:19:43 PM ET] kahan_mean_var m n=1000000 [VS_F6=0] w=1: hash yes (73d260b28f849848) allocs 138 (0.00/unit) ns/unit 10 load1 9.40 rc 0
+[2026-12-27 04:19:43 PM ET] SCOREBOARD.md rendered
+[2026-12-27 04:19:43 PM ET] END builder 7b174cfe60108016
