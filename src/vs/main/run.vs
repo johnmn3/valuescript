@@ -208,7 +208,7 @@
             (if (= more :all)
               (plan/everything ix)
               (let [runs (keep (fn [f] (let [l (:logical f)]
-                                         (when-let [t (plan/macro-text (get reads l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))] [(:nsf f) t])))
+                                         (when-let [t (plan/macro-text (get reads l) (plan/part-defs ix (get at l)))] [(:nsf f) t])))
                                loaded)
                     said (plan/look-ups-listed (map second runs) (map (fn [f] [(:nsf f) (get reads (:logical f))]) loaded))]
                 (plan/reach ix (concat more used (:names need))

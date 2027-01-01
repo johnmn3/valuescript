@@ -760,9 +760,9 @@
     (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
     (fs/write-file eve (str "VSRB" (char 1) "<used>" (char 0)))
     ;; a table with two statements that may change it, all of them through one function
-    (fs/write-file (str eve ".deps") (str (n "f" "lib/used" ["lib/helper"] ["lib/helper" "lib/table"]) (n "f" "lib/helper" [] ["lib/table"]) (n "f" "lib/other" ["lib/used"] ["lib/used" "lib/helper"])
+    (fs/write-file (str eve ".names") (#'plan/grouped (str "\n" (n "f" "lib/used" ["lib/helper"] ["lib/helper" "lib/table"]) (n "f" "lib/helper" [] ["lib/table"]) (n "f" "lib/other" ["lib/used"] ["lib/used" "lib/helper"])
                                           (n "vrh" "lib/table" [] []) (n "f" "lib/put!" ["cohost.core/swap!"] ["lib/table" "cohost.core/swap!"])
-                                          (n "-rh" "lib/__form5" ["lib/put!"] ["lib/put!"]) (n "-rh" "lib/__form6" ["lib/put!"] ["lib/put!" "lib/helper"])))
+                                          (n "-rh" "lib/__form5" ["lib/put!"] ["lib/put!"]) (n "-rh" "lib/__form6" ["lib/put!"] ["lib/put!" "lib/helper"]))))
     (let [two (counted 2) many (counted 12)]
       (is (pos? (or (:asked two) 0)) "the questions are counted")
       (is (= (:names many) (:asked many)) "what stands under a name is asked once")
@@ -777,16 +777,17 @@
         steps (fn [text more]
                 (fs/write-file (str lay "/p.vs") text)
                 (#'run/inc-steps rd lay (str rd "/records") nil files #{"p.vs"} {} {} eve [] more))
-        given (fn [text more] (subs (or (:stream (steps text more)) "     no part of it") 5))]
+        given (fn [text more] (subs (or (:stream (steps text more)) "     no part of it") 5))
+        deps (str "\n" (n "f" "lib/used" "5-11") "L lib/helper\n" (n "f" "lib/helper" "11-19") (n "f" "lib/other" "19-26") (n "vrh" "lib/table" "26-33"))]
     (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
     (fs/write-file eve (str "VSRB" (char 1) "<used><helper><other><table>" (char 0)))
-    (fs/write-file (str eve ".deps") (str (n "f" "lib/used" "5-11") "L lib/helper\n" (n "f" "lib/helper" "11-19") (n "f" "lib/other" "19-26") (n "vrh" "lib/table" "26-33")))
+    (fs/write-file (str eve ".names") (#'plan/grouped deps))
     (is (= (str "<used>" (char 0)) (given "(ns p (:require [lib :as l]))\n(println (l/used 1))\n" [])) "the definition the program names, no other")
     (is (= (str (char 0)) (given "(ns p)\n(println 3)\n" [])) "none, when it names none")
     (is (= (str "<used><helper><other><table>" (char 0)) (given "(ns p)\n(println 3)\n" :all)) "all of it, when that is asked for")
     (testing "and a definition its records name and it was not told of is asked for"
-      (let [deps (str (fs/read-text (str eve ".deps")) (n "fm" "lib/mac" "26-33"))]
-        (fs/write-file (str eve ".deps") deps)
+      (do
+        (fs/write-file (str eve ".names") (#'plan/grouped (str deps (n "fm" "lib/mac" "26-33"))))
         (is (= ["lib/mac"] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" [])) ["lib/mac"])))
         (is (= [] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" ["lib/mac"])) ["lib/mac"])))))
     (fs/rm-rf root)))
