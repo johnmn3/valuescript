@@ -31,9 +31,12 @@ inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-sframe-abs" ["cx" "operand" "env"] [1 :let "s" [2 :call "vs.wasm.backend/w6k-s" [3 :var "cx"]] [4 :call "vs.compiler-utils/dsl-list3" [5 :any "op quote"] [6 :call "vs.wasm.backend/d-w6k-emit-operand-to-scratch" [7 :var "cx"] [8 :var "operand"] [9 :var "env"]] [10 :call "vs.compiler-utils/dsl-list6" [11 :any "op quote"] [12 :const ":-"] [13 :const ":i32"] [14 :call "vs.compiler-utils/dsl-list2" [15 :any "op quote"] [16 :var "s"]] [17 :const -1] [18 :call "vs.compiler-utils/dsl-list6" [19 :any "op quote"] [20 :const ":-"] [21 :const ":i32"] [22 :call "vs.wasm.backend/d-w6k-emit-handle-p" [23 :var "cx"]] [24 :const -1] [25 :call "vs.compiler-utils/dsl-list6" [26 :any "op quote"] [27 :const ":-"] [28 :const ":i32"] [29 :call "vs.wasm.backend/d-w6k-emit-lo-eq" [30 :var "cx"] [31 :const 1397117517]] [32 :var "s"] [33 :const -1]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

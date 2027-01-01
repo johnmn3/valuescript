@@ -6,8 +6,11 @@ module fn fn.wasm sha256:7e6d86d175196cdaf77159673b30328936c15c8b0c1e00237e14701
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/mb-clo-init" ["mb"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :let "_'1" [5 :call "vs.jit-wasm/frame-set-slot-offset" [6 :var "mb"] [7 :const 38] [8 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [9 :const 4]]] [10 :let "_'2" [11 :call "vs.jit-wasm/frame-set-slot-offset" [12 :var "mb"] [13 :const 5] [14 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [15 :const 4]]] [16 :let "_'3" [17 :call "vs.jit-wasm/frame-set-slot-offset" [18 :var "mb"] [19 :const 39] [20 :const nil]] [21 :call "vs.jit-wasm/frame-set-slot-offset" [22 :var "mb"] [23 :const 17] [24 :const nil]]]]] [25 :const nil]] [26 :const nil]]]
+cost none :any 3
 caps
 effect 1 write-cell,io,any w:p0
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

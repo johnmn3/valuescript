@@ -29,6 +29,9 @@ leaf fn 22 "vs.core/rt-nil"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-pure?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] :nil]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--set-validator!--2" ["a" "f"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-set-validator"] [4 :let "_" [5 :any "no-axiom vs.core/prog-h-iref-check"] [6 :let "_'1" [7 :if [8 :any "no-axiom not"] [9 :if [10 :any "no-axiom not"] [11 :any "op throw"] [12 :const nil]] [13 :const nil]] [14 :let "_'2" [15 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [16 :any "no-axiom vs.core/rt-nil"]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--set-validator!--2 vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--set-validator!--2 vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -37,4 +40,4 @@ cons alloc
 effect 2 alloc,read-cell,write-cell,throw,any latent=1
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

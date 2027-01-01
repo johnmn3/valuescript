@@ -13,8 +13,11 @@ leaf fn 6 "vs.jit-wasm/symref-fnidx"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/emit-gap"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/emit-wat-sym-ref" ["mb" "node" "pos"] [1 :let "cm" [2 :call "vs.jit-wasm/symref-const-machine-type" [3 :var "mb"] [4 :var "node"]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "cm"] [8 :const 127]] [9 :let "_" [10 :call "vs.jit.wasm-builder/i32-const" [11 :var "mb"] [12 :call "vs.jit-wasm/symref-const-i32" [13 :var "mb"] [14 :var "node"]]] [15 :const ":emitted"]] [16 :let "fx" [17 :call "vs.jit-wasm/symref-fnidx" [18 :var "mb"] [19 :var "node"]] [20 :if [21 :any "no-axiom vs.core/num-ge"] [22 :let "_'1" [23 :call "vs.jit.wasm-builder/i32-const" [24 :var "mb"] [25 :var "fx"]] [26 :const ":emitted"]] [27 :call "vs.jit-wasm/emit-gap"]]]]]]
+cost none :callee 2
 caps
 effect 3 io,any
 own 3 s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -23,9 +23,12 @@ inline vs.macros/-acc2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-apply" ["g" "beta?" "args"] [1 :let "ps" [2 :if [3 :var "beta?"] [4 :call "vs.macros/-f1-beta" [5 :var "g"] [6 :call "vs.form-runtime/formCount" [7 :var "args"]]] [8 :const nil]] [9 :if [10 :any "no-axiom nil?"] [11 :call "vs.macros/-make-list" [12 :call "vs.macros/-acc-into" [13 :call "vs.macros/-acc1" [14 :var "g"]] [15 :var "args"]]] [16 :call "vs.macros/-make-list" [17 :call "vs.macros/-acc-onto" [18 :call "vs.macros/-acc2" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :call "vs.macros/-f1-pairs" [22 :var "ps"] [23 :var "args"]]] [24 :var "g"] [25 :const 2]]]]]]
+cost none :callee 6
 caps
 cons alloc
 effect 3 alloc
 own 3 s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

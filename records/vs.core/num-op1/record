@@ -23,8 +23,11 @@ leaf fn 16 "vs.core/num-cast"
 leaf fn 17 "vs.core/num-lt"
 inline vs.core/prog-h-cast-number
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/num-op1" ["k" "v"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :any "= of other than numbers and chars"] [5 :const 1] [6 :if [7 :any "= of other than numbers and chars"] [8 :const 1] [9 :if [10 :any "= of other than numbers and chars"] [11 :const 0] [12 :if [13 :any "= of other than numbers and chars"] [14 :const 0] [15 :any "op throw"]]]]] [16 :let "a" [17 :any "no-axiom vs.core/rt-seqat"] [18 :if [19 :any "= of other than numbers and chars"] [20 :op "-" ["raw"] [21 :var "a"]] [22 :if [23 :any "= of other than numbers and chars"] [24 :any "no-axiom vs.core/num-subp"] [25 :if [26 :any "= of other than numbers and chars"] [27 :any "no-axiom vs.core/num-div"] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "k"] [31 :const 7]] [32 :any "no-axiom vs.core/prog-h-cast-number"] [33 :var "a"]]]]]]]]
+cost none :any 2
 caps
 effect 2 throw,any
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

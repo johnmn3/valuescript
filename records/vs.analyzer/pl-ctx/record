@@ -28,9 +28,12 @@ inline vs.analyzer/f1-first-mark?
 inline vs.analyzer/pl-into-site?
 inline vs.analyzer/pl-view?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-ctx" ["site" "f" "locals" "ns"] [1 :let "mode" [2 :any "no-axiom form-nth"] [3 :let "F" [4 :any "no-axiom form-nth"] [5 :let "init" [6 :any "no-axiom form-nth"] [7 :if [8 :call "vs.analyzer/f1-first-mark?" [9 :var "init"]] [10 :const :other] [11 :if [12 :call "vs.analyzer/pl-into-site?" [13 :var "F"] [14 :var "init"]] [15 :const :other] [16 :if [17 :call "vs.analyzer/pl-sink-f?" [18 :var "F"] [19 :const :other]] [20 :const :other] [21 :if [22 :call "vs.analyzer/pl-sink-f?" [23 :var "F"] [24 :const :other]] [25 :const :other] [26 :if [27 :call "vs.analyzer/pl-sink-f?" [28 :var "F"] [29 :const :other]] [30 :const :other] [31 :if [32 :call "vs.analyzer/pl-sink-f?" [33 :var "F"] [34 :const :other]] [35 :const :other] [36 :if [37 :any "= of other than numbers and chars"] [38 :const :other] [39 :if [40 :call "vs.analyzer/pl-view?" [41 :var "f"] [42 :var "locals"] [43 :var "ns"]] [44 :const :other] [45 :const :other]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 b,s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

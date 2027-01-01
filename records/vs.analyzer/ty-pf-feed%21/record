@@ -14,9 +14,12 @@ leaf fn 7 "conj"
 leaf fn 8 "assoc"
 leaf fn 9 "reset!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t3 t4 [:tuple t5 t6] t7] [:Conj t8 t2 t6] [:Counted t2] [:Counted t4] [:Get t0 [:key :pf] [:or :nil [:atom t3]]] [:Get t3 t4 [:or :nil t9]] [:Join :nil t10 t5] [:Join [:tuple] t10 t8] [:Seqable t1 t4] [:Seqable t9 t10]] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-pf-feed!" ["cx" "mono" "ats"] [1 :let "pf" [2 :any "dom get"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :true] [7 :if [8 :any "no-axiom some?"] [9 :const :true] [10 :any "no-axiom not"]]] [11 :const :false] [12 :let "k" [13 :any "dom nth"] [14 :let "m" [15 :any "dom deref"] [16 :let "e" [17 :any "dom get"] [18 :let "_" [19 :any "dom reset!"] [20 :const :true]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell r:p0.pf w:p0.pf
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

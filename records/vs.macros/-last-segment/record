@@ -10,9 +10,12 @@ leaf fn 3 "slice"
 leaf fn 4 "vs.core/num-add"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-last-segment" ["n"] [1 :let "i" [2 :any "op interop"] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "i"] [6 :const 0]] [7 :var "n"] [8 :any "op interop"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

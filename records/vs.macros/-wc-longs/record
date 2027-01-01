@@ -16,9 +16,12 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-wc-long
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.kernel-collections/reader_accum_new"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-wc-longs" ["ds"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.macros/-acc0"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :call "vs.form-runtime/formCount" [8 :var "ds"]]] [9 :let "f" [10 :call "vs.macros/-wc-long" [11 :call "vs.macros/-fnth" [12 :var "ds"] [13 :var "i"]]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :call "vs.macros/-acc-push" [22 :var "a"] [23 :var "f"]]]]] [24 :var "a"]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc,io
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

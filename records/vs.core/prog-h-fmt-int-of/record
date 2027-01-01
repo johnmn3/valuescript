@@ -13,9 +13,12 @@ leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-char-code"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-int-of" ["s"] [1 :let "neg" [2 :any "no-axiom vs.core/rt-str-byte?"] [3 :let "st" [4 :if [5 :if [6 :var "neg"] [7 :const :true] [8 :any "no-axiom vs.core/rt-str-byte?"]] [9 :const 1] [10 :const 0]] [11 :let "n" [12 :any "no-axiom vs.core/rt-strlen"] [13 :loop [["i" [14 :var "st"]] ["v" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]] [24 :op "+" ["raw" "raw"] [25 :op "*" ["raw" "raw"] [26 :var "v"] [27 :const 10]] [28 :op "-" ["raw" "raw"] [29 :any "no-axiom vs.core/rt-char-code"] [30 :const 48]]]] [31 :if [32 :var "neg"] [33 :op "-" ["raw" "raw"] [34 :const 0] [35 :var "v"]] [36 :var "v"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -19,9 +19,12 @@ leaf clo-d14ca19a4f0ead80 6 "second"
 leaf clo-d14ca19a4f0ead80 7 "vs.core/rt-kvmap-own"
 leaf clo-d14ca19a4f0ead80 8 "throw-error"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :c] :long] [:Get t0 [:key :c] [:any :loop-widen]] [:Get t0 [:key :p] [:any :loop-widen]] [:Get t3 [:key :callees] t4] [:Get t3 [:key :dom] t5] [:Seqable t1 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/pass" ["res" "cir" "table" "cd"] [1 :any "op try"]]
+cost none :any 1
 caps
 cons alloc
 effect 4 alloc,throw,any
 own 4 s,s,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

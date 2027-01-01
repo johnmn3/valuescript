@@ -21,9 +21,12 @@ leaf fn 14 "vs.core/num-add"
 inline vs.macros/-list4
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil t0 t3] [:Join [:or :nil t2] :nil t4] [:Join t0 t1 t6] [:Join t4 :nil t5]] [:fn [[:nil :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:fn [[:nil] t0]] [:fn [[:nil] t1]]] [:or :nil t2]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-tag-cond" ["f" "i" "bound" "rc" "rv"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :if [5 :op "<" ["raw" "raw"] [6 :op "+" ["raw" "raw"] [7 :var "i"] [8 :const 1]] [9 :var "n"]] [10 :let "c" [11 :call "vs.macros/-fnth" [12 :var "f"] [13 :var "i"]] [14 :if [15 :call "vs.macros/-f1-reduced-in?" [16 :var "c"]] [17 :const nil] [18 :let "e" [19 :call "vs.macros/-f1-tag-tail" [20 :call "vs.macros/-fnth" [21 :var "f"] [22 :op "+" ["box" "box"] [23 :var "i"] [24 :const 1]]] [25 :var "bound"] [26 :var "rc"] [27 :var "rv"]] [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :if [32 :any "no-axiom reader-keyword?"] [33 :var "e"] [34 :let "r" [35 :call "vs.macros/-f1-tag-cond" [36 :var "f"] [37 :op "+" ["box" "box"] [38 :var "i"] [39 :const 2]] [40 :var "bound"] [41 :var "rc"] [42 :var "rv"]] [43 :if [44 :any "no-axiom nil?"] [45 :const nil] [46 :call "vs.macros/-list4" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :var "c"] [50 :var "e"] [51 :var "r"]]]]]]]]] [52 :if [53 :op "<" ["raw" "raw"] [54 :var "i"] [55 :var "n"]] [56 :const nil] [57 :call "@rc" [58 :const nil]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,any latent=3
 own 5 b,b,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

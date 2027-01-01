@@ -5,9 +5,12 @@ span sha256:d71047ce18c57b14d83d77ea5de5ca2b7b89738afbfcb0e79059526e76e55c89 58
 module fn fn.wasm sha256:c63408d6a9ece3706d0dbfa94b95aaf2c8c74a9ae26e108622ff2cd8ac75f6b4 356 kind=1
 leaf fn 0 "vs.core/task-queue-micro!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--queue-microtask!--1" ["f"] [1 :any "no-axiom vs.core/task-queue-micro!"]]
+cost none :any 1
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,any
 own 1 s -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

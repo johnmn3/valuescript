@@ -26,9 +26,12 @@ leaf fn 19 "vs.compiler-utils/form-nth"
 leaf fn 20 "vs.core/num-dec"
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.compiler-utils/form-count"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/label-depth" ["labels" "lbl"] [1 :let "top" [2 :op "-" ["raw" "raw"] [3 :call "vs.compiler-utils/form-count" [4 :var "labels"]] [5 :const 1]] [6 :loop [["i" [7 :var "top"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :const 0]] [12 :call "vs.wasm.encode/refuse!" [13 :any "no-axiom str"]] [14 :if [15 :any "= of other than numbers and chars"] [16 :op "-" ["raw" "raw"] [17 :var "top"] [18 :var "i"]] [19 :recur [20 :op "dec" ["raw"] [21 :var "i"]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/print-seq-items"
 inline vs.core/carrier-head
 inline vs.core/lazy-cell?
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :off] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/print-lazy" ["x"] [1 :loop [["s" [2 :any "no-axiom vs.core/carrier-head"]] ["acc" [3 :const :other]] ["sep" [4 :const :other]]] [5 :if [6 :any "no-axiom nil?"] [7 :any "no-axiom vs.core/__vs-strConcat"] [8 :if [9 :any "no-axiom vs.core/lazy-cell?"] [10 :recur [11 :any "no-axiom vs.core/carrier-head"] [12 :any "no-axiom vs.core/__vs-strConcat"] [13 :const :other]] [14 :any "no-axiom vs.core/__vs-strConcat"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,8 +12,11 @@ leaf fn 5 "vector-count"
 leaf fn 6 "hash-map-count"
 leaf fn 7 "conj-slab-arm"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/objmodel-arm-callee-p" ["name"] [1 :if [2 :let "or__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "= of other than numbers and chars"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "= of other than numbers and chars"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :any "= of other than numbers and chars"] [19 :if [20 :var "or__3"] [21 :var "or__3"] [22 :let "or__4" [23 :any "= of other than numbers and chars"] [24 :if [25 :var "or__4"] [26 :var "or__4"] [27 :let "or__5" [28 :any "= of other than numbers and chars"] [29 :if [30 :var "or__5"] [31 :var "or__5"] [32 :any "= of other than numbers and chars"]]]]]]]]]]]]] [33 :const 1] [34 :const 0]]]
+cost none :any 3
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

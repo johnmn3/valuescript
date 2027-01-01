@@ -8,8 +8,65 @@ leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.core/num-dec"
 type 1 [:all [t0 t1] [[:Join t0 t1 t1] [:Num t1]] [:fn [[t0] [:or :long :nil]]]]
+cost v1 resources=blocks,c15 axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rng-pow10" ["k"] [1 :if [2 :let "or__0" [3 :op "<" ["raw" "raw"] [4 :var "k"] [5 :const 0]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :op ">" ["raw" "raw"] [10 :var "k"] [11 :const 18]]]] [12 :const nil] [13 :loop [["i" [14 :var "k"]] ["v" [15 :const 1]]] [16 :if [17 :op ">" ["raw" "raw"] [18 :var "i"] [19 :const 0]] [20 :recur [21 :op "dec" ["raw"] [22 :var "i"]] [23 :op "*" ["raw" "raw"] [24 :var "v"] [25 :const 10]]] [26 :var "v"]]]]]
+cost lp c.1 3
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp c.13 3
+cost lp c.14 0
+cost lp c.15 0
+cost lp c.16 3
+cost lp c.17 0
+cost lp c.18 0
+cost lp c.19 0
+cost lp c.20 0
+cost lp c.21 0
+cost lp c.22 0
+cost lp c.23 0
+cost lp c.24 0
+cost lp c.25 0
+cost lp c.26 3
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp b.13 0
+cost lp b.14 0
+cost lp b.15 0
+cost lp b.16 0
+cost lp b.17 0
+cost lp b.18 0
+cost lp b.19 0
+cost lp b.20 0
+cost lp b.21 0
+cost lp b.22 0
+cost lp b.23 0
+cost lp b.24 0
+cost lp b.25 0
+cost lp b.26 0
+cost bound blocks 3
+cost bound c15 0
+cost kept blocks 1
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

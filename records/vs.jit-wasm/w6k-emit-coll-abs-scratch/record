@@ -19,8 +19,11 @@ leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w6k-emit-handle-p
 inline vs.jit-wasm/w6k-scratch
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w6k-emit-coll-abs-scratch" ["mb"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :call "vs.jit-wasm/w6k-scratch" [5 :var "mb"]]] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/i32-eqz" [8 :var "mb"]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/if-result-i32" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/i32-const" [14 :var "mb"] [15 :const -1]] [16 :let "_'4" [17 :call "vs.jit.wasm-builder/wasm-buffer-else" [18 :var "mb"]] [19 :let "_'5" [20 :call "vs.jit-wasm/w6k-emit-handle-p" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/if-result-i32" [24 :var "mb"]] [25 :let "_'7" [26 :call "vs.jit.wasm-builder/i32-const" [27 :var "mb"] [28 :const -1]] [29 :let "_'8" [30 :call "vs.jit.wasm-builder/wasm-buffer-else" [31 :var "mb"]] [32 :let "_'9" [33 :call "vs.jit-wasm/w6k-emit-coll-root-p" [34 :var "mb"]] [35 :let "_'10" [36 :call "vs.jit.wasm-builder/if-result-i32" [37 :var "mb"]] [38 :let "_'11" [39 :call "vs.jit.wasm-builder/local-get" [40 :var "mb"] [41 :call "vs.jit-wasm/w6k-scratch" [42 :var "mb"]]] [43 :let "_'12" [44 :call "vs.jit.wasm-builder/wasm-buffer-else" [45 :var "mb"]] [46 :let "_'13" [47 :call "vs.jit.wasm-builder/i32-const" [48 :var "mb"] [49 :const -1]] [50 :let "_'14" [51 :call "vs.jit.wasm-builder/wasm-buffer-end" [52 :var "mb"]] [53 :let "_'15" [54 :call "vs.jit.wasm-builder/wasm-buffer-end" [55 :var "mb"]] [56 :call "vs.jit.wasm-builder/wasm-buffer-end" [57 :var "mb"]]]]]]]]]]]]]]]]]]]
+cost none :callee 4
 caps
 effect 1 io,any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

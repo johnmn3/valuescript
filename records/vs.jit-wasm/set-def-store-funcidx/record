@@ -5,8 +5,11 @@ span sha256:96c63f52c22fb0a6b025bb263db86cc0ff8bf897aec04fe1ca92adb4479c6e85 97
 module fn fn.wasm sha256:3eff8b023b1ecc17944b821340395a5b7f41cd4b8fd088a9999b285f687af0b8 546 kind=1
 leaf fn 0 "_wbSlab"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/set-def-store-funcidx" ["mb" "idx"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 12] [7 :var "idx"]] [8 :const nil]] [9 :const nil]]]
+cost none :any 3
 caps
 effect 2 write-cell,io w:p0
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

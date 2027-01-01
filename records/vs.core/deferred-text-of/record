@@ -17,6 +17,9 @@ leaf fn 10 "vs.core/rt-struct-set-mut"
 inline vs.core/deferred-text
 inline vs.core/prog--atom--1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/deferred-text-of" ["p"] [1 :let "r" [2 :any "no-axiom vs.core/file-range-of"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/deferred-text"]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:filesystem/preopens wasi:filesystem/types wasi:io/streams
 caps-path wasi:cli/stderr vs.core/deferred-text-of vs.core/file-range-of vs.core/file-range vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/deferred-text-of vs.core/file-range-of vs.core/file-range vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -27,4 +30,4 @@ cons alloc
 effect 1 alloc,read-cell,write-cell,throw,io,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

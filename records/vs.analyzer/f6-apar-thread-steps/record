@@ -13,10 +13,13 @@ leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-add"
 inline vs.analyzer/f6-apar-spell
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f6-apar-thread-steps" ["x" "from" "to" "bound"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "to"]] [8 :let "s" [9 :call "vs.analyzer/f6-apar-spell" [10 :any "no-axiom form-nth"]] [11 :if [12 :call "vs.analyzer/f6-apar-stage?" [13 :var "s"] [14 :var "bound"]] [15 :recur [16 :op "+" ["raw" "raw"] [17 :var "i"] [18 :const 1]] [19 :call "vs.analyzer/reader-accum-push" [20 :var "a"] [21 :var "s"]]] [22 :const nil]]] [23 :call "vs.analyzer/make-vector" [24 :var "a"]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 4 alloc,read-cell,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f6-walk-ns r:g:vs.analyzer/par-wide
 own 4 s,b,b,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

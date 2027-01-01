@@ -27,9 +27,12 @@ leaf fn 20 "vs.wasm.backend/d-coerce"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-as-boxed" ["cx" "node" "env" "target"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "r" [5 :call "vs.wasm.backend/d-emit-typed" [6 :var "cx"] [7 :var "node"] [8 :var "env"]] [9 :let "form" [10 :call "vs.compiler-utils/pair-form" [11 :var "r"]] [12 :let "produced" [13 :call "vs.compiler-utils/pair-mt" [14 :var "r"]] [15 :let "_ub" [16 :if [17 :call "vs.jit-wasm/w5-rung-type?" [18 :var "produced"]] [19 :call "vs.jit-wasm/w5-unboxed-refuse!" [20 :const :other]] [21 :const nil]] [22 :let "k" [23 :if [24 :let "and__0" [25 :call "vs.jit-wasm/boolbox-abi" [26 :var "mb"]] [27 :if [28 :var "and__0"] [29 :let "and__1" [30 :any "= of other than numbers and chars"] [31 :if [32 :var "and__1"] [33 :any "= of other than numbers and chars"] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :call "vs.jit-wasm/w5-nilbool-kind" [37 :var "node"] [38 :var "env"]] [39 :const 0]] [40 :if [41 :op ">" ["raw" "raw"] [42 :var "k"] [43 :const 0]] [44 :call "vs.compiler-utils/pair" [45 :call "vs.wasm.backend/canon-box-form" [46 :var "cx"] [47 :var "form"] [48 :var "k"]] [49 :var "target"]] [50 :call "vs.compiler-utils/pair" [51 :call "vs.wasm.backend/d-coerce" [52 :var "cx"] [53 :var "form"] [54 :var "produced"] [55 :var "target"]] [56 :var "target"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

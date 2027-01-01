@@ -12,9 +12,12 @@ leaf fn 5 "reset!"
 leaf fn 6 "vs.core/num-bnot"
 inline vs.jit-wasm/w5-f3-bit?
 type 1 [:fn [[] :boolean]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-f3d?" [] [1 :call "vs.jit-wasm/w5-f3-bit?" [2 :const 8]]]
+cost none :callee 1
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-f3d? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 effect 0 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 0 - -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

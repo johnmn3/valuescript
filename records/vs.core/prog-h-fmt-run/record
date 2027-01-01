@@ -30,9 +30,12 @@ leaf fn 23 "vs.core/num-add"
 inline vs.core/prog-h-fmt-missing-arg
 inline vs.core/prog-h-fmt-sp
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-accvec"]]] :string]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-run" ["s" "v"] [1 :let "specs" [2 :any "no-axiom vs.core/prog-h-fmt-parse"] [3 :let "na" [4 :op "-" ["raw" "raw"] [5 :any "no-axiom vs.core/rt-vcount"] [6 :const 1]] [7 :let "n" [8 :any "no-axiom vs.core/rt-seqn"] [9 :loop [["k" [10 :const 0]] ["last" [11 :const -1]] ["lasto" [12 :const -1]] ["out" [13 :const :other]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "k"] [17 :var "n"]] [18 :let "sp" [19 :any "no-axiom vs.core/rt-seqat"] [20 :let "idx" [21 :any "no-axiom vs.core/prog-h-fmt-sp"] [22 :if [23 :any "= of other than numbers and chars"] [24 :recur [25 :op "+" ["raw" "raw"] [26 :var "k"] [27 :const 1]] [28 :var "last"] [29 :var "lasto"] [30 :any "no-axiom vs.core/rt-scat"]] [31 :if [32 :any "= of other than numbers and chars"] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "k"] [36 :const 1]] [37 :var "last"] [38 :var "lasto"] [39 :any "no-axiom vs.core/rt-scat"]] [40 :if [41 :any "= of other than numbers and chars"] [42 :if [43 :if [44 :op "<" ["raw" "raw"] [45 :var "last"] [46 :const 0]] [47 :const :true] [48 :op ">" ["raw" "raw"] [49 :var "last"] [50 :op "-" ["raw" "raw"] [51 :var "na"] [52 :const 1]]]] [53 :any "no-axiom vs.core/prog-h-fmt-missing-arg"] [54 :recur [55 :op "+" ["raw" "raw"] [56 :var "k"] [57 :const 1]] [58 :var "last"] [59 :var "lasto"] [60 :any "no-axiom vs.core/rt-scat"]]] [61 :if [62 :any "= of other than numbers and chars"] [63 :let "lo" [64 :op "+" ["raw" "raw"] [65 :var "lasto"] [66 :const 1]] [67 :if [68 :op ">" ["raw" "raw"] [69 :var "lo"] [70 :op "-" ["raw" "raw"] [71 :var "na"] [72 :const 1]]] [73 :any "no-axiom vs.core/prog-h-fmt-missing-arg"] [74 :recur [75 :op "+" ["raw" "raw"] [76 :var "k"] [77 :const 1]] [78 :var "lo"] [79 :var "lo"] [80 :any "no-axiom vs.core/rt-scat"]]]] [81 :let "l" [82 :op "-" ["raw" "raw"] [83 :var "idx"] [84 :const 1]] [85 :if [86 :op ">" ["raw" "raw"] [87 :var "l"] [88 :op "-" ["raw" "raw"] [89 :var "na"] [90 :const 1]]] [91 :any "no-axiom vs.core/prog-h-fmt-missing-arg"] [92 :recur [93 :op "+" ["raw" "raw"] [94 :var "k"] [95 :const 1]] [96 :var "l"] [97 :var "lasto"] [98 :any "no-axiom vs.core/rt-scat"]]]]]]]]]] [99 :var "out"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,io,any
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

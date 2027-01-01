@@ -26,9 +26,12 @@ leaf fn 19 "vs.core/rt-acc-set"
 leaf fn 20 "vs.core/prog--next"
 inline vs.core/prog-h-coll-mkarr
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-arr-2" ["k" "n" "init"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-num?"] [4 :const :true] [5 :if [6 :any "no-axiom vs.core/rt-char?"] [7 :const :true] [8 :any "no-axiom vs.core/rt-bool?"]]] [9 :any "no-axiom vs.core/rt-arr-kind!"] [10 :let "a" [11 :any "no-axiom vs.core/prog-h-arr-sized"] [12 :let "m" [13 :any "no-axiom vs.core/rt-idx"] [14 :loop [["q" [15 :any "no-axiom vs.core/prog--seq"]] ["i" [16 :const 0]]] [17 :if [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :const :false] [21 :op "<" ["raw" "raw"] [22 :var "i"] [23 :var "m"]]] [24 :let "_" [25 :any "no-axiom vs.core/rt-acc-set"] [26 :recur [27 :any "no-axiom vs.core/prog--next"] [28 :op "+" ["raw" "raw"] [29 :var "i"] [30 :const 1]]]] [31 :var "a"]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,throw,any
 own 3 b,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

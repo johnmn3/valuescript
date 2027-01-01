@@ -30,9 +30,12 @@ leaf fn 23 "vs.core/num-ge"
 leaf fn 24 "vs.core/prog--vector--1"
 inline vs.core/prog-h-fold-k
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t12 t13] [:Arith :add t10 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t4 :long t5] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t10] [:Arith :add t4 t8 t9] [:Arith :add t6 t1 t7] [:Arith :mul t14 :long t8] [:Arith :mul t6 :long t3] [:Arith :sub :long t6 t15] [:Join :long t0 t1] [:Join :long t1 t16] [:Join :long t17 t12] [:Join :long t18 [:or :nil :ratio]] [:Join :long t2 :long] [:Join :long t7 t6] [:Join t1 t15 t19] [:Join t1 t16 t17] [:Join t1 t20 t14] [:Join t15 t19 t20] [:Join t2 :long t18] [:Num t12]] [:fn [[t0 [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fold-slices-of" ["n" "coll"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/split"] [4 :if [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :const :true] [8 :if [9 :any "no-axiom vs.core/rt-vec?"] [10 :const :true] [11 :any "= of other than numbers and chars"]]] [12 :let "cnt" [13 :if [14 :any "no-axiom vs.core/line-view?"] [15 :any "no-axiom vs.core/line-view-count"] [16 :if [17 :any "no-axiom vs.core/rt-vec?"] [18 :any "no-axiom vs.core/rt-vcount"] [19 :op "long" ["raw"] [20 :any "no-axiom vs.core/frame-slot-int"]]]] [21 :let "k" [22 :if [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :const :true] [26 :op "<" ["raw" "raw"] [27 :var "n"] [28 :const 1]]] [29 :any "no-axiom vs.core/prog-h-fold-k"] [30 :var "n"]] [31 :any "no-axiom vs.core/split"]]] [32 :any "no-axiom vs.core/prog--vector--1"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,any r:p1
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

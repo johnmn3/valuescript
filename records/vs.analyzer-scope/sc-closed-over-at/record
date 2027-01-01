@@ -13,9 +13,12 @@ leaf fn 6 "vs.core/num-int"
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/sc-closed-over-at" ["s" "i"] [1 :call "vs.analyzer-scope/frame-slot-int" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-sf" [4 :var "s"]] [5 :const 5]] [6 :any "no-axiom vs.core/num-int"]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -40,8 +40,11 @@ inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/mt->result-byte
 inline vs.jit.wasm-numtype/numeric-type?
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Join :long t1 [:or :nil t2]] [:Seqable t1 t1]] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/module-for-typed" ["mb" "node"] [1 :let "t" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :var "node"] [4 :call "vs.jit.wasm-numtype/env-empty"]] [5 :if [6 :call "vs.jit.wasm-numtype/numeric-type?" [7 :var "t"]] [8 :let "mt" [9 :call "vs.jit.wasm-numtype/machine-type" [10 :var "t"]] [11 :let "rty" [12 :call "vs.jit.wasm-numtype/mt->result-byte" [13 :var "mt"]] [14 :let "_" [15 :call "vs.jit.wasm-builder/header" [16 :var "mb"]] [17 :let "_'1" [18 :call "vs.jit.wasm-builder/type-section-void" [19 :var "mb"] [20 :var "rty"]] [21 :let "_'2" [22 :call "vs.jit.wasm-builder/func-section-one" [23 :var "mb"]] [24 :let "_'3" [25 :call "vs.jit.wasm-builder/export-section-entry" [26 :var "mb"]] [27 :let "_'4" [28 :let "positions" [29 :call "vs.jit.wasm-builder/code-begin" [30 :var "mb"] [31 :const 0]] [32 :let "_'5" [33 :call "vs.jit.wasm-numtype/emit-as" [34 :var "mb"] [35 :var "node"] [36 :var "mt"] [37 :call "vs.jit.wasm-numtype/env-empty"]] [38 :call "vs.jit.wasm-builder/code-end" [39 :var "mb"] [40 :var "positions"]]]] [41 :const ":emitted"]]]]]]]] [42 :const ":gap"]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

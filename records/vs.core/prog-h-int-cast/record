@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "vs.core/num-long"
 inline vs.core/prog-h-long-cast
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t0 t2] [:Join t0 :long t1] [:Join t2 t0 t3]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-int-cast" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-int32?"] [3 :var "x"] [4 :if [5 :any "no-axiom vs.core/rt-num?"] [6 :let "l" [7 :any "no-axiom vs.core/prog-h-long-cast"] [8 :if [9 :if [10 :op "<" ["raw" "raw"] [11 :var "l"] [12 :const -2147483648]] [13 :const :true] [14 :op ">" ["raw" "raw"] [15 :var "l"] [16 :const 2147483647]]] [17 :any "op throw"] [18 :var "l"]]] [19 :any "no-axiom vs.core/prog-h-cast-error"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -21,9 +21,12 @@ inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w6-mt-dbl
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-int" ["mb" "node" "env" "op"] [1 :let "c" [2 :if [3 :any "= of other than numbers and chars"] [4 :call "vs.jit-wasm/w5-rung-mt" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :var "env"]] [9 :call "vs.jit-wasm/w6-mt-long"]] [10 :if [11 :call "vs.analyzer/ty-long?" [12 :var "c"]] [13 :call "vs.jit-wasm/w5-emit-rung-int-long" [14 :var "mb"] [15 :var "node"] [16 :var "env"] [17 :var "op"]] [18 :if [19 :call "vs.analyzer/ty-double?" [20 :var "c"]] [21 :let "_" [22 :call "vs.jit-wasm/w5-emit-rung" [23 :var "mb"] [24 :call "vs.jit-wasm/call-arg" [25 :var "node"] [26 :const 0]] [27 :var "env"] [28 :call "vs.jit-wasm/w6-mt-dbl"]] [29 :let "_'1" [30 :call "vs.jit-wasm/w5-op" [31 :var "mb"] [32 :const 252]] [33 :call "vs.jit-wasm/w5-op" [34 :var "mb"] [35 :const 6]]]] [36 :call "vs.jit-wasm/w5-emit-rung-long-door" [37 :var "mb"] [38 :var "node"] [39 :var "env"]]]]]]
+cost none :any 3
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-int vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 4 read-cell,write-cell,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

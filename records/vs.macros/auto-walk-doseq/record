@@ -5,9 +5,12 @@ span sha256:a1da46595275cf89ebb2204e069e0c67d9f550ae248efa660768701a2132d1f4 147
 module fn fn.wasm sha256:aef4cd2ec93b8b2d1cc1ea8279e70ebca8fc0ab58a609736a8cae61bb82d4118 356 kind=1
 leaf fn 0 "vs.macros/auto-walk-let"
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/auto-walk-doseq" ["form" "parallel?"] [1 :call "vs.macros/auto-walk-let" [2 :var "form"] [3 :var "parallel?"]]]
+cost none :callee 1
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

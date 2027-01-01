@@ -36,9 +36,12 @@ inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
 inline vs.core/prog-h-sc-up?
 type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] t0 t1] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--subseq--3" ["sc" "test" "key"] [1 :if [2 :any "no-axiom vs.core/prog-h-sc-up?"] [3 :any "no-axiom vs.core/prog-h-sc-head"] [4 :any "no-axiom vs.core/prog--take-while--2"]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,throw,any latent=1
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

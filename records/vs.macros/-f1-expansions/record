@@ -18,9 +18,12 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-expansions" ["bodies" "nf"] [1 :let "chain" [2 :call "vs.macros/-make-vector" [3 :loop [["j" [4 :const 0]] ["acc" [5 :call "vs.macros/-acc0"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "j"] [9 :var "nf"]] [10 :let "b" [11 :call "vs.macros/-fnth" [12 :var "bodies"] [13 :op "+" ["box" "box"] [14 :var "j"] [15 :const 1]]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "j"] [19 :const 1]] [20 :if [21 :let "and__0" [22 :var "b"] [23 :if [24 :var "and__0"] [25 :call "vs.macros/-f1-defn-tail" [26 :var "b"]] [27 :var "and__0"]]] [28 :call "vs.macros/-acc-push" [29 :var "acc"] [30 :any "no-axiom reader-symbol-name"]] [31 :var "acc"]]]] [32 :var "acc"]]]] [33 :call "vs.macros/-make-vector" [34 :loop [["j'1" [35 :const 0]] ["acc'1" [36 :call "vs.macros/-acc-push" [37 :call "vs.macros/-acc0"] [38 :const :false]]]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "j'1"] [42 :var "nf"]] [43 :let "b'1" [44 :call "vs.macros/-fnth" [45 :var "bodies"] [46 :op "+" ["box" "box"] [47 :var "j'1"] [48 :const 1]]] [49 :let "tail" [50 :if [51 :var "b'1"] [52 :call "vs.macros/-f1-defn-tail" [53 :var "b'1"]] [54 :const nil]] [55 :recur [56 :op "+" ["raw" "raw"] [57 :var "j'1"] [58 :const 1]] [59 :call "vs.macros/-acc-push" [60 :var "acc'1"] [61 :if [62 :let "and__0'1" [63 :var "tail"] [64 :if [65 :var "and__0'1"] [66 :let "body" [67 :call "vs.macros/-fnth" [68 :var "tail"] [69 :const 1]] [70 :let "nm" [71 :any "no-axiom reader-symbol-name"] [72 :let "n" [73 :call "vs.form-runtime/formCount" [74 :var "body"]] [75 :loop [["i" [76 :const 0]]] [77 :if [78 :op "<" ["raw" "raw"] [79 :var "i"] [80 :var "n"]] [81 :if [82 :call "vs.macros/-f1-covered?" [83 :call "vs.macros/-fnth" [84 :var "body"] [85 :var "i"]] [86 :var "nm"] [87 :var "chain"]] [88 :recur [89 :op "+" ["raw" "raw"] [90 :var "i"] [91 :const 1]]] [92 :const :false]] [93 :const :true]]]]]] [94 :var "and__0'1"]]] [95 :var "tail"] [96 :const :false]]]]]] [97 :var "acc'1"]]]]]]
+cost none :callee 5
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

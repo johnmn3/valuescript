@@ -13,9 +13,12 @@ leaf fn 6 "\x02:loop"
 leaf fn 7 "\x02:recur"
 leaf fn 8 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join [:tuple] [:tuple t5] t7] [:Join [:tuple] t6 t1] [:Join t0 :nil t2] [:Join t1 t7 t8] [:Join t1 t8 t6] [:Join t2 :nil t3] [:Join t3 :nil t4] [:Join t4 :nil t5] [:Seqable t1 t10] [:Seqable t5 t9]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/results" ["n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "_'1" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "= of other than numbers and chars"] [17 :call "vs.cost.infer/v-cat" [18 :call "vs.cost.infer/results" [19 :var "b"]] [20 :call "vs.cost.infer/results" [21 :var "c"]]] [22 :if [23 :any "= of other than numbers and chars"] [24 :call "vs.cost.infer/results" [25 :var "c"]] [26 :if [27 :any "= of other than numbers and chars"] [28 :call "vs.cost.infer/results" [29 :var "b"]] [30 :if [31 :any "= of other than numbers and chars"] [32 :op "vector" []] [33 :op "vector" ["any"] [34 :var "n"]]]]]]]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 1 alloc
 own 1 c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

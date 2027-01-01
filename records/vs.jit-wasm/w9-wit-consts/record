@@ -4,9 +4,12 @@ source src/vs/jit_wasm.vs
 span sha256:eb760d01a150eed5050ee901a8f611415f48cefdebe30a1503db657561893484 767
 module fn fn.wasm sha256:a4710246b45e7a660e51a4f9b4fb6b07e40424c35832d51f73a547780904b543 603 kind=1
 type 1 [:fn [[] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-wit-consts" [] [1 :any "vector-items"]]
+cost none :any 1
 caps
 cons alloc
 effect 0 alloc
 own 0 - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

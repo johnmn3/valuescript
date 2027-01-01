@@ -5,9 +5,12 @@ span sha256:eb71daaa0019faa39d7d8d2742ea91f0a7ff721e3b6dc593eaf261bfc6f6603a 154
 module fn fn.wasm sha256:1444bfb17b43aee32fbcb4a5b74223df3c37d21476ea6e8cc466257d396b59f7 371 kind=1
 leaf fn 0 "vs.wasm.backend/d-guard-test-f"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3] [:or :nil t4]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-guard-test" ["mask" "smask" "amask" "dmask"] [1 :call "vs.wasm.backend/d-guard-test-f" [2 :var "mask"] [3 :var "smask"] [4 :var "amask"] [5 :var "dmask"] [6 :const 0]]]
+cost none :callee 1
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

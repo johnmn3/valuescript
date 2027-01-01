@@ -66,6 +66,9 @@ leaf clo-083e3095d1dc93bb 3 "vs.core/rt-passoc"
 leaf clo-083e3095d1dc93bb 4 "vs.core/num-lt"
 inline vs.core/prog-h-core-map
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[:long t0 t1 t2 t3] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-ns-load!" ["nm" "aliases" "excl" "refers" "onlys"] [1 :let "_" [2 :any "no-axiom vs.core/rt-var-set!"] [3 :let "_'1" [4 :let "v" [5 :any "no-axiom vs.core/rt-cs-split"] [6 :let "n" [7 :any "no-axiom vs.core/rt-vcount"] [8 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [9 :let "_'2" [10 :let "v'1" [11 :any "no-axiom vs.core/rt-cs-split"] [12 :let "n'1" [13 :any "no-axiom vs.core/rt-vcount"] [14 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [15 :let "_'3" [16 :let "v'2" [17 :any "no-axiom vs.core/rt-cs-split"] [18 :let "n'2" [19 :any "no-axiom vs.core/rt-vcount"] [20 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [21 :let "_'4" [22 :let "v'3" [23 :any "no-axiom vs.core/rt-cs-split"] [24 :let "n'3" [25 :any "no-axiom vs.core/rt-vcount"] [26 :let "_'5" [27 :if [28 :let "and__0" [29 :op ">" ["raw" "raw"] [30 :var "n'3"] [31 :const 0]] [32 :if [33 :var "and__0"] [34 :any "no-axiom not"] [35 :var "and__0"]]] [36 :let "oset" [37 :loop [["i" [38 :const 0]] ["m" [39 :any "no-axiom vs.core/rt-map0"]]] [40 :if [41 :op "<" ["raw" "raw"] [42 :var "i"] [43 :var "n'3"]] [44 :recur [45 :op "+" ["raw" "raw"] [46 :var "i"] [47 :const 1]] [48 :any "no-axiom vs.core/rt-passoc"]] [49 :var "m"]]] [50 :let "cm" [51 :any "no-axiom vs.core/prog-h-core-map"] [52 :let "it" [53 :any "no-axiom vs.core/rt-items"] [54 :let "cn" [55 :any "no-axiom vs.core/rt-state-fcount"] [56 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]]]] [57 :const nil]] [58 :any "no-axiom vs.core/rt-nil"]]]] [59 :any "no-axiom vs.core/rt-nil"]]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-ns-load! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-ns-load! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -74,4 +77,4 @@ cons alloc
 effect 5 alloc,read-cell,write-cell,throw,any
 own 5 s,b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -20,9 +20,12 @@ inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:tuple :long t2] t3] [:Counted [:or :nil t0]] [:Join :long t4 t2] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-runs" ["bytes"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "bytes"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :op "vector" []]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "b" [12 :call "vs.jit-wasm/-vnth" [13 :var "bytes"] [14 :var "i"]] [15 :let "end" [16 :loop [["j" [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]] [20 :if [21 :let "and__0" [22 :op "<" ["raw" "raw"] [23 :var "j"] [24 :var "n"]] [25 :if [26 :var "and__0"] [27 :any "= of other than numbers and chars"] [28 :var "and__0"]]] [29 :recur [30 :op "+" ["raw" "raw"] [31 :var "j"] [32 :const 1]]] [33 :var "j"]]] [34 :recur [35 :var "end"] [36 :call "vs.jit-wasm/-vconj" [37 :var "acc"] [38 :any "vector-items"]]]]] [39 :var "acc"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

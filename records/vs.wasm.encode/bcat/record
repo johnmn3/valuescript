@@ -14,8 +14,11 @@ leaf fn 7 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put-str
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/bcat" ["parts"] [1 :let "n" [2 :any "count-receiver"] [3 :let "tot" [4 :loop [["i" [5 :const 0]] ["t" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i"]] [14 :op "+" ["raw" "raw"] [15 :var "t"] [16 :any "no-axiom vs.core/byte-count"]]] [17 :var "t"]]] [18 :let "out" [19 :call "vs.wasm.encode/od-leaf" [20 :var "tot"]] [21 :loop [["i'1" [22 :const 0]] ["p" [23 :const 0]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i'1"] [27 :var "n"]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i'1"]] [31 :call "vs.wasm.encode/od-put-str" [32 :var "out"] [33 :var "p"] [34 :any "dom nth"]]] [35 :var "out"]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

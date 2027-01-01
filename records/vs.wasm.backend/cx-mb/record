@@ -5,8 +5,11 @@ span sha256:ee09bae91d0d93424d09a14644e1ea26f319ad3c05dcb844815c52ffce3b30e7 64
 module fn fn.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/cx-mb" ["cx"] [1 :call "vs.compiler-utils/form-nth" [2 :var "cx"] [3 :const 0]]]
+cost none :callee 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

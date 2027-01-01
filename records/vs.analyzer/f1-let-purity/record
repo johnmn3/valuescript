@@ -18,9 +18,12 @@ leaf fn 11 "vs.analyzer/f1-arg-purity"
 leaf fn 12 "unknown"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-kids-purity
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :string]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f1-let-purity" ["f" "locals" "ns"] [1 :let "b" [2 :if [3 :op ">" ["raw" "raw"] [4 :any "no-axiom form-count"] [5 :const 1]] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :any "no-axiom form-vector?"]] [13 :let "nb" [14 :any "no-axiom form-count"] [15 :loop [["i" [16 :const 0]] ["v" [17 :const :other]] ["l" [18 :var "locals"]]] [19 :if [20 :op "<" ["raw" "raw"] [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]] [24 :var "nb"]] [25 :let "v2" [26 :call "vs.analyzer/f1-join" [27 :var "v"] [28 :call "vs.analyzer/f1-purity" [29 :any "no-axiom form-nth"] [30 :var "l"] [31 :var "ns"]]] [32 :if [33 :any "= of other than numbers and chars"] [34 :const :other] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "i"] [38 :const 2]] [39 :var "v2"] [40 :call "vs.macros/add-binding-locals" [41 :any "no-axiom form-nth"] [42 :var "l"]]]]] [43 :call "vs.analyzer/f1-join" [44 :var "v"] [45 :call "vs.analyzer/f1-kids-purity" [46 :var "f"] [47 :const 2] [48 :var "l"] [49 :var "ns"] [50 :const :false]]]]]] [51 :const :other]]]]
+cost none :any 4
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

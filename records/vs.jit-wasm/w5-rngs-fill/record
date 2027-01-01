@@ -8,9 +8,44 @@ leaf fn 1 "vs.core/rt-supersede"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
+cost v1 resources=blocks,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rngs-fill" ["nb"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "nb"]] [8 :recur [9 :op "inc" ["raw"] [10 :var "i"]] [11 :op "conj" ["any" "box"] [12 :var "v"] [13 :const 0]]] [14 :var "v"]]]]
+cost lp c.1 13/2 nb:21/2
+cost lp c.2 0
+cost lp c.3 1
+cost lp c.4 21/2
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 21/2
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 19/2
+cost lp c.12 0
+cost lp c.13 0
+cost lp c.14 0
+cost lp p.1 21/2
+cost lp s.1 184 nb:80
+cost lp s.2 8
+cost lp s.3 8
+cost lp s.4 80
+cost lp s.5 24
+cost lp s.6 8
+cost lp s.7 8
+cost lp s.8 48
+cost lp s.9 16
+cost lp s.10 8
+cost lp s.11 24
+cost lp s.12 8
+cost lp s.13 8
+cost lp s.14 8
+cost lp r.1 80
+cost bound blocks 13/2 nb:21/2
+cost bound sigma 184 nb:80
+cost kept blocks 13/2 nb:21/2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

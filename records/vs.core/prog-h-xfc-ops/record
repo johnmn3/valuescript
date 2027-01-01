@@ -23,8 +23,11 @@ leaf fn 16 "vs.core/prog-h-xfc-op"
 inline vs.core/prog--quot--2
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-xfc-ops" ["r"] [1 :let "m" [2 :op "-" ["raw" "raw"] [3 :any "no-axiom vs.core/rt-hof-len"] [4 :const 1]] [5 :let "ns" [6 :any "no-axiom vs.core/prog--quot--2"] [7 :let "rf" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "rn" [10 :any "no-axiom vs.core/rt-clo-name"] [11 :if [12 :if [13 :if [14 :any "no-axiom vs.core/rt-raw?"] [15 :const :false] [16 :any "no-axiom vs.core/rt-str?"]] [17 :any "= of other than numbers and chars"] [18 :const :false]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "ns"] [22 :const 13]] [23 :loop [["k" [24 :const 0]] ["ops" [25 :const 0]] ["takes" [26 :const 0]]] [27 :if [28 :op "<" ["raw" "raw"] [29 :var "k"] [30 :op "long" ["raw"] [31 :var "ns"]]] [32 :let "op" [33 :op "long" ["raw"] [34 :any "no-axiom vs.core/prog-h-xfc-op"]] [35 :if [36 :op "=" ["raw" "raw"] [37 :var "op"] [38 :const 0]] [39 :const -1] [40 :if [41 :op "=" ["raw" "raw"] [42 :var "op"] [43 :const 15]] [44 :if [45 :op "=" ["raw" "raw"] [46 :var "takes"] [47 :const 0]] [48 :recur [49 :op "+" ["raw" "raw"] [50 :var "k"] [51 :const 1]] [52 :op "bit-or" ["raw" "raw"] [53 :var "ops"] [54 :any "no-axiom vs.core/num-shl"]] [55 :const 1]] [56 :const -1]] [57 :recur [58 :op "+" ["raw" "raw"] [59 :var "k"] [60 :const 1]] [61 :op "bit-or" ["raw" "raw"] [62 :var "ops"] [63 :any "no-axiom vs.core/num-shl"]] [64 :var "takes"]]]]] [65 :var "ops"]]] [66 :const -1]] [67 :const -1]]]]]]]
+cost none :any 3
 caps
 effect 1 any
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

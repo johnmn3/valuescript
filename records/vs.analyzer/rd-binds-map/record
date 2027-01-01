@@ -20,9 +20,12 @@ leaf fn 13 "vs.analyzer/rd-count"
 inline vs.analyzer/rd-map-kw?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "polymorphic-nth"]] t0] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rd-binds-map" ["p" "nm"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :loop [["i" [4 :const 0]] ["r" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 1]] [11 :var "n"]] [12 :let "k" [13 :any "no-axiom polymorphic-nth"] [14 :let "v" [15 :any "no-axiom polymorphic-nth"] [16 :let "b" [17 :if [18 :call "vs.analyzer/rd-map-kw?" [19 :var "k"] [20 :const :other]] [21 :call "vs.analyzer/rd-binds-names" [22 :var "v"] [23 :var "nm"]] [24 :if [25 :call "vs.analyzer/rd-map-kw?" [26 :var "k"] [27 :const :other]] [28 :call "vs.analyzer/rd-binds-names" [29 :var "v"] [30 :var "nm"]] [31 :if [32 :call "vs.analyzer/rd-map-kw?" [33 :var "k"] [34 :const :other]] [35 :call "vs.analyzer/rd-binds-names" [36 :var "v"] [37 :var "nm"]] [38 :if [39 :call "vs.analyzer/rd-map-kw?" [40 :var "k"] [41 :const :other]] [42 :call "vs.analyzer/rd-binds" [43 :var "v"] [44 :var "nm"]] [45 :if [46 :call "vs.analyzer/rd-map-kw?" [47 :var "k"] [48 :const :other]] [49 :if [50 :op "<" ["raw" "raw"] [51 :const 0] [52 :call "vs.analyzer/rd-count" [53 :var "v"] [54 :var "nm"]]] [55 :const 2] [56 :const 0]] [57 :let "bk" [58 :call "vs.analyzer/rd-binds" [59 :var "k"] [60 :var "nm"]] [61 :if [62 :any "= of other than numbers and chars"] [63 :const 2] [64 :if [65 :op "<" ["raw" "raw"] [66 :const 0] [67 :call "vs.analyzer/rd-count" [68 :var "v"] [69 :var "nm"]]] [70 :const 2] [71 :var "bk"]]]]]]]]] [72 :if [73 :any "= of other than numbers and chars"] [74 :const 2] [75 :recur [76 :op "+" ["raw" "raw"] [77 :var "i"] [78 :const 2]] [79 :if [80 :any "= of other than numbers and chars"] [81 :const 1] [82 :var "r"]]]]]]] [83 :if [84 :op "<" ["raw" "raw"] [85 :var "i"] [86 :var "n"]] [87 :const 2] [88 :var "r"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

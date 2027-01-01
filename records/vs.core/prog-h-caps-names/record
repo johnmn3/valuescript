@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/prog--nth--2"
 leaf fn 9 "vs.core/rt-str?"
 leaf fn 10 "conj"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-accvec"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-caps-names" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :if [5 :any "no-axiom vs.core/rt-set?"] [6 :any "no-axiom vs.core/prog--vec--1"] [7 :let "ks" [8 :any "no-axiom vs.core/prog--vec--1"] [9 :loop [["i" [10 :const 0]] ["out" [11 :op "vector" []]]] [12 :if [13 :any "op < on a non-number"] [14 :let "k" [15 :any "no-axiom vs.core/prog--nth--2"] [16 :recur [17 :any "op + on a non-number"] [18 :if [19 :any "no-axiom vs.core/rt-str?"] [20 :op "conj" ["any" "any"] [21 :var "out"] [22 :var "k"]] [23 :var "out"]]]] [24 :var "out"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,io,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

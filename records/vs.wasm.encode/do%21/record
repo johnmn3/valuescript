@@ -20,9 +20,12 @@ leaf fn 13 "vs.core/num-inc"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fall-through-type
 type 1 [:all [t0] [] [:fn [[t0 :string :long [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/do!" ["st" "form" "start" "hint" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :let "_" [5 :loop [["i" [6 :var "start"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "f" [12 :call "vs.compiler-utils/form-nth" [13 :var "form"] [14 :var "i"]] [15 :let "_'1" [16 :call "vs.wasm.encode/enc!" [17 :var "st"] [18 :var "f"] [19 :var "hint"] [20 :var "labels"]] [21 :let "_'2" [22 :if [23 :let "and__0" [24 :op "<" ["raw" "raw"] [25 :var "i"] [26 :op "-" ["raw" "raw"] [27 :var "n"] [28 :const 1]]] [29 :if [30 :var "and__0"] [31 :any "no-axiom not"] [32 :var "and__0"]]] [33 :call "vs.wasm.encode/b!" [34 :var "st"] [35 :const 26]] [36 :const nil]] [37 :recur [38 :op "inc" ["raw"] [39 :var "i"]]]]]] [40 :const nil]]] [41 :call "vs.wasm.encode/fall-through-type" [42 :var "st"] [43 :var "form"] [44 :var "start"] [45 :var "hint"] [46 :const ":i32"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 5 s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

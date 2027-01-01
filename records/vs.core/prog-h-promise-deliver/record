@@ -16,9 +16,12 @@ leaf fn 9 "throw-error"
 leaf fn 10 "vs.core/rt-nil"
 inline vs.core/prog-h-state-cap-exhausted
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-promise-deliver" ["c" "p" "v"] [1 :loop [["i" [2 :const 0]]] [3 :let "s" [4 :any "op call"] [5 :if [6 :any "= of other than numbers and chars"] [7 :if [8 :any "no-axiom vs.core/prog--compare-and-set!--3"] [9 :var "p"] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :const 1000]] [14 :recur [15 :op "+" ["raw" "raw"] [16 :var "i"] [17 :const 1]]] [18 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]] [19 :any "no-axiom vs.core/rt-nil"]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,any r:p0
 own 3 s,c,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

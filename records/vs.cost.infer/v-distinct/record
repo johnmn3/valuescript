@@ -12,9 +12,12 @@ leaf clo-f16c1db97bec8754 1 "vs.cost.infer/v-some"
 leaf clo-f16c1db97bec8754 2 "conj"
 leaf clo-6499d3e9d4ba3ba5 0 "vs.core/num-equals"
 type 1 [:all [t0 t1] [[:Join [:tuple] [:vec t1] [:tuple]] [:Seqable t0 t1]] [:fn [[t0] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/v-distinct" ["c"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

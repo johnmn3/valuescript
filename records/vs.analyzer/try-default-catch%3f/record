@@ -12,9 +12,12 @@ leaf fn 5 "name"
 leaf fn 6 "default"
 leaf fn 7 "keyword?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/try-default-catch?" ["c"] [1 :if [2 :op ">" ["raw" "raw"] [3 :any "no-axiom form-count"] [4 :const 1]] [5 :let "t" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :const :false] [10 :if [11 :any "no-axiom form-list?"] [12 :const :false] [13 :if [14 :if [15 :op ">" ["raw" "raw"] [16 :any "no-axiom form-count"] [17 :const 2]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :any "= of other than numbers and chars"] [21 :const :false]] [22 :const :false]] [23 :const :true] [24 :if [25 :any "no-axiom reader-keyword?"] [26 :any "= of other than numbers and chars"] [27 :if [28 :any "no-axiom keyword?"] [29 :any "= of other than numbers and chars"] [30 :const :false]]]]]]] [31 :const :false]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -13,8 +13,11 @@ leaf fn 6 "vs.core/num-lt"
 inline vs.macros/-docstring-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/defmulti-opt" ["a" "k"] [1 :let "i1" [2 :if [3 :call "vs.macros/-docstring-form?" [4 :call "vs.macros/-fnth" [5 :var "a"] [6 :const 1]]] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :any "no-axiom form-map?"] [12 :op "+" ["raw" "raw"] [13 :var "i1"] [14 :const 1]] [15 :var "i1"]] [16 :let "n" [17 :call "vs.form-runtime/formCount" [18 :var "a"]] [19 :loop [["i" [20 :op "+" ["raw" "raw"] [21 :var "i2"] [22 :const 1]]] ["found" [23 :const nil]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :op "+" ["raw" "raw"] [27 :var "i"] [28 :const 1]] [29 :var "n"]] [30 :let "x" [31 :call "vs.macros/-fnth" [32 :var "a"] [33 :var "i"]] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "i"] [37 :const 2]] [38 :if [39 :let "and__0" [40 :any "no-axiom reader-keyword?"] [41 :if [42 :var "and__0"] [43 :call "vs.macros/-val-eq" [44 :any "op interop-prop"] [45 :var "k"]] [46 :var "and__0"]]] [47 :call "vs.macros/-fnth" [48 :var "a"] [49 :op "+" ["box" "box"] [50 :var "i"] [51 :const 1]]] [52 :var "found"]]]] [53 :var "found"]]]]]]]
+cost none :callee 4
 caps
 effect 2 io
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -6,9 +6,12 @@ module fn fn.wasm sha256:6d5dae9b46bab83b2b8cc2e6a0654c3e5adfb6c0a69668c227e0075
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "vs.wasm.backend/unbox-int-form"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-anode-push-i32" ["cx" "node" "env"] [1 :call "vs.wasm.backend/unbox-int-form" [2 :var "cx"] [3 :call "vs.wasm.backend/d-host-operand-c" [4 :var "cx"] [5 :var "node"] [6 :var "env"] [7 :const :false]] [8 :const :false]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

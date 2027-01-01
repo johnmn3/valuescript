@@ -21,9 +21,12 @@ leaf fn 14 "vs.core/num-le"
 leaf fn 15 "vs.core/prog-h-pp-break"
 inline vs.core/prog-h-pp-w
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t0] [:Arith :add t3 :long t4] [:Join t0 t4 t5] [:Join t0 t5 t6] [:Join t0 t6 t3]] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] t0 :long t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-pp-render" ["doc" "col" "trail" "o" "rm"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :let "_" [4 :any "no-axiom vs.core/rt-accpush"] [5 :op "+" ["raw" "raw"] [6 :var "col"] [7 :any "no-axiom vs.core/prog-h-pp-w"]]] [8 :let "flat" [9 :any "no-axiom vs.core/rt-seqat"] [10 :let "w" [11 :any "no-axiom vs.core/prog-h-pp-w"] [12 :if [13 :any "no-axiom vs.core/num-le"] [14 :let "_'1" [15 :any "no-axiom vs.core/rt-accpush"] [16 :op "+" ["raw" "raw"] [17 :var "col"] [18 :var "w"]]] [19 :any "no-axiom vs.core/prog-h-pp-break"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 5 alloc,any
 own 5 s,b,b,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -17,9 +17,12 @@ inline vs.macros/-acc-onto-range
 inline vs.macros/-acc-push
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-form-insert" ["f" "pos" "x"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-onto-range" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-onto-range" [5 :call "vs.kernel-collections/reader_accum_new"] [6 :var "f"] [7 :const 0] [8 :var "pos"]] [9 :var "x"]] [10 :var "f"] [11 :var "pos"] [12 :call "vs.form-runtime/formCount" [13 :var "f"]]]]]
+cost none :callee 5
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

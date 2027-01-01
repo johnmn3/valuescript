@@ -18,8 +18,11 @@ inline vs.jit.wasm-numtype/in-i32-range?
 inline vs.jit.wasm-numtype/lit-type
 inline vs.jit.wasm-numtype/lit-value
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2] [:Seqable t0 t1]] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/infer-literal" ["node"] [1 :let "lt" [2 :call "vs.jit.wasm-numtype/lit-type" [3 :var "node"]] [4 :if [5 :op "identical?" ["any" "any"] [6 :var "lt"] [7 :const ":int"]] [8 :if [9 :call "vs.jit.wasm-numtype/in-i32-range?" [10 :call "vs.jit.wasm-numtype/lit-value" [11 :var "node"]]] [12 :const ":int32"] [13 :const ":float64"]] [14 :if [15 :op "identical?" ["any" "any"] [16 :var "lt"] [17 :const ":float"]] [18 :const ":float64"] [19 :if [20 :op "identical?" ["any" "any"] [21 :var "lt"] [22 :const ":bool"]] [23 :const ":int32"] [24 :const ":unknown"]]]]]]
+cost none :callee 2
 caps
 effect 1 read-cell
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

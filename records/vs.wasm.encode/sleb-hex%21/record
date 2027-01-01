@@ -13,8 +13,11 @@ leaf fn 6 "vs.compiler-utils/form-nth"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/sleb-hex!" ["st" "s"] [1 :let "n" [2 :op "-" ["raw" "raw"] [3 :any "no-axiom vs.core/byte-count"] [4 :const 2]] [5 :loop [["i" [6 :const 0]]] [7 :let "b" [8 :loop [["j" [9 :const 0]] ["b'1" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "j"] [14 :const 7]] [15 :recur [16 :op "inc" ["raw"] [17 :var "j"]] [18 :op "bit-or" ["raw" "raw"] [19 :var "b'1"] [20 :any "no-axiom vs.core/num-shl"]]] [21 :var "b'1"]]] [22 :let "sg" [23 :call "vs.wasm.encode/hex-bit" [24 :var "s"] [25 :var "n"] [26 :op "+" ["box" "box"] [27 :var "i"] [28 :const 6]]] [29 :let "done" [30 :loop [["j'1" [31 :op "+" ["raw" "raw"] [32 :var "i"] [33 :const 7]]]] [34 :if [35 :any "op > on a non-number"] [36 :const :true] [37 :if [38 :any "no-axiom not"] [39 :const :false] [40 :recur [41 :any "op inc on a non-number"]]]]] [42 :if [43 :var "done"] [44 :call "vs.wasm.encode/b!" [45 :var "st"] [46 :var "b"]] [47 :let "_" [48 :call "vs.wasm.encode/b!" [49 :var "st"] [50 :op "bit-or" ["box" "box"] [51 :var "b"] [52 :const 128]]] [53 :recur [54 :op "+" ["raw" "raw"] [55 :var "i"] [56 :const 7]]]]]]]]]]]
+cost none :any 3
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -47,9 +47,12 @@ leaf fn 40 "vs.core/rt-nil?"
 leaf fn 41 "vs.core/coll-print-str-rest"
 inline vs.core/print-elems
 type 1 [:fn [[:string] [:any [:no-summary "vs.core/__vs-strConcat"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-pr-str" ["x"] [1 :let "tb" [2 :any "no-axiom type-byte"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "c" [6 :any "no-axiom vs.core/vector-count"] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :other] [10 :loop [["i" [11 :const 1]] ["acc" [12 :call "vs.core/vs-pr-str" [13 :any "no-axiom vs.core/vector-nth-arm"]]]] [14 :if [15 :any "no-axiom vs.core/num-ge"] [16 :any "no-axiom vs.core/__vs-strConcat"] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :any "no-axiom vs.core/__vs-strConcat"]]]]]] [22 :if [23 :any "= of other than numbers and chars"] [24 :let "o" [25 :any "no-axiom vs.core/prog-h-pr-object0"] [26 :if [27 :any "no-axiom nil?"] [28 :let "ks" [29 :any "no-axiom vs.core/__vs-hmKeysArm"] [30 :if [31 :any "no-axiom nil?"] [32 :const :other] [33 :any "no-axiom vs.core/print-hash-map"]]] [34 :var "o"]]] [35 :if [36 :any "= of other than numbers and chars"] [37 :let "o'1" [38 :any "no-axiom vs.core/prog-h-pr-object0"] [39 :if [40 :any "no-axiom nil?"] [41 :let "ks'1" [42 :any "no-axiom vs.core/__vs-amKeysArm"] [43 :if [44 :any "= of other than numbers and chars"] [45 :const :other] [46 :any "no-axiom vs.core/print-array-map"]]] [47 :var "o'1"]]] [48 :if [49 :any "= of other than numbers and chars"] [50 :any "no-axiom vs.core/__vs-strConcat"] [51 :if [52 :any "= of other than numbers and chars"] [53 :any "no-axiom vs.core/__vs-strConcat"] [54 :if [55 :any "no-axiom vs.core/rt-regex?"] [56 :any "no-axiom vs.core/prog-h-rgx-text"] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "tb"] [60 :const 0]] [61 :any "no-axiom vs.core/print-scalar"] [62 :if [63 :any "= of other than numbers and chars"] [64 :if [65 :any "no-axiom vs.core/prog-h-tuple?"] [66 :any "no-axiom vs.core/prog-h-tuple-pr"] [67 :if [68 :any "no-axiom vs.core/line-view?"] [69 :any "no-axiom vs.core/line-view-pr"] [70 :if [71 :any "no-axiom vs.core/flat-map?"] [72 :any "no-axiom vs.core/flat-map-pr"] [73 :let "t" [74 :any "no-axiom vs.core/prog-h-struct-call"] [75 :if [76 :any "no-axiom vs.core/rt-nil?"] [77 :any "no-axiom vs.core/coll-print-str-rest"] [78 :var "t"]]]]]] [79 :any "no-axiom vs.core/coll-print-str-rest"]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

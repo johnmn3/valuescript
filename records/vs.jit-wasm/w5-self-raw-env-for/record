@@ -23,9 +23,12 @@ inline vs.jit-wasm/w5-self-raw-env
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Arith :sub :long t3 t6] [:Arith :sub :long t4 t5] [:Conj [:or :nil t1] :long t9] [:Conj [:or :nil t7] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t8] [:Counted [:or :nil t7]] [:Counted t10] [:Join :long t11 t12] [:Join :long t13 t14] [:Join :long t14 t15] [:Join :long t15 t20] [:Join :long t16 t17] [:Join :long t18 t19] [:Join :long t20 t18] [:Join :long t21 t22] [:Join :long t23 t21] [:Join :long t24 t25] [:Join :nil t26 t27] [:Join [:or :long :nil] [:or :nil t7] [:or :nil t7]] [:Join [:or :nil t1] [:or :nil t7] t38] [:Join [:tuple t4 t4] :nil t26] [:Join t12 :long t4] [:Join t13 t19 t30] [:Join t13 t30 t16] [:Join t21 :long t29] [:Join t21 t28 t32] [:Join t21 t29 t34] [:Join t21 t34 t35] [:Join t22 t31 t33] [:Join t22 t32 t36] [:Join t24 :long t28] [:Join t24 t33 t37] [:Join t25 t37 t24] [:Join t28 t17 t31] [:Join t35 t36 t23] [:Join t4 :long t13] [:Join t5 :long :long] [:Seqable [:or :nil t7] t11] [:Seqable t2 t10]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-self-raw-env-for" ["irfn" "genv" "sig" "fi"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :let "body" [9 :call "vs.jit-wasm/ir-body" [10 :var "irfn"]] [11 :let "k" [12 :call "vs.jit-wasm/w5-self-raw-env" [13 :var "genv"] [14 :any "count-receiver"] [15 :var "fi"]] [16 :if [17 :let "and__0'1" [18 :call "vs.analyzer/ty-long?" [19 :call "vs.jit-wasm/w5-rung-mt" [20 :var "body"] [21 :var "k"]]] [22 :if [23 :var "and__0'1"] [24 :call "vs.jit-wasm/w5-self-raw-same-locals?" [25 :var "body"] [26 :var "genv"] [27 :var "k"]] [28 :var "and__0'1"]]] [29 :var "k"] [30 :var "genv"]]]] [31 :var "genv"]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any
 own 4 s,s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -35,9 +35,12 @@ inline vs.core/prog-h-lzchunk
 inline vs.core/prog-h-lzemit?
 inline vs.core/prog-h-lzval
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-lzhofix" ["st" "j0"] [1 :let "md" [2 :any "no-axiom vs.core/rt-hof-at"] [3 :let "f" [4 :any "no-axiom vs.core/rt-hof-at"] [5 :let "it" [6 :any "no-axiom vs.core/rt-hof-at"] [7 :let "n" [8 :any "no-axiom vs.core/rt-hof-at"] [9 :let "ch" [10 :any "no-axiom vs.core/rt-hof-at"] [11 :let "ib" [12 :any "no-axiom vs.core/rt-hof-at"] [13 :loop [["j" [14 :var "j0"]]] [15 :if [16 :any "no-axiom vs.core/num-ge"] [17 :any "no-axiom vs.core/rt-nil"] [18 :if [19 :var "ch"] [20 :let "e" [21 :if [22 :op "<" ["raw" "raw"] [23 :op "+" ["raw" "raw"] [24 :var "j"] [25 :const 32]] [26 :var "n"]] [27 :op "+" ["raw" "raw"] [28 :var "j"] [29 :const 32]] [30 :var "n"]] [31 :let "o" [32 :any "no-axiom vs.core/rt-accnew"] [33 :let "_" [34 :loop [["q" [35 :var "j"]]] [36 :if [37 :op "<" ["raw" "raw"] [38 :var "q"] [39 :var "e"]] [40 :let "_'1" [41 :any "no-axiom vs.core/prog-h-lzpush"] [42 :recur [43 :op "+" ["raw" "raw"] [44 :var "q"] [45 :const 1]]]] [46 :var "o"]]] [47 :let "m" [48 :any "no-axiom vs.core/rt-hof-len"] [49 :if [50 :op "<" ["raw" "raw"] [51 :var "m"] [52 :const 1]] [53 :recur [54 :var "e"]] [55 :any "no-axiom vs.core/prog-h-lzchunk"]]]]]] [56 :let "v" [57 :any "no-axiom vs.core/rt-hof-at"] [58 :let "r" [59 :any "no-axiom vs.core/prog-h-lzcall"] [60 :if [61 :any "no-axiom vs.core/prog-h-lzemit?"] [62 :any "no-axiom vs.core/lazy-cell"] [63 :recur [64 :op "+" ["raw" "raw"] [65 :var "j"] [66 :const 1]]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,write-cell,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

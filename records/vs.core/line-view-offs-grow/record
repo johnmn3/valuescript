@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/num-add"
 inline vs.core/line-range-eol
 inline vs.core/line-view-offs-done?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vec0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-offs-grow" ["e" "offs"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "rlo" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "rhi" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "rlim" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "o" [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-vec0"] [13 :var "offs"]] [14 :let "n" [15 :any "no-axiom vs.core/rt-vcount"] [16 :if [17 :any "no-axiom vs.core/line-view-offs-done?"] [18 :var "o"] [19 :let "p" [20 :if [21 :op "=" ["raw" "raw"] [22 :var "n"] [23 :const 0]] [24 :var "rlo"] [25 :any "no-axiom vs.core/rt-seqat"]] [26 :loop [["acc" [27 :var "o"]] ["p'1" [28 :var "p"]] ["added" [29 :const 0]] ["fresh" [30 :op "=" ["raw" "raw"] [31 :var "n"] [32 :const 0]]]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "p'1"] [36 :var "rlim"]] [37 :if [38 :any "no-axiom vs.core/num-ge"] [39 :var "acc"] [40 :let "le" [41 :any "no-axiom vs.core/line-range-eol"] [42 :let "acc2" [43 :if [44 :var "fresh"] [45 :any "no-axiom vs.core/rt-vconj"] [46 :var "acc"]] [47 :if [48 :op "<" ["raw" "raw"] [49 :op "+" ["raw" "raw"] [50 :var "le"] [51 :const 1]] [52 :var "rlim"]] [53 :recur [54 :var "acc2"] [55 :op "+" ["raw" "raw"] [56 :var "le"] [57 :const 1]] [58 :op "+" ["raw" "raw"] [59 :var "added"] [60 :const 1]] [61 :const :true]] [62 :any "no-axiom vs.core/rt-vconj"]]]]] [63 :if [64 :var "fresh"] [65 :any "no-axiom vs.core/rt-vconj"] [66 :var "acc"]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 s,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

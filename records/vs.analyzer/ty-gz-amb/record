@@ -20,10 +20,13 @@ leaf fn 13 "conj"
 leaf fn 14 "vs.analyzer/ty-gz-stuck"
 inline vs.analyzer/ty-exact?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Counted t4] [:Counted t5] [:Counted t6] [:Get t2 [:any [:no-summary "vs.core/rt-kvmap-own"]] t8] [:Get t2 t5 t7] [:Get t3 t5 t6] [:Seqable t0 t4] [:Seqable t1 :long] [:Seqable t4 t5] [:Seqable t5 t5]] [:fn [[t0 t1 t2 t3] [:vec :long]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-gz-amb" ["ps0" "kept" "vl" "occ"] [1 :if [2 :call "vs.analyzer/ty-exact?"] [3 :loop [["k" [4 :const 0]] ["a" [5 :op "vector" []]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "k"] [9 :any "count-receiver"]] [10 :recur [11 :op "+" ["raw" "raw"] [12 :var "k"] [13 :const 1]] [14 :if [15 :call "vs.analyzer/ty-gz-amb?" [16 :any "dom nth"] [17 :var "vl"] [18 :var "occ"]] [19 :op "conj" ["any" "any"] [20 :var "a"] [21 :any "dom nth"]] [22 :var "a"]]] [23 :var "a"]]] [24 :call "vs.analyzer/ty-gz-stuck" [25 :var "ps0"] [26 :var "kept"] [27 :var "vl"]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-gz-amb vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-exact-mode w:g:vs.analyzer/ty-exact-mode
 own 4 s,b,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -8,8 +8,11 @@ leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/num-equals"
 inline vs.jit-wasm/w5-sc-depth
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Join :long t1 t2] [:Join t2 :long t3] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-sc-lazy?" ["env"] [1 :let "d" [2 :call "vs.jit-wasm/w5-sc-depth" [3 :var "env"]] [4 :let "and__0" [5 :op ">" ["raw" "raw"] [6 :var "d"] [7 :const 0]] [8 :if [9 :var "and__0"] [10 :any "= of other than numbers and chars"] [11 :var "and__0"]]]]]
+cost none :callee 2
 caps
 effect 1 read-cell,any
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

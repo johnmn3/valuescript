@@ -10,9 +10,12 @@ leaf fn 3 "--vs-only-restricted"
 leaf fn 4 "--vs-only/"
 inline vs.analyzer-scope/nsc-excluded?
 type 1 [:all [t0] [] [:fn [[t0 :string] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/nsc-core-referred?" ["ns" "nm"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "or__0" [10 :any "no-axiom not"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :call "vs.analyzer-scope/nsc-defs-has?" [15 :var "ns"] [16 :any "str of other than a text and a raw number"]]]] [17 :var "and__1"]]] [18 :var "and__0"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

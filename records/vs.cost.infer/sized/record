@@ -26,9 +26,12 @@ leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/num-lt"
 inline vs.cost.infer/none!
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable t0 t3] [:Seqable t1 t4] [:Seqable t2 t5]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/sized" ["params" "sh" "p__2"] [1 :let "vec__0" [2 :var "p__2"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :if [10 :let "and__0" [11 :op "identical?" ["any" "any"] [12 :const ":var"] [13 :var "k"]] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :call "vs.cost.infer/in?" [18 :var "params"] [19 :var "a"]] [20 :if [21 :var "and__1"] [22 :any "no-axiom not"] [23 :var "and__1"]]] [24 :var "and__0"]]] [25 :call "vs.cost.infer/lf" [26 :op "vector" ["any" "any"] [27 :const 0] [28 :const 1]] [29 :any "map-items"]] [30 :if [31 :let "and__0'1" [32 :op "identical?" ["any" "any"] [33 :const ":const"] [34 :var "k"]] [35 :if [36 :var "and__0'1"] [37 :any "no-axiom vs.core/num-integer?"] [38 :var "and__0'1"]]] [39 :if [40 :any "op > on a non-number"] [41 :call "vs.cost.infer/none!" [42 :const ":overflow"] [43 :const 1]] [44 :call "vs.cost.infer/lf" [45 :any "vector-items"] [46 :op "map" []]]] [47 :const nil]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,throw,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -22,9 +22,12 @@ leaf clo-603f1d8c7683019a 3 "first"
 leaf clo-603f1d8c7683019a 4 "second"
 leaf clo-603f1d8c7683019a 5 "nth"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "undefined"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-kv-shadows?" ["pre" "p"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "pre"]] [4 :let "hit" [5 :fn []] [6 :if [7 :let "b" [8 :var "p"] [9 :let "or__0" [10 :call "vs.macros/-f1-mentions-sym?" [11 :var "b"] [12 :const :other]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :call "vs.macros/-f1-mentions-sym?" [18 :var "b"] [19 :const :other]] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :call "vs.macros/-f1-mentions-sym?" [25 :var "b"] [26 :const :other]] [27 :if [28 :var "or__2"] [29 :var "or__2"] [30 :let "or__3" [31 :call "vs.macros/-f1-mentions-sym?" [32 :var "b"] [33 :const :other]] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :call "vs.macros/-f1-mentions-sym?" [38 :var "b"] [39 :const :other]]]]]]]]]]] [40 :const :true] [41 :loop [["i" [42 :const 0]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "i"] [46 :var "n"]] [47 :if [48 :let "b'1" [49 :call "vs.macros/-fnth" [50 :var "pre"] [51 :var "i"]] [52 :let "or__0'1" [53 :call "vs.macros/-f1-mentions-sym?" [54 :var "b'1"] [55 :const :other]] [56 :if [57 :var "or__0'1"] [58 :var "or__0'1"] [59 :let "or__1'1" [60 :call "vs.macros/-f1-mentions-sym?" [61 :var "b'1"] [62 :const :other]] [63 :if [64 :var "or__1'1"] [65 :var "or__1'1"] [66 :let "or__2'1" [67 :call "vs.macros/-f1-mentions-sym?" [68 :var "b'1"] [69 :const :other]] [70 :if [71 :var "or__2'1"] [72 :var "or__2'1"] [73 :let "or__3'1" [74 :call "vs.macros/-f1-mentions-sym?" [75 :var "b'1"] [76 :const :other]] [77 :if [78 :var "or__3'1"] [79 :var "or__3'1"] [80 :call "vs.macros/-f1-mentions-sym?" [81 :var "b'1"] [82 :const :other]]]]]]]]]]] [83 :const :true] [84 :recur [85 :op "+" ["raw" "raw"] [86 :var "i"] [87 :const 2]]]] [88 :const :false]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

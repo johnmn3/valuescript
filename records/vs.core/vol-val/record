@@ -5,8 +5,11 @@ span sha256:140c13ae06ae9c5bf739e3dbdb988862cee817ec22d84b64f46a43f3ae76aace 33
 module fn fn.wasm sha256:b30ae9ac75407fd02aad8ef9ba7ddfb83852bface70071ecdec774c6db3ed972 335 kind=1
 leaf fn 0 "_val"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_val"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vol-val" ["vol"] [1 :any "op interop-prop"]]
+cost none :any 1
 caps
 effect 1 io
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

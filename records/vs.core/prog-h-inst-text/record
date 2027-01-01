@@ -24,9 +24,12 @@ leaf fn 17 "."
 leaf fn 18 "-00:00\""
 inline vs.core/prog-h-inst-pad
 type 1 [:fn [[[:any :call-any]] :string]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-inst-text" ["x"] [1 :let "t" [2 :any "no-axiom vs.core/rt-num"] [3 :let "dn" [4 :any "no-axiom vs.core/rt-floor-div"] [5 :let "tod" [6 :op "-" ["raw" "raw"] [7 :var "t"] [8 :op "*" ["raw" "raw"] [9 :var "dn"] [10 :const 86400000]]] [11 :let "z" [12 :op "+" ["raw" "raw"] [13 :var "dn"] [14 :const 719468]] [15 :let "era" [16 :any "no-axiom vs.core/rt-floor-div"] [17 :let "doe" [18 :op "-" ["raw" "raw"] [19 :var "z"] [20 :op "*" ["raw" "raw"] [21 :var "era"] [22 :const 146097]]] [23 :let "yoe" [24 :any "no-axiom vs.core/rt-floor-div"] [25 :let "doy" [26 :op "-" ["raw" "raw"] [27 :var "doe"] [28 :op "-" ["raw" "raw"] [29 :op "+" ["raw" "raw"] [30 :op "*" ["raw" "raw"] [31 :const 365] [32 :var "yoe"]] [33 :any "no-axiom vs.core/rt-floor-div"]] [34 :any "no-axiom vs.core/rt-floor-div"]]] [35 :let "mp" [36 :any "no-axiom vs.core/rt-floor-div"] [37 :let "d" [38 :op "+" ["raw" "raw"] [39 :op "-" ["raw" "raw"] [40 :var "doy"] [41 :any "no-axiom vs.core/rt-floor-div"]] [42 :const 1]] [43 :let "m" [44 :if [45 :op "<" ["raw" "raw"] [46 :var "mp"] [47 :const 10]] [48 :op "+" ["raw" "raw"] [49 :var "mp"] [50 :const 3]] [51 :op "-" ["raw" "raw"] [52 :var "mp"] [53 :const 9]]] [54 :let "y" [55 :op "+" ["raw" "raw"] [56 :op "+" ["raw" "raw"] [57 :var "yoe"] [58 :op "*" ["raw" "raw"] [59 :var "era"] [60 :const 400]]] [61 :if [62 :any "no-axiom vs.core/num-le"] [63 :const 1] [64 :const 0]]] [65 :let "hh" [66 :any "no-axiom vs.core/rt-floor-div"] [67 :let "mi" [68 :any "no-axiom vs.core/rt-floor-div"] [69 :let "ss" [70 :any "no-axiom vs.core/rt-floor-div"] [71 :let "ms" [72 :op "-" ["raw" "raw"] [73 :var "tod"] [74 :op "+" ["raw" "raw"] [75 :op "*" ["raw" "raw"] [76 :var "hh"] [77 :const 3600000]] [78 :op "+" ["raw" "raw"] [79 :op "*" ["raw" "raw"] [80 :var "mi"] [81 :const 60000]] [82 :op "*" ["raw" "raw"] [83 :var "ss"] [84 :const 1000]]]]] [85 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

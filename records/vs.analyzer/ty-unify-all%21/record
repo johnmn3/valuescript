@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-unify!"
 type 1 [:fn [[[:any :ambiguous] [:any :ambiguous]] :nil]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-unify-all!" ["as" "bs"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "i"] [6 :any "count-receiver"]] [7 :let "_" [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :any "count-receiver"]] [12 :call "vs.analyzer/ty-unify!" [13 :any "dom nth"] [14 :any "dom nth"]] [15 :const nil]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]] [20 :const nil]]]]
+cost none :any 6
 caps
 effect 2 any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

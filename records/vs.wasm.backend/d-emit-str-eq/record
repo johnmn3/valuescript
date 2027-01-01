@@ -9,9 +9,12 @@ leaf fn 2 "vs.wasm.backend/d-emit-str-operand"
 leaf fn 3 "vs.compiler-utils/dsl-list3"
 leaf fn 4 "vs.compiler-utils/pair"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-str-eq" ["cx" "node" "env" "negate"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.compiler-utils/dsl-list3" [3 :if [4 :var "negate"] [5 :any "op quote"] [6 :any "op quote"]] [7 :call "vs.wasm.backend/d-emit-str-operand" [8 :var "cx"] [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :const 0]] [12 :var "env"]] [13 :call "vs.wasm.backend/d-emit-str-operand" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 1]] [18 :var "env"]]] [19 :const 127]]]
+cost none :any 5
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

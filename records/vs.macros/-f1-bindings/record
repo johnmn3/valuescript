@@ -30,9 +30,12 @@ inline vs.macros/-f1-put
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-bindings" ["mode" "tb" "init-t" "init" "src"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "tb"]] [4 :let "put-init" [5 :fn []] [6 :call "vs.macros/-make-vector" [7 :if [8 :call "vs.macros/-val-eq" [9 :var "mode"] [10 :const :other]] [11 :let "a1" [12 :loop [["j" [13 :const 1]] ["acc" [14 :call "vs.macros/-acc0"]]] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "j"] [18 :var "n"]] [19 :recur [20 :op "+" ["raw" "raw"] [21 :var "j"] [22 :const 1]] [23 :call "vs.macros/-f1-put" [24 :var "tb"] [25 :var "acc"] [26 :var "j"]]] [27 :var "acc"]]] [28 :call "vs.macros/-acc-into" [29 :let "acc'1" [30 :call "vs.macros/-f1-put" [31 :var "tb"] [32 :var "a1"] [33 :const 0]] [34 :if [35 :any "no-axiom number?"] [36 :var "acc'1"] [37 :call "vs.macros/-acc-push" [38 :call "vs.macros/-acc-push" [39 :var "acc'1"] [40 :var "init-t"]] [41 :var "init"]]]] [42 :var "src"]]] [43 :let "a1'1" [44 :let "acc'2" [45 :call "vs.macros/-f1-put" [46 :var "tb"] [47 :call "vs.macros/-acc0"] [48 :const 0]] [49 :if [50 :any "no-axiom number?"] [51 :var "acc'2"] [52 :call "vs.macros/-acc-push" [53 :call "vs.macros/-acc-push" [54 :var "acc'2"] [55 :var "init-t"]] [56 :var "init"]]]] [57 :let "a2" [58 :loop [["j'1" [59 :op "-" ["raw" "raw"] [60 :var "n"] [61 :const 1]]] ["acc'3" [62 :var "a1'1"]]] [63 :if [64 :op ">" ["raw" "raw"] [65 :var "j'1"] [66 :const 0]] [67 :recur [68 :op "-" ["raw" "raw"] [69 :var "j'1"] [70 :const 1]] [71 :call "vs.macros/-f1-put" [72 :var "tb"] [73 :var "acc'3"] [74 :var "j'1"]]] [75 :var "acc'3"]]] [76 :call "vs.macros/-acc-into" [77 :var "a2"] [78 :var "src"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,any
 own 5 b,b,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

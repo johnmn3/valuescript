@@ -21,10 +21,13 @@ leaf fn 14 "vs.analyzer/reader-accum-push"
 leaf fn 15 "vs.analyzer/form-vec"
 leaf fn 16 "vs.core/num-add"
 inline vs.analyzer/vs-stmt
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-analyze-stmts" ["coll" "scope" "ns" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "t" [6 :any "dom deref"] [7 :loop [["i" [8 :var "startidx"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "co" [14 :if [15 :var "usechildopts"] [16 :call "vs.analyzer/vs-child-opts" [17 :var "opts"] [18 :var "i"]] [19 :var "opts"]] [20 :let "f" [21 :any "no-axiom polymorphic-nth"] [22 :let "_" [23 :any "dom reset!"] [24 :let "child" [25 :call "vs.analyzer/vs-analyze" [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :op "-" ["raw" "raw"] [30 :var "n"] [31 :const 1]]] [32 :call "vs.analyzer/lu-stmt-form" [33 :call "vs.analyzer/vs-stmt" [34 :var "f"] [35 :var "scope"] [36 :var "ns"]] [37 :var "ns"] [38 :var "scope"]] [39 :var "f"]] [40 :var "scope"] [41 :var "ns"] [42 :var "co"]] [43 :let "_'1" [44 :call "vs.analyzer/reader-accum-push" [45 :var "acc"] [46 :var "child"]] [47 :recur [48 :op "+" ["raw" "raw"] [49 :var "i"] [50 :const 1]]]]]]]] [51 :let "_'2" [52 :any "dom reset!"] [53 :call "vs.analyzer/form-vec" [54 :var "acc"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 6 alloc,read-cell,write-cell,any r:g:vs.analyzer/rtail w:g:vs.analyzer/rtail
 own 6 s,s,s,s,s,b -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

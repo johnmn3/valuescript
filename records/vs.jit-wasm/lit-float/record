@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/num-double"
 leaf fn 6 "vs.core/num-equals"
 inline vs.jit-wasm/w9e-pow2
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/lit-float" ["node"] [1 :let "lo0" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "hi0" [6 :call "vs.jit-wasm/ir-get" [7 :var "node"] [8 :const :other]] [9 :let "lo" [10 :if [11 :any "no-axiom nil?"] [12 :const 0] [13 :var "lo0"]] [14 :let "hi" [15 :if [16 :any "no-axiom nil?"] [17 :const 0] [18 :var "hi0"]] [19 :let "sign" [20 :if [21 :op "<" ["raw" "raw"] [22 :var "hi"] [23 :const 0]] [24 :const :other] [25 :const :other]] [26 :let "exp" [27 :op "bit-and" ["raw" "raw"] [28 :any "no-axiom vs.core/num-shr"] [29 :const 2047]] [30 :let "mhi" [31 :op "bit-and" ["raw" "raw"] [32 :var "hi"] [33 :const 1048575]] [34 :let "lou" [35 :if [36 :op "<" ["raw" "raw"] [37 :var "lo"] [38 :const 0]] [39 :op "+" ["raw" "raw"] [40 :var "lo"] [41 :call "vs.jit-wasm/w9e-pow2" [42 :const 32]]] [43 :var "lo"]] [44 :let "mant" [45 :op "+" ["raw" "raw"] [46 :op "*" ["raw" "raw"] [47 :var "mhi"] [48 :call "vs.jit-wasm/w9e-pow2" [49 :const 32]]] [50 :var "lou"]] [51 :if [52 :op "=" ["raw" "raw"] [53 :var "exp"] [54 :const 2047]] [55 :if [56 :any "= of other than numbers and chars"] [57 :op "*" ["raw" "raw"] [58 :var "sign"] [59 :call "vs.jit-wasm/w9e-pow2" [60 :const 1024]]] [61 :op "-" ["raw" "raw"] [62 :call "vs.jit-wasm/w9e-pow2" [63 :const 1024]] [64 :call "vs.jit-wasm/w9e-pow2" [65 :const 1024]]]] [66 :if [67 :op "=" ["raw" "raw"] [68 :var "exp"] [69 :const 0]] [70 :op "*" ["raw" "raw"] [71 :var "sign"] [72 :op "*" ["raw" "raw"] [73 :var "mant"] [74 :call "vs.jit-wasm/w9e-pow2" [75 :const -1074]]]] [76 :op "*" ["raw" "raw"] [77 :var "sign"] [78 :op "*" ["raw" "raw"] [79 :op "+" ["raw" "raw"] [80 :var "mant"] [81 :call "vs.jit-wasm/w9e-pow2" [82 :const 52]]] [83 :call "vs.jit-wasm/w9e-pow2" [84 :op "-" ["box" "box"] [85 :var "exp"] [86 :const 1075]]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

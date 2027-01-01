@@ -21,9 +21,12 @@ leaf fn 14 "vs.macros/-form-into"
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/defn-meta-entries" ["pieces"] [1 :loop [["pi" [2 :const 0]] ["acc" [3 :call "vs.macros/-vec0"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "pi"] [7 :call "vs.form-runtime/formCount" [8 :var "pieces"]]] [9 :let "m" [10 :call "vs.macros/-fnth" [11 :var "pieces"] [12 :var "pi"]] [13 :let "n" [14 :call "vs.form-runtime/formCount" [15 :var "m"]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "pi"] [19 :const 1]] [20 :loop [["ci" [21 :const 0]] ["a" [22 :var "acc"]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "ci"] [26 :op "-" ["raw" "raw"] [27 :var "n"] [28 :const 1]]] [29 :let "k" [30 :call "vs.macros/-fnth" [31 :var "m"] [32 :var "ci"]] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "ci"] [36 :const 2]] [37 :call "vs.macros/-form-into" [38 :loop [["j" [39 :const 0]] ["kept" [40 :call "vs.macros/-vec0"]]] [41 :if [42 :op "<" ["raw" "raw"] [43 :var "j"] [44 :call "vs.form-runtime/formCount" [45 :var "a"]]] [46 :recur [47 :op "+" ["raw" "raw"] [48 :var "j"] [49 :const 2]] [50 :if [51 :let "and__0" [52 :any "no-axiom reader-keyword?"] [53 :if [54 :var "and__0"] [55 :let "and__1" [56 :any "= of other than numbers and chars"] [57 :if [58 :var "and__1"] [59 :any "= of other than numbers and chars"] [60 :var "and__1"]]] [61 :var "and__0"]]] [62 :var "kept"] [63 :call "vs.macros/-form-into" [64 :var "kept"] [65 :call "vs.macros/-vec2" [66 :call "vs.macros/-fnth" [67 :var "a"] [68 :var "j"]] [69 :call "vs.macros/-fnth" [70 :var "a"] [71 :op "+" ["box" "box"] [72 :var "j"] [73 :const 1]]]]]]] [74 :var "kept"]]] [75 :call "vs.macros/-vec2" [76 :var "k"] [77 :call "vs.macros/-fnth" [78 :var "m"] [79 :op "+" ["box" "box"] [80 :var "ci"] [81 :const 1]]]]]]] [82 :var "a"]]]]]] [83 :var "acc"]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc,io,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

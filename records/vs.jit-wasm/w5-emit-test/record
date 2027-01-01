@@ -7,8 +7,11 @@ leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-test-node"
 leaf fn 2 "vs.jit-wasm/rt-pos-leave"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] :long t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t6 t2] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join t2 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-test" ["mb" "test" "env"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "test"]] [5 :let "r" [6 :call "vs.jit-wasm/w5-emit-test-node" [7 :var "mb"] [8 :var "test"] [9 :var "env"]] [10 :let "_" [11 :call "vs.jit-wasm/rt-pos-leave" [12 :var "mb"] [13 :var "pm"]] [14 :var "r"]]]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

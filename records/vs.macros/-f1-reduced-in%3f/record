@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/num-lt"
 inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-reduced-in?" ["f"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "and__0" [4 :call "vs.macros/-val-eq" [5 :any "no-axiom reader-symbol-name"] [6 :const :other]] [7 :if [8 :var "and__0"] [9 :let "hs" [10 :any "no-axiom reader-symbol-ns"] [11 :let "or__0" [12 :any "no-axiom nil?"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.macros/-val-eq" [17 :var "hs"] [18 :const :other]]]]] [19 :var "and__0"]]] [20 :if [21 :call "vs.macros/-coll-form?" [22 :var "f"]] [23 :let "n" [24 :call "vs.form-runtime/formCount" [25 :var "f"]] [26 :loop [["i" [27 :const 0]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :var "n"]] [32 :if [33 :call "vs.macros/-f1-reduced-in?" [34 :call "vs.macros/-fnth" [35 :var "f"] [36 :var "i"]]] [37 :const :true] [38 :recur [39 :op "+" ["raw" "raw"] [40 :var "i"] [41 :const 1]]]] [42 :const :false]]]] [43 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -16,9 +16,12 @@ leaf fn 9 "identity"
 leaf fn 10 "vs.core/rt-vec-lit"
 leaf fn 11 "reset!"
 type 1 [:fn [[] [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] [:vec :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/od-init-bytes!" [] [1 :let "t" [2 :call "vs.wasm.encode/__vs-rt-strleaf" [3 :const 256]] [4 :let "_" [5 :loop [["b" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "b"] [10 :const 256]] [11 :let "_'1" [12 :call "vs.wasm.encode/__vs-rt-strput" [13 :var "t"] [14 :var "b"] [15 :any "no-axiom vs.core/rt-byte"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "b"]]]] [19 :const nil]]] [20 :any "dom reset!"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 0 alloc,write-cell,any w:g:vs.wasm.encode/od-byte-state
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

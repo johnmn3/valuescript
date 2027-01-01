@@ -54,9 +54,12 @@ inline vs.core/prog-h-cs-char-at
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/rt-vec0"]] :boolean :boolean :string [:any [:no-summary "vs.core/rt-seqat"]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-clf-dir" ["f" "i"] [1 :loop [["i'1" [2 :var "i"]] ["ps" [3 :any "no-axiom vs.core/rt-vec0"]]] [4 :let "c" [5 :if [6 :any "no-axiom vs.core/rt-strlen-gt?"] [7 :any "no-axiom vs.core/rt-ssub"] [8 :const :other]] [9 :let "tok" [10 :if [11 :if [12 :any "= of other than numbers and chars"] [13 :const :true] [14 :if [15 :any "= of other than numbers and chars"] [16 :const :true] [17 :any "no-axiom vs.core/prog-h-clf-digit?"]]] [18 :loop [["j" [19 :op "+" ["raw" "raw"] [20 :var "i'1"] [21 :const 1]]]] [22 :if [23 :any "no-axiom vs.core/prog-h-clf-digit?"] [24 :recur [25 :any "op + on a non-number"]] [26 :any "vector-items"]]] [27 :if [28 :any "= of other than numbers and chars"] [29 :any "vector-items"] [30 :if [31 :if [32 :any "= of other than numbers and chars"] [33 :const :true] [34 :any "= of other than numbers and chars"]] [35 :any "vector-items"] [36 :if [37 :any "= of other than numbers and chars"] [38 :any "vector-items"] [39 :any "vector-items"]]]]] [40 :let "j'1" [41 :any "no-axiom vs.core/rt-seqat"] [42 :let "ps2" [43 :any "no-axiom vs.core/rt-vconj"] [44 :if [45 :if [46 :any "no-axiom vs.core/rt-strlen-gt?"] [47 :any "= of other than numbers and chars"] [48 :const :false]] [49 :recur [50 :op "+" ["raw" "raw"] [51 :var "j'1"] [52 :const 1]] [53 :var "ps2"]] [54 :let "ps3" [55 :if [56 :if [57 :any "= of other than numbers and chars"] [58 :any "no-axiom vs.core/rt-nil?"] [59 :const :false]] [60 :any "no-axiom vs.core/rt-vec0"] [61 :var "ps2"]] [62 :loop [["k" [63 :var "j'1"]] ["colon" [64 :const :false]] ["at" [65 :const :false]]] [66 :let "m" [67 :if [68 :any "no-axiom vs.core/rt-strlen-gt?"] [69 :any "no-axiom vs.core/rt-ssub"] [70 :const :other]] [71 :if [72 :any "= of other than numbers and chars"] [73 :recur [74 :op "+" ["raw" "raw"] [75 :var "k"] [76 :const 1]] [77 :const :true] [78 :var "at"]] [79 :if [80 :any "= of other than numbers and chars"] [81 :recur [82 :op "+" ["raw" "raw"] [83 :var "k"] [84 :const 1]] [85 :var "colon"] [86 :const :true]] [87 :if [88 :any "= of other than numbers and chars"] [89 :any "op throw"] [90 :any "vector-items"]]]]]]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,write-cell,throw,any
 own 2 b,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

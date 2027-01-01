@@ -41,9 +41,12 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/binding-core" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "bindings"]] [8 :let "pairs" [9 :loop [["i" [10 :const 0]] ["acc" [11 :call "vs.macros/-vec0"]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 2]] [20 :call "vs.macros/-form-conj2" [21 :var "acc"] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-sym" [24 :const :other]] [25 :call "vs.macros/-fnth" [26 :var "bindings"] [27 :var "i"]]] [28 :call "vs.macros/-fnth" [29 :var "bindings"] [30 :op "+" ["box" "box"] [31 :var "i"] [32 :const 1]]]]] [33 :var "acc"]]] [34 :call "vs.macros/-list3" [35 :call "vs.macros/-sym" [36 :const :other]] [37 :call "vs.macros/-list2" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :call "vs.macros/-make-list" [41 :call "vs.macros/-acc-into" [42 :call "vs.macros/-acc1" [43 :call "vs.macros/-core-sym" [44 :const :other]]] [45 :var "pairs"]]]] [46 :call "vs.macros/-list3" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :call "vs.macros/one-or-do" [50 :var "body"]] [51 :call "vs.macros/-list2" [52 :call "vs.macros/-sym" [53 :const :other]] [54 :call "vs.macros/-list1" [55 :call "vs.macros/-sym" [56 :const :other]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,throw,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

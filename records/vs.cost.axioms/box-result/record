@@ -5,6 +5,9 @@ span sha256:da47d9117586bf8840a55cfd4fec2e6a90cce9859d69093182a5c499f6225399 359
 module value value.wasm sha256:a5c0567a04d122387d726e7e02dcd17637fe3eff33dabf68b5afff45815b5c6e 648 kind=2
 leaf value 0 "the answer through src/vs/kernel/wasm/program_runtime.vs:3109 mk_lng (an INT32 box, :21876 cbox_i32; to 2^53 the LONG cache, :3466 lng_box; past it :3100 mk_lngm) or :3093 mk_dbl, one block either way; Long or Double operands, as every number row (a BigInt, Ratio or BigDecimal operand allocates by its size: outside this table)"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/box-result" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

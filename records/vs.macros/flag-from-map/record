@@ -34,9 +34,12 @@ inline vs.macros/-js-obj?
 inline vs.macros/-obj-set
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/flag-from-map" ["meta" "out"] [1 :if [2 :any "no-axiom not"] [3 :var "out"] [4 :if [5 :any "no-axiom form-map?"] [6 :let "n" [7 :call "vs.form-runtime/formCount" [8 :var "meta"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :op "-" ["raw" "raw"] [15 :var "n"] [16 :const 1]]] [17 :let "_" [18 :let "k" [19 :call "vs.macros/-fnth" [20 :var "meta"] [21 :var "i"]] [22 :let "kname" [23 :if [24 :any "no-axiom reader-keyword?"] [25 :any "op interop-prop"] [26 :if [27 :any "no-axiom analyzer-string?"] [28 :var "k"] [29 :const nil]]] [30 :if [31 :let "and__0" [32 :call "vs.macros/-truthy?" [33 :var "kname"]] [34 :if [35 :var "and__0"] [36 :call "vs.macros/-in-arr?" [37 :call "vs.macros/-fusion-flag-names"] [38 :var "kname"]] [39 :var "and__0"]]] [40 :call "vs.macros/-obj-set" [41 :var "out"] [42 :var "kname"] [43 :call "vs.macros/-fnth" [44 :var "meta"] [45 :op "+" ["box" "box"] [46 :var "i"] [47 :const 1]]]] [48 :const nil]]]] [49 :recur [50 :op "+" ["raw" "raw"] [51 :var "i"] [52 :const 2]]]] [53 :var "out"]]]] [54 :if [55 :call "vs.macros/-js-obj?" [56 :var "meta"]] [57 :let "n'1" [58 :call "vs.form-runtime/formCount" [59 :call "vs.macros/-fusion-flag-names"]] [60 :loop [["i'1" [61 :const 0]]] [62 :if [63 :op "<" ["raw" "raw"] [64 :var "i'1"] [65 :var "n'1"]] [66 :let "_'1" [67 :let "flag" [68 :call "vs.macros/-fnth" [69 :call "vs.macros/-fusion-flag-names"] [70 :var "i'1"]] [71 :if [72 :if [73 :any "no-axiom nil?"] [74 :const :false] [75 :call "vs.macros/-defined?" [76 :any "dom aget"]]] [77 :call "vs.macros/-obj-set" [78 :var "out"] [79 :var "flag"] [80 :call "vs.macros/-js-get" [81 :var "meta"] [82 :var "flag"]]] [83 :const nil]]] [84 :recur [85 :op "+" ["raw" "raw"] [86 :var "i'1"] [87 :const 1]]]] [88 :var "out"]]]] [89 :var "out"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,io,any
 own 2 b,s -> alias:1
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

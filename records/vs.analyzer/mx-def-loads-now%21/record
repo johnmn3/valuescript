@@ -14,9 +14,12 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "reset!"
 inline vs.analyzer/mx-var-flag?
 type 1 [:all [t0 t1] [] [:fn [[:string t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/mx-def-loads-now!" ["qualified" "name-sym" "dmeta"] [1 :if [2 :let "or__0" [3 :call "vs.analyzer/meta-form-macro?" [4 :call "vs.analyzer/reader-symbol-meta-form" [5 :var "name-sym"]]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :call "vs.analyzer/meta-form-macro?" [11 :var "dmeta"]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "v" [16 :call "vs.analyzer/mx-var-of" [17 :var "qualified"]] [18 :if [19 :any "no-axiom nil?"] [20 :const :false] [21 :call "vs.analyzer/mx-var-flag?" [22 :var "v"] [23 :const ":macro"]]]]]]]] [24 :any "dom reset!"] [25 :const nil]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc,write-cell,io,any w:g:vs.analyzer/ses-saw-defmacro
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,6 +4,9 @@ source src/vs/meter/schedule.vs
 span sha256:d0470811c9202d30d02c1e2350f5e18d38f437f54df83b575e503a0bc61e88ce 33
 module value value.wasm sha256:13ebd37a49d419415f5f67972e0c26f15ff168bef31c1cdf40c09ae096c4e6f7 316 kind=2
 type 1 :long
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.meter.schedule/VS_METER_STACK_EXHAUSTED" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

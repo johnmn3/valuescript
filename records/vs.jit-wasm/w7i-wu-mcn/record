@@ -28,9 +28,12 @@ inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/w7i-method-is?
 inline vs.jit-wasm/w7i-sole-param-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :nil [:tuple [:any :ambiguous] :long [:any :ambiguous]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w7i-wu-mcn" ["node"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :if [5 :any "no-axiom not"] [6 :const nil] [7 :let "a" [8 :call "vs.jit-wasm/-ir-args" [9 :var "node"]] [10 :if [11 :if [12 :any "no-axiom nil?"] [13 :const :true] [14 :any "no-axiom not"]] [15 :const nil] [16 :let "fn-" [17 :call "vs.jit-wasm/ir-nth" [18 :var "a"] [19 :const 0]] [20 :if [21 :any "no-axiom not"] [22 :const nil] [23 :let "pslot" [24 :call "vs.jit-wasm/w7i-sole-param-slot" [25 :var "fn-"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :let "body" [30 :call "vs.jit-wasm/ir-get" [31 :var "fn-"] [32 :const :other]] [33 :if [34 :any "no-axiom not"] [35 :const nil] [36 :let "gfn" [37 :call "vs.jit-wasm/ir-get" [38 :var "body"] [39 :const :other]] [40 :if [41 :any "no-axiom not"] [42 :const nil] [43 :let "gname" [44 :call "vs.jit-wasm/-wsrn" [45 :var "gfn"]] [46 :let "ba" [47 :call "vs.jit-wasm/ir-get" [48 :var "body"] [49 :const :other]] [50 :let "k" [51 :if [52 :any "no-axiom nil?"] [53 :const 0] [54 :call "vs.jit-wasm/ir-count" [55 :var "ba"]]] [56 :if [57 :any "= of other than numbers and chars"] [58 :const nil] [59 :if [60 :op "<" ["raw" "raw"] [61 :var "k"] [62 :const 2]] [63 :const nil] [64 :let "elem-pos" [65 :call "vs.jit-wasm/w7i-scan-elempos" [66 :var "ba"] [67 :var "k"] [68 :const 0] [69 :var "pslot"] [70 :const -1]] [71 :if [72 :op "<" ["raw" "raw"] [73 :var "elem-pos"] [74 :const 0]] [75 :const nil] [76 :if [77 :let "and__0" [78 :any "= of other than numbers and chars"] [79 :if [80 :var "and__0"] [81 :op "=" ["raw" "raw"] [82 :var "elem-pos"] [83 :const 0]] [84 :var "and__0"]]] [85 :const nil] [86 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

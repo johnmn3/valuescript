@@ -22,9 +22,12 @@ inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-tri-or
 inline vs.jit-wasm/w9e-wasm-buffer-f64-tail
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wasm-buffer-f64-leaf" ["body"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "forms" [4 :call "vs.jit-wasm/ir-get" [5 :var "body"] [6 :const :other]] [7 :let "k" [8 :if [9 :call "vs.jit-wasm/w9e-none?" [10 :var "forms"]] [11 :const 0] [12 :call "vs.jit-wasm/ir-count" [13 :var "forms"]]] [14 :if [15 :op "=" ["raw" "raw"] [16 :var "k"] [17 :const 0]] [18 :const :false] [19 :let "pre" [20 :call "vs.jit-wasm/w9e-wasm-buffer-f64-prefix" [21 :var "forms"] [22 :const 0] [23 :var "k"] [24 :const 0]] [25 :if [26 :op "<" ["raw" "raw"] [27 :var "pre"] [28 :const 0]] [29 :const :false] [30 :any "= of other than numbers and chars"]]]]]] [31 :any "= of other than numbers and chars"]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

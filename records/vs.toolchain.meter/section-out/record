@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/rt-vec-lit"
 inline vs.toolchain.meter/enc-u
 inline vs.toolchain.meter/put
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t0 t1 t6] [:Conj t3 t7 t8] [:Conj t4 :long t5] [:Counted t0] [:Counted t2] [:Join t4 t8 t3] [:Join t6 t5 t4] [:Seqable t2 t7]] [:fn [[t0 t1 t2] [:tuple t3 [:any [:arity "vs.core/num-add" 3]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/section-out" ["out" "id" "pl"] [1 :let "hdr" [2 :call "vs.toolchain.meter/enc-u" [3 :any "count-receiver"]] [4 :let "base" [5 :op "+" ["raw" "raw" "raw"] [6 :any "count-receiver"] [7 :const 1] [8 :op "count" ["any"] [9 :var "hdr"]]] [10 :any "vector-items"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc
 own 3 c,c,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

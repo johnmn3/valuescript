@@ -30,6 +30,9 @@ leaf fn 23 "vs.core/rt-atom-peek"
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
 type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-atom-peek"]] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-state-cas-once" ["a" "old" "new"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-validate"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "_'1" [6 :any "no-axiom vs.core/rt-atom-retire!"] [7 :let "_'2" [8 :any "no-axiom vs.core/rt-atom-mark!"] [9 :let "_'3" [10 :any "no-axiom vs.core/prog-h-state-notify"] [11 :let "_'4" [12 :any "no-axiom vs.core/rt-atom-mark!"] [13 :const :true]]]]] [14 :const :false]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-state-cas-once vs.core/prog-h-state-notify vs.core/prog-h-state-notify-w vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-state-cas-once vs.core/prog-h-state-notify vs.core/prog-h-state-notify-w vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -38,4 +41,4 @@ cons alloc
 effect 3 alloc,read-cell,write-cell,throw,any
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

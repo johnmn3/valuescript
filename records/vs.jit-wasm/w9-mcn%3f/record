@@ -32,9 +32,12 @@ inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-interop-method
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-mcn?" ["node"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "a" [6 :call "vs.jit-wasm/-ir-args" [7 :var "node"]] [8 :if [9 :any "= of other than numbers and chars"] [10 :let "f" [11 :call "vs.jit-wasm/ir-nth" [12 :var "a"] [13 :const 0]] [14 :if [15 :any "= of other than numbers and chars"] [16 :let "pslot" [17 :call "vs.jit-wasm/w9-sole-param-slot" [18 :var "f"]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "pslot"] [22 :const 0]] [23 :const :false] [24 :let "body" [25 :call "vs.jit-wasm/ir-get" [26 :var "f"] [27 :const :other]] [28 :if [29 :any "= of other than numbers and chars"] [30 :let "g" [31 :call "vs.jit-wasm/ir-get" [32 :var "body"] [33 :const :other]] [34 :if [35 :any "= of other than numbers and chars"] [36 :if [37 :any "= of other than numbers and chars"] [38 :const :false] [39 :let "ba" [40 :call "vs.jit-wasm/ir-get" [41 :var "body"] [42 :const :other]] [43 :let "k" [44 :call "vs.jit-wasm/ir-count" [45 :var "ba"]] [46 :if [47 :op "<" ["raw" "raw"] [48 :var "k"] [49 :const 2]] [50 :const :false] [51 :let "elem-pos" [52 :call "vs.jit-wasm/w9-scan-args" [53 :var "ba"] [54 :var "k"] [55 :const 0] [56 :var "pslot"] [57 :const -1]] [58 :if [59 :op "<" ["raw" "raw"] [60 :var "elem-pos"] [61 :const 0]] [62 :const :false] [63 :if [64 :op "=" ["raw" "raw"] [65 :var "k"] [66 :const 2]] [67 :if [68 :op "=" ["raw" "raw"] [69 :var "elem-pos"] [70 :const 0]] [71 :const :false] [72 :const :true]] [73 :const :true]]]]]]]] [74 :const :false]]] [75 :const :false]]]]] [76 :const :false]]] [77 :const :false]]] [78 :const :false]] [79 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

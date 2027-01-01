@@ -60,9 +60,12 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-dbl-door" ["cx" "a" "env"] [1 :let "ti" [2 :call "vs.jit-wasm/w5-mmap-scratch" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]]] [5 :let "t" [6 :call "vs.wasm.backend/lsym" [7 :var "ti"]] [8 :let "noff" [9 :call "vs.jit-wasm/wasm-intern-str" [10 :const :other]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "noff"] [14 :const 0]] [15 :call "vs.wasm.backend/gap!" [16 :const :other]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :var "t"] [22 :call "vs.compiler-utils/pair-form" [23 :call "vs.wasm.backend/d-emit-as-boxed" [24 :var "cx"] [25 :var "a"] [26 :var "env"] [27 :const "#'vs.wasm.backend/host-type"]]]] [28 :call "vs.compiler-utils/dsl-list6" [29 :any "op quote"] [30 :const ":-"] [31 :const ":f64"] [32 :call "vs.wasm.backend/d-guard-test-one" [33 :var "ti"]] [34 :call "vs.compiler-utils/dsl-list2" [35 :any "op quote"] [36 :call "vs.wasm.backend/d-unbox-q" [37 :var "t"]]] [38 :call "vs.compiler-utils/dsl-list3" [39 :any "op quote"] [40 :call "vs.compiler-utils/dsl-list3" [41 :any "op quote"] [42 :call "vs.compiler-utils/dsl-list2" [43 :any "op quote"] [44 :call "vs.wasm.backend/d-f64box-test" [45 :var "t"]]] [46 :call "vs.compiler-utils/dsl-list3" [47 :any "op quote"] [48 :var "t"] [49 :call "vs.wasm.backend/dcall-form" [50 :var "cx"] [51 :call "vs.compiler-utils/dsl-list1" [52 :var "t"]] [53 :var "noff"] [54 :call "vs.jit-wasm/wu-fi-d1"]]]] [55 :call "vs.compiler-utils/dsl-list4" [56 :any "op quote"] [57 :var "t"] [58 :const ":offset"] [59 :const 16]]]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -14,9 +14,12 @@ leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.macros/f6-vector-proof"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-lattice" ["op" "src"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "src"]] [5 :if [6 :var "and__0"] [7 :call "vs.macros/f6-sym-named?" [8 :call "vs.macros/-fnth" [9 :var "src"] [10 :const 0]] [11 :const :other]] [12 :var "and__0"]]] [13 :call "vs.macros/f6-range-proof" [14 :var "op"] [15 :var "src"]] [16 :if [17 :call "vs.form-runtime/isVector" [18 :var "src"]] [19 :call "vs.macros/f6-vector-proof" [20 :var "op"] [21 :var "src"]] [22 :const :false]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -18,9 +18,12 @@ leaf fn 11 "vs.cost.infer/lf-max"
 leaf fn 12 "assoc"
 inline vs.cost.infer/raise
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t5 t3 [:any [:no-summary "vs.core/rt-kvmap-own"]] t6] [:Conj t7 [:any [:no-summary "vs.core/rt-kvmap-own"]] t8] [:Get t0 [:key :rows] t7] [:Get t0 [:key :sol] t5] [:Get t5 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Get t5 t3 [:or :nil t9]] [:Get t9 [:key :coef] [:or :nil t10]] [:Get t9 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Seqable t11 t12] [:Seqable t4 t11]] [:fn [[t0 t1 t2 t3 t4] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/add" ["st" "rule" "node" "lhs" "rhs"] [1 :any "no-axiom assoc"]]
+cost none :any 1
 caps
 cons alloc
 effect 5 alloc,throw,any
 own 5 s,s,s,s,s -> reuse:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

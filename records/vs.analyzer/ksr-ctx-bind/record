@@ -13,9 +13,12 @@ leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/ksr-vec-push
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-ctx-bind" ["ctx" "bf" "init"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/reader-accum-new"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 6]] [9 :recur [10 :op "+" ["raw" "raw"] [11 :var "i"] [12 :const 1]] [13 :call "vs.analyzer/reader-accum-push" [14 :var "a"] [15 :if [16 :op "=" ["raw" "raw"] [17 :var "i"] [18 :const 2]] [19 :if [20 :any "no-axiom reader-symbol?"] [21 :call "vs.analyzer/ksr-vec-push" [22 :any "no-axiom form-nth"] [23 :call "vs.analyzer/make-vector" [24 :call "vs.analyzer/accumulator-2" [25 :var "bf"] [26 :var "init"]]]] [27 :any "no-axiom form-nth"]] [28 :any "no-axiom form-nth"]]]] [29 :var "a"]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

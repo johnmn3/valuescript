@@ -17,9 +17,12 @@ leaf fn 10 "str"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.reader/bigint-literal"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-number-whole" ["reader" "start" "n"] [1 :if [2 :call "vs.reader/vs-number-end?" [3 :call "vs.reader/cursor-peek-byte" [4 :var "reader"]]] [5 :var "n"] [6 :if [7 :let "and__0" [8 :any "= of other than numbers and chars"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "vs.reader/vs-number-end?" [13 :call "vs.reader/cursor-peek-byte" [14 :var "reader"] [15 :const 1]]] [16 :if [17 :var "and__1"] [18 :call "vs.reader/vs-hex-token?" [19 :call "vs.reader/cursor-slice" [20 :var "reader"] [21 :var "start"] [22 :call "vs.reader/cursor-pos" [23 :var "reader"]]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "tok" [27 :call "vs.reader/cursor-slice" [28 :var "reader"] [29 :var "start"] [30 :call "vs.reader/cursor-pos" [31 :var "reader"]]] [32 :let "_" [33 :call "vs.reader/cursor-advance-byte" [34 :var "reader"]] [35 :call "vs.reader/vs-hex-bigint" [36 :var "tok"]]]] [37 :let "_'1" [38 :loop [] [39 :if [40 :call "vs.reader/vs-number-end?" [41 :call "vs.reader/cursor-peek-byte" [42 :var "reader"]]] [43 :const nil] [44 :let "_'2" [45 :call "vs.reader/cursor-advance-byte" [46 :var "reader"]] [47 :recur]]]] [48 :any "op throw"]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,throw,io,any r:p0 w:p0
 own 3 b,b,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

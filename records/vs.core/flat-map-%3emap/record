@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/rt-hash-zipmap"
 leaf fn 11 "vs.core/num-lt"
 inline vs.core/flat-map-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/flat-map->map" ["fm"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "ob" [6 :any "no-axiom vs.core/rt-seqat"] [7 :loop [["j" [8 :const 0]] ["ks" [9 :op "vector" []]] ["vs" [10 :op "vector" []]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "j"] [14 :var "n"]] [15 :let "i" [16 :call "mmap/i32" [17 :op "+" ["box" "box"] [18 :var "ob"] [19 :op "*" ["box" "box"] [20 :const 4] [21 :var "j"]]]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "j"] [25 :const 1]] [26 :any "no-axiom vs.core/rt-vconj"] [27 :any "no-axiom vs.core/rt-vconj"]]] [28 :any "no-axiom vs.core/rt-hash-zipmap"]]]]]]]
+cost none :any 2
 caps
 cons alloc raw-memory
 effect 1 alloc,any
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

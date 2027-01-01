@@ -15,9 +15,12 @@ leaf fn 8 "str"
 leaf fn 9 "vs.analyzer-scope/nsc-resolve-refer"
 inline vs.analyzer-scope/nsc-name
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/nsc-resolve" ["ns" "sym"] [1 :if [2 :call "vs.analyzer-scope/nsc-defs-has?" [3 :var "ns"] [4 :var "sym"]] [5 :any "no-axiom str"] [6 :call "vs.analyzer-scope/nsc-resolve-refer" [7 :var "ns"] [8 :var "sym"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

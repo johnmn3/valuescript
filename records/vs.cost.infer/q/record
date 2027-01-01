@@ -22,9 +22,12 @@ leaf fn 15 "first"
 leaf fn 16 "second"
 inline vs.cost.infer/rat
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :quot :long t2 t3] [:Arith :quot [:or :nil t4] t5 t6] [:Arith :quot t0 t2 t7] [:Arith :rem t2 t8 t9] [:Arith :rem t5 t10 t11] [:Join :long t9 t8] [:Join [:or :nil t4] t10 t5] [:Join [:or :nil t4] t11 t10] [:Join [:tuple :long :long] t12 t1] [:Join [:tuple t7 t3] [:tuple t6 t6] t12] [:Join t0 t8 t2] [:Seqable t0 t4]] [:fn [[[:or :nil t0]] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/q" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :op "vector" ["any" "any"] [4 :const 0] [5 :const 1]] [6 :if [7 :any "no-axiom vs.core/num-integer?"] [8 :call "vs.cost.infer/rat" [9 :var "x"] [10 :const 1]] [11 :call "vs.cost.infer/rat" [12 :any "no-axiom first"] [13 :any "no-axiom second"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

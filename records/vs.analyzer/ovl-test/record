@@ -17,9 +17,12 @@ inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ovl-test" ["s" "ps"] [1 :let "pv" [2 :any "no-axiom form-nth"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :call "vs.analyzer/reader-accum-new"]] ["k" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "pr" [14 :call "vs.analyzer/ovl-prim-pred" [15 :any "no-axiom form-nth"]] [16 :if [17 :any "no-axiom nil?"] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i"] [21 :const 1]] [22 :var "acc"] [23 :var "k"]] [24 :recur [25 :op "+" ["raw" "raw"] [26 :var "i"] [27 :const 1]] [28 :call "vs.analyzer/reader-accum-push" [29 :var "acc"] [30 :call "vs.analyzer/make-list" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/reader-symbol" [33 :var "pr"]] [34 :any "no-axiom form-nth"]]]] [35 :op "+" ["raw" "raw"] [36 :var "k"] [37 :const 1]]]]] [38 :if [39 :op "=" ["raw" "raw"] [40 :var "k"] [41 :const 0]] [42 :const nil] [43 :if [44 :op "=" ["raw" "raw"] [45 :var "k"] [46 :const 1]] [47 :any "no-axiom form-nth"] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/__vs-jsConcat" [50 :call "vs.analyzer/accumulator-1" [51 :call "vs.analyzer/reader-symbol" [52 :const :other]]] [53 :var "acc"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,9 +12,12 @@ leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/sc-bv" ["bv" "p" "nm" "init"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["q" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "q"] [9 :var "nv"]] [10 :recur [11 :op "+" ["raw" "raw"] [12 :var "q"] [13 :const 2]] [14 :call "vs.analyzer/reader-accum-push" [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc"] [17 :if [18 :any "= of other than numbers and chars"] [19 :var "nm"] [20 :any "no-axiom form-nth"]]] [21 :if [22 :any "= of other than numbers and chars"] [23 :var "init"] [24 :any "no-axiom form-nth"]]]] [25 :call "vs.analyzer/make-vector" [26 :var "acc"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc
 own 4 b,b,c,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

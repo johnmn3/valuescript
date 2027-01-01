@@ -5,8 +5,11 @@ span sha256:07b7aa4984eedfc619145b8420683fd086c6aa4ece9ee3d85ed627cab5fecb12 25
 module fn fn.wasm sha256:ea6b13202088f13c89978ef00bb9be7873f960bfb3bdd7db7f44dc1480289784 343 kind=1
 leaf fn 0 "vs.ir/__vs-irT"
 type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-irT"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/vs-t" [] [1 :call "vs.ir/__vs-irT"]]
+cost none :callee 1
 caps
 effect 0 any
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

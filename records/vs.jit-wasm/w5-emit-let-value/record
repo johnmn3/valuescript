@@ -5,8 +5,11 @@ span sha256:9e61222d23797011e4e0cbca61c7e87f3907cd01c60e48c47de2a2df8bdcbbe7 73
 module fn fn.wasm sha256:8f835878641e41d83ab3a07d76025a2c42df7da41103be66a27f61240ab9256f 379 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-let-at"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-let-value" ["mb" "node" "env"] [1 :call "vs.jit-wasm/w5-emit-let-at" [2 :var "mb"] [3 :var "node"] [4 :var "env"] [5 :const :false]]]
+cost none :callee 1
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

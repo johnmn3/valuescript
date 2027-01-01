@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 6 "\x02:ok"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 t3 t4]] [:fn [[t0 t1 t2 t3] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/typed-bodies-close" ["mb" "positions" "nown" "n"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-patch-byte" [3 :var "mb"] [4 :call "vs.jit-wasm/-vnth" [5 :var "positions"] [6 :const 1]] [7 :op "+" ["box" "box"] [8 :var "nown"] [9 :var "n"]]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/patch-uleb5" [12 :var "mb"] [13 :call "vs.jit-wasm/-vnth" [14 :var "positions"] [15 :const 0]] [16 :op "-" ["box" "box"] [17 :call "vs.jit.wasm-builder/wasm-buffer-length" [18 :var "mb"]] [19 :call "vs.jit-wasm/-vnth" [20 :var "positions"] [21 :const 1]]]] [22 :const ":ok"]]]]
+cost none :callee 4
 caps
 effect 4 any
 own 4 s,s,b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

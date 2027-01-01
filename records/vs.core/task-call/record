@@ -13,8 +13,11 @@ leaf fn 6 "vs.core/rt-call2"
 leaf fn 7 "vs.core/rt-call3"
 leaf fn 8 "vs.core/rt-calln"
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-call0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/task-call" ["f" "args"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "n"] [6 :const 0]] [7 :any "no-axiom vs.core/rt-call0"] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "n"] [11 :const 1]] [12 :any "no-axiom vs.core/rt-call1"] [13 :if [14 :op "=" ["raw" "raw"] [15 :var "n"] [16 :const 2]] [17 :any "no-axiom vs.core/rt-call2"] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "n"] [21 :const 3]] [22 :any "no-axiom vs.core/rt-call3"] [23 :any "no-axiom vs.core/rt-calln"]]]]]]]
+cost none :any 2
 caps
 effect 2 - latent=0
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

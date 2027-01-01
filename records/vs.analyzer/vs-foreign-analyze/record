@@ -12,11 +12,14 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.analyzer/vs-analyze"
 leaf fn 8 "vs.analyzer/accumulator-push"
-type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/nsmod-at"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-foreign-analyze" ["acc" "wm" "fb" "scope" "opts"] [1 :let "mctx" [2 :call "vs.analyzer-scope/nsc-new" [3 :call "vs.analyzer-scope/nsmod-ns" [4 :var "wm"]]] [5 :let "forms" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "_" [10 :call "vs.analyzer-scope/nsmod-set-bound!" [11 :var "wm"] [12 :any "no-axiom form-nth"]] [13 :let "_'1" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :let "_'2" [21 :call "vs.analyzer/accumulator-push" [22 :var "acc"] [23 :call "vs.analyzer/vs-analyze" [24 :any "no-axiom form-nth"] [25 :var "scope"] [26 :var "mctx"] [27 :var "opts"]]] [28 :recur [29 :op "+" ["raw" "raw"] [30 :var "i"] [31 :const 1]]]] [32 :const nil]]] [33 :const nil]]]]]]]
+cost none :callee 3
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-foreign-analyze vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
 effect 5 alloc,read-cell,write-cell,io,any
 own 5 s,s,s,s,s -> scalar
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -22,9 +22,12 @@ inline vs.analyzer/ksr-chain-put
 inline vs.analyzer/ksr-slot-idx
 inline vs.analyzer/ksr-val-seq
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-apply-update" ["k" "f" "args" "ctx" "chain" "bindings"] [1 :let "slots" [2 :any "no-axiom form-nth"] [3 :let "idx" [4 :if [5 :any "no-axiom reader-keyword?"] [6 :call "vs.analyzer/ksr-slot-idx" [7 :var "slots"] [8 :call "vs.analyzer/make-vector" [9 :call "vs.analyzer/accumulator-1" [10 :var "k"]]]] [11 :const -1]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "idx"] [15 :const 0]] [16 :const nil] [17 :let "f'" [18 :call "vs.analyzer/ksr-val" [19 :var "f"] [20 :var "ctx"]] [21 :let "args'" [22 :call "vs.analyzer/ksr-val-seq" [23 :var "args"] [24 :var "ctx"]] [25 :if [26 :let "or__0" [27 :any "no-axiom nil?"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom nil?"]]] [32 :const nil] [33 :call "vs.analyzer/make-vector" [34 :call "vs.analyzer/accumulator-2" [35 :var "bindings"] [36 :call "vs.analyzer/ksr-chain-put" [37 :var "chain"] [38 :var "idx"] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/ksr-acc-cat" [41 :call "vs.analyzer/reader-accum-push" [42 :call "vs.analyzer/reader-accum-push" [43 :call "vs.analyzer/reader-accum-new"] [44 :var "f'"]] [45 :any "no-axiom form-nth"]] [46 :var "args'"]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 6 alloc,any
 own 6 s,s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

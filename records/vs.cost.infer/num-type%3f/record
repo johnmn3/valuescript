@@ -7,8 +7,11 @@ leaf fn 0 ":long"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 ":double"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/num-type?" ["t"] [1 :let "or__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "= of other than numbers and chars"]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

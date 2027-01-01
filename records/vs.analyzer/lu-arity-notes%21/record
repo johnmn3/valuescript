@@ -27,9 +27,12 @@ inline vs.analyzer/lu-noret-key
 inline vs.analyzer/lu-noret-push!
 inline vs.analyzer/lu-x?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t5 :long t6] [:Join t2 t6 t5]] [:fn [[:string t0 t1 t2 [:or :nil t3] [:or :nil t4]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/lu-arity-notes!" ["q" "pv" "f" "from" "ns" "scope"] [1 :let "m" [2 :any "no-axiom form-count"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :if [6 :call "vs.analyzer/lu-mentions?" [7 :var "pv"] [8 :const :other]] [9 :const nil] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "op < on a non-number"] [14 :let "p" [15 :any "no-axiom form-nth"] [16 :let "_" [17 :if [18 :let "and__0" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__0"] [22 :let "and__1" [23 :any "no-axiom nil?"] [24 :if [25 :var "and__1"] [26 :any "= of other than numbers and chars"] [27 :var "and__1"]]] [28 :var "and__0"]]] [29 :let "x" [30 :any "no-axiom reader-symbol-name"] [31 :let "u" [32 :loop [["j" [33 :var "from"]] ["u'1" [34 :const 0]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "j"] [38 :var "n"]] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "j"] [42 :const 1]] [43 :call "vs.analyzer/lu-max" [44 :var "u'1"] [45 :call "vs.analyzer/lu-use" [46 :any "no-axiom form-nth"] [47 :var "x"] [48 :var "ns"] [49 :var "scope"] [50 :any "= of other than numbers and chars"] [51 :const nil]]]] [52 :var "u'1"]]] [53 :if [54 :op "<" ["raw" "raw"] [55 :var "u"] [56 :const 2]] [57 :call "vs.analyzer/lu-noret-push!" [58 :call "vs.analyzer/lu-noret-key" [59 :var "q"] [60 :var "m"] [61 :var "i"]]] [62 :const nil]]]] [63 :const nil]] [64 :recur [65 :any "op + on a non-number"]]]] [66 :const nil]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 6 alloc,read-cell,write-cell,any r:g:vs.analyzer/lu-noret w:g:vs.analyzer/lu-noret
 own 6 b,b,s,b,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

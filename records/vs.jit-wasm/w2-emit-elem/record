@@ -16,8 +16,11 @@ leaf fn 9 "\x02:ok"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w2-emit-elem" ["mb" "item"] [1 :let "_" [2 :let "tn" [3 :call "vs.jit-wasm/ir-type-key" [4 :var "item"]] [5 :if [6 :any "= of other than numbers and chars"] [7 :call "vs.jit-wasm/emit-ir-node" [8 :var "mb"] [9 :var "item"]] [10 :if [11 :any "= of other than numbers and chars"] [12 :call "vs.jit-wasm/emit-ir-node" [13 :var "mb"] [14 :var "item"]] [15 :if [16 :any "= of other than numbers and chars"] [17 :call "vs.jit-wasm/emit-ir-node" [18 :var "mb"] [19 :var "item"]] [20 :if [21 :call "vs.jit-wasm/w2-str-lit?" [22 :var "item"]] [23 :call "vs.jit-wasm/emit-ir-node" [24 :var "mb"] [25 :var "item"]] [26 :let "m" [27 :call "vs.jit-wasm/expr-machine-type" [28 :var "item"] [29 :call "vs.jit-wasm/w5-env-empty"]] [30 :if [31 :any "= of other than numbers and chars"] [32 :let "_'1" [33 :call "vs.jit-wasm/emit-ir-node" [34 :var "mb"] [35 :var "item"]] [36 :call "vs.jit.wasm-builder/wasm-buffer-call" [37 :var "mb"] [38 :const 4]]] [39 :if [40 :any "= of other than numbers and chars"] [41 :let "_'2" [42 :call "vs.jit-wasm/emit-ir-node" [43 :var "mb"] [44 :var "item"]] [45 :call "vs.jit.wasm-builder/wasm-buffer-call" [46 :var "mb"] [47 :const 5]]] [48 :call "vs.jit-wasm/emit-gap"]]]]]]]]] [49 :const ":ok"]]]
+cost none :callee 3
 caps
 effect 2 any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

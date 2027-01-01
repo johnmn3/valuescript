@@ -27,9 +27,12 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj [:or :nil t1] t2 t3] [:Counted [:or :nil t0]] [:Join :long t10 t11] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t13 t14] [:Join :long t15 [:or :nil t16]] [:Join :long t15 [:or :nil t17]] [:Join :long t15 [:or :nil t18]] [:Join :long t2 t5] [:Join :long t4 t2] [:Join :long t5 t6] [:Join :long t6 t7] [:Join :long t8 t9] [:Seqable [:or :nil t0] t15] [:Seqable [:or :nil t16] t4] [:Seqable [:or :nil t17] t8] [:Seqable [:or :nil t18] t10]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-demote-slots-of" ["pairs"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "pairs"]] [4 :loop [["i" [5 :const 0]] ["v" [6 :call "vs.jit-wasm/-vempty"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "p" [12 :call "vs.jit-wasm/-vnth" [13 :var "pairs"] [14 :var "i"]] [15 :let "s" [16 :call "vs.jit-wasm/-vnth" [17 :var "p"] [18 :const 0]] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]] [22 :if [23 :let "and__0" [24 :let "or__0" [25 :any "= of other than numbers and chars"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :call "vs.jit-wasm/w5-rung-type?" [30 :call "vs.jit-wasm/-vnth" [31 :var "p"] [32 :const 1]]]]] [33 :if [34 :var "and__0"] [35 :call "vs.jit-wasm/w5-has-other-valtype?" [36 :var "pairs"] [37 :var "s"] [38 :call "vs.jit-wasm/w6-valtype" [39 :call "vs.jit-wasm/-vnth" [40 :var "p"] [41 :const 1]]]] [42 :var "and__0"]]] [43 :call "vs.jit-wasm/-vconj" [44 :var "v"] [45 :var "s"]] [46 :var "v"]]]]] [47 :var "v"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

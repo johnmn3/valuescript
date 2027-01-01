@@ -29,9 +29,12 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 :long t4] [:Arith :sub [:any [:no-summary "vs.form-runtime/formCount"]] t3 [:or :nil t5]] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/or-chain" ["forms" "i" "n"] [1 :if [2 :call "vs.macros/-val-eq" [3 :op "-" ["box" "box"] [4 :call "vs.form-runtime/formCount" [5 :var "forms"]] [6 :var "i"]] [7 :const 1]] [8 :call "vs.macros/-fnth" [9 :var "forms"] [10 :var "i"]] [11 :let "tmp" [12 :call "vs.macros/tmp-sym" [13 :const :other] [14 :var "n"]] [15 :call "vs.macros/-list3" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-vec2" [19 :var "tmp"] [20 :call "vs.macros/-fnth" [21 :var "forms"] [22 :var "i"]]] [23 :call "vs.macros/-list4" [24 :call "vs.macros/-sym" [25 :const :other]] [26 :var "tmp"] [27 :var "tmp"] [28 :call "vs.macros/or-chain" [29 :var "forms"] [30 :op "+" ["box" "box"] [31 :var "i"] [32 :const 1]] [33 :any "op + on a non-number"]]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

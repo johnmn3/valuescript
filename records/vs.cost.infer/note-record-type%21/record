@@ -13,9 +13,12 @@ leaf fn 5 "clo-7afc161564f27bcc"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
 leaf clo-7afc161564f27bcc 0 "assoc"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/note-record-type!" ["q" "fields"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [3 :const nil]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,write-cell w:g:vs.cost.infer/record-types
 own 2 s,s -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

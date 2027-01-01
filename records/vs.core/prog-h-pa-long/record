@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/rt-dbl-bits"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-gt"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-pa-long" ["n"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-num?"] [4 :if [5 :any "no-axiom vs.core/rt-bigint?"] [6 :const :false] [7 :const :true]] [8 :const :false]] [9 :if [10 :any "no-axiom vs.core/rt-nan?"] [11 :const 0] [12 :if [13 :if [14 :op "<" ["raw" "raw"] [15 :var "n"] [16 :const :other]] [17 :const :true] [18 :op ">" ["raw" "raw"] [19 :var "n"] [20 :const :other]]] [21 :any "op throw"] [22 :any "no-axiom vs.core/rt-trunc"]]] [23 :var "n"]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,8 +4,11 @@ source src/vs/jit_wasm.vs
 span sha256:f04541e117b267637bf54c0154378bb0145eb39f75840a3b765e6ac279130851 40
 module fn fn.wasm sha256:1f9c102815e1e89c9247724d9e4fd40de4e6939c2e3cc5a4cbab752383382758 482 kind=1
 type 1 [:all [t0 t1] [[:Join :long t0 t1]] [:fn [[[:or :nil t0]] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-w39-key" ["fn"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :var "fn"]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

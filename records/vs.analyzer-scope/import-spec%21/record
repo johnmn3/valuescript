@@ -19,9 +19,12 @@ leaf fn 12 "vs.analyzer-scope/import-spec!"
 leaf fn 13 "vs.core/rt-lng-bits"
 inline vs.analyzer-scope/ns-qual-name
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/import-spec!" ["ctx" "spec"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "sns" [6 :any "no-axiom reader-symbol-ns"] [7 :let "i" [8 :call "vs.analyzer-scope/-last-dot" [9 :var "nm"]] [10 :if [11 :var "sns"] [12 :call "vs.analyzer-scope/nsc-add-import!" [13 :var "ctx"] [14 :var "nm"] [15 :any "no-axiom str"]] [16 :if [17 :any "op < on a non-number"] [18 :call "vs.analyzer-scope/nsc-add-import!" [19 :var "ctx"] [20 :var "nm"] [21 :var "nm"]] [22 :call "vs.analyzer-scope/nsc-add-import!" [23 :var "ctx"] [24 :any "no-axiom vs.core/byte-subs"] [25 :var "nm"]]]]]]] [26 :if [27 :let "or__0" [28 :any "no-axiom form-vector?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "no-axiom form-list?"]]] [33 :let "n" [34 :any "no-axiom scope-form-count"] [35 :let "h" [36 :if [37 :op ">" ["raw" "raw"] [38 :var "n"] [39 :const 0]] [40 :any "no-axiom form-nth"] [41 :const nil]] [42 :if [43 :any "no-axiom not"] [44 :const nil] [45 :if [46 :let "and__0" [47 :any "= of other than numbers and chars"] [48 :if [49 :var "and__0"] [50 :op "=" ["raw" "raw"] [51 :var "n"] [52 :const 2]] [53 :var "and__0"]]] [54 :call "vs.analyzer-scope/import-spec!" [55 :var "ctx"] [56 :any "no-axiom form-nth"]] [57 :let "pkg" [58 :call "vs.analyzer-scope/ns-qual-name" [59 :var "h"]] [60 :loop [["k" [61 :const 1]]] [62 :if [63 :op "<" ["raw" "raw"] [64 :var "k"] [65 :var "n"]] [66 :let "_" [67 :let "c" [68 :any "no-axiom form-nth"] [69 :if [70 :any "no-axiom reader-symbol?"] [71 :call "vs.analyzer-scope/nsc-add-import!" [72 :var "ctx"] [73 :any "no-axiom reader-symbol-name"] [74 :any "no-axiom str"]] [75 :const nil]]] [76 :recur [77 :op "inc" ["raw"] [78 :var "k"]]]] [79 :const nil]]]]]]]] [80 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

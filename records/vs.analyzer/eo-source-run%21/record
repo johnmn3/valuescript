@@ -27,10 +27,13 @@ inline vs.analyzer/eo-ns-form-name
 inline vs.analyzer/eo-vadd
 inline vs.analyzer/parse-ns-form
 type 1 [:all [t0] [] [:fn [[t0] [:vec :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-source-run!" ["src"] [1 :let "acc" [2 :call "vs.reader/read-string-all" [3 :var "src"] [4 :const nil]] [5 :let "n" [6 :any "no-axiom js-length"] [7 :loop [["i" [8 :const 0]] ["ns" [9 :call "vs.analyzer-scope/nsc-new" [10 :const nil]]] ["out" [11 :op "vector" []]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "form" [17 :any "no-axiom js-nth"] [18 :let "nn" [19 :call "vs.analyzer/eo-ns-form-name" [20 :var "form"]] [21 :let "ns2" [22 :if [23 :any "no-axiom nil?"] [24 :var "ns"] [25 :call "vs.analyzer/parse-ns-form" [26 :var "form"]]] [27 :let "_" [28 :call "vs.analyzer/vs-analyze" [29 :var "form"] [30 :call "vs.analyzer-scope/sc-new"] [31 :var "ns2"] [32 :const nil]] [33 :let "q" [34 :call "vs.analyzer/eo-note-top!" [35 :var "form"] [36 :var "ns2"]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "i"] [40 :const 1]] [41 :var "ns2"] [42 :if [43 :any "no-axiom nil?"] [44 :var "out"] [45 :call "vs.analyzer/eo-vadd" [46 :var "out"] [47 :var "q"]]]]]]]]] [48 :var "out"]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/eo-source-run! vs.analyzer/eo-note-top! vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
 cons alloc
 effect 1 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/eo-binds r:g:vs.analyzer/eo-capv r:g:vs.analyzer/eo-cells r:g:vs.analyzer/eo-fuel r:g:vs.analyzer/eo-lab r:g:vs.analyzer/eo-lat r:g:vs.analyzer/eo-rch r:g:vs.analyzer/eo-rf r:g:vs.analyzer/eo-rh r:g:vs.analyzer/eo-rk r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rn r:g:vs.analyzer/eo-rp r:g:vs.analyzer/eo-rph r:g:vs.analyzer/eo-self-used r:g:vs.analyzer/eo-table r:g:vs.analyzer/eo-trace-on r:g:vs.analyzer/eo-watch r:g:vs.analyzer/eo-watch-out w:g:vs.analyzer/eo-binds w:g:vs.analyzer/eo-capv w:g:vs.analyzer/eo-cells w:g:vs.analyzer/eo-depth w:g:vs.analyzer/eo-fuel w:g:vs.analyzer/eo-lab w:g:vs.analyzer/eo-lat w:g:vs.analyzer/eo-loops w:g:vs.analyzer/eo-ns w:g:vs.analyzer/eo-rch w:g:vs.analyzer/eo-rf w:g:vs.analyzer/eo-rh w:g:vs.analyzer/eo-rk w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rn w:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rph w:g:vs.analyzer/eo-self w:g:vs.analyzer/eo-self-ents w:g:vs.analyzer/eo-self-used w:g:vs.analyzer/eo-site w:g:vs.analyzer/eo-sites w:g:vs.analyzer/eo-table w:g:vs.analyzer/eo-trace-on w:g:vs.analyzer/eo-watch-out
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

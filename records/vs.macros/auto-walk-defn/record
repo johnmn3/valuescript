@@ -19,9 +19,12 @@ inline vs.macros/-acc1
 inline vs.macros/-auto-defn-skip
 inline vs.macros/-make-list
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:interop "undefined"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/auto-walk-defn" ["form" "parallel?"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "n"] [7 :const 2]] [8 :var "form"] [9 :let "i" [10 :call "vs.macros/-auto-defn-skip" [11 :var "form"] [12 :const 2] [13 :var "n"]] [14 :let "pre" [15 :loop [["k" [16 :const 2]] ["acc" [17 :call "vs.macros/-acc-push" [18 :call "vs.macros/-acc1" [19 :call "vs.macros/-fnth" [20 :var "form"] [21 :const 0]]] [22 :call "vs.macros/-fnth" [23 :var "form"] [24 :const 1]]]]] [25 :if [26 :op "<" ["raw" "raw"] [27 :var "k"] [28 :var "i"]] [29 :recur [30 :op "+" ["raw" "raw"] [31 :var "k"] [32 :const 1]] [33 :call "vs.macros/-acc-push" [34 :var "acc"] [35 :call "vs.macros/-fnth" [36 :var "form"] [37 :var "k"]]]] [38 :var "acc"]]] [39 :if [40 :let "and__0" [41 :op "<" ["raw" "raw"] [42 :var "i"] [43 :var "n"]] [44 :if [45 :var "and__0"] [46 :call "vs.form-runtime/isVector" [47 :call "vs.macros/-fnth" [48 :var "form"] [49 :var "i"]]] [50 :var "and__0"]]] [51 :call "vs.macros/-make-list" [52 :call "vs.macros/-acc-into" [53 :call "vs.macros/-acc-push" [54 :var "pre"] [55 :call "vs.macros/-fnth" [56 :var "form"] [57 :var "i"]]] [58 :call "vs.macros/-auto-walk-range" [59 :var "form"] [60 :op "+" ["box" "box"] [61 :var "i"] [62 :const 1]] [63 :var "n"] [64 :var "parallel?"]]]] [65 :call "vs.macros/-make-list" [66 :call "vs.macros/-acc-into" [67 :var "pre"] [68 :call "vs.macros/-auto-walk-range" [69 :var "form"] [70 :var "i"] [71 :var "n"] [72 :var "parallel?"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 c,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

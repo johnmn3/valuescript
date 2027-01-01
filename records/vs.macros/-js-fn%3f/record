@@ -5,8 +5,11 @@ span sha256:fa4ed67835c342f67819790e713fd50b82e1533c75471e025f0cdd546fa40759 27
 module fn fn.wasm sha256:f2a2132f8bf8a006e2cf20eb2704ed63b70d1ac607616c0d3369077a3c375773 334 kind=1
 leaf fn 0 "fn?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-js-fn?" ["x"] [1 :any "no-axiom fn?"]]
+cost none :any 1
 caps
 effect 1 -
 own 1 b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

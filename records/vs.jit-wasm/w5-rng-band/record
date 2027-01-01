@@ -10,9 +10,12 @@ leaf fn 3 "identity"
 leaf fn 4 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-rng-min
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join [:tuple :long t3] t6 t7] [:Join [:tuple :long t4] :nil t6] [:Join [:tuple :long t5] t7 t2] [:Join t3 t4 t5] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t8] [:Seqable t1 t9]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rng-band" ["a" "b"] [1 :let "pa" [2 :if [3 :any "no-axiom nil?"] [4 :const :false] [5 :any "no-axiom vs.core/num-ge"]] [6 :let "pb" [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :any "no-axiom vs.core/num-ge"]] [11 :if [12 :let "and__0" [13 :var "pa"] [14 :if [15 :var "and__0"] [16 :var "pb"] [17 :var "and__0"]]] [18 :any "vector-items"] [19 :if [20 :var "pa"] [21 :any "vector-items"] [22 :if [23 :var "pb"] [24 :any "vector-items"] [25 :const nil]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

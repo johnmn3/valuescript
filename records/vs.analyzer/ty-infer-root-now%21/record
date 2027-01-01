@@ -72,10 +72,13 @@ inline vs.analyzer/ty-qualify
 inline vs.analyzer/ty-refusal
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-infer-root-now!" ["node" "nsc"] [1 :let "defs" [2 :call "vs.analyzer/ty-root-defs" [3 :var "node"] [4 :op "vector" []]] [5 :let "flags" [6 :call "vs.analyzer/ty-root-flags" [7 :var "node"] [8 :op "map" []]] [9 :let "pn" [10 :any "no-axiom reduce"] [11 :let "whole" [12 :any "= of other than numbers and chars"] [13 :let "_" [14 :any "dom reset!"] [15 :let "n" [16 :loop [["i" [17 :const 0]] ["cnt" [18 :const 0]]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "i"] [22 :any "count-receiver"]] [23 :let "d" [24 :any "dom nth"] [25 :let "_'1" [26 :any "dom reset!"] [27 :let "k" [28 :any "op try"] [29 :recur [30 :op "+" ["raw" "raw"] [31 :var "i"] [32 :const 1]] [33 :op "+" ["raw" "raw"] [34 :var "cnt"] [35 :var "k"]]]]]] [36 :var "cnt"]]] [37 :let "_'2" [38 :if [39 :any "no-axiom not"] [40 :any "dom reset!"] [41 :const nil]] [42 :var "n"]]]]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-infer-root-now! vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

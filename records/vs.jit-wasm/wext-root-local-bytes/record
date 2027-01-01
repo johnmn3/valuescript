@@ -30,9 +30,12 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w6-valtype
 inline vs.jit-wasm/wext-root-env
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] :long t2]] [:fn [[t0] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wext-root-local-bytes" ["node"] [1 :let "pairs" [2 :call "vs.jit-wasm/w5-collect-pairs" [3 :var "node"] [4 :call "vs.jit-wasm/wext-root-env" [5 :var "node"]] [6 :op "vector" []]] [7 :let "raw" [8 :call "vs.jit-wasm/w4-body-local-bytes" [9 :var "pairs"] [10 :const 0]] [11 :loop [["i" [12 :const 0]] ["v" [13 :op "vector" []]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :call "vs.jit-wasm/-vcount" [18 :var "raw"]]] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]] [22 :call "vs.jit-wasm/-vconj" [23 :var "v"] [24 :call "vs.jit-wasm/w6-valtype" [25 :call "vs.jit-wasm/-vnth" [26 :var "raw"] [27 :var "i"]]]]] [28 :var "v"]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

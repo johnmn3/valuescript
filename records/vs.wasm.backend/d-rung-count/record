@@ -12,8 +12,11 @@ leaf fn 5 "vs.compiler-utils/dsl-list2"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-count" ["cx" "node" "env" "op"] [1 :call "vs.compiler-utils/dsl-list2" [2 :if [3 :any "= of other than numbers and chars"] [4 :any "op quote"] [5 :if [6 :any "= of other than numbers and chars"] [7 :any "op quote"] [8 :any "op quote"]]] [9 :call "vs.wasm.backend/d-emit-rung" [10 :var "cx"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]] [14 :var "env"] [15 :call "vs.jit-wasm/w6-mt-long"]]]]
+cost none :any 3
 caps
 effect 4 any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

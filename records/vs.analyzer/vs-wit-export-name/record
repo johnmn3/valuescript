@@ -20,9 +20,12 @@ leaf fn 13 "vs.core/num-equals"
 inline vs.analyzer/vs-str-index
 inline vs.analyzer/wm-export-of
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] t0 :string t1] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-wit-export-name" ["pkg" "iface" "nm" "exports"] [1 :let "at" [2 :if [3 :any "no-axiom nil?"] [4 :const -1] [5 :call "vs.analyzer/vs-str-index" [6 :var "pkg"] [7 :const :other]]] [8 :let "base" [9 :if [10 :op "<" ["raw" "raw"] [11 :var "at"] [12 :const 0]] [13 :var "pkg"] [14 :any "no-axiom vs.core/byte-subs"]] [15 :let "full" [16 :if [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :op "<" ["raw" "raw"] [23 :var "at"] [24 :const 0]]]] [25 :const nil] [26 :any "no-axiom str"]] [27 :let "bare" [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :any "no-axiom str"]] [32 :if [33 :any "no-axiom not"] [34 :var "nm"] [35 :if [36 :let "and__0" [37 :var "full"] [38 :if [39 :var "and__0"] [40 :any "no-axiom not"] [41 :var "and__0"]]] [42 :var "full"] [43 :if [44 :let "and__0'1" [45 :var "bare"] [46 :if [47 :var "and__0'1"] [48 :any "no-axiom not"] [49 :var "and__0'1"]]] [50 :var "bare"] [51 :const nil]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,c,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

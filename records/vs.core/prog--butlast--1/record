@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/rt-seqat"
 leaf fn 12 "vs.core/rt-accpush"
 leaf fn 13 "vs.core/rt-acclist"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--butlast--1" ["c"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "it" [5 :any "no-axiom vs.core/rt-lix"] [6 :let "k" [7 :any "no-axiom vs.core/rt-seqkind"] [8 :let "n" [9 :if [10 :any "= of other than numbers and chars"] [11 :const 0] [12 :any "no-axiom vs.core/rt-seqn"]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "n"] [16 :const 2]] [17 :any "no-axiom vs.core/rt-nil"] [18 :let "o" [19 :any "no-axiom vs.core/rt-accnew"] [20 :let "_" [21 :loop [["i" [22 :const 0]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "i"] [26 :op "-" ["raw" "raw"] [27 :var "n"] [28 :const 1]]] [29 :let "_'1" [30 :any "no-axiom vs.core/rt-accpush"] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "i"] [34 :const 1]]]] [35 :any "no-axiom vs.core/rt-nil"]]] [36 :any "no-axiom vs.core/rt-acclist"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

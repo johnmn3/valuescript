@@ -5,8 +5,11 @@ span sha256:0f2451daebd4f6c48ab3ce9c72be40ac0a5513a2e1e577153321d30de105ca24 46
 module fn fn.wasm sha256:a5e19413b329572577abb41db50f8c723eb809f1afb88dac5b5d0e0342941d28 353 kind=1
 leaf fn 0 "vs.analyzer/ty-double-id"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/ty-double-id"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w6-mt-dbl" [] [1 :call "vs.analyzer/ty-double-id"]]
+cost none :callee 1
 caps
 effect 0 any
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

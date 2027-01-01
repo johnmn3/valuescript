@@ -30,9 +30,12 @@ leaf fn 23 "vs.core/rt-passoc"
 leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.core/rt-var-set!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-map0"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-default-imports" [] [1 :let "c" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "v" [6 :any "no-axiom vs.core/rt-cs-split"] [7 :let "n" [8 :any "no-axiom vs.core/rt-vcount"] [9 :let "m" [10 :loop [["i" [11 :const 0]] ["m'1" [12 :any "no-axiom vs.core/rt-map0"]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "n"]] [17 :let "s" [18 :any "no-axiom vs.core/rt-seqat"] [19 :let "k" [20 :any "no-axiom vs.core/rt-str-find-last"] [21 :let "short" [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :var "s"] [25 :any "no-axiom vs.core/rt-ssub"]] [26 :let "fq" [27 :if [28 :any "no-axiom vs.core/rt-nil?"] [29 :any "no-axiom vs.core/rt-scat"] [30 :var "s"]] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "i"] [34 :const 1]] [35 :any "no-axiom vs.core/rt-passoc"]]]]]] [36 :var "m'1"]]] [37 :let "_" [38 :any "no-axiom vs.core/rt-var-set!"] [39 :var "m"]]]]] [40 :var "c"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 0 alloc,any
 own 0 - -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

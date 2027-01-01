@@ -11,10 +11,13 @@ leaf fn 4 "vs.jit-wasm/w5-let-env"
 leaf fn 5 "vs.jit-wasm/w5-rung-mt"
 inline vs.jit-wasm/ir-body
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t10] [:Join :long t15 t16] [:Join :long t17 t15] [:Join :long t18 t19] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t8 t9] [:Join :long t9 t14] [:Join :nil t20 t21] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t2 t2] :nil t20] [:Join t15 :long t23] [:Join t15 t22 t26] [:Join t15 t23 t30] [:Join t15 t30 t31] [:Join t16 t25 t27] [:Join t16 t26 t28] [:Join t18 :long t22] [:Join t18 t27 t29] [:Join t19 t29 t18] [:Join t2 :long t7] [:Join t22 t13 t25] [:Join t3 :long :long] [:Join t31 t28 t17] [:Join t6 :long t2] [:Join t7 t11 t24] [:Join t7 t24 t12] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rung-let-mt" ["node" "env"] [1 :if [2 :let "or__0" [3 :call "vs.jit-wasm/w5-sc-elide?" [4 :var "node"] [5 :var "env"]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :call "vs.jit-wasm/w5-rung-bound-let?" [10 :var "node"] [11 :var "env"]]]] [12 :call "vs.jit-wasm/w5-rung-mt" [13 :call "vs.jit-wasm/ir-body" [14 :var "node"]] [15 :call "vs.jit-wasm/w5-let-env" [16 :var "node"] [17 :var "env"]]] [18 :const -1]]]
+cost none :callee 3
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rung-let-mt vs.jit-wasm/w5-rung-bound-let? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

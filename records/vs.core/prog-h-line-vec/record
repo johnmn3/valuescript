@@ -19,9 +19,12 @@ leaf fn 12 "vs.core/rt-accvec"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t3 :long t4] [:Arith :sub t3 :long t5] [:Join [:or :long :nil] t2 t9] [:Join t1 t4 t10] [:Join t2 t9 t3] [:Join t5 t3 t6] [:Join t6 t3 t7] [:Join t7 t3 t8]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-line-vec" ["leaf" "lo" "end"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :loop [["p" [4 :var "lo"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "p"] [8 :var "end"]] [9 :let "le" [10 :any "no-axiom vs.core/line-range-eol"] [11 :let "_" [12 :any "no-axiom vs.core/rt-accpush"] [13 :recur [14 :op "+" ["raw" "raw"] [15 :var "le"] [16 :const 1]]]]] [17 :any "no-axiom vs.core/rt-accvec"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

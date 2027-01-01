@@ -22,9 +22,12 @@ leaf clo-93b39a5b1624aa16 1 "vs.core/num-lt"
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2] [[:Get t0 :long [:any :ambiguous]] [:Join t1 :long :long] [:Seqable t0 t2] [:Seqable t2 t1]] [:fn [[t0] [:vec :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-slot-texts" ["slots"] [1 :let "mx" [2 :any "no-axiom reduce"] [3 :loop [["i" [4 :const 0]] ["v" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom vs.core/num-le"] [8 :let "t" [9 :any "dom get"] [10 :recur [11 :op "+" ["raw" "raw"] [12 :var "i"] [13 :const 1]] [14 :op "conj" ["any" "any"] [15 :var "v"] [16 :if [17 :any "no-axiom nil?"] [18 :const :other] [19 :call "vs.analyzer/ty-text" [20 :call "vs.analyzer/ty-zonk" [21 :var "t"]]]]]]] [22 :var "v"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any r:g:vs.analyzer/ty-sub
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

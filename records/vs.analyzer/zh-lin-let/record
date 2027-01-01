@@ -21,10 +21,13 @@ leaf fn 14 "vs.analyzer/make-list"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-lin-let" ["x" "a" "locals" "ns"] [1 :let "bv" [2 :if [3 :op ">" ["raw" "raw"] [4 :any "no-axiom form-count"] [5 :const 2]] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :any "no-axiom form-vector?"]] [13 :let "nb" [14 :any "no-axiom form-count"] [15 :loop [["i" [16 :const 0]] ["out" [17 :call "vs.analyzer/reader-accum-new"]] ["l" [18 :var "locals"]]] [19 :if [20 :op "<" ["raw" "raw"] [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]] [24 :var "nb"]] [25 :let "b" [26 :any "no-axiom form-nth"] [27 :let "init" [28 :any "no-axiom form-nth"] [29 :if [30 :call "vs.analyzer/zh-is?" [31 :var "b"] [32 :var "a"]] [33 :let "i2" [34 :call "vs.analyzer/zh-lin" [35 :var "init"] [36 :var "a"] [37 :var "l"] [38 :var "ns"]] [39 :if [40 :any "no-axiom nil?"] [41 :const nil] [42 :recur [43 :op "+" ["raw" "raw"] [44 :var "i"] [45 :const 2]] [46 :call "vs.analyzer/reader-accum-push" [47 :call "vs.analyzer/reader-accum-push" [48 :var "out"] [49 :var "b"]] [50 :var "i2"]] [51 :var "l"]]]] [52 :if [53 :if [54 :call "vs.analyzer/zh-binds?" [55 :var "b"] [56 :var "a"]] [57 :const :false] [58 :call "vs.analyzer/zh-read-ok?" [59 :var "init"] [60 :var "a"] [61 :var "l"] [62 :var "ns"]]] [63 :recur [64 :op "+" ["raw" "raw"] [65 :var "i"] [66 :const 2]] [67 :call "vs.analyzer/reader-accum-push" [68 :call "vs.analyzer/reader-accum-push" [69 :var "out"] [70 :var "b"]] [71 :var "init"]] [72 :call "vs.macros/add-binding-locals" [73 :var "b"] [74 :var "l"]]] [75 :const nil]]]]] [76 :if [77 :op "=" ["raw" "raw"] [78 :var "i"] [79 :var "nb"]] [80 :let "acc" [81 :call "vs.analyzer/zh-lin-body" [82 :call "vs.analyzer/accumulator-2" [83 :any "no-axiom form-nth"] [84 :call "vs.analyzer/make-vector" [85 :var "out"]]] [86 :var "x"] [87 :const 2] [88 :var "a"] [89 :var "l"] [90 :var "ns"]] [91 :if [92 :any "no-axiom nil?"] [93 :const nil] [94 :call "vs.analyzer/zh-l" [95 :var "acc"]]]] [96 :const nil]]]]] [97 :const nil]]]]
+cost none :any 4
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

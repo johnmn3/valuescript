@@ -22,10 +22,13 @@ inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:any [:interop "_readerCtorFi"]]] :long]]]
 typed 0 any,any,any,any,long>long fn$t0
 typed 1 any,any,any,any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-reader-ctor" ["mb" "node" "env" "name" "rdcbase"] [1 :let "kwfi" [2 :var "rdcbase"] [3 :let "wsfi" [4 :op "+" ["raw" "raw"] [5 :var "rdcbase"] [6 :const 1]] [7 :let "wdfi" [8 :op "+" ["raw" "raw"] [9 :var "rdcbase"] [10 :const 2]] [11 :let "argc" [12 :call "vs.jit-wasm/ir-call-argc" [13 :var "node"]] [14 :let "a0" [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :if [19 :any "= of other than numbers and chars"] [20 :let "_" [21 :call "vs.jit-wasm/w6-emit-host-operand" [22 :var "mb"] [23 :var "a0"] [24 :var "env"]] [25 :let "_'1" [26 :if [27 :any "= of other than numbers and chars"] [28 :call "vs.jit-wasm/w6-emit-host-operand" [29 :var "mb"] [30 :call "vs.jit-wasm/call-arg" [31 :var "node"] [32 :const 1]] [33 :var "env"]] [34 :call "vs.jit.wasm-builder/i32-const" [35 :var "mb"] [36 :const 0]]] [37 :let "_'2" [38 :call "vs.jit.wasm-builder/wasm-buffer-call" [39 :var "mb"] [40 :var "kwfi"]] [41 :call "vs.jit-wasm/w6-mt-host"]]]] [42 :if [43 :any "= of other than numbers and chars"] [44 :let "_'3" [45 :call "vs.jit-wasm/w6-emit-host-operand" [46 :var "mb"] [47 :var "a0"] [48 :var "env"]] [49 :let "_'4" [50 :call "vs.jit-wasm/w6-emit-host-operand" [51 :var "mb"] [52 :call "vs.jit-wasm/call-arg" [53 :var "node"] [54 :const 1]] [55 :var "env"]] [56 :let "_'5" [57 :call "vs.jit.wasm-builder/wasm-buffer-call" [58 :var "mb"] [59 :var "wsfi"]] [60 :call "vs.jit-wasm/w6-mt-host"]]]] [61 :let "_'6" [62 :call "vs.jit-wasm/w6-emit-host-operand" [63 :var "mb"] [64 :var "a0"] [65 :var "env"]] [66 :let "_'7" [67 :call "vs.jit.wasm-builder/wasm-buffer-call" [68 :var "mb"] [69 :var "wdfi"]] [70 :call "vs.jit-wasm/w6-mt-host"]]]]]]]]]]]
+cost none :callee 12
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-reader-ctor vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 5 alloc,read-cell,write-cell,io,any
 own 5 s,s,s,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

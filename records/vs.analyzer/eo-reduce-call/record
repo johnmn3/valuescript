@@ -25,9 +25,12 @@ leaf fn 18 "vs.analyzer/eo-join"
 leaf fn 19 "vs.analyzer/eo-fnarg!"
 inline vs.analyzer/eo-unknown-call
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-reduce-call" ["f" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :let "or__0" [5 :op "<" ["raw" "raw"] [6 :var "n"] [7 :const 3]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :op "<" ["raw" "raw"] [12 :const 4] [13 :var "n"]]]] [14 :call "vs.analyzer/eo-unknown-call" [15 :var "f"] [16 :var "env"]] [17 :let "init" [18 :if [19 :op "=" ["raw" "raw"] [20 :var "n"] [21 :const 4]] [22 :call "vs.analyzer/eo-walk" [23 :any "no-axiom form-nth"] [24 :var "env"]] [25 :const "#'vs.analyzer/eo-none"]] [26 :let "parts" [27 :call "vs.analyzer/eo-ext" [28 :call "vs.analyzer/eo-walk" [29 :any "no-axiom form-nth"] [30 :var "env"]] [31 :const :other]] [32 :let "a0" [33 :call "vs.analyzer/eo-join" [34 :var "init"] [35 :var "parts"]] [36 :let "a1" [37 :call "vs.analyzer/eo-fnarg!" [38 :any "no-axiom form-nth"] [39 :var "a0"] [40 :var "env"] [41 :const -1]] [42 :let "a2" [43 :call "vs.analyzer/eo-fnarg!" [44 :any "no-axiom form-nth"] [45 :call "vs.analyzer/eo-join" [46 :var "a0"] [47 :var "a1"]] [48 :var "env"] [49 :const -1]] [50 :call "vs.analyzer/eo-join" [51 :call "vs.analyzer/eo-join" [52 :if [53 :op "=" ["raw" "raw"] [54 :var "n"] [55 :const 4]] [56 :var "init"] [57 :var "parts"]] [58 :var "a1"]] [59 :var "a2"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/eo-binds r:g:vs.analyzer/eo-depth r:g:vs.analyzer/eo-lab r:g:vs.analyzer/eo-lat r:g:vs.analyzer/eo-loops r:g:vs.analyzer/eo-ns r:g:vs.analyzer/eo-rch r:g:vs.analyzer/eo-rf r:g:vs.analyzer/eo-rh r:g:vs.analyzer/eo-rk r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rn r:g:vs.analyzer/eo-rp r:g:vs.analyzer/eo-rph w:g:vs.analyzer/eo-binds w:g:vs.analyzer/eo-depth w:g:vs.analyzer/eo-lab w:g:vs.analyzer/eo-lat w:g:vs.analyzer/eo-loops w:g:vs.analyzer/eo-rh w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rph
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

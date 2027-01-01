@@ -36,9 +36,12 @@ inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/unbox-f64-form" ["cx" "v"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "s" [5 :op "+" ["raw" "raw"] [6 :call "vs.jit-wasm/numbox-scratch" [7 :var "mb"]] [8 :const 1]] [9 :if [10 :any "op < on a non-number"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.wasm.backend/unbox-int-form" [14 :var "cx"] [15 :var "v"] [16 :const :false]]] [17 :let "ls" [18 :call "vs.wasm.backend/lsym" [19 :var "s"]] [20 :call "vs.compiler-utils/dsl-list6" [21 :any "op quote"] [22 :const ":-"] [23 :const ":f64"] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :var "ls"] [29 :var "v"]] [30 :call "vs.wasm.backend/slab-end"]] [31 :call "vs.compiler-utils/dsl-list2" [32 :any "op quote"] [33 :var "ls"]] [34 :call "vs.compiler-utils/dsl-list6" [35 :any "op quote"] [36 :const ":-"] [37 :const ":f64"] [38 :call "vs.compiler-utils/dsl-list3" [39 :any "op quote"] [40 :call "vs.compiler-utils/dsl-list2" [41 :any "op quote"] [42 :var "ls"]] [43 :const -791621423]] [44 :call "vs.compiler-utils/dsl-list2" [45 :any "op quote"] [46 :call "vs.compiler-utils/dsl-list4" [47 :any "op quote"] [48 :var "ls"] [49 :const ":offset"] [50 :const 16]]] [51 :call "vs.compiler-utils/dsl-list6" [52 :any "op quote"] [53 :const ":-"] [54 :const ":f64"] [55 :call "vs.compiler-utils/dsl-list3" [56 :any "op quote"] [57 :call "vs.compiler-utils/dsl-list2" [58 :any "op quote"] [59 :var "ls"]] [60 :const -151587082]] [61 :call "vs.wasm.backend/unbox-f64-inline-form" [62 :var "ls"]] [63 :call "vs.compiler-utils/dsl-list2" [64 :any "op quote"] [65 :var "ls"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,9 +5,12 @@ span sha256:d998c94321cd3c8159c96d20fa2e6bd75807c8712abaf6590931c20f88b2e04f 47
 module fn fn.wasm sha256:f485d5dad457597c27426e731ef4c2545c859c4e83431cbfbbaad59aab8dcf95 358 kind=1
 leaf fn 0 "vs.core/prog--bit-or--2"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-i32" ["x"] [1 :any "no-axiom vs.core/prog--bit-or--2"]]
+cost none :any 1
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,6 +5,9 @@ span sha256:43d5fce65bdd70747ace0827b48ac929046c9ff618b9d06441228cde52755667 712
 module value value.wasm sha256:7ea86e11e9812bd409d3a87e317fba0896985492b49e241e9a663932f381e442 999 kind=2
 leaf value 0 "src/vs/analyzer.vs f6-c9-emit's (reduce + ACC c) and sc-fold-ask's (loop [s (seq c) a ACC] (if s (recur (next s) (+ a (first s))) a)) ask src/vs/core.vs:19839 prog-h-c9-vsum first, then on :vs.fold/rerun run the rerun the analyzer wrote over c (vs.cost.infer sum-site reads only that rerun: core calls, the site's locals, its own fn and loops). Long or Double elements and ACC, as every number row: a BigInt, Ratio or BigDecimal allocates by its size (U7 2.5); any other element throws, and a call that returns is what a row bounds. The answer is a number, its box held by no argument (:kept 1). sigma: not bounded (the rerun's loops run in the definition's module, by the count)"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/sum-site-why" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

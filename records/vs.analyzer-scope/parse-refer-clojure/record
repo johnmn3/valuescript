@@ -18,9 +18,12 @@ leaf fn 11 "--vs-only-restricted"
 leaf fn 12 "--vs-only/"
 inline vs.analyzer-scope/sym-or-str
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/parse-refer-clojure" ["ctx" "clause"] [1 :let "_" [2 :let "ex" [3 :call "vs.analyzer-scope/spec-opt" [4 :var "clause"] [5 :const :other]] [6 :let "n" [7 :if [8 :any "no-axiom form-vector?"] [9 :any "no-axiom scope-form-count"] [10 :const 0]] [11 :loop [["k" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "k"] [16 :var "n"]] [17 :let "_'1" [18 :call "vs.analyzer-scope/nsc-add-def!" [19 :var "ctx"] [20 :any "str of other than a text and a raw number"]] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "k"] [24 :const 1]]]] [25 :const nil]]]]] [26 :let "on" [27 :call "vs.analyzer-scope/spec-opt" [28 :var "clause"] [29 :const :other]] [30 :if [31 :any "no-axiom form-vector?"] [32 :let "_'2" [33 :call "vs.analyzer-scope/nsc-add-def!" [34 :var "ctx"] [35 :const :other]] [36 :loop [["k'1" [37 :const 0]]] [38 :if [39 :op "<" ["raw" "raw"] [40 :var "k'1"] [41 :any "no-axiom scope-form-count"]] [42 :let "_'3" [43 :call "vs.analyzer-scope/nsc-add-def!" [44 :var "ctx"] [45 :any "str of other than a text and a raw number"]] [46 :recur [47 :op "+" ["raw" "raw"] [48 :var "k'1"] [49 :const 1]]]] [50 :const nil]]]] [51 :const nil]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc,io,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

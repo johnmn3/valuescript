@@ -28,9 +28,12 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/expand-pmap-sync" ["f" "coll" "combiner"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.macros/-throw-err" [8 :const :other]] [9 :if [10 :call "vs.macros/-defined?" [11 :var "combiner"]] [12 :call "vs.macros/-list4" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :var "f"] [16 :var "coll"] [17 :var "combiner"]] [18 :call "vs.macros/-list3" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :var "f"] [22 :var "coll"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,throw,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

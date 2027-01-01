@@ -17,9 +17,12 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-consts" ["detail"] [1 :let "ops" [2 :call "vs.macros/-fnth" [3 :var "detail"] [4 :const 8]] [5 :let "inis" [6 :call "vs.macros/-fnth" [7 :var "detail"] [8 :const 9]] [9 :let "n" [10 :call "vs.form-runtime/formCount" [11 :var "ops"]] [12 :call "vs.macros/-make-vector" [13 :loop [["i" [14 :const 0]] ["a" [15 :call "vs.macros/-acc0"]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]] [24 :call "vs.macros/-acc-push" [25 :call "vs.macros/-acc-push" [26 :var "a"] [27 :let "o" [28 :call "vs.macros/-fnth" [29 :call "vs.macros/-fnth" [30 :var "ops"] [31 :var "i"]] [32 :const 1]] [33 :if [34 :call "vs.macros/-finite-num?" [35 :var "o"]] [36 :var "o"] [37 :const 0]]]] [38 :let "v" [39 :call "vs.macros/-fnth" [40 :var "inis"] [41 :var "i"]] [42 :if [43 :call "vs.macros/-finite-num?" [44 :var "v"]] [45 :var "v"] [46 :const 0]]]]] [47 :var "a"]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

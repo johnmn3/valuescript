@@ -7,9 +7,12 @@ leaf fn 0 "vs.analyzer-scope/-SBIND-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-sbind-new" ["slot" "type" "rest" "scope"] [1 :let "b" [2 :call "vs.analyzer-scope/frame-create" [3 :const "#'vs.analyzer-scope/-SBIND-TK"] [4 :const 4]] [5 :let "_" [6 :call "vs.analyzer-scope/frame-set-slot-int" [7 :var "b"] [8 :const 0] [9 :var "slot"]] [10 :let "_'1" [11 :call "vs.analyzer-scope/frame-set-slot-string" [12 :var "b"] [13 :const 1] [14 :var "type"]] [15 :let "_'2" [16 :call "vs.analyzer-scope/frame-set-slot-int" [17 :var "b"] [18 :const 2] [19 :if [20 :var "rest"] [21 :const 1] [22 :const 0]]] [23 :let "_'3" [24 :call "vs.analyzer-scope/frame-set-slot-string" [25 :var "b"] [26 :const 3] [27 :var "scope"]] [28 :var "b"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc
 own 4 c,c,b,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

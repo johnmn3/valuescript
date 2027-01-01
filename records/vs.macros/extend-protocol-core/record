@@ -37,9 +37,12 @@ inline vs.macros/-vec2
 inline vs.macros/-vec3
 inline vs.macros/arr-push
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/extend-protocol-core" ["protocol-name" "args"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "args"]] [8 :let "forms" [9 :loop [["i" [10 :const 0]] ["acc" [11 :call "vs.macros/-vec0"]]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :var "acc"] [15 :let "tsym" [16 :call "vs.macros/-fnth" [17 :var "args"] [18 :var "i"]] [19 :if [20 :any "no-axiom not"] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "i"] [24 :const 1]] [25 :var "acc"]] [26 :let "head" [27 :call "vs.macros/-vec3" [28 :call "vs.macros/-core-sym" [29 :const :other]] [30 :var "tsym"] [31 :var "protocol-name"]] [32 :let "step" [33 :loop [["k" [34 :op "+" ["raw" "raw"] [35 :var "i"] [36 :const 1]]] ["ms" [37 :var "head"]]] [38 :if [39 :let "and__0" [40 :op "<" ["raw" "raw"] [41 :var "k"] [42 :var "n"]] [43 :if [44 :var "and__0"] [45 :call "vs.form-runtime/isList" [46 :call "vs.macros/-fnth" [47 :var "args"] [48 :var "k"]]] [49 :var "and__0"]]] [50 :recur [51 :op "+" ["raw" "raw"] [52 :var "k"] [53 :const 1]] [54 :call "vs.macros/arr-push" [55 :var "ms"] [56 :call "vs.macros/-fnth" [57 :var "args"] [58 :var "k"]]]] [59 :call "vs.macros/-vec2" [60 :var "k"] [61 :var "ms"]]]] [62 :recur [63 :call "vs.macros/-fnth" [64 :var "step"] [65 :const 0]] [66 :call "vs.macros/arr-push" [67 :var "acc"] [68 :call "vs.macros/-make-list" [69 :call "vs.macros/-fnth" [70 :var "step"] [71 :const 1]]]]]]]]]]] [72 :let "nf" [73 :call "vs.form-runtime/formCount" [74 :var "forms"]] [75 :if [76 :call "vs.macros/-val-eq" [77 :var "nf"] [78 :const 0]] [79 :const nil] [80 :if [81 :call "vs.macros/-val-eq" [82 :var "nf"] [83 :const 1]] [84 :call "vs.macros/-fnth" [85 :var "forms"] [86 :const 0]] [87 :call "vs.macros/-make-list" [88 :call "vs.macros/-acc-into" [89 :call "vs.macros/-acc1" [90 :call "vs.macros/-sym" [91 :const :other]]] [92 :var "forms"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,throw,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/num-rem"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :rem t2 t3 t4] [:Join t0 t3 t2] [:Join t1 t4 t3]] [:fn [[t0 t1] t2]]]
 typed 0 any,any>long fn$t0
 typed 1 any,any>double fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/gcd" ["a" "b"] [1 :if [2 :any "= of other than numbers and chars"] [3 :var "a"] [4 :recur [5 :var "b"] [6 :op "rem" ["raw" "raw"] [7 :var "a"] [8 :var "b"]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 c,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

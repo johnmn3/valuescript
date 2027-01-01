@@ -7,8 +7,11 @@ leaf fn 0 "vs.core/num-gt"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t4 :long t5] [:Join t1 :long t3] [:Join t2 t5 t4] [:Join t3 :long :long] [:Seqable t0 t6]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/lebs-end" ["bs" "p" "k"] [1 :if [2 :op ">" ["raw" "raw"] [3 :var "k"] [4 :const 0]] [5 :recur [6 :var "bs"] [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "p"]] [10 :op "-" ["raw" "raw"] [11 :var "k"] [12 :const 1]]] [13 :var "p"]]]
+cost none :callee 7
 caps
 effect 3 -
 own 3 b,c,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,17 @@ span sha256:a1b9ec7cac3e586b9f2cab59e0e47d3e34ca5c35c7d0547ac1f9d26f88217b84 26
 module fn fn.wasm sha256:d2c9a5081e76d2849e48d7adaba6825b792591f32b08c63818ea7a802cf4d735 337 kind=1
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wu-fi-mapprop" [] [1 :const 20]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

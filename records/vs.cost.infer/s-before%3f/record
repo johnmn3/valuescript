@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/char-code-at-0"
 leaf fn 5 "vs.core/num-lt"
 inline vs.cost.infer/s-code
 type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/s-before?" ["a" "b"] [1 :let "na" [2 :any "count-receiver"] [3 :let "nb" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :op "<" ["raw" "raw"] [10 :var "na"] [11 :var "nb"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const :false] [15 :let "x" [16 :call "vs.cost.infer/s-code" [17 :var "a"] [18 :var "i"]] [19 :let "y" [20 :call "vs.cost.infer/s-code" [21 :var "b"] [22 :var "i"]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "x"] [26 :var "y"]] [27 :const :true] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "y"] [31 :var "x"]] [32 :const :false] [33 :recur [34 :op "inc" ["raw"] [35 :var "i"]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

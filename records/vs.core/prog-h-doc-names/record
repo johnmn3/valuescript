@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/rt-accpush"
 leaf fn 17 "vs.core/rt-accvec"
 leaf fn 18 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-doc-names" ["p"] [1 :let "n" [2 :any "no-axiom vs.core/prog-h-doc-chunks"] [3 :let "key" [4 :any "no-axiom vs.core/rt-scat"] [5 :let "o" [6 :any "no-axiom vs.core/rt-accnew"] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "c" [14 :any "no-axiom vs.core/prog-h-doc-chunk"] [15 :let "_" [16 :loop [["from" [17 :const 0]]] [18 :let "k" [19 :any "no-axiom vs.core/rt-str-find"] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :any "no-axiom vs.core/rt-nil"] [23 :let "e" [24 :any "no-axiom vs.core/rt-str-find"] [25 :let "qn" [26 :any "no-axiom vs.core/rt-ssub"] [27 :let "sl" [28 :any "no-axiom vs.core/rt-str-find"] [29 :let "_'1" [30 :if [31 :if [32 :any "no-axiom vs.core/rt-nil?"] [33 :const :false] [34 :any "no-axiom not"]] [35 :any "no-axiom vs.core/rt-accpush"] [36 :var "o"]] [37 :recur [38 :var "e"]]]]]]]]] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "i"] [42 :const 1]]]]] [43 :any "no-axiom vs.core/rt-accvec"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

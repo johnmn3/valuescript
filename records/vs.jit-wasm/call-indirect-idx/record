@@ -13,8 +13,11 @@ leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "_funcrefParamSlots"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-set-has"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/call-indirect-idx" ["mb" "node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "= of other than numbers and chars"] [7 :let "slot" [8 :call "vs.jit-wasm/ir-get" [9 :var "f"] [10 :const :other]] [11 :let "v" [12 :call "vs.jit.wasm-builder/wasm-buffer-map-get-or" [13 :any "op interop-prop"] [14 :var "slot"] [15 :const -1]] [16 :if [17 :any "no-axiom vs.core/num-ge"] [18 :var "v"] [19 :if [20 :call "vs.jit.wasm-builder/wasm-buffer-set-has" [21 :any "op interop-prop"] [22 :var "slot"]] [23 :const -2] [24 :const -1]]]]] [25 :const -1]]]]
+cost none :callee 2
 caps
 effect 2 io,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

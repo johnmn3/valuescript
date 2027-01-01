@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-gt"
 leaf fn 9 "vs.core/num-lt"
 inline vs.jit-wasm/-vconj
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] :long t2]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wext-sc-local-bytes" ["lb" "k"] [1 :if [2 :op ">" ["raw" "raw"] [3 :var "k"] [4 :const 0]] [5 :loop [["i" [6 :const 0]] ["v" [7 :call "vs.jit-wasm/-vconj" [8 :call "vs.jit-wasm/-vconj" [9 :call "vs.jit-wasm/-vconj" [10 :var "lb"] [11 :const 124]] [12 :const 127]] [13 :const 126]]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "k"]] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]] [21 :call "vs.jit-wasm/-vconj" [22 :var "v"] [23 :const 127]]] [24 :var "v"]]] [25 :var "lb"]]]
+cost none :callee 9
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

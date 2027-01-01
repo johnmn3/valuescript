@@ -33,10 +33,13 @@ inline vs.analyzer/ty-solve-all!
 inline vs.analyzer/ty-stat-add!
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :nil]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :if [2 :any "no-axiom not"] [3 :let "_" [4 :call "vs.analyzer/ty-stat-add!" [5 :const 6] [6 :const 1]] [7 :if [8 :if [9 :call "vs.analyzer/ty-exact?"] [10 :call "vs.analyzer/ty-solve-all!"] [11 :loop [["n" [12 :const 0]]] [13 :let "_'1" [14 :call "vs.analyzer/ty-solve-plain!"] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "n"] [18 :const 8]] [19 :if [20 :call "vs.analyzer/ty-cycles!"] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "n"] [24 :const 1]]] [25 :const :true]] [26 :const :false]]]]] [27 :any "dom reset!"] [28 :const nil]]] [29 :const nil]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 0 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-bar r:g:vs.analyzer/ty-ctr r:g:vs.analyzer/ty-exact-mode r:g:vs.analyzer/ty-lo2 r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-quiet r:g:vs.analyzer/ty-rows-cache r:g:vs.analyzer/ty-seen r:g:vs.analyzer/ty-settled r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-stat r:g:vs.analyzer/ty-sub r:g:vs.analyzer/ty-term-cache w:g:vs.analyzer/ty-ctr w:g:vs.analyzer/ty-exact-mode w:g:vs.analyzer/ty-gz-pre w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-quiet w:g:vs.analyzer/ty-rows-cache w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-settled w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-stat w:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-term-cache
 own 0 - -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

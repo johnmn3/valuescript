@@ -5,8 +5,11 @@ span sha256:93006f3e0266f03c3f41e35a3cfd36f60d32bc5d3d40f846eddaf787700c79b8 127
 module fn fn.wasm sha256:8e1531cad028b0a95dd3eb681655b38762dc61ebd4e3dd6a1c468f36e6fa6623 358 kind=1
 leaf fn 0 "vs.core/shape-registry-to-map"
 type 1 [:fn [[] [:any [:no-summary "vs.core/shape-registry-to-map"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-shape-registry-to-map" [] [1 :any "no-axiom vs.core/shape-registry-to-map"]]
+cost none :any 1
 caps
 effect 0 any
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

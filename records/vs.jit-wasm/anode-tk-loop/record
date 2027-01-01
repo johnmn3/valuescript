@@ -6,8 +6,11 @@ module fn fn.wasm sha256:2bcdc38c8b8f6ee44bb180a159fd415050df849a39cd613363587ea
 leaf fn 0 "vs.core/rt-lng-bits"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/anode-tk-loop" [] [1 :op "bit-or" ["raw" "raw"] [2 :any "no-axiom vs.core/num-shl"] [3 :const 20512]]]
+cost none :any 2
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

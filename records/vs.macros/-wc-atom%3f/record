@@ -7,8 +7,11 @@ leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.reader-host/isSet"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-wc-atom?" ["x"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "x"]] [4 :const :false] [5 :if [6 :call "vs.form-runtime/isVector" [7 :var "x"]] [8 :const :false] [9 :if [10 :any "no-axiom form-map?"] [11 :const :false] [12 :if [13 :call "vs.reader-host/isSet" [14 :var "x"]] [15 :const :false] [16 :const :true]]]]]]
+cost none :callee 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

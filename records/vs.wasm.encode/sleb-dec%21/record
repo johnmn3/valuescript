@@ -27,9 +27,12 @@ leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/limbs-divmod
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/sleb-dec!" ["st" "s"] [1 :loop [["neg" [2 :any "= of other than numbers and chars"]] ["m" [3 :call "vs.wasm.encode/dec-limbs" [4 :var "s"]]]] [5 :let "dm" [6 :call "vs.wasm.encode/limbs-divmod" [7 :var "m"]] [8 :let "q" [9 :call "vs.compiler-utils/form-nth" [10 :var "dm"] [11 :const 0]] [12 :let "r" [13 :call "vs.compiler-utils/form-nth" [14 :var "dm"] [15 :const 1]] [16 :let "up" [17 :let "and__0" [18 :var "neg"] [19 :if [20 :var "and__0"] [21 :op ">" ["raw" "raw"] [22 :var "r"] [23 :const 0]] [24 :var "and__0"]]] [25 :let "b" [26 :if [27 :var "up"] [28 :op "-" ["raw" "raw"] [29 :const 128] [30 :var "r"]] [31 :var "r"]] [32 :let "q'1" [33 :if [34 :var "up"] [35 :call "vs.wasm.encode/limbs-inc" [36 :var "q"]] [37 :var "q"]] [38 :let "sign" [39 :any "no-axiom not"] [40 :let "qz" [41 :call "vs.wasm.encode/limbs-zero?" [42 :var "q'1"]] [43 :if [44 :let "or__0" [45 :let "and__0'1" [46 :var "qz"] [47 :if [48 :var "and__0'1"] [49 :any "no-axiom not"] [50 :var "and__0'1"]]] [51 :if [52 :var "or__0"] [53 :var "or__0"] [54 :let "and__0'2" [55 :var "neg"] [56 :if [57 :var "and__0'2"] [58 :let "and__1" [59 :var "sign"] [60 :if [61 :var "and__1"] [62 :call "vs.wasm.encode/limbs-one?" [63 :var "q'1"]] [64 :var "and__1"]]] [65 :var "and__0'2"]]]]] [66 :call "vs.wasm.encode/b!" [67 :var "st"] [68 :var "b"]] [69 :let "_" [70 :call "vs.wasm.encode/b!" [71 :var "st"] [72 :op "bit-or" ["box" "box"] [73 :var "b"] [74 :const 128]]] [75 :recur [76 :let "and__0'3" [77 :var "neg"] [78 :if [79 :var "and__0'3"] [80 :any "no-axiom not"] [81 :var "and__0'3"]]] [82 :var "q'1"]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

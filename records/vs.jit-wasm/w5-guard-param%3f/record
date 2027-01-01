@@ -14,8 +14,11 @@ inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-on?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t2 t3] [:Counted [:or :nil t0]] [:Join :long t4 t5] [:Join t3 :long :long] [:Join t5 :long t2] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-guard-param?" ["env" "slot"] [1 :let "and__0" [2 :call "vs.jit-wasm/w5-guard-on?" [3 :var "env"]] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-guard-has?" [7 :call "vs.jit-wasm/w5-guard-mask" [8 :var "env"]] [9 :var "slot"]] [10 :var "and__0"]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,any
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

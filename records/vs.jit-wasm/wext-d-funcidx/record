@@ -15,8 +15,11 @@ inline vs.jit-wasm/wext-fi-d6
 inline vs.jit-wasm/wext-fi-d7
 inline vs.jit-wasm/wext-fi-d8
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wext-d-funcidx" ["argc"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.jit-wasm/wext-fi-d0"] [4 :if [5 :any "= of other than numbers and chars"] [6 :call "vs.jit-wasm/wext-fi-d1"] [7 :if [8 :any "= of other than numbers and chars"] [9 :call "vs.jit-wasm/wext-fi-d2"] [10 :if [11 :any "= of other than numbers and chars"] [12 :call "vs.jit-wasm/wext-fi-d3"] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "vs.jit-wasm/wext-fi-d4"] [16 :if [17 :any "= of other than numbers and chars"] [18 :call "vs.jit-wasm/wext-fi-d5"] [19 :if [20 :any "= of other than numbers and chars"] [21 :call "vs.jit-wasm/wext-fi-d6"] [22 :if [23 :any "= of other than numbers and chars"] [24 :call "vs.jit-wasm/wext-fi-d7"] [25 :if [26 :any "= of other than numbers and chars"] [27 :call "vs.jit-wasm/wext-fi-d8"] [28 :const -1]]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

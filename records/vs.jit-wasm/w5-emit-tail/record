@@ -7,8 +7,11 @@ leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-tail-node"
 leaf fn 2 "vs.jit-wasm/rt-pos-leave"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :sub :long t3 t4] [:Arith :sub :long t5 t6] [:Conj [:or :nil t1] :long t7] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t9] [:Conj [:or :nil t1] t3 t8] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t10] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Join :long t11 t5] [:Join :long t12 t3] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join t5 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t1] t11] [:Seqable [:or :nil t2] t12]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:any [:no-summary "vs.analyzer/ty-long-id"]] :long [:or :nil t2]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-tail" ["mb" "node" "env" "rmt" "depth" "slots"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "node"]] [5 :let "r" [6 :call "vs.jit-wasm/w5-emit-tail-node" [7 :var "mb"] [8 :var "node"] [9 :var "env"] [10 :var "rmt"] [11 :var "depth"] [12 :var "slots"]] [13 :let "_" [14 :call "vs.jit-wasm/rt-pos-leave" [15 :var "mb"] [16 :var "pm"]] [17 :var "r"]]]]]
+cost none :callee 2
 caps
 effect 6 any
 own 6 s,s,s,s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

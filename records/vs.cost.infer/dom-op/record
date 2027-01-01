@@ -43,9 +43,12 @@ leaf fn 36 "aset-longs"
 inline vs.cost.infer/kw-lit?
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t1] [:Counted t3] [:Counted t4] [:Seqable t3 t5] [:Seqable t4 t6] [:Seqable t5 t4] [:Seqable t6 t7]] [:fn [[t0 t1 t2 t3] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/dom-op" ["f" "kd" "kv" "xs"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom vs.core/num-not-equals"]]] [8 :const nil] [9 :if [10 :any "= of other than numbers and chars"] [11 :if [12 :call "vs.cost.infer/kw-lit?" [13 :any "dom nth"]] [14 :if [15 :any "= of other than numbers and chars"] [16 :const :other] [17 :if [18 :call "vs.cost.infer/field-of?" [19 :var "kd"] [20 :any "dom nth"]] [21 :const :other] [22 :const nil]]] [23 :if [24 :let "and__0" [25 :any "= of other than numbers and chars"] [26 :if [27 :var "and__0"] [28 :call "vs.cost.infer/int-key?" [29 :any "dom nth"]] [30 :var "and__0"]]] [31 :const :other] [32 :const nil]]] [33 :if [34 :any "= of other than numbers and chars"] [35 :if [36 :any "= of other than numbers and chars"] [37 :const :other] [38 :if [39 :any "= of other than numbers and chars"] [40 :const :other] [41 :const nil]]] [42 :if [43 :any "= of other than numbers and chars"] [44 :if [45 :call "vs.cost.infer/s-starts?" [46 :var "kd"] [47 :const :other]] [48 :const :other] [49 :const nil]] [50 :if [51 :any "= of other than numbers and chars"] [52 :if [53 :let "and__0'1" [54 :call "vs.cost.infer/s-starts?" [55 :var "kd"] [56 :const :other]] [57 :if [58 :var "and__0'1"] [59 :any "= of other than numbers and chars"] [60 :var "and__0'1"]]] [61 :const :other] [62 :const nil]] [63 :if [64 :any "= of other than numbers and chars"] [65 :if [66 :any "= of other than numbers and chars"] [67 :const :other] [68 :const nil]] [69 :if [70 :any "= of other than numbers and chars"] [71 :if [72 :any "= of other than numbers and chars"] [73 :const :other] [74 :const nil]] [75 :const nil]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,read-cell,any r:g:vs.cost.infer/record-types
 own 4 b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

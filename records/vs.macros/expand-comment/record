@@ -4,8 +4,11 @@ source src/vs/macros.vs
 span sha256:2995d325c7f29f275dd78f9ac82368b207fda6409a379636b5446f1a17ad4462 35
 module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1
 type 1 [:all [t0] [] [:fn [[& t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/expand-comment" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 effect 0+ -
 own 0+ - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

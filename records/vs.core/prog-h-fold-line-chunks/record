@@ -24,9 +24,12 @@ leaf fn 17 "vs.core/rt-nil"
 inline vs.core/line-range-lim
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t1 t2] [:Join t0 :double t4] [:Join t0 t4 t3] [:Join t3 t0 t1]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fold-line-chunks" ["t" "n"] [1 :let "k" [2 :any "no-axiom vs.core/prog-h-lzcount"] [3 :if [4 :op "<" ["raw" "raw"] [5 :const 0] [6 :var "k"]] [7 :let "s" [8 :if [9 :any "no-axiom vs.core/deferred-text?"] [10 :any "no-axiom vs.core/materialise-text!"] [11 :var "t"]] [12 :if [13 :any "no-axiom vs.core/line-range-leaf?"] [14 :let "len" [15 :any "no-axiom vs.core/rt-strlen"] [16 :if [17 :if [18 :op "<" ["raw" "raw"] [19 :const 0] [20 :var "len"]] [21 :op "<" ["raw" "raw"] [22 :var "len"] [23 :const 2147483647]] [24 :const :false]] [25 :any "no-axiom vs.core/prog-h-line-chunks-of"] [26 :any "no-axiom vs.core/rt-nil"]]] [27 :any "no-axiom vs.core/rt-nil"]]] [28 :any "no-axiom vs.core/rt-nil"]]]]
+cost none :any 2
 caps
 cons alloc raw-memory
 effect 2 alloc,write-cell,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

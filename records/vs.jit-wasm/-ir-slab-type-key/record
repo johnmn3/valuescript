@@ -5,8 +5,11 @@ span sha256:3feff0dd39f7a7d6160543f64acd86027b8c2f76ac5e671b86483733487c7c27 54
 module fn fn.wasm sha256:324650f9727f7d4b960fd37f5216593d263631a83a8137e52c007a652e1b1c13 418 kind=1
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-ir-slab-type-key" ["blk"] [1 :call "vs.jit-wasm/frame-slot-int" [2 :var "blk"] [3 :const -6]]]
+cost none :callee 1
 caps
 effect 1 read-cell r:p0
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

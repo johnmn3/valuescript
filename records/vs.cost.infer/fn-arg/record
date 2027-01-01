@@ -21,9 +21,12 @@ leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "vs.cost.infer/lf"
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t3] [:Get t1 :string t7] [:Get t4 [:key :coef] t5] [:Get t4 [:key :const] t6] [:Get t7 t2 t8] [:Join t8 :nil t4] [:Seqable t0 t3] [:Seqable t5 t9] [:Seqable t9 t10]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/fn-arg" ["x" "callees" "r"] [1 :let "a" [2 :any "dom nth"] [3 :let "b" [4 :if [5 :let "and__0" [6 :op "identical?" ["any" "any"] [7 :const ":const"] [8 :any "dom nth"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom string?"] [13 :if [14 :var "and__1"] [15 :call "vs.cost.infer/s-starts?" [16 :var "a"] [17 :const :other]] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :any "dom get"] [21 :const nil]] [22 :if [23 :let "and__0'1" [24 :any "no-axiom some?"] [25 :if [26 :var "and__0'1"] [27 :any "= of other than numbers and chars"] [28 :var "and__0'1"]]] [29 :call "vs.cost.infer/lf" [30 :any "dom get"] [31 :op "map" []]] [32 :const nil]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

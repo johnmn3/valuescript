@@ -22,9 +22,12 @@ inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-self-rec" ["fn-" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "fn-"] [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :const nil] [8 :let "gfn" [9 :call "vs.jit-wasm/ir-get" [10 :var "body"] [11 :const :other]] [12 :if [13 :any "no-axiom not"] [14 :const nil] [15 :let "gslot0" [16 :call "vs.jit-wasm/ir-get" [17 :var "gfn"] [18 :const :other]] [19 :let "gslot" [20 :if [21 :any "no-axiom nil?"] [22 :const 0] [23 :var "gslot0"]] [24 :let "ba" [25 :call "vs.jit-wasm/ir-get" [26 :var "body"] [27 :const :other]] [28 :let "barg" [29 :if [30 :if [31 :call "vs.jit-wasm/w9e-none?" [32 :var "ba"]] [33 :const :false] [34 :any "= of other than numbers and chars"]] [35 :call "vs.jit-wasm/ir-nth" [36 :var "ba"] [37 :const 0]] [38 :const nil]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "gslot"] [42 :const 0]] [43 :if [44 :if [45 :any "no-axiom nil?"] [46 :const :false] [47 :call "vs.jit-wasm/w7i-is-el?" [48 :var "barg"] [49 :var "pslot"]]] [50 :call "vs.jit-wasm/w9e-wu-map-obj" [51 :const 1] [52 :const nil] [53 :const nil] [54 :var "gslot"] [55 :const nil]] [56 :const nil]] [57 :const nil]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

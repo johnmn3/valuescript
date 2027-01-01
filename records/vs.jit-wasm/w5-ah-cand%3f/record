@@ -9,9 +9,12 @@ leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 3 "vs.jit-wasm/w5-hold-scalar-node?"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join :long t12 t15] [:Join :long t13 t14] [:Join :long t15 t13] [:Join :long t16 t17] [:Join :long t18 t16] [:Join :long t19 t20] [:Join :long t6 t7] [:Join :long t8 t9] [:Join :long t9 t12] [:Join :nil t21 t22] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t3 t3] :nil t21] [:Join t16 :long t24] [:Join t16 t23 t27] [:Join t16 t24 t29] [:Join t16 t29 t30] [:Join t17 t26 t28] [:Join t17 t27 t31] [:Join t19 :long t23] [:Join t19 t28 t32] [:Join t20 t32 t19] [:Join t23 t11 t26] [:Join t3 :long t8] [:Join t30 t31 t18] [:Join t4 :long :long] [:Join t7 :long t3] [:Join t8 t14 t25] [:Join t8 t25 t10] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-ah-cand?" ["node" "env" "i"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :var "i"]] [5 :if [6 :call "vs.jit-wasm/w5-ah-cand-kind?" [7 :var "a"]] [8 :any "no-axiom not"] [9 :const :false]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-ah-cand? vs.jit-wasm/w5-hold-scalar-node? vs.jit-wasm/w5-f3b? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 effect 3 read-cell,write-cell,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

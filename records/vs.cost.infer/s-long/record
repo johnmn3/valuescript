@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-add"
 inline vs.cost.infer/s-code
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/char-code-at-0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/s-long" ["s"] [1 :let "n" [2 :any "count-receiver"] [3 :let "neg" [4 :let "and__0" [5 :op "<" ["raw" "raw"] [6 :const 0] [7 :var "n"]] [8 :if [9 :var "and__0"] [10 :any "= of other than numbers and chars"] [11 :var "and__0"]]] [12 :let "i0" [13 :if [14 :var "neg"] [15 :const 1] [16 :const 0]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :const nil] [20 :loop [["i" [21 :var "i0"]] ["acc" [22 :const 0]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "i"] [26 :var "n"]] [27 :let "c" [28 :call "vs.cost.infer/s-code" [29 :var "s"] [30 :var "i"]] [31 :if [32 :let "and__0'1" [33 :any "no-axiom vs.core/num-le"] [34 :if [35 :var "and__0'1"] [36 :any "no-axiom vs.core/num-le"] [37 :var "and__0'1"]]] [38 :recur [39 :op "inc" ["raw"] [40 :var "i"]] [41 :op "+" ["raw" "raw"] [42 :op "*" ["raw" "raw"] [43 :var "acc"] [44 :const 10]] [45 :op "-" ["raw" "raw"] [46 :var "c"] [47 :const 48]]]] [48 :const nil]]] [49 :if [50 :var "neg"] [51 :op "-" ["raw" "raw"] [52 :const 0] [53 :var "acc"]] [54 :var "acc"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

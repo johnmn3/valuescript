@@ -29,9 +29,12 @@ inline vs.core/map-get
 inline vs.core/map-has
 inline vs.core/map-keys
 type 1 [:fn [[[:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/equal-maps" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/map-count"] [3 :if [4 :any "no-axiom vs.core/num-not-equals"] [5 :const :false] [6 :if [7 :any "= of other than numbers and chars"] [8 :const :true] [9 :let "ks" [10 :any "no-axiom vs.core/map-keys"] [11 :loop [["i" [12 :const 0]] ["ok" [13 :const :true]]] [14 :if [15 :any "no-axiom vs.core/num-ge"] [16 :var "ok"] [17 :let "k" [18 :any "dom aget"] [19 :if [20 :any "no-axiom vs.core/map-has"] [21 :if [22 :any "no-axiom vs.core/vs-equal"] [23 :recur [24 :op "+" ["raw" "raw"] [25 :var "i"] [26 :const 1]] [27 :var "ok"]] [28 :recur [29 :any "no-axiom alength"] [30 :const :false]]] [31 :recur [32 :any "no-axiom alength"] [33 :const :false]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

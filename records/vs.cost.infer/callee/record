@@ -76,9 +76,12 @@ inline vs.cost.infer/none!
 inline vs.cost.infer/s-starts?
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get [:or :nil t1] [:key :coef] t6] [:Get [:or :nil t1] [:key :const] t7] [:Seqable t4 t8] [:Seqable t6 t10] [:Seqable t8 t9]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/callee" ["node" "f" "xs" "sizes" "callees" "r"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.cost.infer/none!" [5 :const ":callee"] [6 :var "node"]] [7 :const nil]] [8 :let "cx" [9 :any "map-items"] [10 :any "no-axiom reduce"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 6 alloc,throw,any
 own 6 s,s,b,b,b,b -> shared
 layout value
-minter db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

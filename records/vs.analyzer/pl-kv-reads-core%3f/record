@@ -11,9 +11,12 @@ leaf fn 4 "first"
 leaf fn 5 "second"
 leaf fn 6 "nth"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-kv-reads-core?" ["locals" "ns"] [1 :let "and__0" [2 :call "vs.analyzer/f1-core-head?" [3 :call "vs.analyzer/reader-symbol" [4 :const :other]] [5 :const :other] [6 :var "locals"] [7 :var "ns"]] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :call "vs.analyzer/f1-core-head?" [12 :call "vs.analyzer/reader-symbol" [13 :const :other]] [14 :const :other] [15 :var "locals"] [16 :var "ns"]] [17 :if [18 :var "and__1"] [19 :let "and__2" [20 :call "vs.analyzer/f1-core-head?" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :const :other] [24 :var "locals"] [25 :var "ns"]] [26 :if [27 :var "and__2"] [28 :let "and__3" [29 :call "vs.analyzer/f1-core-head?" [30 :call "vs.analyzer/reader-symbol" [31 :const :other]] [32 :const :other] [33 :var "locals"] [34 :var "ns"]] [35 :if [36 :var "and__3"] [37 :call "vs.analyzer/f1-core-head?" [38 :call "vs.analyzer/reader-symbol" [39 :const :other]] [40 :const :other] [41 :var "locals"] [42 :var "ns"]] [43 :var "and__3"]]] [44 :var "and__2"]]] [45 :var "and__1"]]] [46 :var "and__0"]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -26,9 +26,12 @@ inline vs.analyzer-scope/bind-scope
 inline vs.analyzer-scope/bind-slot
 inline vs.analyzer-scope/sc-closed-over-add!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/sc-lookup" ["s" "name"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "local" [5 :call "vs.analyzer-scope/-map-get-off" [6 :call "vs.analyzer-scope/frame-slot-offset" [7 :var "a"] [8 :const 4]] [9 :var "name"]] [10 :if [11 :any "no-axiom not"] [12 :call "vs.analyzer-scope/-sbind-tag-local" [13 :var "local"]] [14 :let "p" [15 :call "vs.analyzer-scope/frame-slot-offset" [16 :var "a"] [17 :const 0]] [18 :if [19 :any "= of other than numbers and chars"] [20 :const nil] [21 :let "found" [22 :call "vs.analyzer-scope/sc-lookup" [23 :var "p"] [24 :var "name"]] [25 :let "_" [26 :if [27 :let "and__0" [28 :any "no-axiom not"] [29 :if [30 :var "and__0"] [31 :let "and__1" [32 :any "= of other than numbers and chars"] [33 :if [34 :var "and__1"] [35 :any "no-axiom not"] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :call "vs.analyzer-scope/sc-closed-over-add!" [39 :var "a"] [40 :call "vs.analyzer-scope/bind-slot" [41 :var "found"]]] [42 :const nil]] [43 :var "found"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

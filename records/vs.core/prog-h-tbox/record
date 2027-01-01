@@ -25,9 +25,12 @@ leaf fn 18 " vs-tbox?"
 inline vs.core/prog-h-tbox-key
 inline vs.core/prog-h-tbox-keys-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-tbox" ["v"] [1 :let "j" [2 :any "no-axiom vs.core/prog-h-bind-frame"] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "j"] [6 :const 0]] [7 :any "no-axiom vs.core/rt-nil"] [8 :let "fid" [9 :any "no-axiom vs.core/rt-bind-fid"] [10 :let "k" [11 :any "no-axiom vs.core/prog-h-tbox-key"] [12 :let "b" [13 :any "no-axiom vs.core/rt-var-find"] [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :let "b1" [17 :op "map" ["any" "any" "any" "any"] [18 :const ":vs-type"] [19 :const :other] [20 :const ":var"] [21 :var "v"]] [22 :let "kk" [23 :any "no-axiom vs.core/prog-h-tbox-keys-key"] [24 :let "ks" [25 :any "no-axiom vs.core/rt-var-find"] [26 :let "_" [27 :any "no-axiom vs.core/rt-var-set!"] [28 :let "_'1" [29 :any "no-axiom vs.core/rt-var-set!"] [30 :let "_'2" [31 :any "no-axiom vs.core/rt-var-set!"] [32 :var "b1"]]]]]]] [33 :var "b"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,write-cell,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

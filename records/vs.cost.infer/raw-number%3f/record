@@ -21,9 +21,12 @@ leaf fn 14 "\x02:answers"
 leaf fn 15 "vs.core/num-equals"
 inline vs.cost.infer/scalar
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :held] t5] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2] [:Seqable t1 t7] [:Seqable t5 t6]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/raw-number?" ["ctx" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :if [12 :op "identical?" ["any" "any"] [13 :const ":const"] [14 :var "k"]] [15 :let "and__0" [16 :any "no-axiom vs.core/num-integer?"] [17 :if [18 :var "and__0"] [19 :let "or__0" [20 :any "op < on a non-number"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "op > on a non-number"]]] [25 :var "and__0"]]] [26 :if [27 :op "identical?" ["any" "any"] [28 :const ":var"] [29 :var "k"]] [30 :any "no-axiom not"] [31 :if [32 :op "identical?" ["any" "any"] [33 :const ":op"] [34 :var "k"]] [35 :any "= of other than numbers and chars"] [36 :const :false]]]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

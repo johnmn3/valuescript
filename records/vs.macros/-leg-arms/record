@@ -25,9 +25,12 @@ inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-leg-arms" ["head" "callee" "this" "ars"] [1 :loop [["i" [2 :const 0]] ["a" [3 :var "head"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :call "vs.form-runtime/formCount" [8 :var "ars"]]] [9 :let "ps" [10 :call "vs.macros/-make-vector" [11 :call "vs.macros/-leg-params" [12 :var "this"] [13 :call "vs.form-runtime/formCount" [14 :call "vs.macros/-fnth" [15 :var "ars"] [16 :var "i"]]]]] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :call "vs.macros/-acc-push" [22 :var "a"] [23 :call "vs.macros/-list2" [24 :var "ps"] [25 :call "vs.macros/-make-list" [26 :call "vs.macros/-acc-into" [27 :call "vs.macros/-acc1" [28 :var "callee"]] [29 :var "ps"]]]]]]] [30 :call "vs.macros/-make-list" [31 :var "a"]]]]]
+cost none :callee 7
 caps
 cons alloc
 effect 4 alloc
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

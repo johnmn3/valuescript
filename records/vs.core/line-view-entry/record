@@ -14,9 +14,12 @@ leaf fn 7 "vs.core/rt-atom-new"
 leaf fn 8 "vs.core/rt-vconj"
 leaf fn 9 "vs.core/lazy-cas!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-entry" ["v"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "lo" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "hi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :let "lim" [8 :any "no-axiom vs.core/rt-struct-get"] [9 :let "a" [10 :any "no-axiom vs.core/rt-var-find"] [11 :loop [] [12 :let "es" [13 :any "op call"] [14 :let "e" [15 :any "no-axiom vs.core/line-view-entry-find"] [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :let "ne" [19 :any "vector-items"] [20 :if [21 :any "no-axiom vs.core/lazy-cas!"] [22 :var "ne"] [23 :recur]]] [24 :var "e"]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

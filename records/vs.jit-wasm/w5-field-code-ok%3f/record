@@ -14,8 +14,11 @@ leaf fn 7 "vs.core/num-bnot"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-field-code-ok?" ["node"] [1 :if [2 :call "vs.jit-wasm/w5-lit-i32?" [3 :var "node"]] [4 :let "c" [5 :op "bit-and" ["raw" "raw"] [6 :call "vs.jit-wasm/ir-lit-int" [7 :var "node"]] [8 :const 7]] [9 :let "or__0" [10 :op "=" ["raw" "raw"] [11 :var "c"] [12 :const 1]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :op "=" ["raw" "raw"] [17 :var "c"] [18 :const 4]]]]] [19 :const :false]]]
+cost none :callee 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

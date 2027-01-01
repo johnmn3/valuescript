@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/num-gt"
 inline vs.jit-wasm/-w39-key
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :long t3 t5]] [:fn [[t0 t1 t2 [:or :nil t3] t4] t4]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-w39-memo-put" ["mb" "kslot" "vslot" "key0" "v"] [1 :let "key" [2 :call "vs.jit-wasm/-w39-key" [3 :var "key0"]] [4 :let "_" [5 :if [6 :any "op interop-prop"] [7 :if [8 :if [9 :any "= of other than numbers and chars"] [10 :const :false] [11 :op ">" ["raw" "raw"] [12 :call "vs.jit-wasm/frame-count" [13 :var "mb"]] [14 :const 53]]] [15 :let "_'1" [16 :call "vs.jit-wasm/frame-set-slot-offset" [17 :var "mb"] [18 :var "kslot"] [19 :var "key"]] [20 :call "vs.jit-wasm/frame-set-slot-offset" [21 :var "mb"] [22 :var "vslot"] [23 :var "v"]]] [24 :const nil]] [25 :const nil]] [26 :var "v"]]]]
+cost none :callee 2
 caps
 effect 5 write-cell,io w:p0
 own 5 s,b,b,s,s -> alias:4
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

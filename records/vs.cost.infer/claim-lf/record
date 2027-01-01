@@ -63,9 +63,12 @@ leaf clo-4731718a955e7b70 1 "vs.cost.infer/lf+"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/v-from
 type 1 [:fn [[:ratio] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/claim-lf" ["f"] [1 :let "num" [2 :fn []] [3 :if [4 :any "no-axiom symbol?"] [5 :call "vs.cost.infer/lf" [6 :op "vector" ["any" "any"] [7 :const 0] [8 :const 1]] [9 :any "map-items"]] [10 :if [11 :any "lcall"] [12 :call "vs.cost.infer/lf" [13 :any "lcall"] [14 :op "map" []]] [15 :if [16 :let "and__0" [17 :any "no-axiom seq?"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "= of other than numbers and chars"] [22 :if [23 :var "and__1"] [24 :any "= of other than numbers and chars"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :let "vec__0" [28 :call "vs.cost.infer/v-of" [29 :var "f"]] [30 :let "_" [31 :any "no-axiom clojure.core/nth"] [32 :let "a" [33 :any "no-axiom clojure.core/nth"] [34 :let "b" [35 :any "no-axiom clojure.core/nth"] [36 :if [37 :let "and__0'1" [38 :any "lcall"] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom symbol?"] [42 :var "and__0'1"]]] [43 :call "vs.cost.infer/lf" [44 :op "vector" ["any" "any"] [45 :const 0] [46 :const 1]] [47 :any "map-items"]] [48 :if [49 :let "and__0'2" [50 :any "lcall"] [51 :if [52 :var "and__0'2"] [53 :any "no-axiom symbol?"] [54 :var "and__0'2"]]] [55 :call "vs.cost.infer/lf" [56 :op "vector" ["any" "any"] [57 :const 0] [58 :const 1]] [59 :any "map-items"]] [60 :call "vs.cost.infer/bad-claim" [61 :var "f"]]]]]]]] [62 :if [63 :let "and__0'3" [64 :any "no-axiom seq?"] [65 :if [66 :var "and__0'3"] [67 :let "and__1'1" [68 :op "<" ["raw" "raw"] [69 :const 0] [70 :any "count-receiver"]] [71 :if [72 :var "and__1'1"] [73 :any "= of other than numbers and chars"] [74 :var "and__1'1"]]] [75 :var "and__0'3"]]] [76 :any "no-axiom reduce"] [77 :call "vs.cost.infer/bad-claim" [78 :var "f"]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

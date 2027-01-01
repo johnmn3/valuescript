@@ -24,9 +24,12 @@ leaf fn 17 "throw-error"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[:string] :long]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-vof-kind" ["t"] [1 :if [2 :op "identical?" ["any" "any"] [3 :var "t"] [4 :const ":byte"]] [5 :const 1] [6 :if [7 :op "identical?" ["any" "any"] [8 :var "t"] [9 :const ":short"]] [10 :const 2] [11 :if [12 :op "identical?" ["any" "any"] [13 :var "t"] [14 :const ":int"]] [15 :const 3] [16 :if [17 :op "identical?" ["any" "any"] [18 :var "t"] [19 :const ":long"]] [20 :const 4] [21 :if [22 :op "identical?" ["any" "any"] [23 :var "t"] [24 :const ":float"]] [25 :const 5] [26 :if [27 :op "identical?" ["any" "any"] [28 :var "t"] [29 :const ":double"]] [30 :const 6] [31 :if [32 :op "identical?" ["any" "any"] [33 :var "t"] [34 :const ":char"]] [35 :const 7] [36 :if [37 :op "identical?" ["any" "any"] [38 :var "t"] [39 :const ":boolean"]] [40 :const 8] [41 :any "op throw"]]]]]]]]]]
+cost none :any 41
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

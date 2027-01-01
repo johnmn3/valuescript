@@ -16,9 +16,12 @@ leaf fn 9 "vs.analyzer/underscores-to-dashes"
 leaf fn 10 "/"
 leaf fn 11 "str"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/dotted-type-key" ["n"] [1 :let "k" [2 :any "no-axiom string-length"] [3 :let "i" [4 :loop [["j" [5 :op "-" ["raw" "raw"] [6 :var "k"] [7 :const 1]]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "j"] [11 :const 1]] [12 :const -1] [13 :if [14 :any "= of other than numbers and chars"] [15 :var "j"] [16 :recur [17 :op "-" ["raw" "raw"] [18 :var "j"] [19 :const 1]]]]]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "i"] [23 :const 1]] [24 :const nil] [25 :let "pkg" [26 :any "no-axiom vs.core/byte-subs"] [27 :if [28 :let "or__0" [29 :any "no-axiom string-starts-with?"] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :let "or__1" [34 :any "no-axiom string-starts-with?"] [35 :if [36 :var "or__1"] [37 :var "or__1"] [38 :any "no-axiom string-starts-with?"]]]]] [39 :const nil] [40 :any "no-axiom str"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

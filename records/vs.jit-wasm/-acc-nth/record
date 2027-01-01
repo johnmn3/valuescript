@@ -12,8 +12,11 @@ inline vs.jit-wasm/-acc-data
 inline vs.jit-wasm/-acc-len
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-acc-nth" ["h" "i"] [1 :if [2 :if [3 :op "<" ["raw" "raw"] [4 :var "i"] [5 :const 0]] [6 :const :true] [7 :any "no-axiom vs.core/num-ge"]] [8 :call "vs.jit-wasm/emit-gap"] [9 :call "vs.jit-wasm/frame-slot-int" [10 :call "vs.jit-wasm/-acc-data" [11 :var "h"]] [12 :any "no-axiom vs.core/num-int"]]]]
+cost none :any 7
 caps
 effect 2 read-cell,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

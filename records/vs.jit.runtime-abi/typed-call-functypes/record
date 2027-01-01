@@ -15,9 +15,12 @@ leaf fn 8 "identity"
 leaf fn 9 "vs.core/rt-vec-lit"
 inline vs.jit.runtime-abi/typed-vt
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 [:tuple [:vec :long] [:tuple :long :long]] t3] [:Counted t1] [:Counted t4] [:Join t0 t3 t2] [:Seqable t1 t5] [:Seqable t4 t6] [:Seqable t5 t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/typed-call-functypes" ["base" "sigs"] [1 :loop [["k" [2 :const 0]] ["acc" [3 :var "base"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "k"] [7 :any "count-receiver"]] [8 :let "s" [9 :any "dom nth"] [10 :let "ps" [11 :any "dom nth"] [12 :recur [13 :op "inc" ["raw"] [14 :var "k"]] [15 :any "conj-receiver"]]]] [16 :var "acc"]]]]
+cost none :any 7
 caps
 cons alloc
 effect 2 alloc
 own 2 c,b -> reuse:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

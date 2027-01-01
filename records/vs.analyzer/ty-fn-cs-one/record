@@ -67,10 +67,13 @@ inline vs.analyzer/ty-pf-new
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-take
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:named {:lz [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] [:any :ambiguous] [:tuple :string [:tuple [:vec :string] [:or :nil :string] :string]]]}]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-fn-cs-one" ["name" "n" "proto" "ars"] [1 :let "a" [2 :any "dom nth"] [3 :let "ps" [4 :call "vs.analyzer/ty-kids" [5 :any "op interop-prop"]] [6 :let "va" [7 :if [8 :any "op interop-prop"] [9 :const :true] [10 :const :false]] [11 :let "nfix" [12 :if [13 :var "va"] [14 :op "-" ["raw" "raw"] [15 :op "count" ["any"] [16 :var "ps"]] [17 :const 1]] [18 :op "count" ["any"] [19 :var "ps"]]] [20 :let "mono" [21 :any "vector-items"] [22 :let "fty" [23 :op "vector" ["any" "any"] [24 :const :other] [25 :var "mono"]] [26 :let "cx" [27 :any "map-items"] [28 :let "ak" [29 :if [30 :var "va"] [31 :const -1] [32 :var "nfix"]] [33 :let "_" [34 :call "vs.analyzer/ty-set-preds!" [35 :op "vector" []]] [36 :let "sl" [37 :call "vs.analyzer/ty-gen-arity-mono" [38 :var "cx"] [39 :var "a"] [40 :var "mono"]] [41 :let "_'1" [42 :call "vs.analyzer/ty-pf-close!" [43 :var "cx"] [44 :op "vector" ["any"] [45 :var "mono"]]] [46 :let "_'2" [47 :call "vs.analyzer/ty-solve-plain!"] [48 :let "st" [49 :any "dom deref"] [50 :let "_'3" [51 :any "dom reset!"] [52 :any "op map"]]]]]]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-one vs.analyzer/ty-pf-new vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,io,any
 own 4 s,s,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

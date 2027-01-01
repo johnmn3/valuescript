@@ -4,9 +4,12 @@ source src/vs/analyzer.vs
 span sha256:db2e3860911d8e4f8ffb23ca68a9bb66a84444e91451ad6d90e20022e029b0f3 61
 module fn fn.wasm sha256:e9044b8de47b518d2f7375409f0651a5dcc247a9796a8dd32851b3550a557ff7 359 kind=1
 leaf fn 0 "vs.jit-wasm/w5-typed-rows-take"
-type 1 [:fn [[] [:any :ambiguous]]]
+type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/w5-typed-rows-take"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-typed-rows-take" [] [1 :call "vs.jit-wasm/w5-typed-rows-take"]]
+cost none :callee 1
 caps
 effect 0 any
 own 0 - -> shared
 layout none
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

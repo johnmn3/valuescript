@@ -76,9 +76,12 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-mkclo" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "capc" [5 :call "vs.jit-wasm/closed-count" [6 :var "node"]] [7 :let "cid" [8 :call "vs.jit-wasm/intern-closure-cid" [9 :var "node"]] [10 :let "_" [11 :if [12 :let "or__0" [13 :op "<" ["raw" "raw"] [14 :var "capc"] [15 :const 0]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :op ">" ["raw" "raw"] [21 :var "capc"] [22 :const 4]] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :op "<" ["raw" "raw"] [27 :var "cid"] [28 :const 0]]]]]] [29 :call "vs.wasm.backend/gap!" [30 :const :other]] [31 :const nil]] [32 :let "caps" [33 :call "vs.compiler-utils/form-range" [34 :var "capc"] [35 :fn []]] [36 :let "gfi" [37 :call "vs.jit-wasm/w5-getvar-fi" [38 :var "env"]] [39 :let "cidv" [40 :if [41 :let "and__0" [42 :any "no-axiom vs.core/num-ge"] [43 :if [44 :var "and__0"] [45 :any "no-axiom true?"] [46 :var "and__0"]]] [47 :call "vs.compiler-utils/dsl-list6" [48 :any "op quote"] [49 :const ":-"] [50 :const ":i32"] [51 :call "vs.compiler-utils/dsl-list3" [52 :any "op quote"] [53 :var "cid"] [54 :const 65536]] [55 :var "cid"] [56 :call "vs.compiler-utils/dsl-list4" [57 :any "op quote"] [58 :call "vs.wasm.backend/call-fi" [59 :var "cx"] [60 :var "gfi"] [61 :call "vs.compiler-utils/dsl-list1" [62 :var "cid"]]] [63 :const ":offset"] [64 :const 20]]] [65 :var "cid"]] [66 :call "vs.compiler-utils/pair" [67 :call "vs.wasm.backend/call-fi" [68 :var "cx"] [69 :op "+" ["box" "box"] [70 :call "vs.jit-wasm/mkclo-fi" [71 :var "mb"]] [72 :var "capc"]] [73 :call "vs.compiler-utils/form-concat" [74 :call "vs.compiler-utils/dsl-list1" [75 :var "cidv"]] [76 :var "caps"]]] [77 :const "#'vs.wasm.backend/host-type"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

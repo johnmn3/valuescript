@@ -55,9 +55,12 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-scan16" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "s0" [5 :call "vs.wasm.backend/rung-s" [6 :var "cx"] [7 :const 0]] [8 :let "s1" [9 :call "vs.wasm.backend/rung-s" [10 :var "cx"] [11 :const 1]] [12 :let "s2" [13 :call "vs.wasm.backend/rung-s" [14 :var "cx"] [15 :const 2]] [16 :let "m32" [17 :call "vs.wasm.backend/lsym" [18 :op "+" ["box" "box"] [19 :call "vs.jit-wasm/numbox-scratch" [20 :var "mb"]] [21 :const 1]]] [22 :let "vl" [23 :call "vs.wasm.backend/lsym" [24 :call "vs.jit-wasm/w5-v128-local" [25 :var "mb"] [26 :var "env"]]] [27 :let "arg0" [28 :call "vs.wasm.backend/d-emit-rung" [29 :var "cx"] [30 :call "vs.jit-wasm/call-arg" [31 :var "node"] [32 :const 0]] [33 :var "env"] [34 :call "vs.jit-wasm/w6-mt-long"]] [35 :let "arg1" [36 :call "vs.wasm.backend/d-emit-rung" [37 :var "cx"] [38 :call "vs.jit-wasm/call-arg" [39 :var "node"] [40 :const 1]] [41 :var "env"] [42 :call "vs.jit-wasm/w6-mt-long"]] [43 :let "arg2" [44 :call "vs.wasm.backend/d-emit-rung" [45 :var "cx"] [46 :call "vs.jit-wasm/call-arg" [47 :var "node"] [48 :const 2]] [49 :var "env"] [50 :call "vs.jit-wasm/w6-mt-long"]] [51 :let "arg3" [52 :call "vs.wasm.backend/d-emit-rung" [53 :var "cx"] [54 :call "vs.jit-wasm/call-arg" [55 :var "node"] [56 :const 3]] [57 :var "env"] [58 :call "vs.jit-wasm/w6-mt-long"]] [59 :call "vs.compiler-utils/dsl-list*" [60 :any "op quote"] [61 :any "vector-items"]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

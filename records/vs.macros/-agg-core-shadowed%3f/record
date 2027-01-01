@@ -33,9 +33,12 @@ leaf fn 26 "vs.core/num-lt"
 leaf fn 27 "vs.macros/-strict-eq"
 inline vs.macros/-agg-defs-name?
 type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "undefined"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-core-shadowed?" ["defs" "qprefix"] [1 :let "nms" [2 :any "vector-items"] [3 :let "n" [4 :call "vs.form-runtime/formCount" [5 :var "nms"]] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :if [13 :call "vs.macros/-agg-defs-name?" [14 :var "defs"] [15 :var "qprefix"] [16 :call "vs.macros/-fnth" [17 :var "nms"] [18 :var "i"]]] [19 :const :true] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]]]] [24 :const :false]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

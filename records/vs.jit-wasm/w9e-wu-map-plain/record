@@ -35,9 +35,12 @@ inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :nil [:tuple :long [:any :ambiguous] :nil :nil :nil] [:tuple :long [:any :ambiguous] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] :nil :nil]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-plain" ["fn-" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "fn-"] [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :const nil] [8 :let "gfn" [9 :call "vs.jit-wasm/ir-get" [10 :var "body"] [11 :const :other]] [12 :if [13 :any "no-axiom not"] [14 :const nil] [15 :let "gname" [16 :call "vs.jit-wasm/-wsrn" [17 :var "gfn"]] [18 :let "bargs" [19 :call "vs.jit-wasm/ir-get" [20 :var "body"] [21 :const :other]] [22 :if [23 :any "= of other than numbers and chars"] [24 :const nil] [25 :if [26 :any "no-axiom not"] [27 :const nil] [28 :let "barg" [29 :call "vs.jit-wasm/ir-nth" [30 :var "bargs"] [31 :const 0]] [32 :let "btk" [33 :call "vs.jit-wasm/ir-type-key" [34 :var "barg"]] [35 :if [36 :call "vs.jit-wasm/w7i-is-el?" [37 :var "barg"] [38 :var "pslot"]] [39 :call "vs.jit-wasm/w9e-wu-map-obj" [40 :const 1] [41 :var "gname"] [42 :const nil] [43 :const nil] [44 :const nil]] [45 :if [46 :if [47 :op "=" ["raw" "raw"] [48 :var "btk"] [49 :const 1313427028]] [50 :any "= of other than numbers and chars"] [51 :const :false]] [52 :if [53 :any "no-axiom not"] [54 :const nil] [55 :let "foff" [56 :call "vs.jit-wasm/-w6noff" [57 :var "barg"]] [58 :if [59 :op "<" ["raw" "raw"] [60 :var "foff"] [61 :const 0]] [62 :const nil] [63 :call "vs.jit-wasm/w9e-wu-map-obj" [64 :const 2] [65 :var "gname"] [66 :var "foff"] [67 :const nil] [68 :const nil]]]]] [69 :const nil]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

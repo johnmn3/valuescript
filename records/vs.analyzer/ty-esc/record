@@ -15,9 +15,12 @@ leaf fn 8 "\\\\"
 leaf fn 9 "vs.core/byte-subs"
 type 1 [:fn [[:string] :string]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-esc" ["s"] [1 :if [2 :loop [["i" [3 :const 0]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :any "no-axiom vs.core/byte-count"]] [8 :let "c" [9 :any "op interop"] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :false] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :false] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]]]] [20 :const :true]]] [21 :any "no-axiom str"] [22 :loop [["i'1" [23 :const 0]] ["out" [24 :const :other]]] [25 :if [26 :op "<" ["raw" "raw"] [27 :var "i'1"] [28 :any "no-axiom vs.core/byte-count"]] [29 :let "c'1" [30 :any "op interop"] [31 :if [32 :any "= of other than numbers and chars"] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "i'1"] [36 :const 1]] [37 :any "str of other than a text and a raw number"]] [38 :if [39 :any "= of other than numbers and chars"] [40 :recur [41 :op "+" ["raw" "raw"] [42 :var "i'1"] [43 :const 1]] [44 :any "str of other than a text and a raw number"]] [45 :recur [46 :op "+" ["raw" "raw"] [47 :var "i'1"] [48 :const 1]] [49 :any "str of other than a text and a raw number"]]]]] [50 :any "str of other than a text and a raw number"]]]]]
+cost none :any 7
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

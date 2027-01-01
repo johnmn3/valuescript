@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/rt-setof-own"
 leaf fn 11 "vs.core/conj-slab-arm"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "aget"]]] [:any [:no-summary "vs.core/conj-slab-arm"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/set-disj-deep-one" ["st" "v"] [1 :let "members" [2 :any "no-axiom vs.core/__vs-setSeqArm"] [3 :let "n" [4 :any "no-axiom alength"] [5 :let "kept" [6 :any "no-axiom vs.core/rt-acc-sized"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n"]] [14 :let "m" [15 :any "dom aget"] [16 :let "_'1" [17 :if [18 :any "no-axiom not"] [19 :any "no-axiom vs.core/rt-accpush"] [20 :const nil]] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "i"] [24 :const 1]]]]] [25 :const nil]]] [26 :any "no-axiom vs.core/conj-slab-arm"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

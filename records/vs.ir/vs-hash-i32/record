@@ -7,8 +7,11 @@ leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.ir/ir-hashbuf-u8"
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[:char [:or :nil t0]] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/vs-hash-i32" ["hash" "v"] [1 :let "x" [2 :let "or__0" [3 :var "v"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :const 0]]] [8 :call "vs.ir/ir-hashbuf-u8" [9 :call "vs.ir/ir-hashbuf-u8" [10 :call "vs.ir/ir-hashbuf-u8" [11 :call "vs.ir/ir-hashbuf-u8" [12 :var "hash"] [13 :op "bit-and" ["box" "box"] [14 :var "x"] [15 :const 255]]] [16 :op "bit-and" ["box" "box"] [17 :any "no-axiom vs.core/num-ushr"] [18 :const 255]]] [19 :op "bit-and" ["box" "box"] [20 :any "no-axiom vs.core/num-ushr"] [21 :const 255]]] [22 :op "bit-and" ["box" "box"] [23 :any "no-axiom vs.core/num-ushr"] [24 :const 255]]]]]
+cost none :callee 11
 caps
 effect 2 any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

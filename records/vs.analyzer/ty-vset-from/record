@@ -11,8 +11,11 @@ leaf fn 4 "vs.analyzer/ty-vset-into"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t1 t0 :boolean t2] [:Counted t0] [:Get t1 t0 t3] [:Join t1 t10 t11] [:Join t1 t11 t12] [:Join t1 t12 t9] [:Join t1 t6 t1] [:Join t1 t8 t10] [:Join t2 t1 t7] [:Join t4 t5 t6] [:Join t6 t1 t8] [:Join t7 t1 t4] [:Join t9 t1 t5] [:Seqable t0 t0]] [:fn [[t0 :long t1] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-vset-from" ["v" "from" "m"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :var "m"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :any "count-receiver"]] [8 :recur [9 :op "+" ["raw" "raw"] [10 :var "i"] [11 :const 1]] [12 :call "vs.analyzer/ty-vset-into" [13 :any "dom nth"] [14 :var "a"]]] [15 :var "a"]]]]
+cost none :any 7
 caps
 effect 3 any
 own 3 s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

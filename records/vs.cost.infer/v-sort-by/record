@@ -17,9 +17,12 @@ leaf clo-aa4db1cbf99d9c7b 7 "vs.cost.infer/v-cat"
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-take
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t1 :none]] [:fn [[[:fn [[:none] t0]] t1] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/v-sort-by" ["kf" "c"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 caps
 cons alloc
 effect 2 alloc,any latent=0
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

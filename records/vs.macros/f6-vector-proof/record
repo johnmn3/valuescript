@@ -24,8 +24,11 @@ inline vs.macros/-f6-quot
 inline vs.macros/-val-eq
 inline vs.macros/f6-abs
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-vector-proof" ["op" "src"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :var "src"]] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "src"]] [7 :loop [["i" [8 :const 0]] ["m" [9 :const 0]] ["ok" [10 :const :true]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :let "v" [16 :call "vs.macros/f6-long-lit" [17 :call "vs.macros/-fnth" [18 :var "src"] [19 :var "i"]]] [20 :if [21 :call "vs.macros/-defined?" [22 :var "v"]] [23 :recur [24 :op "+" ["raw" "raw"] [25 :var "i"] [26 :const 1]] [27 :call "vs.macros/-f6-max" [28 :var "m"] [29 :call "vs.macros/f6-abs" [30 :var "v"]]] [31 :var "ok"]] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 1]] [36 :var "m"] [37 :const :false]]]] [38 :if [39 :any "no-axiom not"] [40 :const :false] [41 :if [42 :call "vs.macros/-val-eq" [43 :var "op"] [44 :const :other]] [45 :if [46 :any "= of other than numbers and chars"] [47 :const :true] [48 :any "no-axiom vs.core/num-le"]] [49 :if [50 :any "no-axiom vs.core/num-le"] [51 :const :true] [52 :if [53 :any "no-axiom vs.core/num-ge"] [54 :const :false] [55 :loop [["j" [56 :const 0]] ["acc" [57 :const 1]]] [58 :if [59 :op "<" ["raw" "raw"] [60 :var "j"] [61 :var "n"]] [62 :if [63 :any "no-axiom vs.core/num-le"] [64 :recur [65 :op "+" ["raw" "raw"] [66 :var "j"] [67 :const 1]] [68 :op "*" ["raw" "raw"] [69 :var "acc"] [70 :var "m"]]] [71 :const :false]] [72 :const :true]]]]]]]]]] [73 :const :false]]]
+cost none :callee 2
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -10,9 +10,12 @@ leaf fn 3 "nth"
 leaf fn 4 "conj"
 leaf fn 5 "vs.core/rt-supersede"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t5 t2 t6] [:Conj t5 t3 t7] [:Counted t0] [:Counted t1] [:Join [:tuple] t6 t8] [:Join t10 t7 t5] [:Join t8 t7 t9] [:Join t9 t6 t10] [:Seqable t0 t3] [:Seqable t1 t2]] [:fn [[t0 t1 [:fn [[t2 t3] t4]]] t5]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-merge-runs" ["a" "b" "lt"] [1 :let "na" [2 :any "count-receiver"] [3 :let "nb" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]] ["j" [7 :const 0]] ["out" [8 :op "vector" []]]] [9 :if [10 :op "=" ["raw" "raw"] [11 :var "i"] [12 :var "na"]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "j"] [16 :var "nb"]] [17 :recur [18 :var "i"] [19 :op "+" ["raw" "raw"] [20 :var "j"] [21 :const 1]] [22 :any "conj-receiver"]] [23 :var "out"]] [24 :if [25 :op "=" ["raw" "raw"] [26 :var "j"] [27 :var "nb"]] [28 :recur [29 :op "+" ["raw" "raw"] [30 :var "i"] [31 :const 1]] [32 :var "j"] [33 :any "conj-receiver"]] [34 :if [35 :call "@lt" [36 :any "dom nth"] [37 :any "dom nth"]] [38 :recur [39 :var "i"] [40 :op "+" ["raw" "raw"] [41 :var "j"] [42 :const 1]] [43 :any "conj-receiver"]] [44 :recur [45 :op "+" ["raw" "raw"] [46 :var "i"] [47 :const 1]] [48 :var "j"] [49 :any "conj-receiver"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any latent=2
 own 3 s,s,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

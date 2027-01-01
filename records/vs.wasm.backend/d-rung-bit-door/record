@@ -55,9 +55,12 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-bit-door" ["cx" "a" "env"] [1 :let "ti" [2 :call "vs.jit-wasm/w5-mmap-scratch" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]]] [5 :let "t" [6 :call "vs.wasm.backend/lsym" [7 :var "ti"]] [8 :let "noff" [9 :call "vs.jit-wasm/wasm-intern-str" [10 :const :other]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "noff"] [14 :const 0]] [15 :call "vs.wasm.backend/gap!" [16 :const :other]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :var "t"] [22 :call "vs.compiler-utils/pair-form" [23 :call "vs.wasm.backend/d-emit-as-boxed" [24 :var "cx"] [25 :var "a"] [26 :var "env"] [27 :const "#'vs.wasm.backend/host-type"]]]] [28 :call "vs.compiler-utils/dsl-list6" [29 :any "op quote"] [30 :const ":-"] [31 :const ":i64"] [32 :call "vs.wasm.backend/d-guard-test-one" [33 :var "ti"]] [34 :call "vs.wasm.backend/d-unbox-q" [35 :var "t"]] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.compiler-utils/dsl-list3" [39 :any "op quote"] [40 :var "t"] [41 :call "vs.wasm.backend/dcall-form" [42 :var "cx"] [43 :call "vs.compiler-utils/dsl-list1" [44 :var "t"]] [45 :var "noff"] [46 :call "vs.jit-wasm/wu-fi-d1"]]] [47 :call "vs.compiler-utils/dsl-list3" [48 :any "op quote"] [49 :call "vs.wasm.backend/d-lng-of" [50 :var "t"]] [51 :const -1]]]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

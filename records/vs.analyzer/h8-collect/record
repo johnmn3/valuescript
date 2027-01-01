@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/num-gt"
 leaf fn 12 "vs.analyzer/form-set?"
 inline vs.analyzer/h8-has?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/h8-collect" ["x" "acc" "locals" "ns"] [1 :if [2 :call "vs.analyzer/h8-no-enter?" [3 :var "x"]] [4 :var "acc"] [5 :if [6 :any "no-axiom form-list?"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :loop [["i" [10 :const 1]] ["a" [11 :var "acc"]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "e" [17 :any "no-axiom form-nth"] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i"] [21 :const 1]] [22 :if [23 :call "vs.analyzer/h8-cand?" [24 :var "e"] [25 :var "locals"] [26 :var "ns"]] [27 :if [28 :if [29 :call "vs.analyzer/h8-kept?" [30 :var "x"] [31 :var "i"]] [32 :const :true] [33 :call "vs.analyzer/h8-has?" [34 :call "vs.analyzer/make-vector" [35 :var "a"]] [36 :any "no-axiom reader-symbol-name"]]] [37 :var "a"] [38 :call "vs.analyzer/reader-accum-push" [39 :var "a"] [40 :any "no-axiom reader-symbol-name"]]] [41 :call "vs.analyzer/h8-collect" [42 :var "e"] [43 :var "a"] [44 :var "locals"] [45 :var "ns"]]]]] [46 :let "h" [47 :if [48 :op ">" ["raw" "raw"] [49 :var "n"] [50 :const 0]] [51 :any "no-axiom form-nth"] [52 :const nil]] [53 :if [54 :if [55 :any "no-axiom nil?"] [56 :const :false] [57 :any "no-axiom not"]] [58 :call "vs.analyzer/h8-collect" [59 :var "h"] [60 :var "a"] [61 :var "locals"] [62 :var "ns"]] [63 :var "a"]]]]]] [64 :if [65 :let "or__0" [66 :any "no-axiom form-vector?"] [67 :if [68 :var "or__0"] [69 :var "or__0"] [70 :let "or__1" [71 :any "no-axiom form-map?"] [72 :if [73 :var "or__1"] [74 :var "or__1"] [75 :call "vs.analyzer/form-set?" [76 :var "x"]]]]]] [77 :let "n'1" [78 :any "no-axiom form-count"] [79 :loop [["i'1" [80 :const 0]] ["a'1" [81 :var "acc"]]] [82 :if [83 :op "<" ["raw" "raw"] [84 :var "i'1"] [85 :var "n'1"]] [86 :recur [87 :op "+" ["raw" "raw"] [88 :var "i'1"] [89 :const 1]] [90 :call "vs.analyzer/h8-collect" [91 :any "no-axiom form-nth"] [92 :var "a'1"] [93 :var "locals"] [94 :var "ns"]]] [95 :var "a'1"]]]] [96 :var "acc"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,c,b,s -> reuse:1
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

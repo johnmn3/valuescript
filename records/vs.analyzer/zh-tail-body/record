@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-tail-body
 source src/vs/analyzer.vs
 span sha256:0ef4e24c34c4e33f74a5ac7c2fc57357d8f49524fbd8bc5042e60607daf7a8d0 408
-module fn fn.wasm sha256:00a537b0b7c47e83267108ba7f24e85f7bc17d4d0c75663ceb2cbc60ccfbb5b3 3051 kind=1
+module fn fn.wasm sha256:3f93b70dee24eaca415bf19a5acce2869784a3104dc46ba77c82c544bba11474 2900 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,13 +12,13 @@ leaf fn 5 "vs.analyzer/zh-read-ok?"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/zh-tail"
 leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t5]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] [:or :nil t4]]]]
-typed 0 any,any,any,any,any,long,any,any>any fn$t0
-typed 1 any,any,any,any,any,double,any,any>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t5]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:or :nil t4]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-tail-body" ["acc" "x" "from" "a" "j" "nb" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "from"] [6 :var "n"]] [7 :loop [["i" [8 :var "from"]] ["acc'1" [9 :var "acc"]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :op "-" ["raw" "raw"] [14 :var "n"] [15 :const 1]]] [16 :if [17 :call "vs.analyzer/zh-read-ok?" [18 :any "no-axiom form-nth"] [19 :var "a"] [20 :var "locals"] [21 :var "ns"]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :const 1]] [26 :call "vs.analyzer/reader-accum-push" [27 :var "acc'1"] [28 :any "no-axiom form-nth"]]] [29 :const nil]] [30 :let "l" [31 :call "vs.analyzer/zh-tail" [32 :any "no-axiom form-nth"] [33 :var "a"] [34 :var "j"] [35 :var "nb"] [36 :var "locals"] [37 :var "ns"]] [38 :if [39 :any "no-axiom nil?"] [40 :const nil] [41 :call "vs.analyzer/reader-accum-push" [42 :var "acc'1"] [43 :var "l"]]]]]] [44 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 8 alloc,any
 own 8 c,s,b,s,s,s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

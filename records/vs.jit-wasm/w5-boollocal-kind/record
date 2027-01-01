@@ -13,8 +13,11 @@ leaf fn 6 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-boolmark-kind
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t0]] [:Join :long t3 t4] [:Join t4 :long t5] [:Join t5 :long t6] [:Join t6 :long t2] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-boollocal-kind" ["env" "node"] [1 :if [2 :let "and__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-ge"] [7 :var "and__0"]]] [8 :let "k" [9 :call "vs.jit-wasm/w5-boolmark-kind" [10 :var "env"] [11 :call "vs.jit-wasm/ir-local-slot" [12 :var "node"]]] [13 :if [14 :let "or__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "= of other than numbers and chars"]]] [20 :var "k"] [21 :const 0]]] [22 :const 0]]]
+cost none :any 3
 caps
 effect 2 read-cell,any
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -33,9 +33,12 @@ inline vs.macros/-sym
 inline vs.macros/-vec4
 inline vs.macros/tmp-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/areduce-core" ["a"] [1 :let "arr" [2 :call "vs.macros/tmp-sym" [3 :const :other] [4 :const 0]] [5 :let "l" [6 :call "vs.macros/tmp-sym" [7 :const :other] [8 :const 0]] [9 :let "idx" [10 :call "vs.macros/-fnth" [11 :var "a"] [12 :const 1]] [13 :let "ret" [14 :call "vs.macros/-fnth" [15 :var "a"] [16 :const 2]] [17 :call "vs.macros/-list3" [18 :call "vs.macros/-sym" [19 :const :other]] [20 :call "vs.macros/-vec4" [21 :var "arr"] [22 :call "vs.macros/-fnth" [23 :var "a"] [24 :const 0]] [25 :var "l"] [26 :call "vs.macros/-list2" [27 :call "vs.macros/-core-sym" [28 :const :other]] [29 :var "arr"]]] [30 :call "vs.macros/-list3" [31 :call "vs.macros/-sym" [32 :const :other]] [33 :call "vs.macros/-vec4" [34 :var "idx"] [35 :const 0] [36 :var "ret"] [37 :call "vs.macros/-fnth" [38 :var "a"] [39 :const 3]]] [40 :call "vs.macros/-list4" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :call "vs.macros/-list3" [44 :call "vs.macros/-sym" [45 :const :other]] [46 :var "idx"] [47 :var "l"]] [48 :call "vs.macros/-list3" [49 :call "vs.macros/-sym" [50 :const :other]] [51 :call "vs.macros/-list2" [52 :call "vs.macros/-sym" [53 :const :other]] [54 :var "idx"]] [55 :call "vs.macros/-fnth" [56 :var "a"] [57 :const 4]]] [58 :var "ret"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

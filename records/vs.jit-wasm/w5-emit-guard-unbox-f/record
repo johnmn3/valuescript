@@ -22,8 +22,11 @@ inline vs.jit-wasm/w5-emit-guard-unbox-one
 inline vs.jit-wasm/w5-guard-has?
 type 1 [:all [t0] [] [:fn [[t0 :long :long] :nil]]]
 typed 0 any,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-guard-unbox-f" ["mb" "mask" "fmask"] [1 :let "nb" [2 :call "vs.jit-wasm/numbox-scratch" [3 :var "mb"]] [4 :let "am" [5 :op "bit-or" ["raw" "raw"] [6 :var "mask"] [7 :var "fmask"]] [8 :loop [["p" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "p"] [13 :const 8]] [14 :let "_" [15 :if [16 :call "vs.jit-wasm/w5-guard-has?" [17 :var "mask"] [18 :var "p"]] [19 :call "vs.jit-wasm/w5-emit-guard-unbox-one" [20 :var "mb"] [21 :var "p"] [22 :op "+" ["box" "box"] [23 :op "+" ["box" "box"] [24 :var "nb"] [25 :const 5]] [26 :call "vs.jit-wasm/w5-guard-rank" [27 :var "am"] [28 :var "p"]]]] [29 :const nil]] [30 :let "_'1" [31 :if [32 :let "and__0" [33 :any "no-axiom not"] [34 :if [35 :var "and__0"] [36 :call "vs.jit-wasm/w5-guard-has?" [37 :var "fmask"] [38 :var "p"]] [39 :var "and__0"]]] [40 :call "vs.jit-wasm/w5-emit-guard-unbox-dbl" [41 :var "mb"] [42 :var "p"] [43 :op "+" ["box" "box"] [44 :op "+" ["box" "box"] [45 :var "nb"] [46 :const 5]] [47 :call "vs.jit-wasm/w5-guard-rank" [48 :var "am"] [49 :var "p"]]]] [50 :const nil]] [51 :recur [52 :op "inc" ["raw"] [53 :var "p"]]]]] [54 :const nil]]]]]]
+cost none :callee 2
 caps
 effect 3 io,any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -8,8 +8,11 @@ leaf fn 1 "vs.core/prog--reset!--2"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.core/prog-h-iatom-reset"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/reset!" ["atm" "val"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/prog--reset!--2"] [4 :any "no-axiom vs.core/prog-h-iatom-reset"]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

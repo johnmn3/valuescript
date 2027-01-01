@@ -26,9 +26,12 @@ leaf fn 19 "vs.core/rt-typed"
 leaf fn 20 "vs.core/num-lt"
 inline vs.core/prog--keyword--1
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-typed"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-struct-map" ["s"] [1 :let "e" [2 :any "no-axiom vs.core/prog-h-struct-entry"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "names" [7 :any "no-axiom vs.core/-c2-nth2"] [8 :let "n" [9 :any "no-axiom vs.core/rt-count"] [10 :loop [["i" [11 :const 0]] ["m" [12 :any "no-axiom vs.core/rt-passoc"]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "n"]] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :any "no-axiom vs.core/rt-passoc"]] [22 :any "no-axiom vs.core/rt-typed"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

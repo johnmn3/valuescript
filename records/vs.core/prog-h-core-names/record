@@ -25,9 +25,12 @@ leaf fn 18 "vs.core/rt-var-set!"
 leaf fn 19 "vs.core/rt-accvec"
 inline vs.core/prog-h-core-macro-names
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accvec"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-core-names" [] [1 :let "c" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "r" [6 :any "no-axiom vs.core/rt-roster"] [7 :let "n" [8 :any "no-axiom vs.core/rt-vcount"] [9 :let "o" [10 :any "no-axiom vs.core/rt-accnew"] [11 :let "_" [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "n"]] [18 :let "s" [19 :any "no-axiom vs.core/rt-seqat"] [20 :let "_'1" [21 :if [22 :if [23 :any "= of other than numbers and chars"] [24 :const :true] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :any "no-axiom vs.core/rt-nil?"] [28 :const :false]]] [29 :any "no-axiom vs.core/rt-accpush"] [30 :var "o"]] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "i"] [34 :const 1]]]]] [35 :var "n"]]] [36 :let "_'2" [37 :let "ms" [38 :any "no-axiom vs.core/prog-h-core-macro-names"] [39 :let "m" [40 :any "no-axiom vs.core/rt-vcount"] [41 :loop [["i'1" [42 :const 0]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "i'1"] [46 :var "m"]] [47 :let "_'3" [48 :any "no-axiom vs.core/rt-accpush"] [49 :recur [50 :op "+" ["raw" "raw"] [51 :var "i'1"] [52 :const 1]]]] [53 :var "m"]]]]] [54 :let "v" [55 :any "no-axiom vs.core/rt-accvec"] [56 :let "_'4" [57 :any "no-axiom vs.core/rt-var-set!"] [58 :var "v"]]]]]]]] [59 :var "c"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 0 alloc,any
 own 0 - -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

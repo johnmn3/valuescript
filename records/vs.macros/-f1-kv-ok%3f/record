@@ -19,9 +19,12 @@ leaf fn 12 "vs.reader-host/isSet"
 inline vs.macros/-coll-form?
 inline vs.macros/-f1-sym-is?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-kv-ok?" ["f" "e"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom not"] [4 :if [5 :call "vs.form-runtime/isList" [6 :var "f"]] [7 :if [8 :any "no-axiom nil?"] [9 :let "n" [10 :call "vs.form-runtime/formCount" [11 :var "f"]] [12 :if [13 :let "and__0" [14 :op ">" ["raw" "raw"] [15 :var "n"] [16 :const 0]] [17 :if [18 :var "and__0"] [19 :call "vs.macros/-f1-binder-head?" [20 :call "vs.macros/-fnth" [21 :var "f"] [22 :const 0]]] [23 :var "and__0"]]] [24 :any "no-axiom not"] [25 :loop [["i" [26 :const 0]]] [27 :if [28 :op "<" ["raw" "raw"] [29 :var "i"] [30 :var "n"]] [31 :if [32 :call "vs.macros/-f1-kv-ok?" [33 :call "vs.macros/-fnth" [34 :var "f"] [35 :var "i"]] [36 :var "e"]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "i"] [40 :const 1]]] [41 :const :false]] [42 :const :true]]]]] [43 :const :true]] [44 :if [45 :call "vs.form-runtime/isVector" [46 :var "f"]] [47 :let "n'1" [48 :call "vs.form-runtime/formCount" [49 :var "f"]] [50 :loop [["i'1" [51 :const 0]]] [52 :if [53 :op "<" ["raw" "raw"] [54 :var "i'1"] [55 :var "n'1"]] [56 :if [57 :call "vs.macros/-f1-kv-ok?" [58 :call "vs.macros/-fnth" [59 :var "f"] [60 :var "i'1"]] [61 :var "e"]] [62 :recur [63 :op "+" ["raw" "raw"] [64 :var "i'1"] [65 :const 1]]] [66 :const :false]] [67 :const :true]]]] [68 :if [69 :call "vs.macros/-coll-form?" [70 :var "f"]] [71 :any "no-axiom not"] [72 :const :true]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

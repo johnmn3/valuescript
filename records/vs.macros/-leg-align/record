@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/num-add"
 type 1 [:all [t0 t1] [[:Join t0 :long :long]] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-leg-align" ["off" "c"] [1 :let "m" [2 :if [3 :any "= of other than numbers and chars"] [4 :const 3] [5 :if [6 :any "= of other than numbers and chars"] [7 :const 0] [8 :const 7]]] [9 :loop [["o" [10 :var "off"]]] [11 :if [12 :op "=" ["raw" "raw"] [13 :const 0] [14 :op "bit-and" ["raw" "raw"] [15 :var "o"] [16 :var "m"]]] [17 :var "o"] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "o"] [21 :const 1]]]]]]]
+cost none :any 3
 caps
 effect 2 -
 own 2 c,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

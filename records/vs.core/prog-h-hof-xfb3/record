@@ -32,9 +32,12 @@ inline vs.core/prog--zero?
 inline vs.core/prog-h-hof-bump
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-call3"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-hof-xfb3" ["r" "i" "acc" "x"] [1 :let "b" [2 :op "*" ["raw" "raw"] [3 :const 5] [4 :var "i"]] [5 :let "kd" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "a" [8 :any "no-axiom vs.core/rt-seqat"] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "kd"] [12 :const 14]] [13 :let "lo" [14 :any "no-axiom vs.core/rt-seqat"] [15 :let "hi" [16 :any "no-axiom vs.core/rt-seqat"] [17 :let "_" [18 :any "no-axiom vs.core/prog-h-hof-bump"] [19 :if [20 :any "no-axiom vs.core/prog--zero?"] [21 :any "no-axiom vs.core/prog-h-hof-xfstep"] [22 :var "acc"]]]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "kd"] [26 :const 15]] [27 :if [28 :any "no-axiom vs.core/rt-nil?"] [29 :let "_'1" [30 :any "no-axiom vs.core/rt-acc-set"] [31 :any "no-axiom vs.core/prog-h-hof-xfstep"]] [32 :let "s2" [33 :any "no-axiom vs.core/prog-h-hof-xfstep"] [34 :if [35 :any "no-axiom vs.core/prog-h-reduced?"] [36 :var "s2"] [37 :any "no-axiom vs.core/prog-h-hof-xfstep"]]]] [38 :let "run" [39 :any "no-axiom vs.core/rt-seqat"] [40 :let "v" [41 :any "no-axiom vs.core/rt-call1"] [42 :if [43 :any "no-axiom vs.core/rt-nil?"] [44 :let "_'2" [45 :any "no-axiom vs.core/rt-acc-set"] [46 :let "_'3" [47 :any "no-axiom vs.core/rt-acc-set"] [48 :var "acc"]]] [49 :if [50 :any "= of other than numbers and chars"] [51 :let "_'4" [52 :any "no-axiom vs.core/rt-accpush"] [53 :let "_'5" [54 :any "no-axiom vs.core/rt-acc-set"] [55 :var "acc"]]] [56 :let "_'6" [57 :any "no-axiom vs.core/rt-acc-set"] [58 :let "_'7" [59 :any "no-axiom vs.core/rt-acc-set"] [60 :let "ret" [61 :any "no-axiom vs.core/prog-h-hof-xfstep"] [62 :if [63 :any "no-axiom vs.core/prog-h-reduced?"] [64 :var "ret"] [65 :let "_'8" [66 :any "no-axiom vs.core/rt-acc-set"] [67 :var "ret"]]]]]]]]]]]]]]]]
+cost none :any 6
 caps
 cons alloc
 effect 4 alloc,write-cell,any w:p0
 own 4 s,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

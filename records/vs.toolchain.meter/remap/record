@@ -16,8 +16,11 @@ leaf fn 9 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t4 t5] [:Arith :sub t1 t3 t4] [:Counted t0] [:Join t1 t5 t2] [:Seqable t0 t3]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/remap" ["bps" "o"] [1 :let "n" [2 :op "quot" ["raw" "raw"] [3 :any "count-receiver"] [4 :const 2]] [5 :if [6 :let "or__0" [7 :op "=" ["raw" "raw"] [8 :var "n"] [9 :const 0]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :op "<" ["raw" "raw"] [14 :var "o"] [15 :any "dom nth"]]]] [16 :var "o"] [17 :loop [["lo" [18 :const 0]] ["hi" [19 :op "-" ["raw" "raw"] [20 :var "n"] [21 :const 1]]]] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :op "+" ["raw" "raw"] [25 :any "dom nth"] [26 :op "-" ["raw" "raw"] [27 :var "o"] [28 :any "dom nth"]]] [29 :let "mid" [30 :op "quot" ["raw" "raw"] [31 :op "+" ["raw" "raw" "raw"] [32 :var "lo"] [33 :var "hi"] [34 :const 1]] [35 :const 2]] [36 :if [37 :any "no-axiom vs.core/num-le"] [38 :recur [39 :var "mid"] [40 :var "hi"]] [41 :recur [42 :var "lo"] [43 :op "-" ["raw" "raw"] [44 :var "mid"] [45 :const 1]]]]]]]]]]
+cost none :any 3
 caps
 effect 2 -
 own 2 b,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

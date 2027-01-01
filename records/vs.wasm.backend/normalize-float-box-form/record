@@ -35,9 +35,12 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/normalize-float-box-form" ["cx" "v"] [1 :let "ls" [2 :call "vs.wasm.backend/lsym" [3 :op "+" ["box" "box"] [4 :call "vs.jit-wasm/numbox-scratch" [5 :call "vs.wasm.backend/cx-mb" [6 :var "cx"]]] [7 :const 1]]] [8 :call "vs.compiler-utils/dsl-list6" [9 :any "op quote"] [10 :const ":-"] [11 :const ":i32"] [12 :call "vs.compiler-utils/dsl-list3" [13 :any "op quote"] [14 :call "vs.compiler-utils/dsl-list3" [15 :any "op quote"] [16 :var "ls"] [17 :var "v"]] [18 :call "vs.wasm.backend/slab-end"]] [19 :var "ls"] [20 :call "vs.compiler-utils/dsl-list6" [21 :any "op quote"] [22 :const ":-"] [23 :const ":i32"] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.compiler-utils/dsl-list2" [27 :any "op quote"] [28 :var "ls"]] [29 :const -791621423]] [30 :call "vs.wasm.backend/call-fi" [31 :var "cx"] [32 :call "vs.jit-wasm/wh-fi-box-f64"] [33 :call "vs.compiler-utils/dsl-list1" [34 :call "vs.compiler-utils/dsl-list2" [35 :any "op quote"] [36 :call "vs.compiler-utils/dsl-list4" [37 :any "op quote"] [38 :var "ls"] [39 :const ":offset"] [40 :const 16]]]]] [41 :var "ls"]]]]]
+cost none :callee 5
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

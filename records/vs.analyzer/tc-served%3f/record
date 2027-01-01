@@ -13,9 +13,12 @@ leaf fn 6 "vs.analyzer/tc-stop-head?"
 leaf fn 7 "vs.analyzer/tc-cmp"
 leaf fn 8 "vs.analyzer/tc-code"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/tc-served?" ["x" "s" "locals" "ns"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :if [12 :call "vs.analyzer/tc-served?" [13 :any "no-axiom form-nth"] [14 :var "s"] [15 :var "locals"] [16 :var "ns"]] [17 :const :true] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i"] [21 :const 1]]]] [22 :const :false]]]] [23 :if [24 :if [25 :any "no-axiom form-list?"] [26 :op ">" ["raw" "raw"] [27 :any "no-axiom form-count"] [28 :const 0]] [29 :const :false]] [30 :if [31 :call "vs.analyzer/tc-stop-head?" [32 :var "x"] [33 :var "ns"]] [34 :const :false] [35 :if [36 :if [37 :any "no-axiom nil?"] [38 :any "no-axiom not"] [39 :const :true]] [40 :const :true] [41 :let "n'1" [42 :any "no-axiom form-count"] [43 :loop [["i'1" [44 :const 0]]] [45 :if [46 :op "<" ["raw" "raw"] [47 :var "i'1"] [48 :var "n'1"]] [49 :if [50 :call "vs.analyzer/tc-served?" [51 :any "no-axiom form-nth"] [52 :var "s"] [53 :var "locals"] [54 :var "ns"]] [55 :const :true] [56 :recur [57 :op "+" ["raw" "raw"] [58 :var "i'1"] [59 :const 1]]]] [60 :const :false]]]]]] [61 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,b,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

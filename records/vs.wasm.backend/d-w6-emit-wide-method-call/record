@@ -55,9 +55,12 @@ inline vs.wasm.backend/gap!
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/-w6noff"]] [:any [:no-summary "vs.jit-wasm/interop-argc"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-w6-emit-wide-method-call" ["cx" "node" "env" "noff" "argc"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "n" [5 :op "+" ["raw" "raw"] [6 :var "argc"] [7 :const 2]] [8 :let "fi" [9 :if [10 :call "vs.jit-wasm/uni-flag" [11 :var "mb"]] [12 :if [13 :any "= of other than numbers and chars"] [14 :call "vs.jit-wasm/wu-fi-d5"] [15 :if [16 :any "= of other than numbers and chars"] [17 :call "vs.jit-wasm/wu-fi-d6"] [18 :if [19 :let "and__0" [20 :any "no-axiom vs.core/num-le"] [21 :if [22 :var "and__0"] [23 :any "no-axiom vs.core/num-ge"] [24 :var "and__0"]]] [25 :op "+" ["raw" "raw"] [26 :call "vs.jit-wasm/w5-wide-fi-d" [27 :var "env"]] [28 :op "-" ["raw" "raw"] [29 :var "n"] [30 :const 7]]] [31 :const -1]]]] [32 :if [33 :call "vs.jit-wasm/host-call-abi" [34 :var "mb"]] [35 :call "vs.jit-wasm/wext-d-funcidx" [36 :var "n"]] [37 :const -1]]] [38 :let "_" [39 :if [40 :any "op < on a non-number"] [41 :call "vs.wasm.backend/gap!" [42 :const :other]] [43 :const nil]] [44 :call "vs.compiler-utils/pair" [45 :call "vs.wasm.backend/dcall-form" [46 :var "cx"] [47 :call "vs.compiler-utils/form-concat" [48 :call "vs.compiler-utils/dsl-list2" [49 :call "vs.wasm.backend/d-host-operand" [50 :var "cx"] [51 :call "vs.jit-wasm/ir-interop-target" [52 :var "node"]] [53 :var "env"]] [54 :var "noff"]] [55 :call "vs.compiler-utils/form-range" [56 :var "argc"] [57 :fn []]]] [58 :call "vs.jit-wasm/wasm-intern-str" [59 :if [60 :any "= of other than numbers and chars"] [61 :const :other] [62 :if [63 :any "= of other than numbers and chars"] [64 :const :other] [65 :if [66 :any "= of other than numbers and chars"] [67 :const :other] [68 :const :other]]]]] [69 :var "fi"]] [70 :const "#'vs.wasm.backend/host-type"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 5 s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

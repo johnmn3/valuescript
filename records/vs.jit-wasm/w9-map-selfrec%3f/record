@@ -19,9 +19,12 @@ inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-map-selfrec?" ["f" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "f"] [4 :const :other]] [5 :if [6 :any "= of other than numbers and chars"] [7 :let "g" [8 :call "vs.jit-wasm/ir-get" [9 :var "body"] [10 :const :other]] [11 :if [12 :any "= of other than numbers and chars"] [13 :if [14 :op "<" ["raw" "raw"] [15 :call "vs.jit-wasm/ir-get" [16 :var "g"] [17 :const :other]] [18 :const 0]] [19 :let "ba" [20 :call "vs.jit-wasm/ir-get" [21 :var "body"] [22 :const :other]] [23 :if [24 :any "= of other than numbers and chars"] [25 :call "vs.jit-wasm/w9-el?" [26 :call "vs.jit-wasm/ir-nth" [27 :var "ba"] [28 :const 0]] [29 :var "pslot"]] [30 :const :false]]] [31 :const :false]] [32 :const :false]]] [33 :const :false]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

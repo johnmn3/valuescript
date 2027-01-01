@@ -5,9 +5,24 @@ span sha256:25a86e86a19bd92801174d4592a23939c33bf0b36af1588847add3461e934495 31
 module fn fn.wasm sha256:12cc1be86e4468e3af60f7eb99d0d28c3a1e2309ea7b68164761bd1756ff090a 357 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long :long]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/ra-uz" [] [1 :op "vector" ["any" "any"] [2 :const 117] [3 :const 122]]]
+cost lp c.1 5/2
+cost lp c.2 0
+cost lp c.3 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp s.1 152
+cost lp s.2 8
+cost lp s.3 8
+cost bound blocks 5/2
+cost bound c15 0
+cost bound sigma 152
+cost kept blocks 2
 caps
 cons alloc
 effect 0 alloc
 own 0 - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

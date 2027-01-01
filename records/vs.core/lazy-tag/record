@@ -4,8 +4,11 @@ source src/vs/core.vs
 span sha256:281144470fbea0f65b2d4ac80651e579753562abfe8acf366152718bc9590e97 78
 module fn fn.wasm sha256:144caff8047a2dd68698888197a62f84146492635bd8213180eaf55b20014413 543 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-type-key"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/lazy-tag" ["x"] [1 :if [2 :any "no-axiom quote-not-object?"] [3 :const 0] [4 :call "vs.jit-wasm/ir-type-key" [5 :var "x"]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -7,8 +7,44 @@ leaf fn 0 "\x02:inc"
 leaf fn 1 "identical?"
 leaf fn 2 "\x02:dec"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/unary-arith?" ["fk"] [1 :let "or__0" [2 :op "identical?" ["any" "any"] [3 :var "fk"] [4 :const ":inc"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :op "identical?" ["any" "any"] [9 :var "fk"] [10 :const ":dec"]]]]]
+cost lp c.1 3
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 3
+cost lp c.6 0
+cost lp c.7 3
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp s.1 200
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 40
+cost lp s.6 8
+cost lp s.7 8
+cost lp s.8 24
+cost lp s.9 8
+cost lp s.10 8
+cost bound blocks 3
+cost bound c15 0
+cost bound sigma 200
+cost kept blocks 1
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "persistent!"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-site-rf" ["form"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "form"]] [5 :if [6 :var "and__0"] [7 :op ">" ["raw" "raw"] [8 :call "vs.form-runtime/formCount" [9 :var "form"]] [10 :const 0]] [11 :var "and__0"]]] [12 :let "h" [13 :call "vs.macros/-fnth" [14 :var "form"] [15 :const 0]] [16 :if [17 :let "and__0'1" [18 :any "no-axiom reader-symbol?"] [19 :if [20 :var "and__0'1"] [21 :let "and__1" [22 :call "vs.macros/f6-sym-named?" [23 :var "h"] [24 :const :other]] [25 :if [26 :var "and__1"] [27 :any "= of other than numbers and chars"] [28 :var "and__1"]]] [29 :var "and__0'1"]]] [30 :call "vs.macros/-fnth" [31 :var "form"] [32 :const 1]] [33 :if [34 :let "and__0'2" [35 :any "no-axiom reader-symbol?"] [36 :if [37 :var "and__0'2"] [38 :let "and__1'1" [39 :call "vs.macros/f6-sym-named?" [40 :var "h"] [41 :const :other]] [42 :if [43 :var "and__1'1"] [44 :let "and__2" [45 :any "= of other than numbers and chars"] [46 :if [47 :var "and__2"] [48 :let "and__3" [49 :call "vs.form-runtime/isList" [50 :call "vs.macros/-fnth" [51 :var "form"] [52 :const 1]]] [53 :if [54 :var "and__3"] [55 :let "and__4" [56 :op ">" ["raw" "raw"] [57 :call "vs.form-runtime/formCount" [58 :call "vs.macros/-fnth" [59 :var "form"] [60 :const 1]]] [61 :const 0]] [62 :if [63 :var "and__4"] [64 :let "and__5" [65 :any "no-axiom reader-symbol?"] [66 :if [67 :var "and__5"] [68 :let "and__6" [69 :call "vs.macros/f6-sym-named?" [70 :call "vs.macros/-fnth" [71 :call "vs.macros/-fnth" [72 :var "form"] [73 :const 1]] [74 :const 0]] [75 :const :other]] [76 :if [77 :var "and__6"] [78 :any "= of other than numbers and chars"] [79 :var "and__6"]]] [80 :var "and__5"]]] [81 :var "and__4"]]] [82 :var "and__3"]]] [83 :var "and__2"]]] [84 :var "and__1'1"]]] [85 :var "and__0'2"]]] [86 :call "vs.macros/-fnth" [87 :call "vs.macros/-fnth" [88 :var "form"] [89 :const 1]] [90 :const 1]] [91 :const nil]]]] [92 :const nil]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -16,9 +16,12 @@ inline vs.jit.wasm-builder/-meta-after-name
 inline vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t1 :long t4] [:Join t3 :long :long] [:Join t4 :long t5] [:Join t5 :long t6] [:Join t6 :long t3]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/-meta-func-imports" ["mb" "i" "n"] [1 :loop [["k" [2 :const 0]] ["i'1" [3 :var "i"]] ["c" [4 :const 0]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "k"] [8 :var "n"]] [9 :let "j" [10 :call "vs.jit.wasm-builder/-meta-after-name" [11 :var "mb"] [12 :call "vs.jit.wasm-builder/-meta-after-name" [13 :var "mb"] [14 :var "i'1"]]] [15 :let "kind" [16 :call "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at" [17 :var "mb"] [18 :var "j"]] [19 :if [20 :op "=" ["raw" "raw"] [21 :var "kind"] [22 :const 0]] [23 :recur [24 :op "+" ["raw" "raw"] [25 :var "k"] [26 :const 1]] [27 :any "dom nth"] [28 :op "+" ["raw" "raw"] [29 :var "c"] [30 :const 1]]] [31 :if [32 :op "=" ["raw" "raw"] [33 :var "kind"] [34 :const 1]] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "k"] [38 :const 1]] [39 :call "vs.jit.wasm-builder/-meta-after-limits" [40 :var "mb"] [41 :op "+" ["box" "box"] [42 :var "j"] [43 :const 2]]] [44 :var "c"]] [45 :if [46 :op "=" ["raw" "raw"] [47 :var "kind"] [48 :const 2]] [49 :recur [50 :op "+" ["raw" "raw"] [51 :var "k"] [52 :const 1]] [53 :call "vs.jit.wasm-builder/-meta-after-limits" [54 :var "mb"] [55 :op "+" ["box" "box"] [56 :var "j"] [57 :const 1]]] [58 :var "c"]] [59 :recur [60 :op "+" ["raw" "raw"] [61 :var "k"] [62 :const 1]] [63 :op "+" ["raw" "raw"] [64 :var "j"] [65 :const 3]] [66 :var "c"]]]]]]] [67 :var "c"]]]]
+cost none :callee 12
 caps
 cons alloc
 effect 3 alloc,read-cell
 own 3 b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -6,10 +6,13 @@ module fn fn.wasm sha256:031815c6aac41d218b053205a287196951a7a19426a6398eff937b8
 leaf fn 0 "vs.core/num-rand"
 leaf fn 1 "vs.core/num-mul"
 type 1 [:all [t0 t1] [[:Arith :mul t0 :double t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--rand--1" ["n"] [1 :op "*" ["raw" "raw"] [2 :var "n"] [3 :any "no-axiom vs.core/num-rand"]]]
+cost none :any 3
 caps wasi:clocks/monotonic-clock
 caps-direct wasi:clocks/monotonic-clock vs.core/num-rand
 caps-path wasi:clocks/monotonic-clock vs.core/prog--rand--1 vs.core/num-rand
 effect 1 io
 own 1 b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

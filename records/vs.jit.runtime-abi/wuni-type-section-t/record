@@ -15,8 +15,11 @@ inline vs.jit.runtime-abi/-wuni-ft-i32n
 inline vs.jit.runtime-abi/typed-call-ft-size
 inline vs.jit.runtime-abi/typed-ft-size
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable t2 t6] [:Seqable t3 t7] [:Seqable t4 t8] [:Seqable t5 t9] [:Seqable t6 t4] [:Seqable t7 t5]] [:fn [[t0 [:or :nil t1] t2 t3] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/wuni-type-section-t" ["mb" "wide?" "ts" "cs"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 1]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :op "+" ["box" "box"] [9 :op "+" ["box" "box"] [10 :if [11 :var "wide?"] [12 :const 91] [13 :const 66]] [14 :call "vs.jit.runtime-abi/typed-ft-size" [15 :var "ts"]]] [16 :call "vs.jit.runtime-abi/typed-call-ft-size" [17 :var "cs"]]]] [18 :let "_'2" [19 :call "vs.jit.wasm-builder/wasm-buffer-byte" [20 :var "mb"] [21 :op "+" ["box" "box"] [22 :op "+" ["box" "box"] [23 :if [24 :var "wide?"] [25 :const 11] [26 :const 9]] [27 :any "count-receiver"]] [28 :any "count-receiver"]]] [29 :let "_'3" [30 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [31 :var "mb"] [32 :const 0]] [33 :let "_'4" [34 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [35 :var "mb"] [36 :const 1]] [37 :let "_'5" [38 :call "vs.jit.wasm-builder/wasm-buffer-byte" [39 :var "mb"] [40 :const 96]] [41 :let "_'6" [42 :call "vs.jit.wasm-builder/wasm-buffer-byte" [43 :var "mb"] [44 :const 1]] [45 :let "_'7" [46 :call "vs.jit.wasm-builder/wasm-buffer-byte" [47 :var "mb"] [48 :const 124]] [49 :let "_'8" [50 :call "vs.jit.wasm-builder/wasm-buffer-byte" [51 :var "mb"] [52 :const 1]] [53 :let "_'9" [54 :call "vs.jit.wasm-builder/wasm-buffer-byte" [55 :var "mb"] [56 :const 127]] [57 :let "_'10" [58 :loop [["k" [59 :const 2]]] [60 :if [61 :any "no-axiom vs.core/num-le"] [62 :let "_'11" [63 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [64 :var "mb"] [65 :var "k"]] [66 :recur [67 :op "inc" ["raw"] [68 :var "k"]]]] [69 :const nil]]] [70 :let "_'12" [71 :call "vs.jit.runtime-abi/typed-ft!" [72 :var "mb"] [73 :var "ts"]] [74 :let "_'13" [75 :call "vs.jit.runtime-abi/typed-call-ft!" [76 :var "mb"] [77 :var "cs"]] [78 :const ":ok"]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 4 any
 own 4 s,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

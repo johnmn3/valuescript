@@ -22,10 +22,13 @@ leaf fn 15 "vs.analyzer/ty-settle!"
 inline vs.analyzer/ty-gz-twins!
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 t2 [:any :ambiguous]] [:Seqable t1 t2]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-gz-twins-group!" ["mono" "grp"] [1 :loop [["round" [2 :const 0]]] [3 :let "sub" [4 :any "dom deref"] [5 :let "bv" [6 :loop [["i" [7 :const 0]] ["a" [8 :op "vector" []]]] [9 :if [10 :any "op < on a non-number"] [11 :recur [12 :any "op + on a non-number"] [13 :call "vs.analyzer/ty-vars-walk" [14 :call "vs.analyzer/ty-zonk-in" [15 :var "sub"] [16 :any "dom get"]] [17 :var "a"]]] [18 :var "a"]]] [19 :let "tw" [20 :call "vs.analyzer/ty-gz-twins" [21 :call "vs.analyzer/ty-gz-dedupe" [22 :var "sub"] [23 :call "vs.analyzer/ty-pend"]] [24 :var "bv"]] [25 :if [26 :op "<" ["raw" "raw"] [27 :const 0] [28 :any "count-receiver"]] [29 :let "_" [30 :any "no-axiom vs.core/rt-drop-own"] [31 :let "_'1" [32 :call "vs.analyzer/ty-settle!"] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "round"] [36 :const 8]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "round"] [40 :const 1]]] [41 :const nil]]]] [42 :const nil]]]]]]]
+cost none :any 4
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-gz-twins-group! vs.analyzer/ty-settle! vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-bar r:g:vs.analyzer/ty-ctr r:g:vs.analyzer/ty-exact-mode r:g:vs.analyzer/ty-lo2 r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-quiet r:g:vs.analyzer/ty-rows-cache r:g:vs.analyzer/ty-seen r:g:vs.analyzer/ty-settled r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-stat r:g:vs.analyzer/ty-sub r:g:vs.analyzer/ty-term-cache w:g:vs.analyzer/ty-ctr w:g:vs.analyzer/ty-exact-mode w:g:vs.analyzer/ty-gz-pre w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-quiet w:g:vs.analyzer/ty-rows-cache w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-settled w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-stat w:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-term-cache
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

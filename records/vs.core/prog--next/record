@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/rt-seqkind"
 leaf fn 17 "vs.core/num-long"
 leaf fn 18 "vs.core/prog-h-lzitems"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--next" ["c0"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-kroot?"] [4 :any "no-axiom vs.core/rt-klist?"] [5 :const :false]] [6 :if [7 :op "<" ["raw" "raw"] [8 :any "no-axiom vs.core/rt-seqn"] [9 :const 2]] [10 :any "no-axiom vs.core/rt-nil"] [11 :any "no-axiom vs.core/rt-seq-from"]] [12 :let "c0'1" [13 :if [14 :any "no-axiom vs.core/rt-lazy?"] [15 :var "c0"] [16 :if [17 :any "no-axiom vs.core/rt-kvec?"] [18 :var "c0"] [19 :any "no-axiom vs.core/prog-h-jview"]]] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :any "no-axiom vs.core/rt-nil"] [23 :let "lz" [24 :any "no-axiom vs.core/rt-lazy?"] [25 :let "c" [26 :if [27 :var "lz"] [28 :any "no-axiom vs.core/rt-lzv"] [29 :var "c0'1"]] [30 :if [31 :if [32 :var "lz"] [33 :any "no-axiom vs.core/rt-nil?"] [34 :const :false]] [35 :any "no-axiom vs.core/rt-nil"] [36 :if [37 :if [38 :var "lz"] [39 :any "no-axiom vs.core/rt-cell?"] [40 :const :false]] [41 :any "no-axiom vs.core/prog--seq"] [42 :if [43 :any "no-axiom vs.core/prog-h-lzchunked?"] [44 :call "vs.core/prog--next" [45 :any "no-axiom vs.core/prog--seq"]] [46 :let "k" [47 :any "no-axiom vs.core/rt-seqkind"] [48 :if [49 :op "=" ["raw" "raw"] [50 :op "long" ["raw"] [51 :var "k"]] [52 :const 0]] [53 :call "vs.core/prog--next" [54 :any "no-axiom vs.core/prog-h-lzitems"]] [55 :let "n" [56 :any "no-axiom vs.core/rt-seqn"] [57 :if [58 :op "<" ["raw" "raw"] [59 :op "long" ["raw"] [60 :var "n"]] [61 :const 2]] [62 :any "no-axiom vs.core/rt-nil"] [63 :any "no-axiom vs.core/rt-seq-from"]]]]]]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc,write-cell,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,6 +5,9 @@ span sha256:b227c23d1ada96e45332e875199ca492273ae3d2194a4e7c6c952c77c78b212b 202
 module value value.wasm sha256:517efa29db052b7f5ab8816abc81fb65258e9ec16e43f33f99da44ccb6539e01 492 kind=2
 leaf value 0 "src/vs/wasm/backend.vs:867 d-rung-fold: an i64 or f64 instruction per operand, a long's overflow checked in line (backend.vs:843 d-long-checked); jit_wasm.vs:7777 w5-arith?"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/arith-why" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

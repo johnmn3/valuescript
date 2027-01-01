@@ -47,6 +47,9 @@ inline vs.core/prog-h-child-cache
 inline vs.core/prog-h-child-ref
 inline vs.core/prog-h-nonzero32?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/child-sha" ["v" "i"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-child-ref"] [3 :let "stored" [4 :any "no-axiom vs.core/prog-h-kstat-bytes"] [5 :if [6 :any "no-axiom vs.core/prog-h-nonzero32?"] [7 :let "_" [8 :any "no-axiom vs.core/rt-kstat-free"] [9 :var "stored"]] [10 :let "c" [11 :any "no-axiom vs.core/rt-kstat-at"] [12 :let "own" [13 :any "no-axiom vs.core/prog-h-kstat-bytes"] [14 :let "cache" [15 :any "no-axiom vs.core/prog-h-child-cache"] [16 :let "_'1" [17 :any "no-axiom vs.core/rt-kstat-free"] [18 :if [19 :if [20 :any "no-axiom vs.core/prog-h-nonzero32?"] [21 :any "= of other than numbers and chars"] [22 :const :false]] [23 :var "own"] [24 :let "b" [25 :any "no-axiom vs.core/rt-child-image"] [26 :let "img" [27 :any "no-axiom vs.core/prog-h-kstat-bytes"] [28 :let "_'2" [29 :any "no-axiom vs.core/rt-kstat-free"] [30 :let "_'3" [31 :any "no-axiom vs.core/prog-h-place-swap!"] [32 :var "img"]]]]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/child-sha vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/child-sha vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -55,4 +58,4 @@ cons alloc
 effect 2 alloc,read-cell,write-cell,throw,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

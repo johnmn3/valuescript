@@ -19,9 +19,12 @@ leaf clo-1ce5762c5b047619 2 "assoc"
 leaf clo-74b55fc085d0e2da 0 "vs.cost.axioms/escaped"
 leaf clo-74b55fc085d0e2da 1 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t1] [:Join [:tuple] t1 t5] [:Join t0 :nil t2] [:Join t2 :nil t3] [:Join t3 t4 t1] [:Seqable t1 t4] [:Seqable t4 t6]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/escaped" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :call "vs.cost.axioms/esc" [4 :var "x"]] [5 :if [6 :any "no-axiom map?"] [7 :any "no-axiom reduce"] [8 :if [9 :any "no-axiom vector?"] [10 :any "no-axiom reduce"] [11 :var "x"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

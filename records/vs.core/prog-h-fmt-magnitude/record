@@ -19,9 +19,12 @@ leaf fn 12 "vs.core/num-ge"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t3 :long t4] [:Join :string t1 t5]] [:fn [[t0 t1 t2 t3] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-magnitude" ["pre" "ds" "f" "w"] [1 :let "g" [2 :if [3 :any "no-axiom vs.core/prog-h-fmt-has?"] [4 :any "no-axiom vs.core/prog-h-fmt-group"] [5 :var "ds"]] [6 :let "k" [7 :op "-" ["raw" "raw"] [8 :var "w"] [9 :op "+" ["raw" "raw"] [10 :any "no-axiom vs.core/rt-strlen"] [11 :any "no-axiom vs.core/rt-strlen"]]] [12 :if [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :if [16 :any "no-axiom vs.core/prog-h-fmt-has?"] [17 :op ">" ["raw" "raw"] [18 :var "k"] [19 :const 0]] [20 :const :false]] [21 :const :false]] [22 :any "no-axiom vs.core/rt-scat"] [23 :any "no-axiom vs.core/rt-scat"]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,throw,any
 own 4 b,b,b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

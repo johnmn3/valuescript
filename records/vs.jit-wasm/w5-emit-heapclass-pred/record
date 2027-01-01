@@ -5,8 +5,11 @@ span sha256:3189424f5da332cb63961fd178e930fa88ebdba85567ee9114f8fec0abee114e 90
 module fn fn.wasm sha256:e4d559a2d73135c27f6381aa8aef01cadbb3df7be36a2344a1649f2691e86d0e 389 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-heapclass-pred-x"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-heapclass-pred" ["mb" "node" "env"] [1 :call "vs.jit-wasm/w5-emit-heapclass-pred-x" [2 :var "mb"] [3 :var "node"] [4 :var "env"] [5 :const :false]]]
+cost none :callee 1
 caps
 effect 3 io,any
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

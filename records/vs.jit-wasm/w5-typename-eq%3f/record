@@ -18,8 +18,11 @@ leaf fn 11 "vs.core/num-gt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-tk-operand?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Join :long t2 t3] [:Join t3 :long t4] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-typename-eq?" ["node" "env"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 1]] [9 :let "or__0" [10 :let "and__0" [11 :call "vs.jit-wasm/w5-tk-operand?" [12 :var "a0"] [13 :var "env"]] [14 :if [15 :var "and__0"] [16 :op ">" ["raw" "raw"] [17 :call "vs.jit-wasm/-wnkfl" [18 :var "a1"]] [19 :const 0]] [20 :var "and__0"]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "and__0'1" [25 :call "vs.jit-wasm/w5-tk-operand?" [26 :var "a1"] [27 :var "env"]] [28 :if [29 :var "and__0'1"] [30 :op ">" ["raw" "raw"] [31 :call "vs.jit-wasm/-wnkfl" [32 :var "a0"]] [33 :const 0]] [34 :var "and__0'1"]]]]]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

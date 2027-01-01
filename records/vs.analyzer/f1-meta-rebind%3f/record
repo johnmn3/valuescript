@@ -14,8 +14,11 @@ leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "redef"
 leaf fn 9 "vs.analyzer/f1-meta-rebind?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f1-meta-rebind?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :op "+" ["raw" "raw"] [11 :var "i"] [12 :const 1]] [13 :any "no-axiom form-count"]] [14 :let "k" [15 :any "no-axiom form-nth"] [16 :if [17 :if [18 :any "no-axiom reader-keyword?"] [19 :let "or__0" [20 :any "= of other than numbers and chars"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "= of other than numbers and chars"]]] [25 :const :false]] [26 :let "v" [27 :any "no-axiom form-nth"] [28 :if [29 :any "no-axiom nil?"] [30 :recur [31 :op "+" ["raw" "raw"] [32 :var "i"] [33 :const 2]]] [34 :if [35 :any "= of other than numbers and chars"] [36 :recur [37 :op "+" ["raw" "raw"] [38 :var "i"] [39 :const 2]]] [40 :const :true]]]] [41 :recur [42 :op "+" ["raw" "raw"] [43 :var "i"] [44 :const 2]]]]] [45 :const :false]]] [46 :if [47 :any "no-axiom form-list?"] [48 :loop [["i'1" [49 :const 0]]] [50 :if [51 :op "<" ["raw" "raw"] [52 :var "i'1"] [53 :any "no-axiom form-count"]] [54 :if [55 :call "vs.analyzer/f1-meta-rebind?" [56 :any "no-axiom form-nth"]] [57 :const :true] [58 :recur [59 :op "+" ["raw" "raw"] [60 :var "i'1"] [61 :const 1]]]] [62 :const :false]]] [63 :const :false]]]]]
+cost none :any 2
 caps
 effect 1 io
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -14,9 +14,12 @@ leaf fn 7 "\x02:ok"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-length
 type 1 [:all [t0 t1] [[:Seqable t1 :long]] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/func-body-end" ["mb" "body-positions"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 11]] [5 :let "body-size" [6 :op "-" ["raw" "raw"] [7 :call "vs.jit.wasm-builder/wasm-buffer-length" [8 :var "mb"]] [9 :any "dom nth"]] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "body-size"] [13 :const 127]] [14 :const ":overflow"] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-drop-own"] [17 :const ":ok"]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

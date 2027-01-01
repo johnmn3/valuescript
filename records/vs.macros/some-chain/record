@@ -31,9 +31,12 @@ inline vs.macros/-vec2
 inline vs.macros/form-tail
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/some-chain" ["x" "forms" "thread-first?"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["result" [6 :var "x"]]] [7 :if [8 :any "op < on a non-number"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :let "tmp" [14 :call "vs.macros/tmp-sym" [15 :const :other] [16 :var "i"]] [17 :let "call" [18 :if [19 :call "vs.form-runtime/isList" [20 :var "form"]] [21 :if [22 :var "thread-first?"] [23 :call "vs.macros/-make-list" [24 :call "vs.macros/-form-into" [25 :call "vs.macros/-vec2" [26 :call "vs.macros/-fnth" [27 :var "form"] [28 :const 0]] [29 :var "tmp"]] [30 :call "vs.macros/form-tail" [31 :var "form"]]]] [32 :call "vs.macros/-list-snoc" [33 :var "form"] [34 :var "tmp"]]] [35 :call "vs.macros/-list2" [36 :var "form"] [37 :var "tmp"]]] [38 :recur [39 :any "op + on a non-number"] [40 :call "vs.macros/-list3" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :call "vs.macros/-vec2" [44 :var "tmp"] [45 :var "result"]] [46 :call "vs.macros/-list4" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :call "vs.macros/-list2" [50 :call "vs.macros/-sym" [51 :const :other]] [52 :var "tmp"]] [53 :const nil] [54 :var "call"]]]]]]] [55 :var "result"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc
 own 3 s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

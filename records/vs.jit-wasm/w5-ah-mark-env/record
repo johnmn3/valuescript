@@ -29,10 +29,13 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-ah-cand?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Arith :sub :long t5 t6] [:Arith :sub :long t7 t8] [:Arith :sub t9 [:any [:arity "vs.core/num-add" 3]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t10] [:Conj [:or :nil t4] :long t11] [:Counted [:or :nil t2]] [:Join :long t12 t13] [:Join :long t14 t9] [:Join :long t15 t16] [:Join :long t16 t21] [:Join :long t17 t18] [:Join :long t19 t20] [:Join :long t21 t22] [:Join :long t22 t19] [:Join :long t23 t24] [:Join :long t25 t23] [:Join :long t26 t27] [:Join :nil t28 t29] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join [:tuple t7 t7] :nil t28] [:Join t13 :long t7] [:Join t15 t20 t32] [:Join t15 t32 t17] [:Join t23 :long t31] [:Join t23 t30 t34] [:Join t23 t31 t36] [:Join t23 t36 t37] [:Join t24 t33 t35] [:Join t24 t34 t38] [:Join t26 :long t30] [:Join t26 t35 t39] [:Join t27 t39 t26] [:Join t30 t18 t33] [:Join t37 t38 t25] [:Join t7 :long t15] [:Join t8 :long :long] [:Seqable [:or :nil t2] t12] [:Seqable [:or :nil t3] t14]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:or :nil t4]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-ah-mark-env" ["mb" "node" "env" "idxs"] [1 :let "n" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "base" [5 :call "vs.jit-wasm/w5-ah-base" [6 :var "mb"] [7 :var "env"]] [8 :loop [["i" [9 :const 0]] ["j" [10 :const 0]] ["e" [11 :var "env"]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :if [17 :call "vs.jit-wasm/w5-ah-cand?" [18 :var "node"] [19 :var "env"] [20 :var "i"]] [21 :let "idx" [22 :op "-" ["raw" "raw"] [23 :call "vs.jit-wasm/-vnth" [24 :var "idxs"] [25 :var "j"]] [26 :var "base"]] [27 :recur [28 :op "inc" ["raw"] [29 :var "i"]] [30 :op "inc" ["raw"] [31 :var "j"]] [32 :call "vs.jit-wasm/w5-env-put" [33 :call "vs.jit-wasm/w5-env-put" [34 :var "e"] [35 :any "no-axiom vs.core/rt-addr"] [36 :op "-" ["box" "box"] [37 :const -2] [38 :var "idx"]]] [39 :op "-" ["box" "box"] [40 :const -7200] [41 :var "idx"]] [42 :const 1]]]] [43 :recur [44 :op "inc" ["raw"] [45 :var "i"]] [46 :var "j"] [47 :var "e"]]] [48 :var "e"]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-ah-mark-env vs.jit-wasm/w5-ah-cand? vs.jit-wasm/w5-hold-scalar-node? vs.jit-wasm/w5-f3b? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,io,any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

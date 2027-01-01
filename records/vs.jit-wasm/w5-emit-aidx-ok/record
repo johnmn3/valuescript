@@ -14,8 +14,11 @@ leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 8 "vs.jit.wasm-builder/i32-const"
 inline vs.jit-wasm/w5-emit-aidx
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-aidx-ok" ["mb" "p" "lw"] [1 :let "_" [2 :call "vs.jit-wasm/w5-emit-guard-test-one" [3 :var "mb"] [4 :var "p"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/if-result-i32" [7 :var "mb"]] [8 :let "_'2" [9 :call "vs.jit-wasm/w5-emit-aidx" [10 :var "mb"] [11 :var "p"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/local-get" [14 :var "mb"] [15 :var "lw"]] [16 :let "_'4" [17 :call "vs.jit.wasm-builder/i32-load" [18 :var "mb"] [19 :const 2] [20 :const 28]] [21 :let "_'5" [22 :call "vs.jit.wasm-builder/i32-lt-u" [23 :var "mb"]] [24 :let "_'6" [25 :call "vs.jit.wasm-builder/wasm-buffer-else" [26 :var "mb"]] [27 :let "_'7" [28 :call "vs.jit.wasm-builder/i32-const" [29 :var "mb"] [30 :const 0]] [31 :call "vs.jit.wasm-builder/wasm-buffer-end" [32 :var "mb"]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -16,9 +16,12 @@ leaf fn 9 "vs.macros/f6-long-lit"
 leaf fn 10 "vs.macros/-defined?"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f6-range-lits?" ["src"] [1 :if [2 :call "vs.macros/f6-sym-named?" [3 :call "vs.macros/-fnth" [4 :var "src"] [5 :const 0]] [6 :const :other]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "src"]] [10 :if [11 :if [12 :op "<" ["raw" "raw"] [13 :var "n"] [14 :const 2]] [15 :const :true] [16 :op ">" ["raw" "raw"] [17 :var "n"] [18 :const 4]]] [19 :const :false] [20 :loop [["i" [21 :const 1]]] [22 :if [23 :op "<" ["raw" "raw"] [24 :var "i"] [25 :var "n"]] [26 :if [27 :call "vs.macros/-defined?" [28 :call "vs.macros/f6-long-lit" [29 :call "vs.macros/-fnth" [30 :var "src"] [31 :var "i"]]]] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 1]]] [36 :const :false]] [37 :const :true]]]]] [38 :const :false]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,9 +12,12 @@ leaf fn 5 "vs.analyzer/local-head?"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve"
 leaf fn 7 "vs.analyzer/core-var?"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/stmt-swap-head?" ["head" "scope" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "sNs" [6 :any "no-axiom reader-symbol-ns"] [7 :if [8 :var "sNs"] [9 :if [10 :any "= of other than numbers and chars"] [11 :const :true] [12 :if [13 :any "= of other than numbers and chars"] [14 :const :true] [15 :any "= of other than numbers and chars"]]] [16 :if [17 :call "vs.analyzer/local-head?" [18 :const :other] [19 :var "scope"]] [20 :const :false] [21 :if [22 :call "vs.analyzer-scope/nsc-resolve" [23 :var "ns"] [24 :const :other]] [25 :const :false] [26 :call "vs.analyzer/core-var?" [27 :const :other]]]]]] [28 :const :false]] [29 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

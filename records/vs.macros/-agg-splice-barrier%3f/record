@@ -25,9 +25,12 @@ leaf fn 18 "vs.macros/-agg-barrier-value-ok?"
 inline vs.macros/-agg-epochs-lookup
 inline vs.macros/-kw
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t3 :boolean t6]] [:fn [[t0 t1 t2 [:or :nil t3] [:any [:interop "undefined"]] t4 t5] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-splice-barrier?" ["ent" "body" "wctx" "poison" "gname" "free" "vfree"] [1 :let "defs" [2 :call "vs.macros/-fnth" [3 :var "wctx"] [4 :const 0]] [5 :let "qprefix" [6 :call "vs.macros/-fnth" [7 :var "wctx"] [8 :const 1]] [9 :let "census" [10 :call "vs.macros/-fnth" [11 :var "wctx"] [12 :const 4]] [13 :let "entries" [14 :call "vs.macros/-fnth" [15 :var "census"] [16 :const 0]] [17 :let "def-epochs" [18 :call "vs.macros/-fnth" [19 :var "census"] [20 :const 1]] [21 :let "mark-epochs" [22 :call "vs.macros/-fnth" [23 :var "census"] [24 :const 2]] [25 :let "root-idx" [26 :call "vs.macros/-fnth" [27 :var "census"] [28 :const 4]] [29 :let "qg" [30 :any "str of other than a text and a raw number"] [31 :let "gev" [32 :call "vs.macros/-agg-census-event" [33 :var "entries"] [34 :var "qg"] [35 :const :other]] [36 :let "g-epoch" [37 :call "vs.macros/-agg-epochs-lookup" [38 :var "def-epochs"] [39 :var "qg"]] [40 :let "closure" [41 :call "vs.macros/-form-conj" [42 :var "free"] [43 :var "gname"]] [44 :if [45 :let "or__0" [46 :var "poison"] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :let "or__1" [51 :any "no-axiom nil?"] [52 :if [53 :var "or__1"] [54 :var "or__1"] [55 :any "no-axiom nil?"]]]]] [56 :const :false] [57 :if [58 :any "no-axiom not"] [59 :const :false] [60 :if [61 :call "vs.macros/-agg-flags-has?" [62 :call "vs.macros/-fnth" [63 :var "ent"] [64 :const 2]] [65 :call "vs.macros/-kw" [66 :const :other]]] [67 :const :false] [68 :if [69 :any "no-axiom not"] [70 :const :false] [71 :if [72 :any "no-axiom not"] [73 :const :false] [74 :if [75 :any "no-axiom not"] [76 :const :false] [77 :if [78 :any "no-axiom not"] [79 :const :false] [80 :call "vs.macros/-agg-barrier-value-ok?" [81 :var "vfree"] [82 :var "defs"] [83 :var "qprefix"]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 7 alloc,io,any
 own 7 b,b,b,b,s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

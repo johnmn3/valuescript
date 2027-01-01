@@ -24,9 +24,12 @@ leaf fn 17 "vs.core/rt-assoc-door"
 leaf fn 18 "assoc!"
 inline vs.cost.infer/zh-local?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted [:or :nil t4]] [:Counted t3] [:Get t0 [:or :nil t7] t5] [:Get t5 [:key :zh] t6] [:Join [:tuple :keyword :string t3] :nil t11] [:Join [:tuple :keyword :string t3] t11 t8] [:Join t10 [:tuple] t3] [:Join t8 :nil t9] [:Join t9 :nil t2] [:Seqable [:or :nil t12] t16] [:Seqable [:or :nil t13] t7] [:Seqable [:or :nil t15] t14] [:Seqable [:or :nil t4] t15] [:Seqable t1 t4] [:Seqable t14 t10] [:Seqable t3 t13] [:Seqable t4 t12]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/zh-door" ["env" "n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "init" [6 :any "dom nth"] [7 :let "body" [8 :any "dom nth"] [9 :let "as" [10 :if [11 :op "identical?" ["any" "any"] [12 :const ":call"] [13 :any "no-axiom first"]] [14 :any "dom nth"] [15 :op "vector" []]] [16 :if [17 :let "and__0" [18 :op "identical?" ["any" "any"] [19 :const ":call"] [20 :any "no-axiom first"]] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :op "<" ["raw" "raw"] [25 :const 0] [26 :any "count-receiver"]] [27 :if [28 :var "and__1"] [29 :let "and__2" [30 :call "vs.cost.infer/zh-local?" [31 :var "env"] [32 :any "no-axiom first"]] [33 :if [34 :var "and__2"] [35 :let "and__3" [36 :op "identical?" ["any" "any"] [37 :const ":if"] [38 :any "no-axiom first"]] [39 :if [40 :var "and__3"] [41 :let "and__4" [42 :op "identical?" ["any" "any"] [43 :const ":call"] [44 :any "no-axiom first"]] [45 :if [46 :var "and__4"] [47 :any "= of other than numbers and chars"] [48 :var "and__4"]]] [49 :var "and__3"]]] [50 :var "and__2"]]] [51 :var "and__1"]]] [52 :var "and__0"]]] [53 :if [54 :let "and__0'1" [55 :any "= of other than numbers and chars"] [56 :if [57 :var "and__0'1"] [58 :any "= of other than numbers and chars"] [59 :var "and__0'1"]]] [60 :op "vector" ["any" "any" "any"] [61 :const ":call"] [62 :const :other] [63 :var "as"]] [64 :if [65 :let "and__0'2" [66 :any "= of other than numbers and chars"] [67 :if [68 :var "and__0'2"] [69 :any "= of other than numbers and chars"] [70 :var "and__0'2"]]] [71 :op "vector" ["any" "any" "any"] [72 :const ":call"] [73 :const :other] [74 :var "as"]] [75 :const nil]]] [76 :const nil]]]]] [77 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

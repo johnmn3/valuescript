@@ -13,9 +13,12 @@ leaf fn 6 "aget"
 leaf fn 7 "vs.core/num-lt"
 type 1 [:all [t0 t1] [] [:fn [[t0 :long [:or :nil t1]] [:any [:interop "aget"]]]]]
 typed 0 any,long,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/nth-list" ["coll" "idx" "not-found"] [1 :let "arr" [2 :any "no-axiom vs.core/__vs-listSeqArm"] [3 :let "c" [4 :any "no-axiom alength"] [5 :if [6 :let "or__0" [7 :op "<" ["raw" "raw"] [8 :var "idx"] [9 :const 0]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom vs.core/num-ge"]]] [14 :if [15 :any "no-axiom nil?"] [16 :any "no-axiom vs.core/coll-nth-oob"] [17 :var "not-found"]] [18 :any "dom aget"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 c,s,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

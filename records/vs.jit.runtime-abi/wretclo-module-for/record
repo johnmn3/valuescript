@@ -33,9 +33,12 @@ leaf fn 26 "\x02:emitted"
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/wretclo-module-for" ["mb" "fn"] [1 :let "inner" [2 :call "vs.jit.runtime-abi/ir-body" [3 :var "fn"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.jit-wasm/emit-gap"] [7 :let "capc" [8 :call "vs.jit-wasm/closed-count" [9 :var "inner"]] [10 :let "oarity" [11 :call "vs.jit.runtime-abi/param-count" [12 :var "fn"]] [13 :if [14 :let "or__0" [15 :any "no-axiom not"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :any "= of other than numbers and chars"] [21 :if [22 :var "or__1"] [23 :var "or__1"] [24 :let "or__2" [25 :op ">" ["raw" "raw"] [26 :var "oarity"] [27 :const 4]] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom vs.core/num-ge"] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :any "no-axiom not"]]]]]]]]] [37 :call "vs.jit-wasm/emit-gap"] [38 :let "_" [39 :call "vs.jit.wasm-builder/header" [40 :var "mb"]] [41 :let "_'1" [42 :call "vs.jit.wasm-builder/type-section-many" [43 :var "mb"] [44 :any "vector-items"]] [45 :let "_'2" [46 :call "vs.jit.wasm-builder/func-section-many" [47 :var "mb"] [48 :op "vector" ["any" "any"] [49 :const 0] [50 :const 1]]] [51 :let "_'3" [52 :call "vs.jit.wasm-builder/export-clo-entry" [53 :var "mb"] [54 :const 0] [55 :const 1]] [56 :let "_'4" [57 :let "cs" [58 :call "vs.jit.wasm-builder/code-section-begin" [59 :var "mb"] [60 :const 2]] [61 :let "_'5" [62 :let "b" [63 :call "vs.jit.wasm-builder/func-body-begin" [64 :var "mb"] [65 :const 0]] [66 :let "_'6" [67 :call "vs.jit-wasm/w5-emit-as" [68 :var "mb"] [69 :call "vs.jit.runtime-abi/ir-body" [70 :var "inner"]] [71 :call "vs.jit-wasm/wretclo-cap-env" [72 :var "mb"] [73 :const 1]] [74 :call "vs.jit-wasm/w6-mt-host"]] [75 :call "vs.jit.wasm-builder/func-body-end" [76 :var "mb"] [77 :var "b"]]]] [78 :let "_'7" [79 :let "b'1" [80 :call "vs.jit.wasm-builder/func-body-begin" [81 :var "mb"] [82 :const 0]] [83 :let "_'8" [84 :call "vs.jit.wasm-builder/local-get" [85 :var "mb"] [86 :call "vs.jit-wasm/closed-at" [87 :var "inner"] [88 :const 0]]] [89 :call "vs.jit.wasm-builder/func-body-end" [90 :var "mb"] [91 :var "b'1"]]]] [92 :call "vs.jit.wasm-builder/code-section-end" [93 :var "mb"] [94 :var "cs"]]]]] [95 :const ":emitted"]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -16,9 +16,12 @@ leaf fn 9 "\x01wasm\x00i32-load8-u"
 leaf fn 10 "vs.wasm.backend/guarded-pred"
 inline vs.wasm.backend/d-host-operand
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/interop-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-gitprefix-pred" ["cx" "operand" "env"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/guarded-pred" [7 :var "cx"] [8 :var "off"] [9 :call "vs.compiler-utils/dsl-list3" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list4" [20 :any "op quote"] [21 :var "off"] [22 :const ":offset"] [23 :const 16]] [24 :const 9]] [25 :call "vs.compiler-utils/dsl-list3" [26 :any "op quote"] [27 :call "vs.compiler-utils/dsl-list4" [28 :any "op quote"] [29 :var "off"] [30 :const ":offset"] [31 :const 24]] [32 :const 1731096425]]] [33 :call "vs.compiler-utils/dsl-list3" [34 :any "op quote"] [35 :call "vs.compiler-utils/dsl-list3" [36 :any "op quote"] [37 :call "vs.compiler-utils/dsl-list4" [38 :any "op quote"] [39 :var "off"] [40 :const ":offset"] [41 :const 28]] [42 :const 1969779817]] [43 :call "vs.compiler-utils/dsl-list3" [44 :any "op quote"] [45 :call "vs.compiler-utils/dsl-list4" [46 :any "op quote"] [47 :var "off"] [48 :const ":offset"] [49 :const 28]] [50 :const 1634497641]]]] [51 :call "vs.compiler-utils/dsl-list3" [52 :any "op quote"] [53 :call "vs.compiler-utils/dsl-list4" [54 :any "op quote"] [55 :var "off"] [56 :const ":offset"] [57 :const 32]] [58 :const 98]]] [59 :call "vs.compiler-utils/dsl-list3" [60 :any "op quote"] [61 :call "vs.compiler-utils/dsl-list4" [62 :any "op quote"] [63 :var "off"] [64 :const ":offset"] [65 :const 33]] [66 :const 46]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

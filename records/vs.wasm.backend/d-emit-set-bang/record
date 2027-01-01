@@ -51,9 +51,12 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-set-bang" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "target" [5 :call "vs.jit-wasm/ir-set-bang-target" [6 :var "node"]] [7 :let "val" [8 :call "vs.jit-wasm/ir-set-bang-val" [9 :var "node"]] [10 :if [11 :any "= of other than numbers and chars"] [12 :let "slot" [13 :call "vs.jit-wasm/ir-local-slot" [14 :var "target"]] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "slot"] [18 :const 0]] [19 :call "vs.wasm.backend/gap!" [20 :const :other]] [21 :let "st" [22 :call "vs.jit-wasm/w5-env-get" [23 :var "env"] [24 :var "slot"]] [25 :call "vs.compiler-utils/pair" [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :call "vs.wasm.backend/lsym" [29 :var "slot"]] [30 :call "vs.compiler-utils/pair-form" [31 :call "vs.wasm.backend/d-emit-as" [32 :var "cx"] [33 :var "val"] [34 :var "env"] [35 :var "st"]]]] [36 :var "st"]]]]] [37 :if [38 :let "and__0" [39 :call "vs.jit-wasm/host-call-abi" [40 :var "mb"]] [41 :if [42 :var "and__0"] [43 :let "and__1" [44 :any "= of other than numbers and chars"] [45 :if [46 :var "and__1"] [47 :any "= of other than numbers and chars"] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :let "noff" [51 :call "vs.jit-wasm/-w6noff" [52 :var "target"]] [53 :let "soff" [54 :call "vs.jit-wasm/wasm-intern-str" [55 :const :other]] [56 :if [57 :let "or__0" [58 :op "<" ["raw" "raw"] [59 :var "noff"] [60 :const 0]] [61 :if [62 :var "or__0"] [63 :var "or__0"] [64 :op "<" ["raw" "raw"] [65 :var "soff"] [66 :const 0]]]] [67 :call "vs.wasm.backend/gap!" [68 :const :other]] [69 :call "vs.compiler-utils/pair" [70 :call "vs.wasm.backend/dcall-form" [71 :var "cx"] [72 :call "vs.compiler-utils/dsl-list3" [73 :call "vs.wasm.backend/d-host-operand" [74 :var "cx"] [75 :call "vs.jit-wasm/ir-interop-target" [76 :var "target"]] [77 :var "env"]] [78 :var "noff"] [79 :call "vs.wasm.backend/d-host-operand" [80 :var "cx"] [81 :var "val"] [82 :var "env"]]] [83 :var "soff"] [84 :call "vs.jit-wasm/wext-fi-d3"]] [85 :const "#'vs.wasm.backend/host-type"]]]]] [86 :call "vs.wasm.backend/gap!" [87 :const :other]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

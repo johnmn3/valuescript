@@ -28,9 +28,12 @@ leaf fn 21 "\x02:vs.core/vs-absent"
 leaf fn 22 "vs.core/-c2-get3"
 leaf fn 23 "identical?"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-select-keys" ["coll" "ks"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom vs.core/-c2-hash-map0"] [4 :let "t" [5 :any "no-axiom vs.core/js-typeof"] [6 :if [7 :let "or__0" [8 :any "no-axiom vs.core/strict-equal?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :any "no-axiom vs.core/strict-equal?"] [14 :if [15 :var "or__1"] [16 :var "or__1"] [17 :any "no-axiom vs.core/strict-equal?"]]]]] [18 :any "op throw"] [19 :let "p" [20 :any "no-axiom vs.core/as-host-array"] [21 :let "n" [22 :any "no-axiom vs.core/vs-count"] [23 :let "am?" [24 :any "= of other than numbers and chars"] [25 :loop [["i" [26 :const 0]] ["acc" [27 :op "map" []]]] [28 :if [29 :any "= of other than numbers and chars"] [30 :var "acc"] [31 :let "k" [32 :any "no-axiom vs.core/-c2-nth2"] [33 :if [34 :var "am?"] [35 :if [36 :any "no-axiom vs.core/__vs-amContains"] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "i"] [40 :const 1]] [41 :any "no-axiom vs.core/-c2-assoc3"]] [42 :recur [43 :op "+" ["raw" "raw"] [44 :var "i"] [45 :const 1]] [46 :var "acc"]]] [47 :let "v" [48 :any "no-axiom vs.core/-c2-get3"] [49 :if [50 :op "identical?" ["any" "any"] [51 :var "v"] [52 :const ":vs.core/vs-absent"]] [53 :recur [54 :op "+" ["raw" "raw"] [55 :var "i"] [56 :const 1]] [57 :var "acc"]] [58 :recur [59 :op "+" ["raw" "raw"] [60 :var "i"] [61 :const 1]] [62 :any "no-axiom vs.core/-c2-assoc3"]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,throw,any
 own 2 s,s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

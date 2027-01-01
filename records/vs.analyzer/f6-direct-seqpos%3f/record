@@ -20,10 +20,13 @@ leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.analyzer/f6-direct-seqpos?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-direct-seqpos-kids?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f6-direct-seqpos?" ["x" "nm" "locals"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "ns" [6 :any "dom deref"] [7 :let "h" [8 :if [9 :op ">" ["raw" "raw"] [10 :var "n"] [11 :const 0]] [12 :any "no-axiom form-nth"] [13 :const nil]] [14 :if [15 :if [16 :op ">" ["raw" "raw"] [17 :var "n"] [18 :const 2]] [19 :if [20 :call "vs.analyzer/f6-direct-is-sym?" [21 :any "no-axiom form-nth"] [22 :var "nm"]] [23 :call "vs.analyzer/f6-direct-seq-head?" [24 :var "h"] [25 :var "locals"] [26 :var "ns"]] [27 :const :false]] [28 :const :false]] [29 :const :true] [30 :if [31 :if [32 :op ">" ["raw" "raw"] [33 :var "n"] [34 :const 2]] [35 :if [36 :call "vs.analyzer/f6-direct-is-sym?" [37 :any "no-axiom form-nth"] [38 :var "nm"]] [39 :if [40 :call "vs.analyzer/f1-core-head?" [41 :var "h"] [42 :const :other] [43 :var "locals"] [44 :var "ns"]] [45 :let "s2" [46 :any "no-axiom form-nth"] [47 :if [48 :if [49 :any "no-axiom form-list?"] [50 :op ">" ["raw" "raw"] [51 :any "no-axiom form-count"] [52 :const 0]] [53 :const :false]] [54 :call "vs.analyzer/f6-direct-seq-head?" [55 :any "no-axiom form-nth"] [56 :var "locals"] [57 :var "ns"]] [58 :const :false]]] [59 :const :false]] [60 :const :false]] [61 :const :false]] [62 :const :true] [63 :call "vs.analyzer/f6-direct-seqpos-kids?" [64 :var "x"] [65 :var "nm"] [66 :var "locals"]]]]]]] [67 :if [68 :any "no-axiom form-vector?"] [69 :call "vs.analyzer/f6-direct-seqpos-kids?" [70 :var "x"] [71 :var "nm"] [72 :var "locals"]] [73 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,any r:g:vs.analyzer/f6-walk-ns
 own 3 s,s,s -> scalar
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

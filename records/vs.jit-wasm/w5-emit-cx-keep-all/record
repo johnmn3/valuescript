@@ -27,9 +27,12 @@ inline vs.jit-wasm/w5-cx-index
 inline vs.jit-wasm/w5-emit-cx-keep
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t4 :long t5] [:Arith :sub :long t6 t7] [:Arith :sub :long t8 t9] [:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Join :long t10 t6] [:Join :long t11 t12] [:Join t12 :long t8] [:Join t9 :long t4] [:Seqable [:or :nil t1] t11] [:Seqable [:or :nil t3] t10]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-cx-keep-all" ["mb" "env" "cl" "slots"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "slots"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "_" [11 :let "s" [12 :call "vs.jit-wasm/-vnth" [13 :var "slots"] [14 :var "i"]] [15 :let "j" [16 :call "vs.jit-wasm/w5-cx-index" [17 :var "env"] [18 :var "s"]] [19 :if [20 :let "and__0" [21 :any "no-axiom vs.core/num-ge"] [22 :if [23 :var "and__0"] [24 :call "vs.jit-wasm/w5-hold-mt?" [25 :call "vs.jit-wasm/w5-env-get" [26 :var "env"] [27 :var "s"]]] [28 :var "and__0"]]] [29 :call "vs.jit-wasm/w5-emit-cx-keep" [30 :var "mb"] [31 :var "env"] [32 :var "cl"] [33 :var "j"] [34 :var "s"]] [35 :const nil]]]] [36 :recur [37 :op "inc" ["raw"] [38 :var "i"]]]] [39 :const nil]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,io,any w:g:vs.jit-wasm/w5-typed-raw-watch
 own 4 s,b,s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-leg-code" ["hints" "i"] [1 :let "c" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "i"] [5 :call "vs.form-runtime/formCount" [6 :var "hints"]]] [7 :call "vs.macros/-leg-hint-code" [8 :call "vs.macros/-fnth" [9 :var "hints"] [10 :var "i"]]] [11 :const 0]] [12 :if [13 :op "=" ["raw" "raw"] [14 :var "c"] [15 :const 0]] [16 :const 4] [17 :var "c"]]]]
+cost none :callee 5
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

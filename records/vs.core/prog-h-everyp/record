@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/rt-truthy?"
 leaf fn 12 "vs.core/num-le"
 inline vs.core/prog-h-hof-nth
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-everyp" ["ps" "xs"] [1 :let "np" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "it" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :any "no-axiom vs.core/rt-lix"]] [8 :let "nx" [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :const 0] [12 :any "no-axiom vs.core/rt-hof-len"]] [13 :let "n3" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "nx"] [17 :const 3]] [18 :var "nx"] [19 :const 3]] [20 :let "a" [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "op < on a non-number"] [25 :let "p" [26 :any "no-axiom vs.core/rt-seqat"] [27 :let "ok" [28 :loop [["j" [29 :const 0]]] [30 :if [31 :op "<" ["raw" "raw"] [32 :var "j"] [33 :var "n3"]] [34 :if [35 :any "no-axiom vs.core/rt-truthy?"] [36 :recur [37 :op "+" ["raw" "raw"] [38 :var "j"] [39 :const 1]]] [40 :const :false]] [41 :const :true]]] [42 :if [43 :var "ok"] [44 :recur [45 :any "op + on a non-number"]] [46 :const :false]]]] [47 :const :true]]] [48 :if [49 :if [50 :var "a"] [51 :any "no-axiom vs.core/num-le"] [52 :const :true]] [53 :var "a"] [54 :if [55 :any "no-axiom vs.core/num-le"] [56 :loop [["j'1" [57 :const 3]]] [58 :if [59 :op "<" ["raw" "raw"] [60 :var "j'1"] [61 :var "nx"]] [62 :let "x" [63 :any "no-axiom vs.core/prog-h-hof-nth"] [64 :let "ok'1" [65 :loop [["i'1" [66 :const 0]]] [67 :if [68 :any "op < on a non-number"] [69 :if [70 :any "no-axiom vs.core/rt-truthy?"] [71 :recur [72 :any "op + on a non-number"]] [73 :const :false]] [74 :const :true]]] [75 :if [76 :var "ok'1"] [77 :recur [78 :op "+" ["raw" "raw"] [79 :var "j'1"] [80 :const 1]]] [81 :const :false]]]] [82 :const :true]]] [83 :loop [["i'2" [84 :const 0]]] [85 :if [86 :op "<" ["raw" "raw"] [87 :var "i'2"] [88 :var "np"]] [89 :let "p'1" [90 :any "no-axiom vs.core/rt-seqat"] [91 :let "ok'2" [92 :loop [["j'2" [93 :const 3]]] [94 :if [95 :any "op < on a non-number"] [96 :if [97 :any "no-axiom vs.core/rt-truthy?"] [98 :recur [99 :any "op + on a non-number"]] [100 :const :false]] [101 :const :true]]] [102 :if [103 :var "ok'2"] [104 :recur [105 :op "+" ["raw" "raw"] [106 :var "i'2"] [107 :const 1]]] [108 :const :false]]]] [109 :const :true]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

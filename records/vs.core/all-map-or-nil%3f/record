@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-add"
 inline vs.core/map-arg?
 type 1 [:all [t0 t1 t2 t3] [[:Join t1 :long t3] [:Join t3 :long :long]] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/all-map-or-nil?" ["maps" "start" "n"] [1 :loop [["i" [2 :var "start"]]] [3 :if [4 :any "= of other than numbers and chars"] [5 :const :true] [6 :let "m" [7 :any "dom aget"] [8 :if [9 :any "no-axiom nil?"] [10 :recur [11 :op "+" ["raw" "raw"] [12 :var "i"] [13 :const 1]]] [14 :if [15 :any "no-axiom vs.core/map-arg?"] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]] [20 :const :false]]]]]]]
+cost none :any 4
 caps
 effect 3 -
 own 3 b,b,b -> scalar
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

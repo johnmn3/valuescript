@@ -37,9 +37,12 @@ inline vs.wasm.backend/f64-toint32-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/unbox-int-form" ["cx" "v" "wrap"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "s" [5 :op "+" ["raw" "raw"] [6 :call "vs.jit-wasm/numbox-scratch" [7 :var "mb"]] [8 :const 1]] [9 :if [10 :any "op < on a non-number"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :var "v"] [16 :const 16]]] [17 :let "ls" [18 :call "vs.wasm.backend/lsym" [19 :var "s"]] [20 :call "vs.compiler-utils/dsl-list6" [21 :any "op quote"] [22 :const ":-"] [23 :const ":i32"] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :var "ls"] [29 :var "v"]] [30 :call "vs.wasm.backend/slab-end"]] [31 :var "ls"] [32 :call "vs.compiler-utils/dsl-list6" [33 :any "op quote"] [34 :const ":-"] [35 :const ":i32"] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.compiler-utils/dsl-list2" [39 :any "op quote"] [40 :var "ls"]] [41 :const -791621423]] [42 :call "vs.compiler-utils/dsl-list4" [43 :any "op quote"] [44 :var "ls"] [45 :const ":offset"] [46 :const 16]] [47 :call "vs.compiler-utils/dsl-list6" [48 :any "op quote"] [49 :const ":-"] [50 :const ":i32"] [51 :call "vs.compiler-utils/dsl-list3" [52 :any "op quote"] [53 :call "vs.compiler-utils/dsl-list2" [54 :any "op quote"] [55 :var "ls"]] [56 :const -151587082]] [57 :if [58 :var "wrap"] [59 :call "vs.wasm.backend/f64-toint32-form" [60 :call "vs.compiler-utils/dsl-list4" [61 :any "op quote"] [62 :var "ls"] [63 :const ":offset"] [64 :const 16]]] [65 :call "vs.compiler-utils/dsl-list2" [66 :any "op quote"] [67 :call "vs.compiler-utils/dsl-list4" [68 :any "op quote"] [69 :var "ls"] [70 :const ":offset"] [71 :const 16]]]] [72 :var "ls"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

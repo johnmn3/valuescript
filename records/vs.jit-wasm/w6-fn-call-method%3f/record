@@ -24,8 +24,11 @@ inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w6-call-pure?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w6-fn-call-method?" ["node"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "argc" [4 :call "vs.jit-wasm/interop-argc" [5 :var "node"]] [6 :let "nm" [7 :call "vs.jit-wasm/-u5-strget" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]]] [11 :if [12 :any "no-axiom nil?"] [13 :const :false] [14 :if [15 :any "= of other than numbers and chars"] [16 :if [17 :any "no-axiom vs.core/num-ge"] [18 :if [19 :any "no-axiom vs.core/num-le"] [20 :if [21 :call "vs.jit-wasm/w6-call-pure?" [22 :call "vs.jit-wasm/interop-arg" [23 :var "node"] [24 :const 0]]] [25 :const :true] [26 :call "vs.jit-wasm/w6-call-pure?" [27 :call "vs.jit-wasm/ir-interop-target" [28 :var "node"]]]] [29 :const :false]] [30 :const :false]] [31 :const :false]]]]] [32 :const :false]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -14,9 +14,12 @@ leaf fn 7 "vs.core/num-double"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-exact" ["cx" "node" "env" "op"] [1 :let "x" [2 :call "vs.wasm.backend/d-emit-rung" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"] [8 :call "vs.jit-wasm/w6-mt-long"]] [9 :if [10 :any "no-axiom vs.core/num-le"] [11 :call "vs.wasm.backend/d-long-checked" [12 :var "cx"] [13 :var "node"] [14 :op "-" ["box" "box"] [15 :var "op"] [16 :const 69]] [17 :var "x"] [18 :call "vs.wasm.backend/d-emit-rung" [19 :var "cx"] [20 :call "vs.jit-wasm/call-arg" [21 :var "node"] [22 :const 1]] [23 :var "env"] [24 :call "vs.jit-wasm/w6-mt-long"]] [25 :const 2] [26 :const -1] [27 :const 0]] [28 :if [29 :any "= of other than numbers and chars"] [30 :call "vs.wasm.backend/d-long-checked" [31 :var "cx"] [32 :var "node"] [33 :const 2] [34 :const 0] [35 :var "x"] [36 :const 3] [37 :const -1] [38 :const 0]] [39 :call "vs.wasm.backend/d-long-checked" [40 :var "cx"] [41 :var "node"] [42 :if [43 :any "= of other than numbers and chars"] [44 :const 1] [45 :const 2]] [46 :var "x"] [47 :const 1] [48 :const 1] [49 :const -1] [50 :const 0]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

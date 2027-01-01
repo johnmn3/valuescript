@@ -22,9 +22,12 @@ inline vs.macros/-agg-in-strs?
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:interop "undefined"]] t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-splice-closure-names" ["free" "defs" "qprefix" "gname"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "free"]] [4 :loop [["i" [5 :const 0]] ["a" [6 :call "vs.macros/-acc0"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "nm" [12 :call "vs.macros/-fnth" [13 :var "free"] [14 :var "i"]] [15 :recur [16 :op "+" ["raw" "raw"] [17 :var "i"] [18 :const 1]] [19 :if [20 :let "and__0" [21 :any "no-axiom not"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "and__1"] [28 :any "no-axiom not"] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :call "vs.macros/-acc-push" [32 :var "a"] [33 :var "nm"]] [34 :var "a"]]]] [35 :call "vs.macros/-make-vector" [36 :var "a"]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc
 own 4 b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

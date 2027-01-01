@@ -25,9 +25,12 @@ leaf fn 18 "vs.core/rt-drop-own"
 leaf fn 19 "vs.core/num-add"
 inline vs.analyzer/caps-key
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-key-charge!" ["f"] [1 :let "q" [2 :call "vs.analyzer/f1-qname" [3 :any "no-axiom form-nth"] [4 :any "dom deref"]] [5 :let "k" [6 :if [7 :any "no-axiom nil?"] [8 :const :other] [9 :call "vs.analyzer/caps-key" [10 :var "q"]]] [11 :let "n" [12 :any "no-axiom form-count"] [13 :let "at" [14 :if [15 :any "= of other than numbers and chars"] [16 :op "vector" ["any" "any"] [17 :const 2] [18 :const 2]] [19 :if [20 :any "= of other than numbers and chars"] [21 :op "vector" ["any" "any"] [22 :const 1] [23 :const 2]] [24 :if [25 :any "= of other than numbers and chars"] [26 :op "vector" ["any" "any"] [27 :const 2] [28 :const 1]] [29 :if [30 :any "= of other than numbers and chars"] [31 :op "vector" ["any" "any"] [32 :const 1] [33 :const 1]] [34 :const nil]]]]] [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :loop [["i" [39 :any "dom nth"]]] [40 :if [41 :op "<" ["raw" "raw"] [42 :var "i"] [43 :var "n"]] [44 :let "_" [45 :any "no-axiom vs.core/rt-drop-own"] [46 :recur [47 :op "+" ["raw" "raw"] [48 :var "i"] [49 :any "dom nth"]]]] [50 :const nil]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-capv r:g:vs.analyzer/eo-ns r:g:vs.analyzer/eo-self r:g:vs.analyzer/eo-table w:g:vs.analyzer/eo-capv
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

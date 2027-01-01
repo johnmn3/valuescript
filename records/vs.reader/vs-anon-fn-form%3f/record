@@ -16,9 +16,12 @@ leaf fn 9 "&"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "%&"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-anon-fn-form?" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "v" [8 :any "no-axiom form-nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom form-vector?"] [20 :if [21 :var "and__2"] [22 :op ">" ["raw" "raw"] [23 :any "no-axiom form-count"] [24 :const 0]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :let "n" [29 :any "no-axiom form-count"] [30 :loop [["i" [31 :const 0]]] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "i"] [35 :var "n"]] [36 :let "p" [37 :any "no-axiom form-nth"] [38 :if [39 :if [40 :any "no-axiom reader-symbol?"] [41 :let "pn" [42 :any "no-axiom reader-symbol-name"] [43 :let "or__0" [44 :any "= of other than numbers and chars"] [45 :if [46 :var "or__0"] [47 :var "or__0"] [48 :let "or__1" [49 :let "and__0'1" [50 :any "= of other than numbers and chars"] [51 :if [52 :var "and__0'1"] [53 :op "=" ["raw" "raw"] [54 :var "i"] [55 :op "-" ["raw" "raw"] [56 :var "n"] [57 :const 2]]] [58 :var "and__0'1"]]] [59 :if [60 :var "or__1"] [61 :var "or__1"] [62 :let "and__0'2" [63 :any "= of other than numbers and chars"] [64 :if [65 :var "and__0'2"] [66 :let "and__1'1" [67 :op "=" ["raw" "raw"] [68 :var "i"] [69 :op "-" ["raw" "raw"] [70 :var "n"] [71 :const 1]]] [72 :if [73 :var "and__1'1"] [74 :op ">" ["raw" "raw"] [75 :var "i"] [76 :const 0]] [77 :var "and__1'1"]]] [78 :var "and__0'2"]]]]]]]] [79 :const :false]] [80 :recur [81 :op "+" ["raw" "raw"] [82 :var "i"] [83 :const 1]]] [84 :const :false]]] [85 :const :true]]]] [86 :const :false]]]] [87 :const :false]] [88 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

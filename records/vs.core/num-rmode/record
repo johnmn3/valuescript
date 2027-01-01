@@ -17,8 +17,11 @@ leaf fn 10 "No enum constant java.math.RoundingMode."
 leaf fn 11 "vs.core/prog--str--2"
 leaf fn 12 "throw-error"
 type 1 [:fn [[[:any :call-any]] :long]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/num-rmode" ["m"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const 0] [4 :if [5 :any "= of other than numbers and chars"] [6 :const 1] [7 :if [8 :any "= of other than numbers and chars"] [9 :const 2] [10 :if [11 :any "= of other than numbers and chars"] [12 :const 3] [13 :if [14 :any "= of other than numbers and chars"] [15 :const 4] [16 :if [17 :any "= of other than numbers and chars"] [18 :const 5] [19 :if [20 :any "= of other than numbers and chars"] [21 :const 6] [22 :if [23 :any "= of other than numbers and chars"] [24 :const 7] [25 :any "op throw"]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 throw,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

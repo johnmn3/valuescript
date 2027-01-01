@@ -17,9 +17,12 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long :long] :long]]]
 typed 0 any,long,long>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-guard-aparams" ["fn" "mask" "smask"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :if [5 :let "and__0" [6 :op ">" ["raw" "raw"] [7 :var "n"] [8 :const 0]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom vs.core/num-le"] [13 :if [14 :var "and__1"] [15 :any "no-axiom not"] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :op "bit-and" ["raw" "raw"] [19 :call "vs.jit-wasm/w5-arr-scan" [20 :call "vs.jit-wasm/ir-body" [21 :var "fn"]] [22 :var "n"] [23 :const 0]] [24 :op "-" ["raw" "raw"] [25 :const 255] [26 :op "bit-or" ["raw" "raw"] [27 :var "mask"] [28 :var "smask"]]]] [29 :const 0]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-guard-aparams vs.jit-wasm/w5-arr-scan vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 3 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

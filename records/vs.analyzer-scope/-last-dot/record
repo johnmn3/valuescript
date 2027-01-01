@@ -10,8 +10,11 @@ leaf fn 3 "vs.core/byte-subs"
 leaf fn 4 "."
 leaf fn 5 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "string-length"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-last-dot" ["s"] [1 :loop [["i" [2 :op "-" ["raw" "raw"] [3 :any "no-axiom string-length"] [4 :const 1]]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 0]] [9 :const -1] [10 :if [11 :any "= of other than numbers and chars"] [12 :var "i"] [13 :recur [14 :op "-" ["raw" "raw"] [15 :var "i"] [16 :const 1]]]]]]]
+cost none :any 3
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

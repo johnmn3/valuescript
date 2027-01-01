@@ -18,9 +18,12 @@ leaf fn 11 "vs.jit-wasm/ir-count"
 leaf fn 12 "identity"
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-dbl-lit-scan" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :false] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :false] [13 :if [14 :let "and__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "and__0"] [18 :any "= of other than numbers and chars"] [19 :var "and__0"]]] [20 :const :true] [21 :let "nn" [22 :call "vs.jit-wasm/w7i-node-ref-count" [23 :var "tk"]] [24 :let "hit" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom vs.core/num-ge"] [29 :const :false] [30 :let "c" [31 :call "vs.jit-wasm/ir-get" [32 :var "node"] [33 :call "vs.jit-wasm/w7i-node-ref" [34 :var "tk"] [35 :var "i"]]] [36 :if [37 :let "and__0'1" [38 :any "no-axiom not"] [39 :if [40 :var "and__0'1"] [41 :call "vs.jit-wasm/w5-dbl-lit-scan" [42 :var "c"]] [43 :var "and__0'1"]]] [44 :const :true] [45 :recur [46 :any "op inc on a non-number"]]]]]] [47 :let "sn" [48 :call "vs.jit-wasm/w7i-seq-ref-count" [49 :var "tk"]] [50 :if [51 :var "hit"] [52 :const :true] [53 :loop [["i'1" [54 :const 0]]] [55 :if [56 :any "no-axiom vs.core/num-ge"] [57 :const :false] [58 :let "c'1" [59 :call "vs.jit-wasm/ir-get" [60 :var "node"] [61 :call "vs.jit-wasm/w7i-seq-ref" [62 :var "tk"] [63 :var "i'1"]]] [64 :let "h" [65 :if [66 :any "no-axiom nil?"] [67 :const :false] [68 :let "k" [69 :call "vs.jit-wasm/ir-count" [70 :var "c'1"]] [71 :loop [["j" [72 :const 0]]] [73 :if [74 :any "no-axiom vs.core/num-ge"] [75 :const :false] [76 :if [77 :call "vs.jit-wasm/w5-dbl-lit-scan" [78 :call "vs.jit-wasm/ir-nth" [79 :var "c'1"] [80 :var "j"]]] [81 :const :true] [82 :recur [83 :op "inc" ["raw"] [84 :var "j"]]]]]]]] [85 :if [86 :var "h"] [87 :const :true] [88 :recur [89 :op "inc" ["raw"] [90 :var "i'1"]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-dbl-lit-scan vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 1 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

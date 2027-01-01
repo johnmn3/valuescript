@@ -23,8 +23,11 @@ inline vs.jit-wasm/w5-emit-guard-test-dbl
 inline vs.jit-wasm/w5-guard-has?
 type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long :long] :nil]]]
 typed 0 any,long,long,long,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-guard-test-f" ["mb" "mask" "smask" "amask" "dmask" "fmask"] [1 :loop [["p" [2 :const 0]] ["first?" [3 :const :true]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "p"] [7 :const 8]] [8 :if [9 :let "or__0" [10 :call "vs.jit-wasm/w5-guard-has?" [11 :var "mask"] [12 :var "p"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :call "vs.jit-wasm/w5-guard-has?" [18 :var "smask"] [19 :var "p"]] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :call "vs.jit-wasm/w5-guard-has?" [25 :var "amask"] [26 :var "p"]] [27 :if [28 :var "or__2"] [29 :var "or__2"] [30 :let "or__3" [31 :call "vs.jit-wasm/w5-guard-has?" [32 :var "dmask"] [33 :var "p"]] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :call "vs.jit-wasm/w5-guard-has?" [38 :var "fmask"] [39 :var "p"]]]]]]]]]] [40 :let "_" [41 :if [42 :call "vs.jit-wasm/w5-guard-has?" [43 :var "mask"] [44 :var "p"]] [45 :call "vs.jit-wasm/w5-emit-guard-test-one" [46 :var "mb"] [47 :var "p"]] [48 :if [49 :call "vs.jit-wasm/w5-guard-has?" [50 :var "smask"] [51 :var "p"]] [52 :call "vs.jit-wasm/w5-emit-guard-test-str" [53 :var "mb"] [54 :var "p"]] [55 :if [56 :call "vs.jit-wasm/w5-guard-has?" [57 :var "amask"] [58 :var "p"]] [59 :call "vs.jit-wasm/w5-emit-guard-test-arr" [60 :var "mb"] [61 :var "p"] [62 :const 1]] [63 :if [64 :call "vs.jit-wasm/w5-guard-has?" [65 :var "dmask"] [66 :var "p"]] [67 :call "vs.jit-wasm/w5-emit-guard-test-arr" [68 :var "mb"] [69 :var "p"] [70 :const 2]] [71 :call "vs.jit-wasm/w5-emit-guard-test-dbl" [72 :var "mb"] [73 :var "p"]]]]]] [74 :let "_'1" [75 :if [76 :any "no-axiom not"] [77 :call "vs.jit.wasm-builder/i32-and" [78 :var "mb"]] [79 :const nil]] [80 :recur [81 :op "inc" ["raw"] [82 :var "p"]] [83 :const :false]]]] [84 :recur [85 :op "inc" ["raw"] [86 :var "p"]] [87 :var "first?"]]] [88 :const nil]]]]
+cost none :callee 10
 caps
 effect 6 any
 own 6 s,b,b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

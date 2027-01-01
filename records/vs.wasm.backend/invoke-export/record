@@ -15,9 +15,12 @@ leaf fn 8 "invoke.d3"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0] [:named {:export :string :return :keyword}]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/invoke-export" ["k"] [1 :if [2 :any "= of other than numbers and chars"] [3 :op "map" ["const" "const" "const" "const"] [4 :const ":export"] [5 :const :other] [6 :const ":return"] [7 :const ":i32"]] [8 :if [9 :any "= of other than numbers and chars"] [10 :op "map" ["const" "const" "const" "const"] [11 :const ":export"] [12 :const :other] [13 :const ":return"] [14 :const ":i32"]] [15 :if [16 :any "= of other than numbers and chars"] [17 :op "map" ["const" "const" "const" "const"] [18 :const ":export"] [19 :const :other] [20 :const ":return"] [21 :const ":i32"]] [22 :op "map" ["const" "const" "const" "const"] [23 :const ":export"] [24 :const :other] [25 :const ":return"] [26 :const ":i32"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

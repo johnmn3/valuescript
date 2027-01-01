@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-gt"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/export-func-at" ["mb" "funcidx"] [1 :if [2 :op ">" ["raw" "raw"] [3 :var "funcidx"] [4 :const 127]] [5 :const ":overflow"] [6 :let "mx" [7 :call "vs.jit.wasm-builder/meta-export-bytes" [8 :var "mb"]] [9 :let "_" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :const 7]] [13 :let "_'1" [14 :call "vs.jit.wasm-builder/wasm-buffer-byte" [15 :var "mb"] [16 :if [17 :var "mx"] [18 :const 18] [19 :const 10]]] [20 :let "_'2" [21 :call "vs.jit.wasm-builder/wasm-buffer-byte" [22 :var "mb"] [23 :if [24 :var "mx"] [25 :const 2] [26 :const 1]]] [27 :let "_'3" [28 :call "vs.jit.wasm-builder/wasm-buffer-byte" [29 :var "mb"] [30 :const 6]] [31 :let "_'4" [32 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [33 :var "mb"] [34 :op "vector" ["any" "any" "any" "any" "any" "any"] [35 :const 36] [36 :const 101] [37 :const 110] [38 :const 116] [39 :const 114] [40 :const 121]]] [41 :let "_'5" [42 :call "vs.jit.wasm-builder/wasm-buffer-byte" [43 :var "mb"] [44 :const 0]] [45 :let "_'6" [46 :call "vs.jit.wasm-builder/wasm-buffer-byte" [47 :var "mb"] [48 :var "funcidx"]] [49 :let "_'7" [50 :if [51 :var "mx"] [52 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [53 :var "mb"] [54 :var "mx"]] [55 :const nil]] [56 :const ":ok"]]]]]]]]]]]]
+cost none :callee 7
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

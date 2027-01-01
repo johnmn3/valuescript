@@ -5,8 +5,17 @@ span sha256:f5734127fdbbf0332d6e84c4dba11b267b96d506e514c3046f92d837806a95f8 28
 module fn fn.wasm sha256:ede5c65d3535970a264941d1a7d69517c0f8dd0c812b9cf853824ad223df03b1 338 kind=1
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/vs-scope-smoke" [] [1 :const 257]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

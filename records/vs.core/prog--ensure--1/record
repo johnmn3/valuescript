@@ -19,8 +19,11 @@ leaf fn 12 "vs.core/prog-h-txn-val"
 inline vs.core/prog-h-ref-cast
 inline vs.core/prog-h-txn-check
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--ensure--1" ["r"] [1 :let "r1" [2 :any "no-axiom vs.core/prog-h-ref-cast"] [3 :any "no-axiom vs.core/prog-h-txn-val"]]]
+cost none :any 2
 caps
 effect 1 read-cell,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

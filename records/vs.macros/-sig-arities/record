@@ -20,9 +20,12 @@ inline vs.macros/-acc0
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-sig-arities" ["sig"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "sig"]] [4 :let "ars" [5 :call "vs.macros/-make-vector" [6 :loop [["j" [7 :const 1]] ["a" [8 :call "vs.macros/-acc0"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "j"] [12 :var "n"]] [13 :let "p" [14 :call "vs.macros/-fnth" [15 :var "sig"] [16 :var "j"]] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "j"] [20 :const 1]] [21 :if [22 :call "vs.form-runtime/isVector" [23 :var "p"]] [24 :call "vs.macros/-acc-push" [25 :var "a"] [26 :var "p"]] [27 :var "a"]]]] [28 :var "a"]]]] [29 :let "k" [30 :call "vs.form-runtime/formCount" [31 :var "ars"]] [32 :let "bad" [33 :loop [["i" [34 :const 0]]] [35 :if [36 :any "op < on a non-number"] [37 :let "p'1" [38 :call "vs.macros/-fnth" [39 :var "ars"] [40 :var "i"]] [41 :let "m" [42 :call "vs.form-runtime/formCount" [43 :var "p'1"]] [44 :if [45 :let "or__0" [46 :loop [["e" [47 :const 0]]] [48 :if [49 :any "op < on a non-number"] [50 :let "x" [51 :call "vs.macros/-fnth" [52 :var "p'1"] [53 :var "e"]] [54 :if [55 :let "and__0" [56 :any "no-axiom reader-symbol?"] [57 :if [58 :var "and__0"] [59 :call "vs.macros/-val-eq" [60 :any "no-axiom reader-symbol-name"] [61 :const :other]] [62 :var "and__0"]]] [63 :const :true] [64 :recur [65 :any "op + on a non-number"]]]] [66 :const :false]]] [67 :if [68 :var "or__0"] [69 :var "or__0"] [70 :loop [["q" [71 :const 0]]] [72 :if [73 :any "op < on a non-number"] [74 :if [75 :any "= of other than numbers and chars"] [76 :const :true] [77 :recur [78 :op "+" ["raw" "raw"] [79 :var "q"] [80 :const 1]]]] [81 :const :false]]]]] [82 :const :true] [83 :recur [84 :any "op + on a non-number"]]]]] [85 :const :false]]] [86 :if [87 :var "bad"] [88 :const nil] [89 :var "ars"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -7,8 +7,11 @@ leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.core/rt-lng-bits"
 inline vs.macros/-docstring-form?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/defmulti-dispatch-arg" ["a"] [1 :let "i1" [2 :if [3 :call "vs.macros/-docstring-form?" [4 :call "vs.macros/-fnth" [5 :var "a"] [6 :const 1]]] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :any "no-axiom form-map?"] [12 :op "+" ["raw" "raw"] [13 :var "i1"] [14 :const 1]] [15 :var "i1"]] [16 :call "vs.macros/-fnth" [17 :var "a"] [18 :var "i2"]]]]]
+cost none :callee 4
 caps
 effect 1 -
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

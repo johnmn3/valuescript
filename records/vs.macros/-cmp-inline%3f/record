@@ -8,8 +8,11 @@ leaf fn 1 "vs.macros/-strict-eq"
 inline vs.macros/-nil-or-bool?
 inline vs.macros/-num?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-cmp-inline?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const :true] [4 :if [5 :call "vs.macros/-num?" [6 :var "x"]] [7 :const :true] [8 :if [9 :any "no-axiom reader-keyword?"] [10 :const :true] [11 :if [12 :any "no-axiom analyzer-string?"] [13 :const :true] [14 :call "vs.macros/-nil-or-bool?" [15 :var "x"]]]]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -15,8 +15,11 @@ leaf fn 8 "are"
 leaf fn 9 "assert"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-skip-head?" ["hn"] [1 :let "or__0" [2 :call "vs.macros/-val-eq" [3 :var "hn"] [4 :const :other]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "vs.macros/-val-eq" [10 :var "hn"] [11 :const :other]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :call "vs.macros/-val-eq" [17 :var "hn"] [18 :const :other]] [19 :if [20 :var "or__2"] [21 :var "or__2"] [22 :let "or__3" [23 :call "vs.macros/-val-eq" [24 :var "hn"] [25 :const :other]] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :let "or__4" [30 :call "vs.macros/-val-eq" [31 :var "hn"] [32 :const :other]] [33 :if [34 :var "or__4"] [35 :var "or__4"] [36 :let "or__5" [37 :call "vs.macros/-val-eq" [38 :var "hn"] [39 :const :other]] [40 :if [41 :var "or__5"] [42 :var "or__5"] [43 :let "or__6" [44 :call "vs.macros/-val-eq" [45 :var "hn"] [46 :const :other]] [47 :if [48 :var "or__6"] [49 :var "or__6"] [50 :let "or__7" [51 :call "vs.macros/-val-eq" [52 :var "hn"] [53 :const :other]] [54 :if [55 :var "or__7"] [56 :var "or__7"] [57 :call "vs.macros/-val-eq" [58 :var "hn"] [59 :const :other]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

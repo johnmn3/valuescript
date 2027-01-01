@@ -24,9 +24,12 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :long t1 t2] [:Join :nil [:or :nil t0] t3] [:Join [:or :nil t0] t3 t5] [:Join [:or :nil t0] t6 t7] [:Join t3 [:or :nil t0] t4] [:Join t4 t5 t6] [:Seqable [:or :nil t0] t1]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] :long [:or :long :nil] :nil] [:or :nil t0]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-collect-recur-feeds" ["node" "bcount" "env" "feeds"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "= of other than numbers and chars"] [6 :loop [["i" [7 :const 0]] ["f" [8 :var "feeds"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "bcount"]] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]] [16 :call "vs.jit-wasm/w5-vec-join-at" [17 :var "f"] [18 :var "i"] [19 :call "vs.jit-wasm/w5-init-mt" [20 :call "vs.jit-wasm/w5-recur-arg" [21 :var "node"] [22 :var "i"]] [23 :var "env"]]]] [24 :var "f"]]] [25 :if [26 :any "= of other than numbers and chars"] [27 :call "vs.jit-wasm/w5-collect-recur-feeds" [28 :call "vs.jit-wasm/ir-if-else" [29 :var "node"]] [30 :var "bcount"] [31 :var "env"] [32 :call "vs.jit-wasm/w5-collect-recur-feeds" [33 :call "vs.jit-wasm/ir-if-then" [34 :var "node"]] [35 :var "bcount"] [36 :var "env"] [37 :var "feeds"]]] [38 :if [39 :any "= of other than numbers and chars"] [40 :let "n" [41 :call "vs.jit-wasm/forms-count" [42 :var "node"]] [43 :if [44 :any "= of other than numbers and chars"] [45 :var "feeds"] [46 :call "vs.jit-wasm/w5-collect-recur-feeds" [47 :call "vs.jit-wasm/forms-nth" [48 :var "node"] [49 :op "-" ["box" "box"] [50 :var "n"] [51 :const 1]]] [52 :var "bcount"] [53 :var "env"] [54 :var "feeds"]]]] [55 :if [56 :any "= of other than numbers and chars"] [57 :call "vs.jit-wasm/w5-collect-recur-feeds" [58 :call "vs.jit-wasm/ir-body" [59 :var "node"]] [60 :var "bcount"] [61 :call "vs.jit-wasm/w5-let-env" [62 :var "node"] [63 :var "env"]] [64 :var "feeds"]] [65 :var "feeds"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any
 own 4 s,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

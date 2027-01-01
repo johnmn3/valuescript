@@ -21,9 +21,12 @@ leaf fn 14 "layout"
 leaf fn 15 "vs.analyzer/accumulator-4"
 inline vs.analyzer/vs-prim-size
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-record-layout" ["td"] [1 :let "fields-arr" [2 :call "vs.analyzer/wit-fields" [3 :var "td"]] [4 :let "nf" [5 :any "no-axiom form-count"] [6 :let "out-fields" [7 :call "vs.analyzer/reader-accum-new"] [8 :loop [["i" [9 :const 0]] ["off" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "nf"]] [15 :let "fld" [16 :any "no-axiom form-nth"] [17 :let "tname" [18 :call "vs.analyzer/wit-name" [19 :call "vs.analyzer/wit-type" [20 :var "fld"]]] [21 :let "sz" [22 :call "vs.analyzer/vs-prim-size" [23 :var "tname"]] [24 :let "off2" [25 :call "vs.analyzer/align-up" [26 :var "off"] [27 :var "sz"]] [28 :let "_" [29 :call "vs.analyzer/accumulator-push" [30 :var "out-fields"] [31 :call "vs.analyzer/accumulator-5" [32 :const :other] [33 :call "vs.analyzer/wit-name" [34 :var "fld"]] [35 :var "tname"] [36 :var "off2"] [37 :var "sz"]]] [38 :recur [39 :op "+" ["raw" "raw"] [40 :var "i"] [41 :const 1]] [42 :op "+" ["raw" "raw"] [43 :var "off2"] [44 :var "sz"]]]]]]]] [45 :let "off3" [46 :if [47 :any "= of other than numbers and chars"] [48 :const 8] [49 :call "vs.analyzer/align-up" [50 :var "off"] [51 :const 8]]] [52 :call "vs.analyzer/accumulator-4" [53 :const :other] [54 :const nil] [55 :var "out-fields"] [56 :var "off3"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

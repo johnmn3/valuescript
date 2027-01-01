@@ -54,8 +54,11 @@ inline vs.jit.wasm-numtype/call-fn
 inline vs.jit.wasm-numtype/ordered-compare?
 inline vs.jit.wasm-numtype/unary-arith?
 type 1 [:all [t0 t1] [[:Counted t0] [:Join :long t0 t1] [:Seqable t0 t0]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/infer-call" ["node" "env"] [1 :let "fk" [2 :call "vs.jit.wasm-numtype/call-fn" [3 :var "node"]] [4 :let "args" [5 :call "vs.jit.wasm-numtype/call-args" [6 :var "node"]] [7 :if [8 :call "vs.jit.wasm-numtype/ordered-compare?" [9 :var "fk"]] [10 :if [11 :call "vs.jit.wasm-numtype/args-all-pred?" [12 :var "args"] [13 :var "env"] [14 :const "#'vs.jit.wasm-numtype/arg-numeric?"]] [15 :const ":int32"] [16 :const ":unknown"]] [17 :if [18 :call "vs.jit.wasm-numtype/bitwise-op?" [19 :var "fk"]] [20 :if [21 :call "vs.jit.wasm-numtype/args-all-pred?" [22 :var "args"] [23 :var "env"] [24 :const "#'vs.jit.wasm-numtype/arg-int32?"]] [25 :const ":int32"] [26 :const ":unknown"]] [27 :if [28 :op "identical?" ["any" "any"] [29 :var "fk"] [30 :const ":divide"]] [31 :if [32 :call "vs.jit.wasm-numtype/args-all-pred?" [33 :var "args"] [34 :var "env"] [35 :const "#'vs.jit.wasm-numtype/arg-numeric?"]] [36 :const ":float64"] [37 :const ":unknown"]] [38 :if [39 :call "vs.jit.wasm-numtype/arith-binop?" [40 :var "fk"]] [41 :if [42 :any "no-axiom not"] [43 :const ":unknown"] [44 :if [45 :call "vs.jit.wasm-numtype/args-all-pred?" [46 :var "args"] [47 :var "env"] [48 :const "#'vs.jit.wasm-numtype/arg-fold-safe-lit?"]] [49 :const ":int32"] [50 :const ":float64"]]] [51 :if [52 :call "vs.jit.wasm-numtype/unary-arith?" [53 :var "fk"]] [54 :if [55 :any "no-axiom not"] [56 :const ":unknown"] [57 :if [58 :call "vs.jit.wasm-numtype/args-all-pred?" [59 :var "args"] [60 :var "env"] [61 :const "#'vs.jit.wasm-numtype/arg-fold-safe-lit?"]] [62 :const ":int32"] [63 :const ":float64"]]] [64 :const ":unknown"]]]]]]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

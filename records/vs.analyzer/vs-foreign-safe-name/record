@@ -16,9 +16,12 @@ leaf fn 9 "str"
 leaf fn 10 "vs.core/num-lt"
 inline vs.analyzer/wm-cursor
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-foreign-safe-name" ["nm"] [1 :let "rd" [2 :call "vs.analyzer/wm-cursor" [3 :var "nm"]] [4 :let "n" [5 :any "no-axiom string-length"] [6 :loop [["i" [7 :const 0]] ["out" [8 :const :other]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "b" [14 :call "vs.reader/cursor-peek-byte" [15 :var "rd"] [16 :var "i"]] [17 :let "ok" [18 :let "or__0" [19 :let "and__0" [20 :any "no-axiom vs.core/num-ge"] [21 :if [22 :var "and__0"] [23 :any "no-axiom vs.core/num-le"] [24 :var "and__0"]]] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "or__1" [29 :let "and__0'1" [30 :any "no-axiom vs.core/num-ge"] [31 :if [32 :var "and__0'1"] [33 :any "no-axiom vs.core/num-le"] [34 :var "and__0'1"]]] [35 :if [36 :var "or__1"] [37 :var "or__1"] [38 :let "or__2" [39 :let "and__0'2" [40 :any "no-axiom vs.core/num-ge"] [41 :if [42 :var "and__0'2"] [43 :any "no-axiom vs.core/num-le"] [44 :var "and__0'2"]]] [45 :if [46 :var "or__2"] [47 :var "or__2"] [48 :let "or__3" [49 :any "= of other than numbers and chars"] [50 :if [51 :var "or__3"] [52 :var "or__3"] [53 :let "or__4" [54 :any "= of other than numbers and chars"] [55 :if [56 :var "or__4"] [57 :var "or__4"] [58 :let "or__5" [59 :any "= of other than numbers and chars"] [60 :if [61 :var "or__5"] [62 :var "or__5"] [63 :let "or__6" [64 :any "= of other than numbers and chars"] [65 :if [66 :var "or__6"] [67 :var "or__6"] [68 :let "or__7" [69 :any "= of other than numbers and chars"] [70 :if [71 :var "or__7"] [72 :var "or__7"] [73 :let "or__8" [74 :any "= of other than numbers and chars"] [75 :if [76 :var "or__8"] [77 :var "or__8"] [78 :let "or__9" [79 :any "= of other than numbers and chars"] [80 :if [81 :var "or__9"] [82 :var "or__9"] [83 :let "or__10" [84 :any "= of other than numbers and chars"] [85 :if [86 :var "or__10"] [87 :var "or__10"] [88 :any "= of other than numbers and chars"]]]]]]]]]]]]]]]]]]]]]]] [89 :recur [90 :op "+" ["raw" "raw"] [91 :var "i"] [92 :const 1]] [93 :any "str of other than a text and a raw number"]]]] [94 :var "out"]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

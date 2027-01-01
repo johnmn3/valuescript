@@ -17,9 +17,12 @@ leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "vs.analyzer/make-vector"
 inline vs.analyzer/pl-sym-named?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-let-last" ["f" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :op ">" ["raw" "raw"] [6 :any "no-axiom form-count"] [7 :const 2]] [8 :any "no-axiom form-vector?"] [9 :const :false]] [10 :const :false]] [11 :let "h" [12 :any "no-axiom form-nth"] [13 :let "bs" [14 :any "no-axiom form-nth"] [15 :let "nb" [16 :any "no-axiom form-count"] [17 :if [18 :if [19 :call "vs.analyzer/pl-sym-named?" [20 :var "h"] [21 :const :other]] [22 :if [23 :any "no-axiom nil?"] [24 :if [25 :op ">" ["raw" "raw"] [26 :var "nb"] [27 :const 1]] [28 :any "= of other than numbers and chars"] [29 :const :false]] [30 :const :false]] [31 :const :false]] [32 :let "s" [33 :any "no-axiom form-nth"] [34 :if [35 :if [36 :any "no-axiom reader-symbol?"] [37 :if [38 :any "no-axiom nil?"] [39 :any "no-axiom not"] [40 :const :false]] [41 :const :false]] [42 :call "vs.analyzer/make-vector" [43 :call "vs.analyzer/accumulator-2" [44 :var "s"] [45 :any "no-axiom form-nth"]]] [46 :const nil]]] [47 :const nil]]]]] [48 :const nil]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

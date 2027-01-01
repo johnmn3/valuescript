@@ -21,9 +21,12 @@ inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/pl-lets-push
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-lets-enter" ["f" "rs" "locals" "ns"] [1 :let "rs1" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/pl-lets-kill" [6 :var "rs"] [7 :call "vs.analyzer/f1-form-locals" [8 :var "f"] [9 :call "vs.analyzer/f1-locals0"]]]] [10 :if [11 :call "vs.analyzer/pl-plain-let?" [12 :var "f"] [13 :var "locals"] [14 :var "ns"]] [15 :let "bs" [16 :any "no-axiom form-nth"] [17 :let "nb" [18 :any "no-axiom form-count"] [19 :let "bl" [20 :call "vs.analyzer/f1-form-locals" [21 :var "f"] [22 :var "locals"]] [23 :loop [["i" [24 :const 0]] ["out" [25 :var "rs1"]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :var "nb"]] [30 :let "s" [31 :any "no-axiom form-nth"] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 2]] [36 :if [37 :if [38 :any "no-axiom reader-symbol?"] [39 :any "no-axiom nil?"] [40 :const :false]] [41 :let "nm" [42 :any "no-axiom reader-symbol-name"] [43 :if [44 :if [45 :any "= of other than numbers and chars"] [46 :const :false] [47 :if [48 :call "vs.analyzer/f1-local?" [49 :var "locals"] [50 :var "nm"]] [51 :const :false] [52 :any "= of other than numbers and chars"]]] [53 :call "vs.analyzer/pl-lets-push" [54 :var "out"] [55 :var "nm"] [56 :any "no-axiom form-nth"] [57 :var "bl"]] [58 :var "out"]]] [59 :var "out"]]]] [60 :var "out"]]]]]] [61 :var "rs1"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

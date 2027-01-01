@@ -14,9 +14,12 @@ leaf fn 7 "unknown"
 leaf fn 8 "vs.analyzer/f1-tl-coll-purity"
 leaf fn 9 "vs.macros/purity-join"
 inline vs.analyzer/f1-join
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f1-tl-coll-purity" ["c" "locals" "ns"] [1 :let "c'1" [2 :if [3 :call "vs.analyzer/f1-thread-form?" [4 :var "c"] [5 :var "locals"] [6 :var "ns"]] [7 :call "vs.analyzer/f1-thread-last-expand" [8 :var "c"]] [9 :var "c"]] [10 :let "kd" [11 :call "vs.analyzer/f1-step-kind" [12 :var "c'1"] [13 :const 3] [14 :var "locals"] [15 :var "ns"]] [16 :if [17 :any "no-axiom nil?"] [18 :call "vs.analyzer/f1-purity" [19 :var "c'1"] [20 :var "locals"] [21 :var "ns"]] [22 :call "vs.analyzer/f1-join" [23 :if [24 :call "vs.analyzer/f1-step-pure?" [25 :any "no-axiom form-nth"] [26 :var "locals"] [27 :var "ns"]] [28 :const :other] [29 :const :other]] [30 :call "vs.analyzer/f1-tl-coll-purity" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "ns"]]]]]]]
+cost none :callee 3
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

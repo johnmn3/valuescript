@@ -32,9 +32,12 @@ inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/uleb!
 type 1 [:all [t0] [] [:fn [[t0 :string [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/call!" ["st" "form" "labels"] [1 :let "r" [2 :call "vs.wasm.encode/fn-row" [3 :var "st"] [4 :call "vs.compiler-utils/form-nth" [5 :var "form"] [6 :const 0]]] [7 :let "_" [8 :if [9 :any "no-axiom nil?"] [10 :call "vs.wasm.encode/refuse!" [11 :any "str of other than a text and a raw number"]] [12 :const nil]] [13 :let "ps" [14 :call "vs.compiler-utils/form-nth" [15 :var "r"] [16 :const 1]] [17 :let "na" [18 :op "-" ["raw" "raw"] [19 :call "vs.compiler-utils/form-count" [20 :var "form"]] [21 :const 1]] [22 :let "_'1" [23 :if [24 :any "no-axiom not"] [25 :call "vs.wasm.encode/refuse!" [26 :any "no-axiom str"]] [27 :const nil]] [28 :let "_'2" [29 :loop [["i" [30 :const 0]]] [31 :if [32 :any "op < on a non-number"] [33 :let "_'3" [34 :call "vs.wasm.encode/enc!" [35 :var "st"] [36 :call "vs.compiler-utils/form-nth" [37 :var "form"] [38 :op "inc" ["box"] [39 :var "i"]]] [40 :call "vs.compiler-utils/form-nth" [41 :var "ps"] [42 :var "i"]] [43 :var "labels"]] [44 :recur [45 :op "inc" ["raw"] [46 :var "i"]]]] [47 :const nil]]] [48 :let "_'4" [49 :call "vs.wasm.encode/b!" [50 :var "st"] [51 :const 16]] [52 :let "_'5" [53 :call "vs.wasm.encode/uleb!" [54 :var "st"] [55 :call "vs.compiler-utils/form-nth" [56 :var "r"] [57 :const 0]]] [58 :call "vs.compiler-utils/form-nth" [59 :var "r"] [60 :const 2]]]]]]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

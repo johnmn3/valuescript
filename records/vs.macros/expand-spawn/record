@@ -5,9 +5,12 @@ span sha256:b1636f90bddab7737102b111dee7b952167903651b267d24a05aa6a346250e1d 46
 module fn fn.wasm sha256:feb03f6d356c46f3c48dd9094f4388ced38ccf9be3aeed6cf1e63a958b8430a0 351 kind=1
 leaf fn 0 "vs.macros/spawn-core"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/expand-spawn" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 cons alloc
 effect 0+ alloc,throw,any
 own 0+ - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

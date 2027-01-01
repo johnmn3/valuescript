@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/num-lt"
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-hit?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-walk" ["n" "which"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :op "=" ["raw" "raw"] [6 :var "tk"] [7 :const 0]] [8 :const :false] [9 :if [10 :call "vs.jit-wasm/w9-hit?" [11 :var "n"] [12 :var "tk"] [13 :var "which"]] [14 :const :true] [15 :let "nn" [16 :call "vs.jit-wasm/w7i-node-ref-count" [17 :var "tk"]] [18 :let "hit" [19 :loop [["i" [20 :const 0]]] [21 :if [22 :any "no-axiom vs.core/num-ge"] [23 :const :false] [24 :let "c" [25 :call "vs.jit-wasm/ir-get" [26 :var "n"] [27 :call "vs.jit-wasm/w7i-node-ref" [28 :var "tk"] [29 :var "i"]]] [30 :if [31 :any "no-axiom nil?"] [32 :recur [33 :any "op inc on a non-number"]] [34 :if [35 :call "vs.jit-wasm/w9-walk" [36 :var "c"] [37 :var "which"]] [38 :const :true] [39 :recur [40 :any "op inc on a non-number"]]]]]]] [41 :if [42 :var "hit"] [43 :const :true] [44 :let "sn" [45 :call "vs.jit-wasm/w7i-seq-ref-count" [46 :var "tk"]] [47 :loop [["i'1" [48 :const 0]]] [49 :if [50 :any "no-axiom vs.core/num-ge"] [51 :const :false] [52 :let "c'1" [53 :call "vs.jit-wasm/ir-get" [54 :var "n"] [55 :call "vs.jit-wasm/w7i-seq-ref" [56 :var "tk"] [57 :var "i'1"]]] [58 :if [59 :any "no-axiom nil?"] [60 :recur [61 :op "inc" ["raw"] [62 :var "i'1"]]] [63 :if [64 :call "vs.jit-wasm/w9-walk-seq" [65 :var "c'1"] [66 :var "which"]] [67 :const :true] [68 :recur [69 :op "inc" ["raw"] [70 :var "i'1"]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

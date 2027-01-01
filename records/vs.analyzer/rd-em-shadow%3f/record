@@ -19,9 +19,12 @@ leaf fn 12 "set"
 leaf fn 13 "join"
 leaf fn 14 "vs.analyzer/form-set?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rd-em-shadow?" ["x"] [1 :if [2 :any "no-axiom form-list?"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :any "no-axiom form-count"]] [9 :let "e" [10 :any "no-axiom form-nth"] [11 :if [12 :any "= of other than numbers and chars"] [13 :if [14 :any "no-axiom reader-symbol?"] [15 :if [16 :any "= of other than numbers and chars"] [17 :const :true] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i"] [21 :const 1]]]] [22 :if [23 :call "vs.analyzer/rd-em-shadow?" [24 :var "e"]] [25 :const :true] [26 :recur [27 :op "+" ["raw" "raw"] [28 :var "i"] [29 :const 1]]]]] [30 :if [31 :call "vs.analyzer/rd-em-shadow?" [32 :var "e"]] [33 :const :true] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "i"] [37 :const 1]]]]]] [38 :const :false]]] [39 :if [40 :any "no-axiom form-vector?"] [41 :loop [["i'1" [42 :const 0]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "i'1"] [46 :any "no-axiom form-count"]] [47 :if [48 :call "vs.analyzer/rd-em-shadow?" [49 :any "no-axiom form-nth"]] [50 :const :true] [51 :recur [52 :op "+" ["raw" "raw"] [53 :var "i'1"] [54 :const 1]]]] [55 :const :false]]] [56 :if [57 :any "no-axiom reader-symbol?"] [58 :let "nm" [59 :any "no-axiom reader-symbol-name"] [60 :let "or__0" [61 :any "= of other than numbers and chars"] [62 :if [63 :var "or__0"] [64 :var "or__0"] [65 :let "or__1" [66 :any "= of other than numbers and chars"] [67 :if [68 :var "or__1"] [69 :var "or__1"] [70 :let "or__2" [71 :any "= of other than numbers and chars"] [72 :if [73 :var "or__2"] [74 :var "or__2"] [75 :let "or__3" [76 :any "= of other than numbers and chars"] [77 :if [78 :var "or__3"] [79 :var "or__3"] [80 :let "or__4" [81 :any "= of other than numbers and chars"] [82 :if [83 :var "or__4"] [84 :var "or__4"] [85 :let "or__5" [86 :any "= of other than numbers and chars"] [87 :if [88 :var "or__5"] [89 :var "or__5"] [90 :any "= of other than numbers and chars"]]]]]]]]]]]]]] [91 :if [92 :any "no-axiom form-map?"] [93 :const :true] [94 :if [95 :call "vs.analyzer/form-set?" [96 :var "x"]] [97 :const :true] [98 :const :false]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -6,8 +6,62 @@ module fn fn.wasm sha256:2e908dd395d3a20987405a70a76af13bc087aa10e35fa279b559319
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[:long] t0]] [:fn [[t0] t1]] t2] :boolean]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-any-n?" ["f" "pred" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "i"] [6 :var "n"]] [7 :if [8 :call "@pred" [9 :call "@f" [10 :var "i"]]] [11 :const :true] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]]]] [15 :const :false]]]]
+cost lp c.1 0 @f,n:1 @pred,n:1 n:6
+cost lp c.2 0
+cost lp c.3 6 @f:1 @pred:1
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 6 @f:1 @pred:1
+cost lp c.8 6 @f:1 @pred:1
+cost lp c.9 9/2 @f:1
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp c.13 0
+cost lp c.14 0
+cost lp c.15 0
+cost lp p.1 6 @f:1 @pred:1
+cost lp b.1 0 @f,n:1 @pred,n:1
+cost lp b.2 0
+cost lp b.3 0 @f:1 @pred:1
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0 @f:1 @pred:1
+cost lp b.8 0 @f:1 @pred:1
+cost lp b.9 0 @f:1
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp b.13 0
+cost lp b.14 0
+cost lp b.15 0
+cost lp q.1 0 @f:1 @pred:1
+cost lp s.1 176 @f,n:1 @pred,n:1 n:88
+cost lp s.2 8
+cost lp s.3 88 @f:1 @pred:1
+cost lp s.4 24
+cost lp s.5 8
+cost lp s.6 8
+cost lp s.7 56 @f:1 @pred:1
+cost lp s.8 24 @f:1 @pred:1
+cost lp s.9 16 @f:1
+cost lp s.10 8
+cost lp s.11 8
+cost lp s.12 24
+cost lp s.13 16
+cost lp s.14 8
+cost lp s.15 8
+cost lp r.1 88 @f:1 @pred:1
+cost bound blocks 0 @f,n:1 @pred,n:1 n:6
+cost bound c15 0 @f,n:1 @pred,n:1
+cost bound sigma 176 @f,n:1 @pred,n:1 n:88
+cost kept blocks 0
 caps
 effect 3 any latent=0,1
 own 3 b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

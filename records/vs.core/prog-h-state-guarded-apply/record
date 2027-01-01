@@ -20,6 +20,9 @@ leaf clo-b0e5ef6cb8690b3a 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-b0e5ef6cb8690b3a 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-var-root"]] [:any [:no-summary "vs.core/rt-vslice"]] :nil :long] [:any [:no-summary "vs.core/rt-try1"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-state-guarded-apply" ["f" "old" "x" "y" "n"] [1 :let "k" [2 :op "long" ["raw"] [3 :var "n"]] [4 :if [5 :op "=" ["raw" "raw"] [6 :var "k"] [7 :const 0]] [8 :any "no-axiom vs.core/rt-try1"] [9 :if [10 :op "=" ["raw" "raw"] [11 :var "k"] [12 :const 1]] [13 :let "s" [14 :any "no-axiom vs.core/rt-swap-add2"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :any "no-axiom vs.core/rt-try2"] [18 :var "s"]]] [19 :if [20 :op "=" ["raw" "raw"] [21 :var "k"] [22 :const 2]] [23 :any "no-axiom vs.core/rt-try3"] [24 :any "no-axiom vs.core/rt-try0"]]]]]]
+cost none :any 8
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -28,4 +31,4 @@ cons alloc
 effect 5 alloc,read-cell,write-cell,throw,any latent=0
 own 5 s,s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

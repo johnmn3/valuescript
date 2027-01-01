@@ -14,8 +14,11 @@ leaf fn 7 "vs.jit.wasm-builder/f64-add"
 leaf fn 8 "vs.jit.wasm-builder/f64-sub"
 leaf fn 9 "vs.jit.wasm-builder/f64-mul"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-add"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-arith" ["mb" "mt" "name"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "vs.jit.wasm-builder/i32-add" [6 :var "mb"]] [7 :if [8 :any "= of other than numbers and chars"] [9 :call "vs.jit.wasm-builder/i32-sub" [10 :var "mb"]] [11 :call "vs.jit.wasm-builder/i32-mul" [12 :var "mb"]]]] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "vs.jit.wasm-builder/f64-add" [16 :var "mb"]] [17 :if [18 :any "= of other than numbers and chars"] [19 :call "vs.jit.wasm-builder/f64-sub" [20 :var "mb"]] [21 :call "vs.jit.wasm-builder/f64-mul" [22 :var "mb"]]]]]]
+cost none :any 2
 caps
 effect 3 any
 own 3 s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

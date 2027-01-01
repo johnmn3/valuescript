@@ -23,9 +23,12 @@ leaf fn 16 "atom-ext-cid: not an atom"
 leaf fn 17 "vs.core/prog-h-throwable"
 leaf fn 18 "throw-error"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-strleaf"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/atom-ext-cid" ["atm"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :let "off" [4 :any "op call"] [5 :let "n" [6 :any "no-axiom vs.core/rt-extcid-core"] [7 :let "io" [8 :any "no-axiom vs.core/rt-extcid-inner-off"] [9 :let "z" [10 :any "no-axiom vs.core/rt-byte"] [11 :let "r" [12 :any "no-axiom vs.core/rt-strleaf"] [13 :let "_" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :let "_'1" [21 :any "no-axiom vs.core/rt-strput"] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :const 1]]]] [26 :var "r"]]] [27 :let "_'2" [28 :any "no-axiom vs.core/rt-strput"] [29 :let "_'3" [30 :any "no-axiom vs.core/rt-strput"] [31 :let "_'4" [32 :any "no-axiom vs.core/rt-strput"] [33 :let "_'5" [34 :any "no-axiom vs.core/rt-strput"] [35 :let "_'6" [36 :any "no-axiom vs.core/rt-strput"] [37 :let "_'7" [38 :any "no-axiom vs.core/rt-strput"] [39 :var "r"]]]]]]]]]]]]] [40 :any "op throw"]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

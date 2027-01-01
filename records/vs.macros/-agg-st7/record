@@ -16,9 +16,12 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2 t3 t4 t5 t6] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-st7" ["k" "helpers" "caps" "verdicts" "hnames" "cnames" "poison"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc6" [4 :var "k"] [5 :var "helpers"] [6 :var "caps"] [7 :var "verdicts"] [8 :var "hnames"] [9 :var "cnames"]] [10 :var "poison"]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 7 alloc
 own 7 s,s,s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -18,9 +18,12 @@ leaf fn 11 "identity"
 leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add t4 :long t4] [:Assoc t5 [:any :recursive-type] :long t5] [:Assoc t5 t6 t4 t5] [:Conj t7 [:vec [:any :recursive-type]] t8] [:Counted t9] [:Get t1 t6 [:or :nil t9]] [:Get t5 t10 [:or :nil t11]] [:Join t11 t13 t14] [:Join t13 t14 t15] [:Join t16 t15 t17] [:Join t2 t10 t6] [:Join t3 t13 t16] [:Join t4 t13 t3] [:Join t4 t17 t13] [:Join t8 :nil t12] [:Seqable t0 [:atom [:any :recursive-type]]] [:Seqable t0 [:atom t4]] [:Seqable t0 [:atom t5]] [:Seqable t0 [:atom t7]] [:Seqable t0 [:atom t8]] [:Seqable t9 t10]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-scc-visit!" ["st" "edges" "v"] [1 :let "ia" [2 :any "dom nth"] [3 :let "sa" [4 :any "dom nth"] [5 :let "ca" [6 :any "dom nth"] [7 :let "c" [8 :any "dom deref"] [9 :let "_" [10 :any "dom reset!"] [11 :let "_'1" [12 :any "dom reset!"] [13 :let "_'2" [14 :any "dom reset!"] [15 :let "ws" [16 :any "dom get"] [17 :let "lo" [18 :if [19 :any "no-axiom nil?"] [20 :var "c"] [21 :loop [["i" [22 :const 0]] ["lo'1" [23 :var "c"]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i"] [27 :any "count-receiver"]] [28 :let "w" [29 :any "dom nth"] [30 :let "x" [31 :any "dom get"] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 1]] [36 :if [37 :any "no-axiom nil?"] [38 :let "l" [39 :call "vs.analyzer/ty-scc-visit!" [40 :var "st"] [41 :var "edges"] [42 :var "w"]] [43 :if [44 :any "op < on a non-number"] [45 :var "l"] [46 :var "lo'1"]]] [47 :if [48 :op "<" ["raw" "raw"] [49 :var "x"] [50 :const 0]] [51 :var "lo'1"] [52 :if [53 :any "op < on a non-number"] [54 :var "x"] [55 :var "lo'1"]]]]]]] [56 :var "lo'1"]]]] [57 :let "_'3" [58 :if [59 :any "= of other than numbers and chars"] [60 :loop [["grp" [61 :op "vector" []]]] [62 :let "stk" [63 :any "dom deref"] [64 :let "w'1" [65 :any "dom nth"] [66 :let "_'4" [67 :any "dom reset!"] [68 :let "_'5" [69 :any "dom reset!"] [70 :if [71 :any "= of other than numbers and chars"] [72 :any "dom reset!"] [73 :recur [74 :op "conj" ["any" "any"] [75 :var "grp"] [76 :var "w'1"]]]]]]]]] [77 :const nil]] [78 :var "lo"]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

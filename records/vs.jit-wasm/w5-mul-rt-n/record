@@ -19,8 +19,11 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-mul-rt-n" ["node" "argc" "env"] [1 :loop [["i" [2 :const 0]] ["p" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "argc"]] [8 :let "a" [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :var "i"]] [12 :if [13 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [14 :var "a"]] [15 :recur [16 :op "+" ["raw" "raw"] [17 :var "i"] [18 :const 1]] [19 :op "*" ["raw" "raw"] [20 :var "p"] [21 :let "v" [22 :call "vs.jit-wasm/ir-lit-int" [23 :var "a"]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "v"] [27 :const 0]] [28 :op "-" ["raw" "raw"] [29 :const 0] [30 :var "v"]] [31 :var "v"]]]]] [32 :const 124]]] [33 :if [34 :op ">" ["raw" "raw"] [35 :var "p"] [36 :const 2147483647]] [37 :const 124] [38 :const 127]]]]]
+cost none :callee 9
 caps
 effect 3 any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

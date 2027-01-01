@@ -28,9 +28,12 @@ leaf clo-4b62e84c47f1b3b1 9 "assoc"
 leaf clo-5db1fe269fab5570 0 "nth"
 leaf clo-5db1fe269fab5570 1 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/note-method!" ["q" "dv" "fnc"] [1 :let "_" [2 :if [3 :any "no-axiom some?"] [4 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [5 :const nil]] [6 :const nil]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.cost.infer/multis w:g:vs.cost.infer/multis
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

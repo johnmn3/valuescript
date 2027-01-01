@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/num-equals"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/w9e-none?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9e-w2-args-of" ["n"] [1 :let "a" [2 :call "vs.jit-wasm/-ir-args" [3 :var "n"]] [4 :if [5 :call "vs.jit-wasm/w9e-none?" [6 :var "a"]] [7 :const nil] [8 :var "a"]]]]
+cost none :callee 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

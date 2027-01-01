@@ -45,9 +45,12 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-soft-loop?" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "= of other than numbers and chars"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "= of other than numbers and chars"] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "= of other than numbers and chars"] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :any "= of other than numbers and chars"]]]]]]] [24 :const :false] [25 :if [26 :any "= of other than numbers and chars"] [27 :any "no-axiom not"] [28 :if [29 :any "= of other than numbers and chars"] [30 :let "or__0'1" [31 :call "vs.jit-wasm/w5-any-n?" [32 :fn []] [33 :any "self as a value"] [34 :call "vs.jit-wasm/nbinds" [35 :var "node"]]] [36 :if [37 :var "or__0'1"] [38 :var "or__0'1"] [39 :call "vs.jit-wasm/w5-soft-loop?" [40 :call "vs.jit-wasm/ir-body" [41 :var "node"]]]]] [42 :if [43 :any "= of other than numbers and chars"] [44 :const :true] [45 :let "or__0'2" [46 :call "vs.jit-wasm/w5-any-n?" [47 :fn []] [48 :any "self as a value"] [49 :call "vs.jit-wasm/w7i-node-ref-count" [50 :var "tn"]]] [51 :if [52 :var "or__0'2"] [53 :var "or__0'2"] [54 :call "vs.jit-wasm/w5-any-n?" [55 :fn []] [56 :fn []] [57 :call "vs.jit-wasm/w7i-seq-ref-count" [58 :var "tn"]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

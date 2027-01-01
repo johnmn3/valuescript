@@ -5,9 +5,12 @@ span sha256:2047efaa3b0d0f21b477f8d612a3c4f3dffd537950018105967d94a2d04585a2 51
 module fn fn.wasm sha256:ff4832d0b0d700b0f3b6cfb140b6a440aa29c33c2b137dfddfb0a9989c2830ac 377 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long :long :long :long :long :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/ra-memory" [] [1 :op "vector" ["any" "any" "any" "any" "any" "any"] [2 :const 109] [3 :const 101] [4 :const 109] [5 :const 111] [6 :const 114] [7 :const 121]]]
+cost none :no-axiom 1
 caps
 cons alloc
 effect 0 alloc
 own 0 - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

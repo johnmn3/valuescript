@@ -23,9 +23,12 @@ inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/expand-deftype-leg*
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/expand-cljs-deftype-leg" ["qname" "tname" "cls" "pform" "hspecs" "mut"] [1 :let "dt" [2 :call "vs.macros/expand-deftype-leg*" [3 :var "qname"] [4 :var "tname"] [5 :var "pform"] [6 :var "mut"]] [7 :if [8 :op ">" ["raw" "raw"] [9 :call "vs.form-runtime/formCount" [10 :var "hspecs"]] [11 :const 0]] [12 :call "vs.macros/-list3" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :var "dt"] [16 :call "vs.macros/expand-cljs-type-leg" [17 :var "cls"] [18 :call "vs.macros/-fnth" [19 :var "pform"] [20 :const 2]] [21 :var "mut"] [22 :var "hspecs"]]] [23 :var "dt"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 6 alloc,any
 own 6 s,s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

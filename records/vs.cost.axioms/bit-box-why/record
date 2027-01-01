@@ -9,6 +9,9 @@ leaf value 2 "lookup-value"
 leaf value 3 ", outside a rung frame. In one the op is always taken raw (src/vs/jit_wasm.vs:6512 THE BIT DOOR): an operand the rung classes long raw, any other read through the num-bnot row (program_runtime.vs:4745 fa5bnot, mk_lng of its complement: 1 block for a Long past i32, none for one in i32, a throw for anything else) and complemented back; in value position the answer is boxed once (jit_wasm.vs:7612 K8, :7643 w5-emit-box-rung: 3 at most). So 1 + 1 + 3 = 5. MEASURED (#19's pair, u7 boxp2): two operand Longs past i32, 2 blocks, the two doors' complements, the answer read raw by the inlined callee"
 leaf value 4 "str"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/bit-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

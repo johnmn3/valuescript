@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/rt-vslice"
 leaf fn 11 "vs.core/prog--seq"
 inline vs.core/prog-h-iatom-acc4
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-call3"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seq-from"]] :nil :long] [:any [:no-summary "vs.core/rt-call2"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-iatom-call" ["g" "a" "f" "x" "y" "n"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "no-axiom vs.core/rt-call2"] [4 :if [5 :any "= of other than numbers and chars"] [6 :any "no-axiom vs.core/rt-call3"] [7 :if [8 :any "= of other than numbers and chars"] [9 :any "no-axiom vs.core/rt-calln"] [10 :let "v" [11 :any "no-axiom vs.core/prog--vec--1"] [12 :let "c" [13 :any "no-axiom vs.core/rt-vcount"] [14 :if [15 :op "=" ["raw" "raw"] [16 :var "c"] [17 :const 0]] [18 :any "no-axiom vs.core/rt-call2"] [19 :if [20 :op "=" ["raw" "raw"] [21 :var "c"] [22 :const 1]] [23 :any "no-axiom vs.core/rt-call3"] [24 :if [25 :op "=" ["raw" "raw"] [26 :var "c"] [27 :const 2]] [28 :any "no-axiom vs.core/rt-calln"] [29 :any "no-axiom vs.core/rt-calln"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 6 alloc,write-cell,throw,any latent=0
 own 6 b,b,b,s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

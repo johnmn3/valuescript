@@ -16,9 +16,12 @@ inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:interop "undefined"]] t0] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/shape-walk" ["form" "opts"] [1 :let "out" [2 :call "vs.macros/shape-walk-inner" [3 :var "form"] [4 :var "opts"]] [5 :if [6 :let "and__0" [7 :call "vs.macros/-truthy?" [8 :var "out"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.macros/-js-obj?" [17 :var "out"]] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :call "vs.macros/-truthy?" [22 :var "form"]] [23 :if [24 :var "and__3"] [25 :let "and__4" [26 :call "vs.macros/-truthy?" [27 :call "vs.macros/-js-get" [28 :var "form"] [29 :const :other]]] [30 :if [31 :var "and__4"] [32 :any "no-axiom not"] [33 :var "and__4"]]] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :let "_" [39 :call "vs.macros/-copy-meta" [40 :var "out"] [41 :var "form"]] [42 :var "out"]] [43 :var "out"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

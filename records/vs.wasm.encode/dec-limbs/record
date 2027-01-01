@@ -18,8 +18,11 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-add"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/dec-limbs" ["s"] [1 :let "a" [2 :if [3 :any "= of other than numbers and chars"] [4 :const 1] [5 :const 0]] [6 :let "n" [7 :loop [["i" [8 :var "a"]]] [9 :if [10 :let "and__0" [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :any "no-axiom vs.core/byte-count"]] [14 :if [15 :var "and__0"] [16 :let "c" [17 :any "no-axiom vs.core/rt-str-byte-at"] [18 :let "and__0'1" [19 :any "no-axiom vs.core/num-ge"] [20 :if [21 :var "and__0'1"] [22 :any "no-axiom vs.core/num-le"] [23 :var "and__0'1"]]]] [24 :var "and__0"]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]]] [28 :var "i"]]] [29 :let "w" [30 :op "-" ["raw" "raw"] [31 :var "n"] [32 :var "a"]] [33 :let "h" [34 :op "-" ["raw" "raw"] [35 :var "w"] [36 :op "*" ["raw" "raw"] [37 :const 4] [38 :op "quot" ["raw" "raw"] [39 :var "w"] [40 :const 4]]]] [41 :loop [["i'1" [42 :var "a"]] ["lim" [43 :if [44 :op "=" ["raw" "raw"] [45 :var "h"] [46 :const 0]] [47 :op "+" ["raw" "raw"] [48 :var "a"] [49 :const 4]] [50 :op "+" ["raw" "raw"] [51 :var "a"] [52 :var "h"]]]] ["v" [53 :const 0]] ["ac" [54 :call "vs.compiler-utils/acc"]]] [55 :if [56 :any "no-axiom vs.core/num-ge"] [57 :call "vs.compiler-utils/acc-list" [58 :call "vs.compiler-utils/acc+" [59 :var "ac"] [60 :var "v"]]] [61 :if [62 :op "=" ["raw" "raw"] [63 :var "i'1"] [64 :var "lim"]] [65 :recur [66 :var "i'1"] [67 :op "+" ["raw" "raw"] [68 :var "lim"] [69 :const 4]] [70 :const 0] [71 :call "vs.compiler-utils/acc+" [72 :var "ac"] [73 :var "v"]]] [74 :recur [75 :op "inc" ["raw"] [76 :var "i'1"]] [77 :var "lim"] [78 :op "+" ["raw" "raw"] [79 :op "*" ["raw" "raw"] [80 :var "v"] [81 :const 10]] [82 :op "-" ["raw" "raw"] [83 :any "no-axiom vs.core/rt-str-byte-at"] [84 :const 48]]] [85 :var "ac"]]]]]]]]]]
+cost none :any 3
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

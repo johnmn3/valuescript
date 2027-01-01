@@ -20,9 +20,12 @@ leaf fn 13 "vs.core/rt-str-byte-at"
 leaf fn 14 "vs.wasm.encode/hexf-of-text"
 leaf fn 15 "vs.reader/vs-parse-float"
 type 1 [:all [t0] [[:Join t0 :string :string]] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-pow2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/f64-of-text" ["v"] [1 :if [2 :any "no-axiom not"] [3 :var "v"] [4 :let "inf" [5 :call "vs.jit.wasm-builder/wasm-buffer-pow2" [6 :const 1024]] [7 :if [8 :any "= of other than numbers and chars"] [9 :op "-" ["raw" "raw"] [10 :var "inf"] [11 :var "inf"]] [12 :if [13 :any "= of other than numbers and chars"] [14 :var "inf"] [15 :if [16 :any "= of other than numbers and chars"] [17 :op "*" ["raw" "raw"] [18 :const :other] [19 :var "inf"]] [20 :if [21 :let "and__0" [22 :op ">" ["raw" "raw"] [23 :any "no-axiom vs.core/byte-count"] [24 :const 1]] [25 :if [26 :var "and__0"] [27 :any "= of other than numbers and chars"] [28 :var "and__0"]]] [29 :op "*" ["raw" "raw"] [30 :const :other] [31 :call "vs.wasm.encode/f64-of-text" [32 :any "no-axiom vs.core/byte-subs"]]] [33 :if [34 :let "and__0'1" [35 :op ">" ["raw" "raw"] [36 :any "no-axiom vs.core/byte-count"] [37 :const 2]] [38 :if [39 :var "and__0'1"] [40 :any "= of other than numbers and chars"] [41 :var "and__0'1"]]] [42 :call "vs.wasm.encode/hexf-of-text" [43 :var "v"]] [44 :call "vs.reader/vs-parse-float" [45 :var "v"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,11 @@ span sha256:105dcb2707bd1f6689863c3a12d3620cbc3949eed630e8f9ffe00ac1d5ea3b74 62
 module fn fn.wasm sha256:c2c99481823d8cd56f78c0a669e020657177fdb4f4ce07d6fdfa7ad39f6bd43c 434 kind=1
 leaf fn 0 "_collBase"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_collBase"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/coll-base" ["mb"] [1 :if [2 :any "op interop-prop"] [3 :any "op interop-prop"] [4 :const 0]]]
+cost none :any 2
 caps
 effect 1 io
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/set-has-arm"
 leaf fn 6 "vs.core/vector-has-index-arm"
 leaf fn 7 "vs.core/coll-contains-rest"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-coll-map-has?"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-contains?" ["coll" "k"] [1 :let "tb" [2 :any "no-axiom type-byte"] [3 :if [4 :any "= of other than numbers and chars"] [5 :if [6 :any "no-axiom vs.core/prog-h-tuple?"] [7 :any "no-axiom vs.core/rt-coll-map-has?"] [8 :any "no-axiom vs.core/hash-map-has-arm"]] [9 :if [10 :any "= of other than numbers and chars"] [11 :any "no-axiom vs.core/__vs-amContains"] [12 :if [13 :any "= of other than numbers and chars"] [14 :if [15 :any "no-axiom vs.core/prog-h-tuple?"] [16 :any "no-axiom vs.core/rt-coll-map-has?"] [17 :any "no-axiom vs.core/set-has-arm"]] [18 :if [19 :any "= of other than numbers and chars"] [20 :any "no-axiom vs.core/vector-has-index-arm"] [21 :any "no-axiom vs.core/coll-contains-rest"]]]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

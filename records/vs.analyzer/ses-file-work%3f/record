@@ -17,9 +17,12 @@ leaf fn 10 "js-nth"
 leaf fn 11 "conj"
 leaf fn 12 "reset!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ses-file-work?" ["form" "init"] [1 :let "v" [2 :any "dom deref"] [3 :let "n" [4 :op "count" ["any"] [5 :var "v"]] [6 :let "w" [7 :if [8 :call "vs.analyzer/ses-io-form?" [9 :var "init"]] [10 :const :true] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "op < on a non-number"] [15 :if [16 :call "vs.analyzer/rd-reads?" [17 :var "init"] [18 :any "dom nth"] [19 :const :false]] [20 :const :true] [21 :recur [22 :any "op + on a non-number"]]] [23 :const :false]]]] [24 :if [25 :var "w"] [26 :let "_" [27 :if [28 :any "no-axiom reader-symbol?"] [29 :any "dom reset!"] [30 :const nil]] [31 :const :true]] [32 :const :false]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/ses-file-defs w:g:vs.analyzer/ses-file-defs
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -21,9 +21,12 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/one-or-do" ["forms"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "forms"]] [5 :const 1]] [6 :call "vs.macros/-fnth" [7 :var "forms"] [8 :const 0]] [9 :call "vs.macros/-make-list" [10 :call "vs.macros/-acc-into" [11 :call "vs.macros/-acc1" [12 :call "vs.macros/-sym" [13 :const :other]]] [14 :var "forms"]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

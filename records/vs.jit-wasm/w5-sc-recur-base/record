@@ -16,8 +16,11 @@ inline vs.jit-wasm/w5-sc-loop-base
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t2 t3] [:Counted [:or :nil t0]] [:Join :long t4 t5] [:Join t3 :long t1] [:Join t5 :long t2] [:Num t1] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] t1]]]
 typed 0 any>long fn$t0
 typed 1 any>double fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-sc-recur-base" ["env"] [1 :let "d" [2 :call "vs.jit-wasm/w5-cx-depth" [3 :var "env"] [4 :call "vs.jit-wasm/w5-hold-loop-id" [5 :var "env"]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :op "inc" ["raw"] [9 :var "d"]] [10 :call "vs.jit-wasm/w5-sc-loop-base" [11 :var "env"]]]]]
+cost none :callee 4
 caps
 effect 1 read-cell,any
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

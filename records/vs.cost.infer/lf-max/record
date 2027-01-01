@@ -16,9 +16,12 @@ leaf clo-7cf6cab90933455d 1 "vs.core/num-mul"
 leaf clo-7cf6cab90933455d 2 "vs.core/num-le"
 inline vs.cost.infer/r<=
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :coef] [:or :nil t2]] [:Get t0 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Get t1 [:key :coef] t3] [:Get t1 [:key :const] :nil] [:Seqable t3 t4] [:Seqable t4 t5]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/lf-max" ["x" "y"] [1 :let "mx" [2 :fn []] [3 :call "vs.cost.infer/lf" [4 :let "a" [5 :any "dom get"] [6 :let "b" [7 :any "dom get"] [8 :if [9 :call "vs.cost.infer/r<=" [10 :var "a"] [11 :var "b"]] [12 :var "b"] [13 :var "a"]]]] [14 :call "vs.cost.infer/m-merge-with" [15 :var "mx"] [16 :any "dom get"] [17 :any "dom get"]]]]]
+cost none :any 5
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

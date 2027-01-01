@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/num-gt"
 inline vs.jit-wasm/-cid-i32
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-cid-leaf" ["st" "x"] [1 :let "n" [2 :call "vs.jit-wasm/frame-count" [3 :var "x"]] [4 :let "_" [5 :call "vs.jit-wasm/-cid-i32" [6 :call "vs.jit-wasm/-cid-i32" [7 :var "st"] [8 :call "vs.jit-wasm/frame-slot-int" [9 :var "x"] [10 :const -6]]] [11 :var "n"]] [12 :let "_'1" [13 :loop [["k" [14 :const 0]]] [15 :if [16 :op "<" ["raw" "raw"] [17 :op "*" ["raw" "raw"] [18 :var "k"] [19 :const 4]] [20 :var "n"]] [21 :let "_'2" [22 :let "w" [23 :call "vs.jit-wasm/frame-slot-int" [24 :var "x"] [25 :any "no-axiom vs.core/num-int"]] [26 :let "m" [27 :op "-" ["raw" "raw"] [28 :var "n"] [29 :op "*" ["raw" "raw"] [30 :var "k"] [31 :const 4]]] [32 :let "_'3" [33 :call "vs.jit-wasm/-cid-byte" [34 :var "st"] [35 :op "bit-and" ["box" "box"] [36 :var "w"] [37 :const 255]]] [38 :let "_'4" [39 :if [40 :op ">" ["raw" "raw"] [41 :var "m"] [42 :const 1]] [43 :call "vs.jit-wasm/-cid-byte" [44 :var "st"] [45 :op "bit-and" ["box" "box"] [46 :any "no-axiom vs.core/num-ushr"] [47 :const 255]]] [48 :const nil]] [49 :let "_'5" [50 :if [51 :op ">" ["raw" "raw"] [52 :var "m"] [53 :const 2]] [54 :call "vs.jit-wasm/-cid-byte" [55 :var "st"] [56 :op "bit-and" ["box" "box"] [57 :any "no-axiom vs.core/num-ushr"] [58 :const 255]]] [59 :const nil]] [60 :if [61 :op ">" ["raw" "raw"] [62 :var "m"] [63 :const 3]] [64 :call "vs.jit-wasm/-cid-byte" [65 :var "st"] [66 :any "no-axiom vs.core/num-ushr"]] [67 :const nil]]]]]]] [68 :recur [69 :op "+" ["raw" "raw"] [70 :var "k"] [71 :const 1]]]] [72 :const nil]]] [73 :var "st"]]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,write-cell r:p0 r:p1 w:p0
 own 2 c,b -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

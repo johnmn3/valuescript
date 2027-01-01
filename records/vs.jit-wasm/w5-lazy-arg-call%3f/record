@@ -15,8 +15,11 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-lazy-arg-call?" ["node"] [1 :let "and__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.jit-wasm/w5-lazy-ctor-name?" [7 :call "vs.jit-wasm/call-core-name" [8 :var "node"]]] [9 :if [10 :var "and__1"] [11 :let "n" [12 :call "vs.jit-wasm/ir-call-argc" [13 :var "node"]] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :if [21 :any "= of other than numbers and chars"] [22 :const :true] [23 :recur [24 :op "inc" ["raw"] [25 :var "i"]]]] [26 :const :false]]]] [27 :var "and__1"]]] [28 :var "and__0"]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -41,9 +41,12 @@ inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair-form"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-anode-push-fv" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "s" [5 :op "+" ["raw" "raw"] [6 :call "vs.jit-wasm/numbox-scratch" [7 :var "mb"]] [8 :const 1]] [9 :if [10 :let "or__0" [11 :any "no-axiom not"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "op < on a non-number"]]] [16 :call "vs.compiler-utils/pair-form" [17 :call "vs.wasm.backend/d-emit-as" [18 :var "cx"] [19 :var "node"] [20 :var "env"] [21 :const 127]]] [22 :let "r" [23 :call "vs.wasm.backend/d-emit-typed" [24 :var "cx"] [25 :var "node"] [26 :var "env"]] [27 :let "mt" [28 :call "vs.compiler-utils/pair-mt" [29 :var "r"]] [30 :if [31 :any "= of other than numbers and chars"] [32 :call "vs.compiler-utils/pair-form" [33 :var "r"]] [34 :let "ls" [35 :call "vs.wasm.backend/lsym" [36 :var "s"]] [37 :call "vs.compiler-utils/dsl-list6" [38 :any "op quote"] [39 :const ":-"] [40 :const ":i32"] [41 :call "vs.compiler-utils/dsl-list3" [42 :any "op quote"] [43 :call "vs.compiler-utils/dsl-list2" [44 :any "op quote"] [45 :call "vs.compiler-utils/dsl-list3" [46 :any "op quote"] [47 :var "ls"] [48 :call "vs.wasm.backend/d-coerce" [49 :var "cx"] [50 :call "vs.compiler-utils/pair-form" [51 :var "r"]] [52 :var "mt"] [53 :const "#'vs.wasm.backend/host-type"]]]] [54 :const -791621423]] [55 :call "vs.compiler-utils/dsl-list4" [56 :any "op quote"] [57 :var "ls"] [58 :const ":offset"] [59 :const 16]] [60 :var "ls"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

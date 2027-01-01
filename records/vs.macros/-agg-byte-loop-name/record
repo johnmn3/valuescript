@@ -25,9 +25,12 @@ inline vs.macros/-acc5
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-byte-loop-name" ["rg"] [1 :let "sd" [2 :call "vs.macros/-fnth" [3 :var "rg"] [4 :const 6]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :any "no-axiom str"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,io,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

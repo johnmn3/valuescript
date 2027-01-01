@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/num-int"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t4 t5] [:Join t1 t3 t3] [:Join t2 t4 t4] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-guard-remap-on" ["mb" "n" "k"] [1 :if [2 :any "op interop-prop"] [3 :let "_" [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 39] [7 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [8 :const 8]]] [9 :loop [["i" [10 :const 0]] ["s" [11 :var "n"]] ["kk" [12 :var "k"]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "kk"]] [17 :let "_'1" [18 :call "vs.jit-wasm/mb-set-remap" [19 :var "mb"] [20 :any "no-axiom vs.core/num-int"] [21 :any "no-axiom vs.core/num-int"]] [22 :recur [23 :op "inc" ["raw"] [24 :var "i"]] [25 :op "inc" ["raw"] [26 :var "s"]] [27 :var "kk"]]] [28 :const nil]]]] [29 :const nil]]]
+cost none :any 2
 caps
 effect 3 write-cell,io,any w:p0
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

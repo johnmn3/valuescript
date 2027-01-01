@@ -18,11 +18,14 @@ leaf fn 11 "vs.analyzer/vs-analyze"
 leaf fn 12 "vs.analyzer/reader-accum-push"
 leaf fn 13 "vs.analyzer/form-vec"
 inline vs.analyzer/vs-stmt
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-analyze-all" ["forms" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "t" [6 :any "dom deref"] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "f" [14 :any "no-axiom polymorphic-nth"] [15 :let "_" [16 :any "dom reset!"] [17 :let "_'1" [18 :call "vs.analyzer/reader-accum-push" [19 :var "acc"] [20 :call "vs.analyzer/vs-analyze" [21 :if [22 :op "<" ["raw" "raw"] [23 :var "i"] [24 :op "-" ["raw" "raw"] [25 :var "n"] [26 :const 1]]] [27 :call "vs.analyzer/vs-stmt" [28 :var "f"] [29 :var "scope"] [30 :var "ns"]] [31 :var "f"]] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]]] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "i"] [38 :const 1]]]]]] [39 :let "_'2" [40 :any "dom reset!"] [41 :call "vs.analyzer/form-vec" [42 :var "acc"]]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-analyze-all vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,io,any
 own 4 s,s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

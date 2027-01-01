@@ -18,9 +18,12 @@ leaf fn 11 "reset!"
 inline vs.analyzer/eo-vset
 type 1 [:all [t0 t1] [] [:fn [[:long t0 t1] :nil]]]
 typed 0 long,any,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-child-add!" ["r" "k" "c"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const nil] [4 :let "ch" [5 :any "dom nth"] [6 :let "n" [7 :any "count-receiver"] [8 :let "hit" [9 :loop [["i" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :any "op + on a non-number"] [14 :var "n"]] [15 :if [16 :any "= of other than numbers and chars"] [17 :const :true] [18 :recur [19 :any "op + on a non-number"]]] [20 :const :false]]] [21 :if [22 :var "hit"] [23 :const nil] [24 :any "dom reset!"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell r:g:vs.analyzer/eo-rch w:g:vs.analyzer/eo-rch
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -23,8 +23,11 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-lazy-arg-call?
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] :long]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-sc-need" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "= of other than numbers and chars"] [9 :const 0] [10 :if [11 :any "= of other than numbers and chars"] [12 :const 0] [13 :if [14 :let "or__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "= of other than numbers and chars"]]] [20 :op "+" ["raw" "raw"] [21 :if [22 :any "= of other than numbers and chars"] [23 :const 2] [24 :const 1]] [25 :let "nb" [26 :call "vs.jit-wasm/nbinds" [27 :var "node"]] [28 :loop [["i" [29 :const 0]] ["m" [30 :call "vs.jit-wasm/w5-sc-need" [31 :call "vs.jit-wasm/ir-body" [32 :var "node"]]]]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "i"] [36 :var "nb"]] [37 :recur [38 :op "inc" ["raw"] [39 :var "i"]] [40 :let "q" [41 :call "vs.jit-wasm/w5-sc-need" [42 :call "vs.jit-wasm/bind-init" [43 :var "node"] [44 :var "i"]]] [45 :if [46 :op ">" ["raw" "raw"] [47 :var "q"] [48 :var "m"]] [49 :var "q"] [50 :var "m"]]]] [51 :var "m"]]]]] [52 :if [53 :call "vs.jit-wasm/w5-lazy-arg-call?" [54 :var "node"]] [55 :op "+" ["raw" "raw"] [56 :const 1] [57 :call "vs.jit-wasm/w5-sc-need-kids" [58 :var "node"] [59 :var "tk"]]] [60 :call "vs.jit-wasm/w5-sc-need-kids" [61 :var "node"] [62 :var "tk"]]]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

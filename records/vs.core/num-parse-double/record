@@ -5,8 +5,11 @@ span sha256:d07bdf7891b3e8e16217004dce9254a5e86473ae65225d6fb7786419bff03a61 52
 module fn fn.wasm sha256:3e243e4ccfd5151b2a054c8f343f8ba6ae9b9748ee2566641b0d54451c4110e7 351 kind=1
 leaf fn 0 "vs.core/rt-parse-dbl"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-parse-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/num-parse-double" ["s"] [1 :any "no-axiom vs.core/rt-parse-dbl"]]
+cost none :any 1
 caps
 effect 1 -
 own 1 b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

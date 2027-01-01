@@ -4,8 +4,11 @@ source src/vs/analyzer_scope.vs
 span sha256:038e5b002e7e41678304a9a3e62c59ed39d0165e45473b15e4d9e043ca2e48ab 331
 module fn fn.wasm sha256:3017e872771dc3e0ab72fe51ecb47fca097f81899a09dec8fee2d77fb8613751 1194 kind=1
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :long t4 t6] [:Join :long t5 t7]] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-nsmod-tail" ["m" "version" "pin" "refers" "bind" "memory"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-string" [3 :var "m"] [4 :const 8] [5 :var "version"]] [6 :let "_'1" [7 :call "vs.analyzer-scope/frame-set-slot-int" [8 :var "m"] [9 :const 9] [10 :var "pin"]] [11 :let "_'2" [12 :call "vs.analyzer-scope/frame-set-slot-offset" [13 :var "m"] [14 :const 10] [15 :var "refers"]] [16 :let "_'3" [17 :call "vs.analyzer-scope/frame-set-slot-offset" [18 :var "m"] [19 :const 11] [20 :if [21 :any "no-axiom nil?"] [22 :const 0] [23 :var "bind"]]] [24 :let "_'4" [25 :call "vs.analyzer-scope/frame-set-slot-offset" [26 :var "m"] [27 :const 12] [28 :if [29 :any "no-axiom nil?"] [30 :const 0] [31 :var "memory"]]] [32 :var "m"]]]]]]]
+cost none :callee 2
 caps
 effect 6 write-cell w:p0
 own 6 c,s,s,s,s,s -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

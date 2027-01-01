@@ -16,9 +16,12 @@ leaf fn 9 "vs.macros/-f1-mentions?"
 inline vs.macros/-f1-even?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-let-covered?" ["f" "nm" "chain"] [1 :let "bs" [2 :if [3 :op ">" ["raw" "raw"] [4 :call "vs.form-runtime/formCount" [5 :var "f"]] [6 :const 1]] [7 :call "vs.macros/-fnth" [8 :var "f"] [9 :const 1]] [10 :const nil]] [11 :if [12 :let "and__0" [13 :call "vs.form-runtime/isVector" [14 :var "bs"]] [15 :if [16 :var "and__0"] [17 :call "vs.macros/-f1-even?" [18 :call "vs.form-runtime/formCount" [19 :var "bs"]]] [20 :var "and__0"]]] [21 :let "nb" [22 :call "vs.form-runtime/formCount" [23 :var "bs"]] [24 :let "sh" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :op "<" ["raw" "raw"] [29 :var "i"] [30 :var "nb"]] [31 :let "sym" [32 :call "vs.macros/-fnth" [33 :var "bs"] [34 :var "i"]] [35 :let "init" [36 :call "vs.macros/-fnth" [37 :var "bs"] [38 :op "+" ["box" "box"] [39 :var "i"] [40 :const 1]]] [41 :if [42 :any "no-axiom not"] [43 :const -1] [44 :if [45 :if [46 :any "no-axiom reader-symbol?"] [47 :let "and__0'1" [48 :any "no-axiom nil?"] [49 :if [50 :var "and__0'1"] [51 :call "vs.macros/-val-eq" [52 :any "no-axiom reader-symbol-name"] [53 :var "nm"]] [54 :var "and__0'1"]]] [55 :call "vs.macros/-f1-mentions?" [56 :var "sym"] [57 :var "nm"]]] [58 :const 1] [59 :recur [60 :op "+" ["raw" "raw"] [61 :var "i"] [62 :const 2]]]]]]] [63 :const 0]]] [64 :if [65 :op "=" ["raw" "raw"] [66 :var "sh"] [67 :const -1]] [68 :const :false] [69 :if [70 :op "=" ["raw" "raw"] [71 :var "sh"] [72 :const 1]] [73 :const :true] [74 :loop [["i'1" [75 :const 2]]] [76 :if [77 :op "<" ["raw" "raw"] [78 :var "i'1"] [79 :call "vs.form-runtime/formCount" [80 :var "f"]]] [81 :if [82 :call "vs.macros/-f1-covered?" [83 :call "vs.macros/-fnth" [84 :var "f"] [85 :var "i'1"]] [86 :var "nm"] [87 :var "chain"]] [88 :recur [89 :op "+" ["raw" "raw"] [90 :var "i'1"] [91 :const 1]]] [92 :const :false]] [93 :const :true]]]]]]] [94 :const :false]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

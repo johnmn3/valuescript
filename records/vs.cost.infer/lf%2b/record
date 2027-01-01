@@ -13,9 +13,12 @@ leaf fn 5 "vs.cost.infer/m-merge-with"
 leaf fn 6 "vs.cost.infer/lf"
 leaf clo-adb8f62ec1cd00cf 0 "vs.cost.infer/r+"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :coef] [:or :nil t2]] [:Get t0 [:key :const] t3] [:Get t1 [:key :coef] t4] [:Get t1 [:key :const] t5] [:Seqable t3 t6] [:Seqable t4 t8] [:Seqable t5 t7] [:Seqable t8 t9]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/lf+" ["x" "y"] [1 :call "vs.cost.infer/lf" [2 :call "vs.cost.infer/r+" [3 :any "dom get"] [4 :any "dom get"]] [5 :call "vs.cost.infer/m-merge-with" [6 :fn []] [7 :any "dom get"] [8 :any "dom get"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,throw,any
 own 2 s,s -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

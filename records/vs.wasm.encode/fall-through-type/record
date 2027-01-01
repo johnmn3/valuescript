@@ -12,8 +12,11 @@ leaf fn 5 "vs.wasm.encode/no-fall-through?"
 leaf fn 6 "vs.core/num-dec"
 leaf fn 7 "vs.wasm.encode/ftype"
 type 1 [:all [t0 t1 t2] [[:Join :keyword t1 t2]] [:fn [[t0 :string :long [:or :nil t1] :nil] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/fall-through-type" ["st" "form" "start" "hint" "dflt"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :var "dflt"] [4 :loop [["i" [5 :op "-" ["raw" "raw"] [6 :call "vs.compiler-utils/form-count" [7 :var "form"]] [8 :const 1]]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "start"]] [13 :const nil] [14 :if [15 :call "vs.wasm.encode/no-fall-through?" [16 :call "vs.compiler-utils/form-nth" [17 :var "form"] [18 :var "i"]]] [19 :recur [20 :op "dec" ["raw"] [21 :var "i"]]] [22 :call "vs.wasm.encode/ftype" [23 :var "st"] [24 :call "vs.compiler-utils/form-nth" [25 :var "form"] [26 :var "i"]] [27 :var "hint"]]]]]]]
+cost none :any 2
 caps
 effect 5 any
 own 5 s,s,b,s,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

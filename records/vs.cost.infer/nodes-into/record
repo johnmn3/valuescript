@@ -10,9 +10,12 @@ leaf fn 2 "vs.cost.infer/kids"
 leaf fn 3 "reduce"
 leaf clo-bf1586c42787ce2a 0 "vs.cost.infer/nodes-into"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t10 t11 t2] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t11] [:Join [:tuple :nil :nil :nil] t13 t15] [:Join [:tuple :nil :nil] t15 t16] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join t0 t2 t10] [:Join t1 t17 t11] [:Join t3 t12 t13] [:Join t6 t14 t12] [:Join t8 [:or :nil [:vec :nil]] t14] [:Seqable t11 t4] [:Seqable t16 t17]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/nodes-into" ["acc" "n"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

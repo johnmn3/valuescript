@@ -27,9 +27,12 @@ inline vs.macros/-sym
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t1 :long t6] [:Arith :sub t4 :long t5] [:Join t6 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,long,any,any>any fn$t0
 typed 1 any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-helper-row" ["ops" "n" "tab" "t"] [1 :loop [["i" [2 :op "-" ["raw" "raw"] [3 :var "n"] [4 :const 1]]] ["acc" [5 :call "vs.macros/-list3" [6 :call "vs.macros/-agg-pscr" [7 :const :other]] [8 :var "tab"] [9 :call "vs.macros/-sym" [10 :const :other]]]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :const 0]] [15 :var "acc"] [16 :let "o" [17 :call "vs.macros/-fnth" [18 :call "vs.macros/-fnth" [19 :var "ops"] [20 :var "i"]] [21 :const 1]] [22 :recur [23 :op "-" ["raw" "raw"] [24 :var "i"] [25 :const 1]] [26 :call "vs.macros/-list3" [27 :call "vs.macros/-sym" [28 :const :other]] [29 :call "vs.macros/-list4" [30 :call "vs.macros/-agg-pscr" [31 :const :other]] [32 :var "tab"] [33 :var "i"] [34 :if [35 :any "no-axiom reader-keyword?"] [36 :var "t"] [37 :var "o"]]] [38 :var "acc"]]]]]]]
+cost none :callee 6
 caps
 cons alloc
 effect 4 alloc
 own 4 b,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

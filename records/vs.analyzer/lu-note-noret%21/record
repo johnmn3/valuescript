@@ -25,9 +25,12 @@ leaf fn 18 "vs.core/num-lt"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-noret-push!
 type 1 [:all [t0 t1] [] [:fn [[:string :nil [:or :nil t0] [:or :nil t1]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/lu-note-noret!" ["q" "init" "ns" "scope"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/lu-noret-push!" [6 :any "str of other than a text and a raw number"]]] [7 :if [8 :let "and__0" [9 :any "no-axiom form-list?"] [10 :if [11 :var "and__0"] [12 :call "vs.analyzer/fn-form?" [13 :var "init"]] [14 :var "and__0"]]] [15 :let "n" [16 :any "no-axiom form-count"] [17 :let "i0" [18 :if [19 :let "and__0'1" [20 :op ">" ["raw" "raw"] [21 :var "n"] [22 :const 1]] [23 :if [24 :var "and__0'1"] [25 :any "no-axiom reader-symbol?"] [26 :var "and__0'1"]]] [27 :const 2] [28 :const 1]] [29 :let "_'1" [30 :any "dom reset!"] [31 :let "_'2" [32 :if [33 :any "no-axiom vs.core/num-ge"] [34 :const nil] [35 :if [36 :any "no-axiom form-vector?"] [37 :call "vs.analyzer/lu-arity-notes!" [38 :var "q"] [39 :any "no-axiom form-nth"] [40 :var "init"] [41 :op "+" ["box" "box"] [42 :var "i0"] [43 :const 1]] [44 :var "ns"] [45 :var "scope"]] [46 :loop [["i" [47 :var "i0"]]] [48 :if [49 :op "<" ["raw" "raw"] [50 :var "i"] [51 :var "n"]] [52 :let "a" [53 :any "no-axiom form-nth"] [54 :let "_'3" [55 :if [56 :let "and__0'2" [57 :any "no-axiom form-list?"] [58 :if [59 :var "and__0'2"] [60 :let "and__1" [61 :op ">" ["raw" "raw"] [62 :any "no-axiom form-count"] [63 :const 0]] [64 :if [65 :var "and__1"] [66 :any "no-axiom form-vector?"] [67 :var "and__1"]]] [68 :var "and__0'2"]]] [69 :call "vs.analyzer/lu-arity-notes!" [70 :var "q"] [71 :any "no-axiom form-nth"] [72 :var "a"] [73 :const 1] [74 :var "ns"] [75 :var "scope"]] [76 :const nil]] [77 :recur [78 :op "+" ["raw" "raw"] [79 :var "i"] [80 :const 1]]]]] [81 :const nil]]]]] [82 :let "_'4" [83 :any "dom reset!"] [84 :const nil]]]]]] [85 :const nil]]]]
+cost none :any 3
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/lu-noret w:g:vs.analyzer/lu-encl w:g:vs.analyzer/lu-noret
 own 4 b,s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

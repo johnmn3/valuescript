@@ -20,9 +20,12 @@ leaf fn 13 "when-some"
 leaf fn 14 "quote"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-binder-head?" ["h"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :let "hn" [10 :any "no-axiom reader-symbol-name"] [11 :let "or__0" [12 :call "vs.macros/-val-eq" [13 :var "hn"] [14 :const :other]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "or__1" [19 :call "vs.macros/-val-eq" [20 :var "hn"] [21 :const :other]] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :let "or__2" [26 :call "vs.macros/-val-eq" [27 :var "hn"] [28 :const :other]] [29 :if [30 :var "or__2"] [31 :var "or__2"] [32 :let "or__3" [33 :call "vs.macros/-val-eq" [34 :var "hn"] [35 :const :other]] [36 :if [37 :var "or__3"] [38 :var "or__3"] [39 :let "or__4" [40 :call "vs.macros/-val-eq" [41 :var "hn"] [42 :const :other]] [43 :if [44 :var "or__4"] [45 :var "or__4"] [46 :let "or__5" [47 :call "vs.macros/-val-eq" [48 :var "hn"] [49 :const :other]] [50 :if [51 :var "or__5"] [52 :var "or__5"] [53 :let "or__6" [54 :call "vs.macros/-val-eq" [55 :var "hn"] [56 :const :other]] [57 :if [58 :var "or__6"] [59 :var "or__6"] [60 :let "or__7" [61 :call "vs.macros/-val-eq" [62 :var "hn"] [63 :const :other]] [64 :if [65 :var "or__7"] [66 :var "or__7"] [67 :let "or__8" [68 :call "vs.macros/-val-eq" [69 :var "hn"] [70 :const :other]] [71 :if [72 :var "or__8"] [73 :var "or__8"] [74 :let "or__9" [75 :call "vs.macros/-val-eq" [76 :var "hn"] [77 :const :other]] [78 :if [79 :var "or__9"] [80 :var "or__9"] [81 :let "or__10" [82 :call "vs.macros/-val-eq" [83 :var "hn"] [84 :const :other]] [85 :if [86 :var "or__10"] [87 :var "or__10"] [88 :let "or__11" [89 :call "vs.macros/-val-eq" [90 :var "hn"] [91 :const :other]] [92 :if [93 :var "or__11"] [94 :var "or__11"] [95 :let "or__12" [96 :call "vs.macros/-val-eq" [97 :var "hn"] [98 :const :other]] [99 :if [100 :var "or__12"] [101 :var "or__12"] [102 :call "vs.macros/-val-eq" [103 :var "hn"] [104 :const :other]]]]]]]]]]]]]]]]]]]]]]]]]]]]] [105 :var "and__1"]]] [106 :var "and__0"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

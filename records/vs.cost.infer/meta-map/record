@@ -21,9 +21,12 @@ leaf clo-381a2c9e611f7b17 0 "map?"
 leaf clo-381a2c9e611f7b17 1 "vs.cost.infer/m-merge"
 inline vs.cost.infer/v-from
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/meta-map" ["f"] [1 :if [2 :any "no-axiom map?"] [3 :var "f"] [4 :if [5 :any "no-axiom keyword?"] [6 :any "map-items"] [7 :if [8 :any "no-axiom seq?"] [9 :any "no-axiom reduce"] [10 :op "map" []]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -22,9 +22,12 @@ leaf fn 15 "\x02:path"
 leaf fn 16 "\x02:cons"
 inline vs.analyzer/eo-has?
 type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-row-of" ["es"] [1 :loop [["k" [2 :const 0]] ["caps" [3 :any "no-axiom vs.core/rt-setof-own"]] ["path" [4 :op "map" []]] ["direct" [5 :op "map" []]] ["cons" [6 :any "no-axiom vs.core/rt-setof-own"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "k"] [10 :any "count-receiver"]] [11 :let "e" [12 :any "dom nth"] [13 :let "cs" [14 :if [15 :op "<" ["raw" "raw"] [16 :any "count-receiver"] [17 :const 9]] [18 :op "vector" []] [19 :any "dom nth"]] [20 :let "r" [21 :loop [["i" [22 :const 0]] ["caps'1" [23 :var "caps"]] ["path'1" [24 :var "path"]] ["direct'1" [25 :var "direct"]] ["cons'1" [26 :var "cons"]]] [27 :if [28 :any "op < on a non-number"] [29 :let "c" [30 :any "dom nth"] [31 :let "cap" [32 :any "dom nth"] [33 :let "p" [34 :any "dom nth"] [35 :if [36 :any "no-axiom string-starts-with?"] [37 :recur [38 :any "op + on a non-number"] [39 :var "caps'1"] [40 :var "path'1"] [41 :var "direct'1"] [42 :any "no-axiom vs.core/rt-set-assoc"]] [43 :recur [44 :any "op + on a non-number"] [45 :any "no-axiom vs.core/rt-set-assoc"] [46 :if [47 :any "no-axiom contains?"] [48 :var "path'1"] [49 :any "no-axiom vs.core/rt-passoc"]] [50 :if [51 :if [52 :any "= of other than numbers and chars"] [53 :any "no-axiom not"] [54 :const :false]] [55 :any "no-axiom vs.core/rt-passoc"] [56 :var "direct'1"]] [57 :var "cons'1"]]]]]] [58 :any "vector-items"]]] [59 :recur [60 :op "+" ["raw" "raw"] [61 :var "k"] [62 :const 1]] [63 :any "dom nth"] [64 :any "dom nth"] [65 :any "dom nth"] [66 :any "dom nth"]]]]] [67 :any "map-items"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

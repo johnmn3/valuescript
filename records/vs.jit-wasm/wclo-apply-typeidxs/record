@@ -15,8 +15,11 @@ leaf fn 8 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wclo-apply-typeidxs" ["node" "argc" "maxar"] [1 :let "tfns" [2 :loop [["i" [3 :const 0]] ["v" [4 :op "vector" []]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :var "argc"]] [9 :let "arg" [10 :call "vs.jit-wasm/call-arg" [11 :var "node"] [12 :var "i"]] [13 :if [14 :any "= of other than numbers and chars"] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "vs.jit-wasm/-vconj" [19 :var "v"] [20 :call "vs.jit-wasm/param-count" [21 :var "arg"]]]] [22 :recur [23 :op "inc" ["raw"] [24 :var "i"]] [25 :var "v"]]]] [26 :var "v"]]] [27 :call "vs.jit-wasm/-vconj" [28 :call "vs.jit-wasm/-vconj" [29 :var "tfns"] [30 :op "+" ["box" "box"] [31 :var "maxar"] [32 :const 1]]] [33 :const 0]]]]
+cost none :callee 10
 caps
 effect 3 any
 own 3 s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

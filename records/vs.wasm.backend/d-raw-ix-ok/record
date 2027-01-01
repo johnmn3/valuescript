@@ -29,9 +29,12 @@ leaf fn 22 "vs.core/num-equals"
 inline vs.wasm.backend/d-raw-len
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-raw-ix-ok" ["cx" "ix" "env" "ik" "li" "lw"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.compiler-utils/dsl-list6" [4 :any "op quote"] [5 :const ":-"] [6 :const ":i32"] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.compiler-utils/dsl-list2" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.wasm.backend/lsym" [14 :var "li"]]]] [15 :call "vs.wasm.backend/lsym" [16 :var "li"]]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.wasm.backend/d-raw-idx" [20 :var "cx"] [21 :var "ix"] [22 :var "env"] [23 :var "ik"] [24 :var "li"]] [25 :call "vs.wasm.backend/d-raw-len" [26 :var "lw"]]] [27 :const 0]] [28 :if [29 :any "= of other than numbers and chars"] [30 :call "vs.compiler-utils/dsl-list6" [31 :any "op quote"] [32 :const ":-"] [33 :const ":i32"] [34 :call "vs.wasm.backend/d-guard-test-one" [35 :var "li"]] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.wasm.backend/d-raw-idx" [39 :var "cx"] [40 :var "ix"] [41 :var "env"] [42 :var "ik"] [43 :var "li"]] [44 :call "vs.wasm.backend/d-raw-len" [45 :var "lw"]]] [46 :const 0]] [47 :if [48 :any "= of other than numbers and chars"] [49 :call "vs.compiler-utils/dsl-list3" [50 :any "op quote"] [51 :call "vs.wasm.backend/d-emit-rung" [52 :var "cx"] [53 :var "ix"] [54 :var "env"] [55 :call "vs.jit-wasm/w6-mt-long"]] [56 :call "vs.compiler-utils/dsl-list2" [57 :any "op quote"] [58 :call "vs.wasm.backend/d-raw-len" [59 :var "lw"]]]] [60 :if [61 :any "= of other than numbers and chars"] [62 :call "vs.compiler-utils/dsl-list3" [63 :any "op quote"] [64 :call "vs.wasm.backend/lsym" [65 :var "li"]] [66 :call "vs.compiler-utils/dsl-list2" [67 :any "op quote"] [68 :call "vs.wasm.backend/d-raw-len" [69 :var "lw"]]]] [70 :call "vs.compiler-utils/dsl-list3" [71 :any "op quote"] [72 :call "vs.wasm.backend/d-raw-idx" [73 :var "cx"] [74 :var "ix"] [75 :var "env"] [76 :var "ik"] [77 :var "li"]] [78 :call "vs.wasm.backend/d-raw-len" [79 :var "lw"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 6 alloc,any
 own 6 s,s,s,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

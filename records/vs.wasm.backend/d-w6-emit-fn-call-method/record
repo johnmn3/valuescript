@@ -33,9 +33,12 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-w6-emit-fn-call-method" ["cx" "node" "env"] [1 :let "argc" [2 :op "-" ["raw" "raw"] [3 :call "vs.jit-wasm/interop-argc" [4 :var "node"]] [5 :const 1]] [6 :let "f" [7 :call "vs.wasm.backend/d-host-operand" [8 :var "cx"] [9 :call "vs.jit-wasm/ir-interop-target" [10 :var "node"]] [11 :var "env"]] [12 :let "f1" [13 :if [14 :call "vs.jit-wasm/w6-call-pure?" [15 :call "vs.jit-wasm/interop-arg" [16 :var "node"] [17 :const 0]]] [18 :var "f"] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list2" [22 :any "op quote"] [23 :call "vs.wasm.backend/d-host-operand" [24 :var "cx"] [25 :call "vs.jit-wasm/interop-arg" [26 :var "node"] [27 :const 0]] [28 :var "env"]]] [29 :var "f"]]] [30 :call "vs.compiler-utils/pair" [31 :call "vs.wasm.backend/call-fi" [32 :var "cx"] [33 :op "+" ["box" "box"] [34 :call "vs.jit-wasm/wcall-fi" [35 :call "vs.wasm.backend/cx-mb" [36 :var "cx"]]] [37 :var "argc"]] [38 :call "vs.compiler-utils/form-concat" [39 :call "vs.compiler-utils/dsl-list1" [40 :var "f1"]] [41 :call "vs.compiler-utils/form-range" [42 :var "argc"] [43 :fn []]]]] [44 :const "#'vs.wasm.backend/host-type"]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

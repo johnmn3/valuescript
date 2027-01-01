@@ -17,9 +17,12 @@ leaf fn 10 "."
 leaf fn 11 ".."
 leaf fn 12 "vs.core/rt-supersede"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-normal-path" ["p"] [1 :let "segs" [2 :loop [["i" [3 :const 0]] ["cur" [4 :const :other]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "op < on a non-number"] [8 :let "c" [9 :any "no-axiom vs.core/rt-text-subs3"] [10 :if [11 :any "= of other than numbers and chars"] [12 :recur [13 :any "op + on a non-number"] [14 :const :other] [15 :any "conj-receiver"]] [16 :recur [17 :any "op + on a non-number"] [18 :any "str of other than a text and a raw number"] [19 :var "out"]]]] [20 :any "conj-receiver"]]] [21 :let "parts" [22 :loop [["i'1" [23 :const 0]] ["acc" [24 :op "vector" []]]] [25 :if [26 :any "op < on a non-number"] [27 :let "sg" [28 :any "dom nth"] [29 :if [30 :let "or__0" [31 :any "= of other than numbers and chars"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "= of other than numbers and chars"]]] [36 :recur [37 :any "op + on a non-number"] [38 :var "acc"]] [39 :if [40 :any "= of other than numbers and chars"] [41 :recur [42 :any "op + on a non-number"] [43 :if [44 :any "= of other than numbers and chars"] [45 :var "acc"] [46 :loop [["k" [47 :const 0]] ["o" [48 :op "vector" []]]] [49 :if [50 :op "<" ["raw" "raw"] [51 :var "k"] [52 :op "-" ["raw" "raw"] [53 :any "count-receiver"] [54 :const 1]]] [55 :recur [56 :op "+" ["raw" "raw"] [57 :var "k"] [58 :const 1]] [59 :op "conj" ["any" "any"] [60 :var "o"] [61 :any "dom nth"]]] [62 :var "o"]]]]] [63 :recur [64 :any "op + on a non-number"] [65 :any "conj-receiver"]]]]] [66 :var "acc"]]] [67 :loop [["i'2" [68 :const 0]] ["out'1" [69 :const :other]]] [70 :if [71 :op "<" ["raw" "raw"] [72 :var "i'2"] [73 :op "count" ["any"] [74 :var "parts"]]] [75 :recur [76 :op "+" ["raw" "raw"] [77 :var "i'2"] [78 :const 1]] [79 :any "no-axiom str"]] [80 :if [81 :any "= of other than numbers and chars"] [82 :const :other] [83 :var "out'1"]]]]]]]
+cost none :any 7
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

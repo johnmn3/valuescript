@@ -5,8 +5,11 @@ span sha256:345ecedac028c15353f25c79b8c9f286899fbacea0c15f7b28137473f37ca92a 105
 module fn fn.wasm sha256:ddc138e91c84a6fa57a667bb724da5d3f74294f98fc14415052b0efb8d90132b 356 kind=1
 leaf fn 0 "vs.core/host-slab-struct?"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/host-slab-struct?"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-is-slab-struct" ["v"] [1 :any "no-axiom vs.core/host-slab-struct?"]]
+cost none :any 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

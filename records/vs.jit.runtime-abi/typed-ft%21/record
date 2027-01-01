@@ -14,8 +14,11 @@ leaf fn 7 "double"
 leaf fn 8 "\x02:ok"
 inline vs.jit.runtime-abi/typed-vt
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Counted t2] [:Seqable t1 t3] [:Seqable t2 t4] [:Seqable t3 t2]] [:fn [[t0 t1] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/typed-ft!" ["mb" "sigs"] [1 :let "_" [2 :loop [["k" [3 :const 0]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "k"] [7 :any "count-receiver"]] [8 :let "_'1" [9 :let "s" [10 :any "dom nth"] [11 :let "ps" [12 :any "dom nth"] [13 :let "_'2" [14 :call "vs.jit.wasm-builder/wasm-buffer-byte" [15 :var "mb"] [16 :const 96]] [17 :let "_'3" [18 :call "vs.jit.wasm-builder/wasm-buffer-byte" [19 :var "mb"] [20 :any "count-receiver"]] [21 :let "_'4" [22 :loop [["i" [23 :const 0]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i"] [27 :any "count-receiver"]] [28 :let "_'5" [29 :call "vs.jit.wasm-builder/wasm-buffer-byte" [30 :var "mb"] [31 :call "vs.jit.runtime-abi/typed-vt" [32 :any "dom nth"]]] [33 :recur [34 :op "inc" ["raw"] [35 :var "i"]]]] [36 :const nil]]] [37 :let "_'6" [38 :call "vs.jit.wasm-builder/wasm-buffer-byte" [39 :var "mb"] [40 :const 2]] [41 :let "_'7" [42 :call "vs.jit.wasm-builder/wasm-buffer-byte" [43 :var "mb"] [44 :const 127]] [45 :call "vs.jit.wasm-builder/wasm-buffer-byte" [46 :var "mb"] [47 :call "vs.jit.runtime-abi/typed-vt" [48 :any "dom nth"]]]]]]]]]] [49 :recur [50 :op "inc" ["raw"] [51 :var "k"]]]] [52 :const nil]]] [53 :const ":ok"]]]
+cost none :any 7
 caps
 effect 2 any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

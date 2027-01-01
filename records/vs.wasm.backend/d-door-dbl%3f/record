@@ -23,8 +23,11 @@ leaf fn 16 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-door-dbl?" ["lp"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const ":-"] [4 :const ":i32"] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :var "lp"] [8 :call "vs.wasm.backend/int-form" [9 :const 65536]]] [10 :const 0] [11 :call "vs.compiler-utils/dsl-list6" [12 :any "op quote"] [13 :const ":-"] [14 :const ":i32"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :var "lp"] [18 :call "vs.wasm.backend/slab-end"]] [19 :call "vs.compiler-utils/dsl-list6" [20 :any "op quote"] [21 :const ":-"] [22 :const ":i32"] [23 :call "vs.compiler-utils/dsl-list3" [24 :any "op quote"] [25 :call "vs.compiler-utils/dsl-list2" [26 :any "op quote"] [27 :var "lp"]] [28 :const -151587082]] [29 :call "vs.compiler-utils/dsl-list3" [30 :any "op quote"] [31 :call "vs.compiler-utils/dsl-list3" [32 :any "op quote"] [33 :call "vs.compiler-utils/dsl-list4" [34 :any "op quote"] [35 :var "lp"] [36 :const ":offset"] [37 :const 8]] [38 :call "vs.wasm.backend/int-form" [39 :const 843141205]]] [40 :call "vs.compiler-utils/dsl-list3" [41 :any "op quote"] [42 :call "vs.compiler-utils/dsl-list4" [43 :any "op quote"] [44 :var "lp"] [45 :const ":offset"] [46 :const 12]] [47 :call "vs.wasm.backend/int-form" [48 :const 543973988]]]] [49 :const 0]] [50 :const 0]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

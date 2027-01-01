@@ -30,10 +30,13 @@ leaf fn 23 "vs.analyzer/ty-join-terms"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36] [[:Assoc t3 :long t4 t5] [:Assoc t6 t4 [:any :ambiguous] t7] [:Conj t10 t11 t12] [:Conj t13 t14 t15] [:Conj t16 [:tuple t8 t17 t3] t18] [:Conj t19 [:tuple t4 t3] t20] [:Conj t8 t3 t9] [:Counted t0] [:Counted t11] [:Counted t4] [:Counted t8] [:Get t1 t4 [:or :nil t22]] [:Get t6 t4 t21] [:Join :nil t24 [:or :nil t24]] [:Join :nil t3 t17] [:Join :nil t6 t2] [:Join :nil t8 t23] [:Join [:tuple :string t19] t34 t29] [:Join [:tuple :string t4 t23 t3] t33 t31] [:Join [:tuple :string] t12 t10] [:Join [:tuple :string] t18 t16] [:Join [:tuple] t15 t13] [:Join [:tuple] t20 t19] [:Join [:tuple] t9 t8] [:Join [:vec t36] [:vec t11] [:tuple]] [:Join t1 t7 t6] [:Join t10 t35 t32] [:Join t16 t27 t34] [:Join t24 [:or :string [:vec :string]] t35] [:Join t25 t4 t28] [:Join t28 t30 t3] [:Join t29 t4 t30] [:Join t32 t8 t33] [:Join t4 t22 t25] [:Join t4 t26 t27] [:Join t8 t31 t26] [:Seqable t0 t4] [:Seqable t11 t14] [:Seqable t13 t36] [:Seqable t4 t4] [:Seqable t5 [:any :ambiguous]] [:Seqable t8 t11]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-cyc-round" ["ms" "g"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :var "g"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :any "count-receiver"]] [8 :let "z" [9 :any "dom nth"] [10 :let "ix" [11 :call "vs.analyzer/ty-out-ix" [12 :any "dom nth"]] [13 :let "v" [14 :any "dom nth"] [15 :let "p" [16 :any "no-axiom assoc"] [17 :if [18 :call "vs.analyzer/ty-ready-in?" [19 :op "map" []] [20 :var "p"]] [21 :let "o" [22 :call "vs.analyzer/ty-zonk-in" [23 :op "map" []] [24 :call "vs.analyzer/ty-fire-out" [25 :var "p"]]] [26 :if [27 :call "vs.analyzer/ty-gr?" [28 :op "map" []] [29 :var "o"]] [30 :recur [31 :op "+" ["raw" "raw"] [32 :var "i"] [33 :const 1]] [34 :any "no-axiom assoc"]] [35 :const nil]]] [36 :const nil]]]]]] [37 :var "acc"]]]]
+cost none :any 7
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-cyc-round vs.analyzer/ty-ready-in? vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-exact-mode r:g:vs.analyzer/ty-rows-cache r:g:vs.analyzer/ty-sub r:g:vs.analyzer/ty-term-cache w:g:vs.analyzer/ty-exact-mode w:g:vs.analyzer/ty-rows-cache w:g:vs.analyzer/ty-term-cache
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

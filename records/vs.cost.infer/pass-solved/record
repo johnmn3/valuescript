@@ -60,9 +60,12 @@ inline vs.cost.infer/lf-zero?
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/none!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :c] :long] [:Get t0 [:key :c] [:any :loop-widen]] [:Get t0 [:key :p] [:any :loop-widen]] [:Get t3 [:key :callees] t4] [:Get t3 [:key :dom] t5] [:Seqable t1 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/pass-solved" ["res" "cir" "table" "cd"] [1 :let "vec__0" [2 :var "cir"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "_'1" [6 :any "no-axiom clojure.core/nth"] [7 :let "self" [8 :any "no-axiom clojure.core/nth"] [9 :let "ps" [10 :any "no-axiom clojure.core/nth"] [11 :let "body" [12 :any "no-axiom clojure.core/nth"] [13 :let "st" [14 :call "vs.cost.infer/walk" [15 :call "vs.cost.infer/with-facts" [16 :any "map-items"] [17 :var "body"]] [18 :any "op map"] [19 :op "vector" []] [20 :var "body"]] [21 :let "ns" [22 :call "vs.cost.infer/all-nodes" [23 :var "body"]] [24 :let "_'2" [25 :if [26 :let "and__0" [27 :op "<" ["raw" "raw"] [28 :const 0] [29 :any "count-receiver"]] [30 :if [31 :var "and__0"] [32 :any "no-axiom not"] [33 :var "and__0"]]] [34 :call "vs.cost.infer/none!" [35 :const ":recursion"] [36 :any "no-axiom first"]] [37 :const nil]] [38 :any "map-items"]]]]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 4 alloc,throw,any
 own 4 s,s,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

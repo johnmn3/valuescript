@@ -71,9 +71,12 @@ inline vs.cost.infer/bind-name!
 inline vs.cost.infer/v-map2
 inline vs.cost.infer/v-range
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join [:tuple :long t5] :nil [:or :nil t6]] [:Join [:tuple] [:vec t6] [:tuple]] [:Join t3 :nil t4] [:Join t5 t4 [:or :nil t5]] [:Seqable t0 t8] [:Seqable t1 t7] [:Seqable t7 t3]] [:fn [[t0 t1 t2] [:tuple :long :keyword :nil [:tuple] :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/cir-of-in" ["core" "dm" "sigs"] [1 :let "vec__0" [2 :var "core"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "q" [6 :any "no-axiom clojure.core/nth"] [7 :let "params" [8 :any "no-axiom clojure.core/nth"] [9 :let "body" [10 :any "no-axiom clojure.core/nth"] [11 :let "st" [12 :any "no-axiom atom"] [13 :let "pnames" [14 :call "vs.cost.infer/v-map" [15 :fn []] [16 :var "params"]] [17 :let "kd" [18 :fn []] [19 :let "env" [20 :call "vs.cost.infer/m-of" [21 :call "vs.cost.infer/v-map2" [22 :fn []] [23 :var "params"] [24 :var "pnames"]]] [25 :let "_'1" [26 :any "no-axiom swap!"] [27 :let "vec__0'1" [28 :call "vs.cost.infer/cir-walk" [29 :var "st"] [30 :var "env"] [31 :var "body"] [32 :const 1] [33 :const :true]] [34 :let "cb" [35 :any "no-axiom clojure.core/nth"] [36 :let "_'2" [37 :any "no-axiom clojure.core/nth"] [38 :op "vector" ["any" "any" "any" "any" "any"] [39 :const 0] [40 :const ":defn"] [41 :var "q"] [42 :var "pnames"] [43 :var "cb"]]]]]]]]]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,any
 own 3 s,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

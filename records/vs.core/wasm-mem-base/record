@@ -29,6 +29,9 @@ inline vs.core/prog--pr-str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/wasm-mem-base" ["mem"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/wasm-mem-scratch-base"] [4 :if [5 :any "no-axiom vs.core/rt-num?"] [6 :var "mem"] [7 :if [8 :if [9 :op "rt-map?" ["any"] [10 :var "mem"]] [11 :any "no-axiom vs.core/prog--contains?--2"] [12 :const :false]] [13 :any "no-axiom vs.core/-c2-get3"] [14 :any "op throw"]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -37,4 +40,4 @@ cons alloc raw-memory
 effect 1 alloc,read-cell,write-cell,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

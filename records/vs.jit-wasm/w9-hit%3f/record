@@ -12,9 +12,12 @@ leaf fn 5 "vs.jit-wasm/w9-predcall?"
 leaf fn 6 "vs.jit-wasm/w9-arrmap?"
 leaf fn 7 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-hit?" ["n" "tk" "which"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "which"] [4 :const 3]] [5 :if [6 :any "= of other than numbers and chars"] [7 :if [8 :any "= of other than numbers and chars"] [9 :any "= of other than numbers and chars"] [10 :if [11 :any "= of other than numbers and chars"] [12 :call "vs.jit-wasm/w9-reduce?" [13 :var "n"]] [14 :call "vs.jit-wasm/w9-mcn?" [15 :var "n"]]]] [16 :const :false]] [17 :if [18 :any "= of other than numbers and chars"] [19 :if [20 :any "= of other than numbers and chars"] [21 :call "vs.jit-wasm/w9-predcall?" [22 :var "n"]] [23 :call "vs.jit-wasm/w9-arrmap?" [24 :var "n"]]] [25 :const :false]]]]
+cost none :any 6
 caps
 cons alloc
 effect 3 alloc,read-cell,any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

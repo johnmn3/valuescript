@@ -27,9 +27,12 @@ leaf fn 20 "throw-error"
 inline vs.wasm.encode/refuse!
 type 1 [:fn [[:string] :long]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/vt-byte" ["t"] [1 :if [2 :op "identical?" ["any" "any"] [3 :var "t"] [4 :const ":i32"]] [5 :const 127] [6 :if [7 :op "identical?" ["any" "any"] [8 :var "t"] [9 :const ":f64"]] [10 :const 124] [11 :if [12 :op "identical?" ["any" "any"] [13 :var "t"] [14 :const ":i64"]] [15 :const 126] [16 :if [17 :op "identical?" ["any" "any"] [18 :var "t"] [19 :const ":f32"]] [20 :const 125] [21 :if [22 :op "identical?" ["any" "any"] [23 :var "t"] [24 :const ":v128"]] [25 :const 123] [26 :call "vs.wasm.encode/refuse!" [27 :any "str of other than a text and a raw number"]]]]]]]]
+cost none :any 27
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

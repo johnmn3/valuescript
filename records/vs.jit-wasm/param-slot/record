@@ -7,8 +7,11 @@ leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "slot"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/param-slot" ["node" "i"] [1 :call "vs.jit-wasm/ir-get" [2 :call "vs.jit-wasm/ir-nth" [3 :call "vs.jit-wasm/ir-get" [4 :var "node"] [5 :const :other]] [6 :var "i"]] [7 :const :other]]]
+cost none :callee 3
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

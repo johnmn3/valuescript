@@ -10,8 +10,11 @@ leaf fn 3 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :sub :long t0 t4] [:Arith :sub :long t2 t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join :long t12 t15] [:Join :long t13 t14] [:Join :long t15 t13] [:Join :long t16 t17] [:Join :long t18 t16] [:Join :long t19 t20] [:Join :long t6 t7] [:Join :long t8 t9] [:Join :long t9 t12] [:Join :nil t21 t22] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t2 t2] :nil t21] [:Join t16 :long t24] [:Join t16 t23 t27] [:Join t16 t24 t29] [:Join t16 t29 t30] [:Join t17 t26 t28] [:Join t17 t27 t31] [:Join t19 :long t23] [:Join t19 t28 t32] [:Join t2 :long t8] [:Join t20 t32 t19] [:Join t23 t11 t26] [:Join t3 :long :long] [:Join t30 t31 t18] [:Join t7 :long t2] [:Join t8 t14 t25] [:Join t8 t25 t10] [:Seqable [:or :nil t1] t6]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-binding-mt" ["init" "slot" "e"] [1 :call "vs.jit-wasm/w5-demote-type" [2 :var "e"] [3 :var "slot"] [4 :call "vs.jit-wasm/w5-init-mt" [5 :var "init"] [6 :var "e"]]]]
+cost none :callee 4
 caps
 effect 3 read-cell,any
 own 3 s,b,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

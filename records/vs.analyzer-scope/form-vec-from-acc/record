@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/form-vec-from-acc" ["acc"] [1 :let "n" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :any "no-axiom scope-form-count"]] [6 :let "b" [7 :call "vs.analyzer-scope/frame-create-form" [8 :const 1986356000] [9 :var "n"]] [10 :let "_" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "n"]] [17 :let "_'1" [18 :call "vs.analyzer-scope/frame-set-slot-offset" [19 :var "b"] [20 :var "i"] [21 :any "no-axiom form-nth"]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :const 1]]]] [26 :const nil]]] [27 :var "b"]]]]]
+cost none :any 3
 caps
 effect 1 write-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

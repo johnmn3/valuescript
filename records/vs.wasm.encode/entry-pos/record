@@ -28,9 +28,12 @@ inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/entry-pos" ["form" "nf"] [1 :loop [["i" [2 :const 2]]] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :call "vs.wasm.encode/refuse!" [6 :const :other]] [7 :if [8 :call "vs.wasm.encode/head?" [9 :call "vs.compiler-utils/form-nth" [10 :var "form"] [11 :var "i"]] [12 :any "op quote"]] [13 :var "i"] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t3] [:Arith :add t4 :long t5] [:Join t3 t5 t6] [:Join t6 t5 t4] [:Num t4]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/mem-align-of" ["form" "n" "op"] [1 :let "a" [2 :call "vs.wasm.encode/mem-opt" [3 :var "form"] [4 :var "n"] [5 :const ":align"]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.wasm.encode/mem-align" [9 :var "op"]] [10 :loop [["k" [11 :const 0]] ["v" [12 :const 1]]] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :var "k"] [16 :recur [17 :op "inc" ["raw"] [18 :var "k"]] [19 :op "*" ["raw" "raw"] [20 :var "v"] [21 :const 2]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

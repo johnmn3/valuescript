@@ -6,8 +6,11 @@ module fn fn.wasm sha256:5c2f6dc610ea6ff97720f9d9e693ee91755e305431d5085f6f61166
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/num-gt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--pos?" ["x"] [1 :if [2 :op ">" ["raw" "raw"] [3 :any "no-axiom vs.core/rt-num"] [4 :const 0]] [5 :const :true] [6 :const :false]]]
+cost none :any 3
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

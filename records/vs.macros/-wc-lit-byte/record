@@ -14,8 +14,11 @@ leaf fn 7 "vs.core/rt-str-byte-at"
 leaf fn 8 "vs.core/num-lt"
 inline vs.macros/-wc-kw
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-wc-lit-byte" ["d"] [1 :if [2 :call "vs.macros/-kw-is?" [3 :call "vs.macros/-wc-kw" [4 :var "d"]] [5 :const :other]] [6 :call "vs.macros/-fnth" [7 :var "d"] [8 :const 1]] [9 :if [10 :call "vs.macros/-kw-is?" [11 :call "vs.macros/-wc-kw" [12 :var "d"]] [13 :const :other]] [14 :let "s" [15 :call "vs.macros/-fnth" [16 :var "d"] [17 :const 1]] [18 :if [19 :any "= of other than numbers and chars"] [20 :let "b" [21 :any "no-axiom vs.core/rt-str-byte-at"] [22 :if [23 :op "<" ["raw" "raw"] [24 :var "b"] [25 :const 128]] [26 :var "b"] [27 :const -1]]] [28 :const -1]]] [29 :const -1]]]]
+cost none :callee 3
 caps
 effect 1 io
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -31,9 +31,12 @@ leaf clo-f1be16179316761a 5 "vs.core/rt-accpush"
 leaf clo-f1be16179316761a 6 "vs.core/num-ge"
 inline vs.core/prog-h-range-seq
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 t4 t3] [:Arith :add t0 t6 t7] [:Arith :add t3 t4 t5] [:Arith :mul :long t2 t6] [:Arith :mul [:any [:no-summary "vs.core/rt-range-n"]] t2 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-list0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-coll-range" ["a" "b" "s"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :any "= of other than numbers and chars"] [5 :any "no-axiom vs.core/rt-list0"] [6 :any "no-axiom vs.core/lazy-seq-named"]] [7 :let "n" [8 :any "no-axiom vs.core/rt-range-n"] [9 :if [10 :op ">" ["raw" "raw"] [11 :var "n"] [12 :const 1048576]] [13 :any "no-axiom vs.core/prog-h-range-seq"] [14 :if [15 :any "= of other than numbers and chars"] [16 :any "no-axiom vs.core/rt-list0"] [17 :any "no-axiom vs.core/prog-h-range-seq"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,write-cell,any
 own 3 s,b,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

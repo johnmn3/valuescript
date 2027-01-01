@@ -6,8 +6,11 @@ module fn fn.wasm sha256:30f306bebcf8fd0215fc6158094676b97c49ebbd990b2cb65400cb6
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.core/num-int"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/mark-str-fi" ["mb" "idx"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit.runtime-abi/frame-set-slot-offset" [5 :var "mb"] [6 :const 40] [7 :any "no-axiom vs.core/num-int"]] [8 :const nil]] [9 :const nil]]]
+cost none :any 3
 caps
 effect 2 write-cell,io w:p0
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

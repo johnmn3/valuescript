@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer/form-mentions?"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/form-mentions?" ["x" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "= of other than numbers and chars"] [4 :if [5 :let "or__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom form-vector?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom form-map?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :call "vs.analyzer/form-set?" [21 :var "x"]]]]]]]] [22 :let "n" [23 :any "no-axiom form-count"] [24 :loop [["i" [25 :const 0]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :var "n"]] [30 :if [31 :call "vs.analyzer/form-mentions?" [32 :any "no-axiom form-nth"] [33 :var "nm"]] [34 :const :true] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "i"] [38 :const 1]]]] [39 :const :false]]]] [40 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

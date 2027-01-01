@@ -5,8 +5,11 @@ span sha256:be31d3ec485595f7472c661e909113517a364076d1428a38cf2da3b894bfec84 64
 module fn fn.wasm sha256:87e98638a93598f3657b5de78c1d29a85cb56aabbc0ffcf4cbcbc136dc77e149 419 kind=1
 leaf fn 0 "vs.core/lazy-force"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/lazy-realize" ["lz"] [1 :any "no-axiom vs.core/lazy-force"]]
+cost none :any 1
 caps
 effect 1 read-cell,any r:p0
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

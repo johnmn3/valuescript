@@ -27,9 +27,12 @@ leaf fn 20 "throw-error"
 inline vs.wasm.encode/vt-byte
 type 1 [:fn [[[:or :nil :string]] :long]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/bt-byte" ["t"] [1 :if [2 :any "no-axiom nil?"] [3 :const 64] [4 :call "vs.wasm.encode/vt-byte" [5 :var "t"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -23,9 +23,12 @@ leaf fn 16 "update-in"
 leaf fn 17 "vs.analyzer/ksr-apply-update-in"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [[:Join :nil [:or :nil t0] t1]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-state-step" ["step" "ctx" "chain" "bindings"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const nil] [4 :if [5 :any "no-axiom form-list?"] [6 :let "n" [7 :any "no-axiom form-count"] [8 :let "h" [9 :if [10 :op ">" ["raw" "raw"] [11 :var "n"] [12 :const 0]] [13 :any "no-axiom form-nth"] [14 :const nil]] [15 :let "hn" [16 :if [17 :any "no-axiom reader-symbol?"] [18 :any "no-axiom reader-symbol-name"] [19 :const :other]] [20 :if [21 :any "= of other than numbers and chars"] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :call "vs.analyzer/ksr-apply-assoc" [25 :call "vs.analyzer/f1-acc-from" [26 :var "step"] [27 :const 1] [28 :var "n"]] [29 :var "ctx"] [30 :var "chain"] [31 :var "bindings"]] [32 :const nil]] [33 :if [34 :any "= of other than numbers and chars"] [35 :if [36 :any "no-axiom vs.core/num-ge"] [37 :call "vs.analyzer/ksr-apply-update" [38 :any "no-axiom form-nth"] [39 :any "no-axiom form-nth"] [40 :call "vs.analyzer/f1-acc-from" [41 :var "step"] [42 :const 3] [43 :var "n"]] [44 :var "ctx"] [45 :var "chain"] [46 :var "bindings"]] [47 :const nil]] [48 :if [49 :any "= of other than numbers and chars"] [50 :if [51 :any "no-axiom vs.core/num-ge"] [52 :call "vs.analyzer/ksr-apply-assoc-in" [53 :any "no-axiom form-nth"] [54 :any "no-axiom form-nth"] [55 :var "ctx"] [56 :var "chain"] [57 :var "bindings"]] [58 :const nil]] [59 :if [60 :any "= of other than numbers and chars"] [61 :if [62 :any "no-axiom vs.core/num-ge"] [63 :call "vs.analyzer/ksr-apply-update-in" [64 :any "no-axiom form-nth"] [65 :any "no-axiom form-nth"] [66 :call "vs.analyzer/f1-acc-from" [67 :var "step"] [68 :const 3] [69 :var "n"]] [70 :var "ctx"] [71 :var "chain"] [72 :var "bindings"]] [73 :const nil]] [74 :const nil]]]]]]]] [75 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/ksr-temps w:g:vs.analyzer/ksr-temps
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

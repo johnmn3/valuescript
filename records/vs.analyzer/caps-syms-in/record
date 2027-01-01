@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/char-count"
 leaf fn 11 "nth"
 inline vs.analyzer/caps-set-into
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-set-assoc"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-syms-in" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom vs.core/rt-set-assoc"] [6 :any "no-axiom vs.core/rt-setof-own"]] [7 :if [8 :let "or__0" [9 :any "no-axiom form-list?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom form-vector?"] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "no-axiom form-map?"] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :call "vs.analyzer/form-set?" [24 :var "x"]]]]]]]] [25 :loop [["i" [26 :const 0]] ["s" [27 :any "no-axiom vs.core/rt-setof-own"]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :any "no-axiom form-count"]] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 1]] [36 :call "vs.analyzer/caps-set-into" [37 :var "s"] [38 :call "vs.analyzer/caps-syms-in" [39 :any "no-axiom form-nth"]]]] [40 :var "s"]]] [41 :any "no-axiom vs.core/rt-setof-own"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

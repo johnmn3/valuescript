@@ -36,6 +36,9 @@ inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long [:or :nil :ratio]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-subvec" ["v" "a" "b"] [1 :let "e" [2 :any "no-axiom vs.core/line-view-entry"] [3 :let "n" [4 :any "no-axiom vs.core/line-view-count"] [5 :if [6 :if [7 :op "<" ["raw" "raw"] [8 :var "a"] [9 :const 0]] [10 :const :true] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "b"] [14 :var "a"]] [15 :const :true] [16 :op "<" ["raw" "raw"] [17 :var "n"] [18 :var "b"]]]] [19 :any "op throw"] [20 :if [21 :any "= of other than numbers and chars"] [22 :let "p" [23 :if [24 :any "= of other than numbers and chars"] [25 :any "no-axiom vs.core/rt-struct-get"] [26 :any "no-axiom vs.core/line-view-start"]] [27 :any "no-axiom vs.core/line-view"]] [28 :let "base" [29 :any "no-axiom vs.core/rt-seqat"] [30 :let "lo" [31 :any "no-axiom vs.core/line-view-start"] [32 :let "hi" [33 :any "no-axiom vs.core/rt-struct-get"] [34 :let "lim" [35 :if [36 :any "= of other than numbers and chars"] [37 :any "no-axiom vs.core/rt-struct-get"] [38 :any "no-axiom vs.core/line-view-start"]] [39 :let "sv" [40 :any "no-axiom vs.core/line-view"] [41 :let "_" [42 :any "no-axiom vs.core/line-view-sub-entry!"] [43 :var "sv"]]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -44,4 +47,4 @@ cons alloc
 effect 3 alloc,read-cell,write-cell,throw,any
 own 3 s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -25,9 +25,12 @@ inline vs.toolchain.meter/put
 inline vs.toolchain.meter/put-range
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41] [[:Arith :add :long t4 :long] [:Arith :add t11 t12 t13] [:Arith :add t11 t16 t17] [:Arith :add t14 t12 t4] [:Arith :add t14 t16 t18] [:Arith :add t15 t12 t7] [:Arith :add t15 t16 t19] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mul t20 :long t12] [:Arith :mul t21 :long t16] [:Arith :quot t22 :long t23] [:Arith :quot t24 :long t25] [:Arith :rem t22 :long t5] [:Arith :rem t24 :long t9] [:Arith :sub t20 :long t21] [:Conj t26 :long t27] [:Conj t26 t20 t30] [:Conj t28 t5 t29] [:Conj t28 t6 t33] [:Conj t31 t20 t32] [:Conj t34 t35 t36] [:Conj t37 t10 t39] [:Conj t37 t9 t38] [:Counted t38] [:Join :long t17 t11] [:Join :long t18 t14] [:Join :long t19 t15] [:Join [:tuple] t33 t28] [:Join [:tuple] t39 t37] [:Join t1 :long :long] [:Join t13 t23 t22] [:Join t27 t36 t34] [:Join t29 t40 t3] [:Join t3 t30 t26] [:Join t3 t32 t31] [:Join t34 t31 t40] [:Join t41 t25 t24] [:Join t8 t7 t41] [:Seqable t0 t20] [:Seqable t38 t35]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/exports" ["bs" "a" "k"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["out" [10 :call "vs.toolchain.meter/enc-u" [11 :var "n"]]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "q" [17 :call "vs.toolchain.meter/name-end" [18 :var "bs"] [19 :var "p"]] [20 :let "kd" [21 :any "dom nth"] [22 :let "r" [23 :call "vs.toolchain.meter/leb-end" [24 :var "bs"] [25 :op "+" ["box" "box"] [26 :var "q"] [27 :const 1]]] [28 :recur [29 :op "+" ["raw" "raw"] [30 :var "i"] [31 :const 1]] [32 :var "r"] [33 :if [34 :any "= of other than numbers and chars"] [35 :call "vs.toolchain.meter/put" [36 :any "conj-receiver"] [37 :call "vs.toolchain.meter/enc-u" [38 :call "vs.toolchain.meter/moved" [39 :call "vs.toolchain.meter/uleb" [40 :var "bs"] [41 :op "+" ["box" "box"] [42 :var "q"] [43 :const 1]]] [44 :var "k"]]]] [45 :call "vs.toolchain.meter/put-range" [46 :var "out"] [47 :var "bs"] [48 :var "p"] [49 :var "r"]]]]]]] [50 :var "out"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

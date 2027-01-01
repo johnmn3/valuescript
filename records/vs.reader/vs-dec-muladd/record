@@ -23,9 +23,12 @@ inline vs.reader/vs-parse-digits
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul :long t1 t5] [:Arith :mul t8 :long t9] [:Arith :quot t7 :long t8] [:Arith :sub t7 t9 t3] [:Counted t0] [:Join t2 t8 t6]] [:fn [[t0 t1 t2] :string]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-dec-muladd" ["s" "m" "d"] [1 :loop [["i" [2 :any "count-receiver"]] ["carry" [3 :var "d"]] ["out" [4 :const :other]]] [5 :if [6 :let "or__0" [7 :op ">" ["raw" "raw"] [8 :var "i"] [9 :const 0]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :op ">" ["raw" "raw"] [14 :var "carry"] [15 :const 0]]]] [16 :let "dg" [17 :if [18 :op ">" ["raw" "raw"] [19 :var "i"] [20 :const 0]] [21 :call "vs.reader/vs-parse-digits" [22 :any "no-axiom vs.core/rt-text-subs3"]] [23 :const 0]] [24 :let "t" [25 :op "+" ["raw" "raw"] [26 :op "*" ["raw" "raw"] [27 :var "dg"] [28 :var "m"]] [29 :var "carry"]] [30 :let "q" [31 :op "quot" ["raw" "raw"] [32 :var "t"] [33 :const 10]] [34 :let "r" [35 :op "-" ["raw" "raw"] [36 :var "t"] [37 :op "*" ["raw" "raw"] [38 :var "q"] [39 :const 10]]] [40 :recur [41 :if [42 :op ">" ["raw" "raw"] [43 :var "i"] [44 :const 0]] [45 :op "-" ["raw" "raw"] [46 :var "i"] [47 :const 1]] [48 :const 0]] [49 :var "q"] [50 :any "str of other than a text and a raw number"]]]]]] [51 :var "out"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,io
 own 3 b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

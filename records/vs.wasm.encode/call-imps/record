@@ -28,9 +28,12 @@ inline vs.wasm.encode/qual
 inline vs.wasm.encode/strv
 inline vs.wasm.encode/vidx
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:vec [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] :string]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/call-imps" ["P"] [1 :let "pns" [2 :any "dom nth"] [3 :let "ci" [4 :any "dom nth"] [5 :let "calls" [6 :any "dom nth"] [7 :let "types" [8 :any "dom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :any "count-receiver"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "i"]] [19 :let "s" [20 :any "dom nth"] [21 :let "j" [22 :call "vs.wasm.encode/vidx" [23 :any "dom nth"] [24 :var "s"]] [25 :let "ti" [26 :call "vs.wasm.encode/vidx" [27 :var "types"] [28 :call "vs.wasm.encode/csig" [29 :var "ci"] [30 :var "s"]]] [31 :if [32 :any "no-axiom vs.core/num-ge"] [33 :let "q" [34 :call "vs.wasm.encode/fnth" [35 :any "dom nth"] [36 :const 1]] [37 :let "m" [38 :any "no-axiom reader-symbol-ns"] [39 :let "f" [40 :any "no-axiom reader-symbol-name"] [41 :op "conj" ["any" "any"] [42 :var "v"] [43 :any "vector-items"]]]]] [44 :op "conj" ["any" "any"] [45 :var "v"] [46 :any "vector-items"]]]]]]] [47 :var "v"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any r:g:vs.wasm.encode/od-byte-state
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

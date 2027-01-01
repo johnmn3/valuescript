@@ -20,8 +20,11 @@ inline vs.jit-wasm/w5-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t4 t5] [:Join t1 t2 t7] [:Join t5 t4 t6]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-mul-fits" ["mb" "s0" "s1" "ks" "kv"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "ks"] [4 :const 0]] [5 :let "_" [6 :call "vs.jit.wasm-builder/local-get" [7 :var "mb"] [8 :var "s0"]] [9 :let "_'1" [10 :call "vs.jit-wasm/w5-emit-pow2" [11 :var "mb"] [12 :const 31]] [13 :let "_'2" [14 :call "vs.jit-wasm/w5-op" [15 :var "mb"] [16 :const 124]] [17 :let "_'3" [18 :call "vs.jit.wasm-builder/local-get" [19 :var "mb"] [20 :var "s1"]] [21 :let "_'4" [22 :call "vs.jit-wasm/w5-emit-pow2" [23 :var "mb"] [24 :const 31]] [25 :let "_'5" [26 :call "vs.jit-wasm/w5-op" [27 :var "mb"] [28 :const 124]] [29 :let "_'6" [30 :call "vs.jit-wasm/w5-op" [31 :var "mb"] [32 :const 132]] [33 :let "_'7" [34 :call "vs.jit-wasm/w5-i64-const" [35 :var "mb"] [36 :const 32]] [37 :let "_'8" [38 :call "vs.jit-wasm/w5-op" [39 :var "mb"] [40 :const 136]] [41 :call "vs.jit-wasm/w5-op" [42 :var "mb"] [43 :const 80]]]]]]]]]]] [44 :if [45 :any "= of other than numbers and chars"] [46 :call "vs.jit.wasm-builder/i32-const" [47 :var "mb"] [48 :const 1]] [49 :call "vs.jit-wasm/w5-emit-fits" [50 :var "mb"] [51 :if [52 :any "= of other than numbers and chars"] [53 :var "s0"] [54 :var "s1"]] [55 :call "vs.jit-wasm/w5-mul-window" [56 :var "kv"]]]]]]
+cost none :callee 6
 caps
 effect 5 any
 own 5 s,s,s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

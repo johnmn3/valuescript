@@ -14,8 +14,11 @@ leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/ir-count"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-sc-need-kids" ["node" "tk"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "m0" [5 :loop [["i" [6 :const 0]] ["m" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :var "m"] [11 :let "c" [12 :call "vs.jit-wasm/ir-get" [13 :var "node"] [14 :call "vs.jit-wasm/w7i-node-ref" [15 :var "tk"] [16 :var "i"]]] [17 :if [18 :any "no-axiom nil?"] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]] [22 :var "m"]] [23 :let "q" [24 :call "vs.jit-wasm/w5-sc-need" [25 :var "c"]] [26 :recur [27 :op "inc" ["raw"] [28 :var "i"]] [29 :if [30 :op ">" ["raw" "raw"] [31 :var "q"] [32 :var "m"]] [33 :var "q"] [34 :var "m"]]]]]]]] [35 :let "sn" [36 :call "vs.jit-wasm/w7i-seq-ref-count" [37 :var "tk"]] [38 :loop [["i'1" [39 :const 0]] ["m'1" [40 :var "m0"]]] [41 :if [42 :any "no-axiom vs.core/num-ge"] [43 :var "m'1"] [44 :let "c'1" [45 :call "vs.jit-wasm/ir-get" [46 :var "node"] [47 :call "vs.jit-wasm/w7i-seq-ref" [48 :var "tk"] [49 :var "i'1"]]] [50 :if [51 :any "no-axiom nil?"] [52 :recur [53 :op "inc" ["raw"] [54 :var "i'1"]] [55 :var "m'1"]] [56 :let "k" [57 :call "vs.jit-wasm/ir-count" [58 :var "c'1"]] [59 :let "m2" [60 :loop [["j" [61 :const 0]] ["mm" [62 :var "m'1"]]] [63 :if [64 :any "no-axiom vs.core/num-ge"] [65 :var "mm"] [66 :let "q'1" [67 :call "vs.jit-wasm/w5-sc-need" [68 :call "vs.jit-wasm/ir-nth" [69 :var "c'1"] [70 :var "j"]]] [71 :recur [72 :op "inc" ["raw"] [73 :var "j"]] [74 :if [75 :op ">" ["raw" "raw"] [76 :var "q'1"] [77 :var "mm"]] [78 :var "q'1"] [79 :var "mm"]]]]]] [80 :recur [81 :op "inc" ["raw"] [82 :var "i'1"]] [83 :var "m2"]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

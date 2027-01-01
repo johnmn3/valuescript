@@ -17,9 +17,12 @@ leaf fn 10 "vs.macros/f6-xf-bounds-ok"
 leaf fn 11 "vs.core/num-lt"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-xf-bounds-ok" ["xf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :true] [4 :if [5 :call "vs.form-runtime/isList" [6 :var "xf"]] [7 :let "h" [8 :call "vs.macros/-fnth" [9 :var "xf"] [10 :const 0]] [11 :if [12 :call "vs.macros/f6-sym-named?" [13 :var "h"] [14 :const :other]] [15 :const :true] [16 :if [17 :call "vs.macros/f6-sym-named?" [18 :var "h"] [19 :const :other]] [20 :const :true] [21 :if [22 :call "vs.macros/f6-sym-named?" [23 :var "h"] [24 :const :other]] [25 :let "n" [26 :call "vs.form-runtime/formCount" [27 :var "xf"]] [28 :loop [["i" [29 :const 1]]] [30 :if [31 :op "<" ["raw" "raw"] [32 :var "i"] [33 :var "n"]] [34 :if [35 :call "vs.macros/f6-xf-bounds-ok" [36 :call "vs.macros/-fnth" [37 :var "xf"] [38 :var "i"]]] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "i"] [42 :const 1]]] [43 :const :false]] [44 :const :true]]]] [45 :const :false]]]]] [46 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

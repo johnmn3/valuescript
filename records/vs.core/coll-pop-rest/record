@@ -40,9 +40,12 @@ inline vs.core/-hostless-wall
 inline vs.core/tag-list
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/coll-pop-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "dom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :any "= of other than numbers and chars"] [12 :if [13 :op "=" ["raw" "raw"] [14 :var "c"] [15 :const 0]] [16 :any "op throw"] [17 :any "no-axiom vs.core/tag-list"]] [18 :if [19 :if [20 :any "= of other than numbers and chars"] [21 :const :true] [22 :any "= of other than numbers and chars"]] [23 :if [24 :op "=" ["raw" "raw"] [25 :var "c"] [26 :const 0]] [27 :any "op throw"] [28 :any "no-axiom vs.core/-hostless-wall"]] [29 :if [30 :op "=" ["raw" "raw"] [31 :var "c"] [32 :const 0]] [33 :any "op throw"] [34 :any "op interop"]]]]]] [35 :if [36 :any "no-axiom ref-instance?"] [37 :any "op throw"] [38 :any "op throw"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

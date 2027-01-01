@@ -20,9 +20,12 @@ leaf fn 13 "strs"
 leaf fn 14 "syms"
 inline vs.analyzer/ksr-acc-cat
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-bound-syms" ["bf"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-1" [5 :var "bf"]]] [6 :if [7 :any "no-axiom form-vector?"] [8 :call "vs.analyzer/make-vector" [9 :loop [["i" [10 :const 0]] ["a" [11 :call "vs.analyzer/reader-accum-new"]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :any "no-axiom form-count"]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]] [20 :call "vs.analyzer/ksr-acc-cat" [21 :var "a"] [22 :call "vs.analyzer/ksr-bound-syms" [23 :any "no-axiom form-nth"]]]] [24 :var "a"]]]] [25 :if [26 :any "no-axiom form-map?"] [27 :call "vs.analyzer/make-vector" [28 :loop [["i'1" [29 :const 0]] ["a'1" [30 :call "vs.analyzer/reader-accum-new"]]] [31 :if [32 :op "<" ["raw" "raw"] [33 :var "i'1"] [34 :any "no-axiom form-count"]] [35 :let "k" [36 :any "no-axiom form-nth"] [37 :let "v" [38 :any "no-axiom form-nth"] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "i'1"] [42 :const 2]] [43 :if [44 :any "no-axiom reader-symbol?"] [45 :call "vs.analyzer/reader-accum-push" [46 :var "a'1"] [47 :var "k"]] [48 :if [49 :let "and__0" [50 :any "no-axiom reader-keyword?"] [51 :if [52 :var "and__0"] [53 :any "= of other than numbers and chars"] [54 :var "and__0"]]] [55 :call "vs.analyzer/reader-accum-push" [56 :var "a'1"] [57 :var "v"]] [58 :if [59 :let "and__0'1" [60 :any "no-axiom reader-keyword?"] [61 :if [62 :var "and__0'1"] [63 :let "or__0" [64 :any "= of other than numbers and chars"] [65 :if [66 :var "or__0"] [67 :var "or__0"] [68 :let "or__1" [69 :any "= of other than numbers and chars"] [70 :if [71 :var "or__1"] [72 :var "or__1"] [73 :any "= of other than numbers and chars"]]]]] [74 :var "and__0'1"]]] [75 :call "vs.analyzer/ksr-acc-cat" [76 :var "a'1"] [77 :var "v"]] [78 :var "a'1"]]]]]]] [79 :var "a'1"]]]] [80 :call "vs.analyzer/make-vector" [81 :call "vs.analyzer/reader-accum-new"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

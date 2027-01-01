@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/rt-drop-own"
 inline vs.jit.wasm-builder/meta-armed
 inline vs.jit.wasm-builder/meta-set!
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:tuple :long :long :long :long :long :long :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/meta-export-bytes" ["mb"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "fi" [5 :call "vs.jit.wasm-builder/meta-funcidx" [6 :var "mb"]] [7 :if [8 :op ">" ["raw" "raw"] [9 :var "fi"] [10 :const 127]] [11 :const nil] [12 :let "_" [13 :any "no-axiom vs.core/rt-drop-own"] [14 :any "vector-items"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell w:g:vs.jit.wasm-builder/meta-pending
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

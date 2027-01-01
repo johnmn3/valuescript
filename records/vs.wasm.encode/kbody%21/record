@@ -19,9 +19,12 @@ leaf fn 12 "vs.core/num-inc"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t2 t4 t4] [:Join t3 :nil [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Num t4]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.compiler-utils/form-conj"]]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/kbody!" ["st" "form" "start" "ret" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :loop [["i" [5 :var "start"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "f" [11 :call "vs.compiler-utils/form-nth" [12 :var "form"] [13 :var "i"]] [14 :let "last?" [15 :any "= of other than numbers and chars"] [16 :let "h" [17 :if [18 :var "last?"] [19 :var "ret"] [20 :const nil]] [21 :let "_" [22 :call "vs.wasm.encode/enc!" [23 :var "st"] [24 :var "f"] [25 :var "h"] [26 :var "labels"]] [27 :let "_'1" [28 :if [29 :let "and__0" [30 :let "or__0" [31 :any "no-axiom not"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom nil?"]]] [36 :if [37 :var "and__0"] [38 :any "no-axiom not"] [39 :var "and__0"]]] [40 :call "vs.wasm.encode/b!" [41 :var "st"] [42 :const 26]] [43 :const nil]] [44 :recur [45 :op "inc" ["raw"] [46 :var "i"]]]]]]]] [47 :const nil]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,read-cell,write-cell,throw,io,any
 own 5 s,s,s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

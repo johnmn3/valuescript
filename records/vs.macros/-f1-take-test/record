@@ -29,9 +29,12 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] [:or :nil t3]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-take-test" ["kinds" "allf" "sc"] [1 :let "nk" [2 :call "vs.form-runtime/formCount" [3 :var "kinds"]] [4 :loop [["j" [5 :op "-" ["raw" "raw"] [6 :var "nk"] [7 :const 1]]] ["t" [8 :const :false]]] [9 :if [10 :op ">" ["raw" "raw"] [11 :var "j"] [12 :const 0]] [13 :recur [14 :op "-" ["raw" "raw"] [15 :var "j"] [16 :const 1]] [17 :if [18 :if [19 :call "vs.macros/-val-eq" [20 :call "vs.macros/-fnth" [21 :var "kinds"] [22 :var "j"]] [23 :const :other]] [24 :any "no-axiom not"] [25 :const :false]] [26 :let "c" [27 :call "vs.macros/-fnth" [28 :var "sc"] [29 :op "+" ["box" "box"] [30 :var "j"] [31 :const 1]]] [32 :let "one" [33 :call "vs.macros/-list4" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :call "vs.macros/-list2" [37 :call "vs.macros/-core-sym" [38 :const :other]] [39 :var "c"]] [40 :call "vs.macros/-list3" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :const 0] [44 :var "c"]] [45 :const :true]] [46 :if [47 :var "t"] [48 :call "vs.macros/-list4" [49 :call "vs.macros/-sym" [50 :const :other]] [51 :var "one"] [52 :var "t"] [53 :const :false]] [54 :var "one"]]]] [55 :var "t"]]] [56 :var "t"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

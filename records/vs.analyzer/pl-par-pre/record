@@ -24,9 +24,12 @@ inline vs.analyzer/par-l4
 inline vs.analyzer/par-s
 inline vs.analyzer/par-v
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-par-pre" ["rav" "rev" "ra-lit" "re-lit" "mn"] [1 :let "big0" [2 :call "vs.analyzer/par-l4" [3 :call "vs.analyzer/par-s" [4 :const :other]] [5 :call "vs.analyzer/par-l3" [6 :call "vs.analyzer/par-s" [7 :const :other]] [8 :var "rav"] [9 :const 1000000000]] [10 :call "vs.analyzer/par-l3" [11 :call "vs.analyzer/par-s" [12 :const :other]] [13 :call "vs.analyzer/par-l3" [14 :call "vs.analyzer/par-s" [15 :const :other]] [16 :var "rav"] [17 :var "mn"]] [18 :var "rev"]] [19 :const :true]] [20 :let "ta" [21 :call "vs.analyzer/par-l2" [22 :call "vs.analyzer/par-c" [23 :const :other]] [24 :var "rav"]] [25 :let "te" [26 :call "vs.analyzer/par-l2" [27 :call "vs.analyzer/par-c" [28 :const :other]] [29 :var "rev"]] [30 :let "big" [31 :if [32 :var "ra-lit"] [33 :if [34 :var "re-lit"] [35 :var "big0"] [36 :call "vs.analyzer/par-l4" [37 :call "vs.analyzer/par-s" [38 :const :other]] [39 :var "te"] [40 :var "big0"] [41 :const :true]]] [42 :if [43 :var "re-lit"] [44 :call "vs.analyzer/par-l4" [45 :call "vs.analyzer/par-s" [46 :const :other]] [47 :var "ta"] [48 :var "big0"] [49 :const :true]] [50 :call "vs.analyzer/par-l4" [51 :call "vs.analyzer/par-s" [52 :const :other]] [53 :var "ta"] [54 :call "vs.analyzer/par-l4" [55 :call "vs.analyzer/par-s" [56 :const :other]] [57 :var "te"] [58 :var "big0"] [59 :const :true]] [60 :const :true]]]] [61 :call "vs.analyzer/par-l4" [62 :call "vs.analyzer/par-s" [63 :const :other]] [64 :call "vs.analyzer/make-list" [65 :call "vs.analyzer/accumulator-1" [66 :call "vs.analyzer/par-v" [67 :const :other]]]] [68 :const nil] [69 :call "vs.analyzer/par-l4" [70 :call "vs.analyzer/par-s" [71 :const :other]] [72 :call "vs.analyzer/par-l3" [73 :call "vs.analyzer/par-s" [74 :const :other]] [75 :call "vs.analyzer/make-list" [76 :call "vs.analyzer/accumulator-1" [77 :call "vs.analyzer/par-v" [78 :const :other]]]] [79 :const 2]] [80 :const nil] [81 :var "big"]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 5 alloc,any
 own 5 s,s,b,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

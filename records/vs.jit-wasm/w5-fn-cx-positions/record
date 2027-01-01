@@ -25,9 +25,12 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t3] [:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Join :long t4 t5] [:Join :long t6 t7] [:Join t7 :long t8] [:Seqable [:or :nil t0] t6] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-fn-cx-positions" ["env" "pslots"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "pslots"]] [4 :loop [["i" [5 :const 0]] ["v" [6 :call "vs.jit-wasm/-vempty"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i"]] [14 :if [15 :call "vs.jit-wasm/w5-hold-mt?" [16 :call "vs.jit-wasm/w5-env-get" [17 :var "env"] [18 :call "vs.jit-wasm/-vnth" [19 :var "pslots"] [20 :var "i"]]]] [21 :call "vs.jit-wasm/-vconj" [22 :var "v"] [23 :var "i"]] [24 :var "v"]]] [25 :var "v"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

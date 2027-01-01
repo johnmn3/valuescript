@@ -21,9 +21,12 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-w39-memo-get
 inline vs.jit-wasm/ir-body
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Arith :add [:any [:no-instance :Seqable ":long"]] t3 t4] [:Arith :sub :long t5 t6] [:Arith :sub :long t7 t8] [:Conj [:or :nil t2] :long t11] [:Conj [:or :nil t9] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t10] [:Counted [:or :nil t2]] [:Counted [:or :nil t9]] [:Join :long t1 t29] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t16 t17] [:Join :long t17 t18] [:Join :long t18 t23] [:Join :long t19 t20] [:Join :long t21 t22] [:Join :long t23 t21] [:Join :long t24 t25] [:Join :long t26 t24] [:Join :long t27 t28] [:Join :nil t30 t31] [:Join [:or :long :nil] [:or :nil t9] [:or :nil t9]] [:Join [:or :nil t2] [:or :nil t9] t42] [:Join [:tuple t7 t7] :nil t30] [:Join t13 :long t5] [:Join t15 :long t7] [:Join t16 t22 t34] [:Join t16 t34 t19] [:Join t24 :long t33] [:Join t24 t32 t36] [:Join t24 t33 t38] [:Join t24 t38 t39] [:Join t25 t35 t37] [:Join t25 t36 t40] [:Join t27 :long t32] [:Join t27 t37 t41] [:Join t28 t41 t27] [:Join t32 t20 t35] [:Join t39 t40 t26] [:Join t6 :long t3] [:Join t7 :long t16] [:Join t8 :long :long] [:Seqable [:or :nil t2] t12] [:Seqable [:or :nil t9] t14]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-w39-body-pairs" ["mb" "fn" "env"] [1 :let "m" [2 :call "vs.jit-wasm/-w39-memo-get" [3 :var "mb"] [4 :const 52] [5 :const 53] [6 :var "fn"]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.jit-wasm/-w39-memo-put" [10 :var "mb"] [11 :const 52] [12 :const 53] [13 :var "fn"] [14 :call "vs.jit-wasm/w5-guard-pairs" [15 :var "fn"] [16 :var "env"] [17 :call "vs.jit-wasm/w5-check-declared" [18 :call "vs.jit-wasm/ir-body" [19 :var "fn"]] [20 :call "vs.jit-wasm/w5-collect-pairs" [21 :call "vs.jit-wasm/ir-body" [22 :var "fn"]] [23 :var "env"] [24 :call "vs.jit-wasm/-vempty"]]]]] [25 :var "m"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,io,any r:p0 w:p0
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

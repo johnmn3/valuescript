@@ -25,10 +25,13 @@ leaf fn 18 "light"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/par-light-kids?
 inline vs.analyzer/par-light-q?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/par-light-form?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const :true] [4 :if [5 :let "or__0" [6 :any "no-axiom form-vector?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom form-map?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :call "vs.analyzer/form-set?" [16 :var "x"]]]]]] [17 :const :false] [18 :if [19 :any "no-axiom form-list?"] [20 :if [21 :any "= of other than numbers and chars"] [22 :const :true] [23 :let "h" [24 :any "no-axiom form-nth"] [25 :if [26 :any "no-axiom reader-symbol?"] [27 :let "nm" [28 :any "no-axiom reader-symbol-name"] [29 :if [30 :if [31 :any "no-axiom nil?"] [32 :call "vs.analyzer/f1-local?" [33 :var "locals"] [34 :var "nm"]] [35 :const :false]] [36 :const :false] [37 :if [38 :if [39 :let "or__0'1" [40 :any "= of other than numbers and chars"] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :any "= of other than numbers and chars"]]] [45 :call "vs.analyzer/f1-core-head?" [46 :var "h"] [47 :var "nm"] [48 :var "locals"] [49 :var "ns"]] [50 :const :false]] [51 :call "vs.analyzer/par-light-let?" [52 :var "x"] [53 :var "locals"] [54 :var "ns"]] [55 :if [56 :if [57 :call "vs.analyzer/par-light-struct?" [58 :var "nm"]] [59 :call "vs.analyzer/f1-core-head?" [60 :var "h"] [61 :var "nm"] [62 :var "locals"] [63 :var "ns"]] [64 :const :false]] [65 :call "vs.analyzer/par-light-kids?" [66 :var "x"] [67 :const 1] [68 :var "locals"] [69 :var "ns"]] [70 :if [71 :if [72 :call "vs.analyzer/par-light-core?" [73 :var "nm"]] [74 :call "vs.analyzer/f1-core-head?" [75 :var "h"] [76 :var "nm"] [77 :var "locals"] [78 :var "ns"]] [79 :const :false]] [80 :call "vs.analyzer/par-light-kids?" [81 :var "x"] [82 :const 1] [83 :var "locals"] [84 :var "ns"]] [85 :if [86 :call "vs.analyzer/par-light-q?" [87 :call "vs.analyzer/f1-qname" [88 :var "h"] [89 :var "ns"]]] [90 :call "vs.analyzer/par-light-kids?" [91 :var "x"] [92 :const 1] [93 :var "locals"] [94 :var "ns"]] [95 :const :false]]]]]]] [96 :const :false]]]] [97 :const :true]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,any r:g:vs.analyzer/par-lights
 own 3 s,s,s -> scalar
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

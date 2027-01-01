@@ -15,9 +15,12 @@ leaf fn 8 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/w6k-s
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-coll-abs-of-local" ["cx" "slot"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :call "vs.wasm.backend/w6k-s" [6 :var "cx"]] [7 :call "vs.wasm.backend/lsym" [8 :var "slot"]]] [9 :call "vs.wasm.backend/d-w6k-emit-coll-abs-scratch" [10 :var "cx"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

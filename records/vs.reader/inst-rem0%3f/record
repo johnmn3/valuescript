@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :mul :long t1 t2] [:Arith :mul t1 :long t3] [:Arith :sub :long t0 t4] [:Arith :sub :long t1 t5] [:Arith :sub t0 t2 t6] [:Join :long t5 t7] [:Join t4 t0 :long] [:Join t7 :long :long]] [:fn [[t0 t1] :boolean]]]
 typed 0 long,long>any fn$t0
 typed 1 double,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/inst-rem0?" ["y" "d"] [1 :any "= of other than numbers and chars"]]
+cost none :any 1
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

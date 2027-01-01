@@ -14,9 +14,12 @@ leaf fn 7 "vs.macros/-fnth"
 leaf fn 8 "vs.macros/-agg-feq?"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-feq?" ["a" "b"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :let "and__0" [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :any "no-axiom reader-symbol-name"]] [9 :if [10 :var "and__0"] [11 :call "vs.macros/-val-eq" [12 :any "no-axiom reader-symbol-ns"] [13 :any "no-axiom reader-symbol-ns"]] [14 :var "and__0"]]] [15 :const :false]] [16 :if [17 :let "or__0" [18 :call "vs.form-runtime/isList" [19 :var "a"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :call "vs.form-runtime/isVector" [24 :var "a"]]]] [25 :if [26 :let "or__0'1" [27 :call "vs.form-runtime/isList" [28 :var "b"]] [29 :if [30 :var "or__0'1"] [31 :var "or__0'1"] [32 :call "vs.form-runtime/isVector" [33 :var "b"]]]] [34 :if [35 :any "= of other than numbers and chars"] [36 :loop [["i" [37 :const 0]]] [38 :if [39 :op "<" ["raw" "raw"] [40 :var "i"] [41 :call "vs.form-runtime/formCount" [42 :var "a"]]] [43 :if [44 :call "vs.macros/-agg-feq?" [45 :call "vs.macros/-fnth" [46 :var "a"] [47 :var "i"]] [48 :call "vs.macros/-fnth" [49 :var "b"] [50 :var "i"]]] [51 :recur [52 :op "+" ["raw" "raw"] [53 :var "i"] [54 :const 1]]] [55 :const :false]] [56 :const :true]]] [57 :const :false]] [58 :const :false]] [59 :call "vs.macros/-val-eq" [60 :var "a"] [61 :var "b"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

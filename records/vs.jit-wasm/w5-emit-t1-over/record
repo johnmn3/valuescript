@@ -22,10 +22,13 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-t1-over" ["mb" "node" "env" "op"] [1 :let "d" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "j" [6 :call "vs.jit-wasm/w5-t1-over-j" [7 :var "node"] [8 :var "env"]] [9 :let "noff" [10 :call "vs.jit-wasm/-wcoff" [11 :var "node"]] [12 :if [13 :let "or__0" [14 :op "<" ["raw" "raw"] [15 :var "j"] [16 :const 0]] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :op "<" ["raw" "raw"] [21 :var "noff"] [22 :const 0]]]] [23 :call "vs.jit-wasm/emit-gap"] [24 :let "_" [25 :call "vs.jit.wasm-builder/wasm-buffer-block" [26 :var "mb"] [27 :const 126]] [28 :let "_'1" [29 :call "vs.jit-wasm/w5-emit-t1-door-lo" [30 :var "mb"] [31 :var "d"] [32 :var "env"] [33 :call "vs.jit-wasm/w5-rung-op" [34 :var "d"]] [35 :var "j"] [36 :var "node"]] [37 :let "_'2" [38 :call "vs.jit-wasm/w5-emit-rung" [39 :var "mb"] [40 :call "vs.jit-wasm/call-arg" [41 :var "node"] [42 :const 1]] [43 :var "env"] [44 :call "vs.jit-wasm/w6-mt-long"]] [45 :let "_'3" [46 :call "vs.jit-wasm/w5-emit-rung-divmod-tail" [47 :var "mb"] [48 :var "node"] [49 :var "op"] [50 :var "noff"]] [51 :let "_'4" [52 :call "vs.jit.wasm-builder/wasm-buffer-end" [53 :var "mb"]] [54 :call "vs.jit-wasm/w6-mt-long"]]]]]]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-t1-over vs.jit-wasm/w5-t1-over-j vs.jit-wasm/w5-t1-over-d vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,throw,io,any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

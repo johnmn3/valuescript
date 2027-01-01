@@ -34,9 +34,12 @@ leaf fn 27 "object"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "aget"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/coll-peek-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "dom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :if [12 :any "no-axiom vs.core/coll-jsmap-tagged?"] [13 :const :true] [14 :any "no-axiom vs.core/coll-jsset-tagged?"]] [15 :any "op throw"] [16 :if [17 :any "= of other than numbers and chars"] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "c"] [21 :const 0]] [22 :const nil] [23 :any "dom aget"]] [24 :if [25 :op "=" ["raw" "raw"] [26 :var "c"] [27 :const 0]] [28 :const nil] [29 :any "dom aget"]]]]]] [30 :if [31 :any "no-axiom ref-instance?"] [32 :any "op throw"] [33 :any "op throw"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 b -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

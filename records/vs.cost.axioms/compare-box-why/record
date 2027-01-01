@@ -7,6 +7,9 @@ leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4693-4696, the num-lt num-gt
 leaf value 1 "In a rung frame two rung operands are a fused test, a raw 0/1 (src/vs/jit_wasm.vs:4012 w5-rung-test?), and an operand held raw beside one that is not is boxed for the row's call as jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, 3 blocks at most (2 for a double). So 3 + 3 = 6"
 leaf value 2 "str"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/compare-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

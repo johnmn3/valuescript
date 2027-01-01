@@ -15,8 +15,11 @@ leaf fn 8 "vs.core/num-equals"
 inline vs.core/prog--max-key--3
 inline vs.core/prog--min-key--3
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any :recursive-type]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-sr-fold3" ["v" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "h" [4 :any "no-axiom vs.core/rt-seqat"] [5 :loop [["i" [6 :const 2]] ["acc" [7 :any "no-axiom vs.core/rt-seqat"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :recur [13 :op "+" ["raw" "raw"] [14 :var "i"] [15 :const 1]] [16 :let "x" [17 :any "no-axiom vs.core/rt-seqat"] [18 :if [19 :any "= of other than numbers and chars"] [20 :any "no-axiom vs.core/prog--max-key--3"] [21 :if [22 :any "= of other than numbers and chars"] [23 :any "no-axiom vs.core/prog--min-key--3"] [24 :any "no-axiom vs.core/prog--merge-with--3"]]]]] [25 :var "acc"]]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

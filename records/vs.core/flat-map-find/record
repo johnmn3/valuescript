@@ -19,9 +19,12 @@ leaf fn 12 "vs.core/flat-map-row-g"
 leaf fn 13 "vs.core/rt-map-entry"
 inline vs.core/flat-map-entry-g
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-map-entry"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/flat-map-find" ["fm" "k"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "i" [4 :any "no-axiom vs.core/flat-map-index-g"] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 0]] [9 :any "no-axiom vs.core/rt-nil"] [10 :any "no-axiom vs.core/flat-map-entry-g"]]]]]
+cost none :any 2
 caps
 cons alloc raw-memory
 effect 2 alloc,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

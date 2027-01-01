@@ -5,6 +5,9 @@ span sha256:db9c850d2e6ebaad5b354c0f27722231fdc937b89e577fda73ca25d24a5d58ec 42
 module value value.wasm sha256:e0f86719bec435444d1218a96b4b4cb3d6bd1c213274aca2621787613e09486e 329 kind=2
 leaf value 0 " \x09\x0d\x0a,)]};\""
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-terminator-chars" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

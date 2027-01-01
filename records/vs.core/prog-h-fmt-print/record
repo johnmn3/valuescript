@@ -74,9 +74,12 @@ inline vs.core/prog-h-fmt-mismatch
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-text
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:or :nil :ratio]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-print" ["sp" "x"] [1 :let "f" [2 :any "no-axiom vs.core/prog-h-fmt-sp"] [3 :let "w" [4 :any "no-axiom vs.core/prog-h-fmt-sp"] [5 :let "p" [6 :any "no-axiom vs.core/prog-h-fmt-sp"] [7 :let "c" [8 :any "no-axiom vs.core/prog-h-fmt-sp"] [9 :let "dt" [10 :any "no-axiom vs.core/prog-h-fmt-sp"] [11 :let "up" [12 :any "no-axiom vs.core/prog-h-fmt-has?"] [13 :if [14 :op ">" ["raw" "raw"] [15 :var "dt"] [16 :const 0]] [17 :any "no-axiom vs.core/prog-h-fmt-datetime"] [18 :if [19 :any "= of other than numbers and chars"] [20 :any "no-axiom vs.core/prog-h-fmt-justify"] [21 :if [22 :any "= of other than numbers and chars"] [23 :const :other] [24 :if [25 :any "= of other than numbers and chars"] [26 :any "no-axiom vs.core/prog-h-fmt-text"] [27 :if [28 :any "= of other than numbers and chars"] [29 :if [30 :if [31 :any "no-axiom vs.core/prog-h-fmt-has?"] [32 :any "no-axiom vs.core/prog-h-fmt-formattable?"] [33 :const :false]] [34 :any "no-axiom vs.core/prog-h-fmt-text"] [35 :if [36 :any "no-axiom vs.core/prog-h-fmt-has?"] [37 :any "no-axiom vs.core/prog-h-fmt-mismatch"] [38 :any "no-axiom vs.core/prog-h-fmt-text"]]] [39 :if [40 :any "= of other than numbers and chars"] [41 :any "no-axiom vs.core/prog-h-fmt-text"] [42 :if [43 :any "no-axiom vs.core/rt-nil?"] [44 :any "no-axiom vs.core/prog-h-fmt-text"] [45 :if [46 :any "= of other than numbers and chars"] [47 :any "no-axiom vs.core/prog-h-fmt-char"] [48 :if [49 :if [50 :any "= of other than numbers and chars"] [51 :const :true] [52 :if [53 :any "= of other than numbers and chars"] [54 :const :true] [55 :any "= of other than numbers and chars"]]] [56 :if [57 :any "op int? on a non-number"] [58 :any "no-axiom vs.core/prog-h-fmt-integral"] [59 :any "no-axiom vs.core/prog-h-fmt-conversion"]] [60 :if [61 :any "no-axiom vs.core/num-float?"] [62 :any "no-axiom vs.core/prog-h-fmt-float"] [63 :if [64 :if [65 :any "= of other than numbers and chars"] [66 :if [67 :any "= of other than numbers and chars"] [68 :const :false] [69 :const :true]] [70 :const :false]] [71 :any "no-axiom vs.core/prog-h-fmt-float"] [72 :any "no-axiom vs.core/prog-h-fmt-conversion"]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,io,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/__vs-strConcat"
 leaf fn 9 "vs.core/vs-json-escape-str"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/coll-print-str-symbol" ["x"] [1 :let "n" [2 :any "op interop-prop"] [3 :if [4 :op ">" ["raw" "raw"] [5 :var "n"] [6 :const 1]] [7 :let "sep" [8 :loop [["i" [9 :const 1]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :const -1] [13 :if [14 :any "= of other than numbers and chars"] [15 :var "i"] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]]]] [20 :if [21 :op "=" ["raw" "raw"] [22 :var "sep"] [23 :const -1]] [24 :any "op interop"] [25 :any "no-axiom vs.core/__vs-strConcat"]]] [26 :any "no-axiom vs.core/vs-json-escape-str"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,io,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

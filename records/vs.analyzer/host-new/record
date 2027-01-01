@@ -21,9 +21,12 @@ leaf fn 14 "vs.analyzer/vs-analyze"
 leaf fn 15 "vs.analyzer/reader-accum-push"
 leaf fn 16 "vs.analyzer/form-vec"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-new-node"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/host-new" ["form" "scope" "ns" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom reader-symbol?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "= of other than numbers and chars"] [9 :if [10 :var "and__1"] [11 :call "vs.analyzer/java-lowering?" [12 :var "ns"]] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :call "vs.analyzer/vs-compile-error!" [16 :any "no-axiom str"]] [17 :const nil]] [18 :let "classSym" [19 :any "no-axiom form-nth"] [20 :let "className" [21 :if [22 :any "no-axiom reader-symbol?"] [23 :if [24 :any "no-axiom reader-symbol-ns"] [25 :any "no-axiom str"] [26 :any "no-axiom reader-symbol-name"]] [27 :call "vs.analyzer/to-string" [28 :var "classSym"]]] [29 :let "n" [30 :any "no-axiom form-count"] [31 :let "args" [32 :call "vs.analyzer/reader-accum-new"] [33 :loop [["i" [34 :const 2]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "i"] [38 :var "n"]] [39 :let "_'1" [40 :call "vs.analyzer/reader-accum-push" [41 :var "args"] [42 :call "vs.analyzer/vs-analyze" [43 :any "no-axiom form-nth"] [44 :var "scope"] [45 :var "ns"] [46 :var "opts"]]] [47 :recur [48 :op "+" ["raw" "raw"] [49 :var "i"] [50 :const 1]]]] [51 :call "vs.analyzer/make-new-node" [52 :var "className"] [53 :call "vs.analyzer/form-vec" [54 :var "args"]]]]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

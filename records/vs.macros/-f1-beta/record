@@ -18,9 +18,12 @@ leaf fn 11 "vs.macros/-f1-has-recur?"
 inline vs.macros/-f1-amp?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-beta" ["f" "arity"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "f"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :op ">" ["raw" "raw"] [9 :call "vs.form-runtime/formCount" [10 :var "f"]] [11 :const 2]] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom reader-symbol?"] [16 :if [17 :var "and__2"] [18 :let "and__3" [19 :any "no-axiom nil?"] [20 :if [21 :var "and__3"] [22 :let "and__4" [23 :let "or__0" [24 :call "vs.macros/-val-eq" [25 :any "no-axiom reader-symbol-name"] [26 :const :other]] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :call "vs.macros/-val-eq" [31 :any "no-axiom reader-symbol-name"] [32 :const :other]]]] [33 :if [34 :var "and__4"] [35 :call "vs.form-runtime/isVector" [36 :call "vs.macros/-fnth" [37 :var "f"] [38 :const 1]]] [39 :var "and__4"]]] [40 :var "and__3"]]] [41 :var "and__2"]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :let "ps" [45 :call "vs.macros/-fnth" [46 :var "f"] [47 :const 1]] [48 :if [49 :let "and__0'1" [50 :call "vs.macros/-val-eq" [51 :call "vs.form-runtime/formCount" [52 :var "ps"]] [53 :var "arity"]] [54 :if [55 :var "and__0'1"] [56 :let "and__1'1" [57 :any "no-axiom not"] [58 :if [59 :var "and__1'1"] [60 :let "and__2'1" [61 :any "no-axiom not"] [62 :if [63 :var "and__2'1"] [64 :any "no-axiom not"] [65 :var "and__2'1"]]] [66 :var "and__1'1"]]] [67 :var "and__0'1"]]] [68 :var "ps"] [69 :const nil]]] [70 :const nil]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

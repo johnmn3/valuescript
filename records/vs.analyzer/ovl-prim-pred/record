@@ -19,9 +19,12 @@ leaf fn 12 "char?"
 leaf fn 13 "boolean"
 leaf fn 14 "boolean?"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ovl-prim-pred" ["p"] [1 :let "m" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :call "vs.analyzer/reader-symbol-meta" [5 :var "p"]] [6 :const nil]] [7 :let "t" [8 :if [9 :var "m"] [10 :call "vs.analyzer-scope/meta-get" [11 :var "m"] [12 :const :other]] [13 :const nil]] [14 :let "nm" [15 :if [16 :any "no-axiom reader-symbol?"] [17 :any "no-axiom reader-symbol-name"] [18 :if [19 :any "no-axiom js-string?"] [20 :var "t"] [21 :const nil]]] [22 :if [23 :any "no-axiom nil?"] [24 :const nil] [25 :if [26 :let "or__0" [27 :any "= of other than numbers and chars"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :let "or__1" [32 :any "= of other than numbers and chars"] [33 :if [34 :var "or__1"] [35 :var "or__1"] [36 :let "or__2" [37 :any "= of other than numbers and chars"] [38 :if [39 :var "or__2"] [40 :var "or__2"] [41 :let "or__3" [42 :any "= of other than numbers and chars"] [43 :if [44 :var "or__3"] [45 :var "or__3"] [46 :let "or__4" [47 :any "= of other than numbers and chars"] [48 :if [49 :var "or__4"] [50 :var "or__4"] [51 :any "= of other than numbers and chars"]]]]]]]]]]] [52 :const :other] [53 :if [54 :any "= of other than numbers and chars"] [55 :const :other] [56 :if [57 :any "= of other than numbers and chars"] [58 :const :other] [59 :const nil]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

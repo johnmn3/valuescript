@@ -58,9 +58,12 @@ inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-leg-kind-form" ["this"] [1 :let "kinds" [2 :any "vector-items"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.macros/-acc-push" [6 :call "vs.macros/-acc-push" [7 :call "vs.macros/-acc-push" [8 :call "vs.macros/-acc-push" [9 :call "vs.macros/-acc1" [10 :call "vs.macros/-sym" [11 :const :other]]] [12 :call "vs.macros/-list2" [13 :call "vs.reader-host/sym" [14 :const :other] [15 :const :other]] [16 :var "this"]]] [17 :call "vs.macros/-list2" [18 :call "vs.reader-host/sym" [19 :const :other] [20 :const :other]] [21 :var "this"]]] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-core-sym" [24 :const :other]] [25 :var "this"]]] [26 :const :other]]]] [27 :if [28 :op "<" ["raw" "raw"] [29 :var "i"] [30 :op "count" ["any"] [31 :var "kinds"]]] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "i"] [35 :const 1]] [36 :call "vs.macros/-acc-push" [37 :call "vs.macros/-acc-push" [38 :var "acc"] [39 :call "vs.macros/-list2" [40 :call "vs.macros/-core-sym" [41 :any "dom nth"]] [42 :var "this"]]] [43 :any "dom nth"]]] [44 :call "vs.macros/-make-list" [45 :call "vs.macros/-acc-push" [46 :call "vs.macros/-acc-push" [47 :call "vs.macros/-acc-push" [48 :call "vs.macros/-acc-push" [49 :var "acc"] [50 :call "vs.macros/-list2" [51 :call "vs.reader-host/sym" [52 :const :other] [53 :const :other]] [54 :var "this"]]] [55 :const :other]] [56 :call "vs.macros/-kw" [57 :const :other]]] [58 :const :other]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

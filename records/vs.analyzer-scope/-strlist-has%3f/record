@@ -7,8 +7,11 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-strlist-has?" ["l" "s"] [1 :let "n" [2 :if [3 :any "= of other than numbers and chars"] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "l"]]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :true] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]] [20 :const :false]]]]]
+cost none :any 3
 caps
 effect 2 read-cell r:p0
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

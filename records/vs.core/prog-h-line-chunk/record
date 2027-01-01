@@ -10,9 +10,12 @@ leaf clo-ee94e46d2b15e2fc 0 "vs.core/prog-h-line-vec"
 leaf clo-ee94e46d2b15e2fc 1 "vs.core/rt-vcount"
 leaf clo-ee94e46d2b15e2fc 2 "vs.core/prog-h-lzpvcells"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t3 :long t4] [:Arith :sub t3 :long t5] [:Join [:or :long :nil] t2 t9] [:Join t1 t4 t10] [:Join t2 t9 t3] [:Join t5 t3 t6] [:Join t6 t3 t7] [:Join t7 t3 t8]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-line-chunk" ["leaf" "lo" "end"] [1 :any "no-axiom vs.core/lazy-seq-gen-w"]]
+cost none :any 1
 caps
 cons alloc
 effect 3 alloc,write-cell,any
 own 3 s,s,s -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

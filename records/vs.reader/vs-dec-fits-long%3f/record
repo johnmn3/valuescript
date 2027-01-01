@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-gt"
 inline vs.reader/vs-parse-digits
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-dec-fits-long?" ["dec" "neg"] [1 :let "n" [2 :any "count-receiver"] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "n"] [6 :const 19]] [7 :const :true] [8 :if [9 :op ">" ["raw" "raw"] [10 :var "n"] [11 :const 19]] [12 :const :false] [13 :let "lim" [14 :if [15 :var "neg"] [16 :const :other] [17 :const :other]] [18 :loop [["i" [19 :const 0]]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "i"] [23 :const 19]] [24 :let "a" [25 :call "vs.reader/vs-parse-digits" [26 :any "no-axiom vs.core/rt-text-subs3"]] [27 :let "b" [28 :call "vs.reader/vs-parse-digits" [29 :any "no-axiom vs.core/rt-text-subs3"]] [30 :if [31 :op "<" ["raw" "raw"] [32 :var "a"] [33 :var "b"]] [34 :const :true] [35 :if [36 :op ">" ["raw" "raw"] [37 :var "a"] [38 :var "b"]] [39 :const :false] [40 :recur [41 :op "+" ["raw" "raw"] [42 :var "i"] [43 :const 1]]]]]]] [44 :const :true]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,io
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -36,8 +36,11 @@ leaf fn 29 "java.lang.ClassCastException"
 leaf fn 30 "deref: not an atom or volatile"
 leaf fn 31 "vs.core/rt-call1"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-atom-new"]]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/deref" ["atm"] [1 :if [2 :any "no-axiom vs.core/-atom-or-volatile?"] [3 :let "t" [4 :any "no-axiom vs.core/rt-txn"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "op call"] [8 :any "no-axiom vs.core/prog-h-txn-deref"]]] [9 :if [10 :any "no-axiom vs.core/prog-h-vfuture?"] [11 :any "no-axiom vs.core/prog-h-future-deref"] [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-get-forced"] [15 :if [16 :any "no-axiom vs.core/prog-h-delay?"] [17 :any "no-axiom vs.core/prog-h-delay-force"] [18 :if [19 :any "no-axiom vs.core/prog-h-reduced?"] [20 :any "no-axiom vs.core/frame-slot-offset"] [21 :if [22 :any "no-axiom vs.core/prog-h-promise?"] [23 :if [24 :any "no-axiom vs.core/prog-h-mesh-active?"] [25 :any "no-axiom vs.core/prog-h-promise-get"] [26 :any "no-axiom vs.core/prog-h-promise-val"]] [27 :let "f" [28 :if [29 :op "rt-map?" ["any"] [30 :var "atm"]] [31 :any "no-axiom vs.core/-c2-get3"] [32 :any "no-axiom vs.core/rt-nil"]] [33 :if [34 :any "no-axiom vs.core/rt-fn?"] [35 :any "no-axiom vs.core/rt-call0"] [36 :if [37 :any "no-axiom vs.core/rt-nil?"] [38 :any "op throw"] [39 :let "g" [40 :any "no-axiom vs.core/prog-h-iface-method"] [41 :let "g'1" [42 :if [43 :any "no-axiom vs.core/rt-nil?"] [44 :any "no-axiom vs.core/prog-h-eve-deref-impl"] [45 :var "g"]] [46 :if [47 :any "no-axiom vs.core/rt-nil?"] [48 :any "op throw"] [49 :any "no-axiom vs.core/rt-call1"]]]]]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 read-cell,throw,any r:p0
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

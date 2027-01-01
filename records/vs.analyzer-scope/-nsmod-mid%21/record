@@ -4,8 +4,11 @@ source src/vs/analyzer_scope.vs
 span sha256:2c32547185e4cfa46e39fa9cdad7a51811edd5fc8ae0f7538482224b2facc017 170
 module fn fn.wasm sha256:784386e7bcd9028e72acbba7ba65c28419f48afcfe300770cff728eb0a725336 735 kind=1
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-nsmod-mid!" ["m" "s4" "s5" "s6" "s7"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-string" [3 :var "m"] [4 :const 4] [5 :var "s4"]] [6 :let "_'1" [7 :call "vs.analyzer-scope/frame-set-slot-string" [8 :var "m"] [9 :const 5] [10 :var "s5"]] [11 :let "_'2" [12 :call "vs.analyzer-scope/frame-set-slot-string" [13 :var "m"] [14 :const 6] [15 :var "s6"]] [16 :let "_'3" [17 :call "vs.analyzer-scope/frame-set-slot-string" [18 :var "m"] [19 :const 7] [20 :var "s7"]] [21 :var "m"]]]]]]
+cost none :callee 2
 caps
 effect 5 write-cell w:p0
 own 5 c,s,s,s,s -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

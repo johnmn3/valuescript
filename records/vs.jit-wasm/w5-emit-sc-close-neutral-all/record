@@ -22,8 +22,11 @@ inline vs.jit-wasm/w5-sc-base
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t4 t5] [:Arith :sub :long t6 t7] [:Arith :sub t2 :long t9] [:Arith :sub t4 :long t8] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join t11 :long t6] [:Join t7 :long :long] [:Join t9 t8 t4] [:Seqable [:or :nil t1] t10]] [:fn [[t0 [:or :nil t1] t2 t3] :nil]]]
 typed 0 any,any,long,any>any fn$t0
 typed 1 any,any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-sc-close-neutral-all" ["mb" "env" "from" "to"] [1 :let "b" [2 :call "vs.jit-wasm/w5-sc-base" [3 :var "mb"] [4 :var "env"]] [5 :loop [["k" [6 :op "-" ["raw" "raw"] [7 :var "from"] [8 :const 1]]]] [9 :if [10 :any "no-axiom vs.core/num-ge"] [11 :let "_" [12 :call "vs.jit-wasm/w5-emit-sc-close-neutral" [13 :var "mb"] [14 :var "env"] [15 :op "+" ["box" "box"] [16 :var "b"] [17 :var "k"]]] [18 :recur [19 :op "-" ["raw" "raw"] [20 :var "k"] [21 :const 1]]]] [22 :const nil]]]]]
+cost none :callee 2
 caps
 effect 4 read-cell,any
 own 4 s,s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

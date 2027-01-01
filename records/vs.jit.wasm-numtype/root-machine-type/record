@@ -26,8 +26,11 @@ inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/numeric-type?
 type 1 [:all [t0 t1] [[:Counted t0] [:Join :long t0 t1] [:Seqable t0 t0]] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/root-machine-type" ["node"] [1 :let "t" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :var "node"] [4 :call "vs.jit.wasm-numtype/env-empty"]] [5 :if [6 :call "vs.jit.wasm-numtype/numeric-type?" [7 :var "t"]] [8 :call "vs.jit.wasm-numtype/machine-type" [9 :var "t"]] [10 :const ":gap"]]]]
+cost none :callee 2
 caps
 effect 1 read-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -21,9 +21,12 @@ leaf fn 14 "cohost.core"
 inline vs.analyzer/f1-core-ns?
 inline vs.analyzer/rd-def-head?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rd-text-def?" ["form" "scope" "ns"] [1 :if [2 :call "vs.analyzer/rd-def-head?" [3 :var "form"]] [4 :let "init" [5 :any "no-axiom form-nth"] [6 :if [7 :if [8 :any "no-axiom form-list?"] [9 :any "= of other than numbers and chars"] [10 :const :false]] [11 :let "sh" [12 :any "no-axiom form-nth"] [13 :if [14 :if [15 :any "no-axiom reader-symbol?"] [16 :any "= of other than numbers and chars"] [17 :const :false]] [18 :if [19 :call "vs.analyzer/java-lowering?" [20 :var "ns"]] [21 :if [22 :any "no-axiom nil?"] [23 :if [24 :any "no-axiom nil?"] [25 :if [26 :any "no-axiom nil?"] [27 :any "no-axiom not"] [28 :const :false]] [29 :const :false]] [30 :call "vs.analyzer/f1-core-ns?" [31 :any "no-axiom reader-symbol-ns"] [32 :var "ns"]]] [33 :const :false]] [34 :const :false]]] [35 :const :false]]] [36 :const :false]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,io,any
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,8 +4,11 @@ source src/vs/core.vs
 span sha256:d32f6ab2a64150ea50ca4822530e9befa9024cedd4829bf6b210976d1f2e26d7 1047
 module fn fn.wasm sha256:b57b6a0c89eb942cd3cf7e7e7be526558aea969bae6c1940d7c74f12917c87c5 700 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "type-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-type-id" ["ref"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :any "no-axiom type-byte"] [4 :const -1]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

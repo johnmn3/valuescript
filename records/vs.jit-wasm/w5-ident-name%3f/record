@@ -14,8 +14,11 @@ leaf fn 7 "="
 leaf fn 8 "\x02:eq"
 inline vs.jit-wasm/call-core-name
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :keyword :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-ident-name?" ["test"] [1 :let "cn" [2 :call "vs.jit-wasm/call-core-name" [3 :var "test"]] [4 :let "fnm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "test"]] [7 :if [8 :let "or__0" [9 :any "= of other than numbers and chars"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "= of other than numbers and chars"] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "= of other than numbers and chars"]]]]] [19 :const ":ident"] [20 :if [21 :let "or__0'1" [22 :any "= of other than numbers and chars"] [23 :if [24 :var "or__0'1"] [25 :var "or__0'1"] [26 :any "= of other than numbers and chars"]]] [27 :const ":eq"] [28 :const nil]]]]]]
+cost none :callee 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -18,9 +18,12 @@ leaf fn 11 "keep"
 leaf fn 12 "vs.analyzer/f1-core-head?"
 leaf fn 13 "head"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f1-why-step-off!" ["e" "locals" "ns"] [1 :if [2 :call "vs.analyzer/f1-why?"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :call "vs.analyzer/f1-why-off!" [6 :const :other] [7 :any "no-axiom reader-symbol-name"]] [8 :if [9 :any "no-axiom form-list?"] [10 :let "eh" [11 :if [12 :op ">" ["raw" "raw"] [13 :any "no-axiom form-count"] [14 :const 0]] [15 :any "no-axiom form-nth"] [16 :const nil]] [17 :let "en" [18 :if [19 :any "no-axiom reader-symbol?"] [20 :any "no-axiom reader-symbol-name"] [21 :const :other]] [22 :if [23 :if [24 :let "or__0" [25 :any "= of other than numbers and chars"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :let "or__1" [30 :any "= of other than numbers and chars"] [31 :if [32 :var "or__1"] [33 :var "or__1"] [34 :let "or__2" [35 :any "= of other than numbers and chars"] [36 :if [37 :var "or__2"] [38 :var "or__2"] [39 :any "= of other than numbers and chars"]]]]]]] [40 :any "no-axiom not"] [41 :const :false]] [42 :call "vs.analyzer/f1-why-off!" [43 :const :other] [44 :var "en"]] [45 :const nil]]]] [46 :const nil]]] [47 :const nil]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

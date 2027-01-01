@@ -12,8 +12,11 @@ leaf fn 5 "vs.jit-wasm/-cid-byte"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-off?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-u37-hash-handle-field" ["hash" "node" "fname"] [1 :let "p" [2 :call "vs.jit-wasm/ir-node-field" [3 :call "vs.jit-wasm/-ir-slab-type-key" [4 :var "node"]] [5 :var "fname"]] [6 :let "w" [7 :if [8 :op "<" ["raw" "raw"] [9 :var "p"] [10 :const 0]] [11 :const nil] [12 :call "vs.jit-wasm/frame-slot-offset" [13 :var "node"] [14 :any "no-axiom vs.core/num-shr"]]] [15 :if [16 :if [17 :any "no-axiom not"] [18 :const :true] [19 :any "= of other than numbers and chars"]] [20 :call "vs.jit-wasm/-cid-byte" [21 :var "hash"] [22 :const 0]] [23 :call "vs.jit-wasm/-cid-byte" [24 :call "vs.jit-wasm/-cid-byte" [25 :var "hash"] [26 :const 1]] [27 :const 22]]]]]]
+cost none :callee 3
 caps
 effect 3 read-cell,write-cell w:p0
 own 3 c,b,b -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

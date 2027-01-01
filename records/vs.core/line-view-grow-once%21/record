@@ -14,9 +14,12 @@ leaf fn 7 "vs.core/line-view-offs-grow"
 leaf fn 8 "vs.core/lazy-cas!"
 inline vs.core/line-view-offs-done?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-grow-once!" ["e"] [1 :let "coff" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "offs" [4 :any "op call"] [5 :if [6 :any "no-axiom vs.core/line-view-offs-done?"] [7 :const :true] [8 :any "no-axiom vs.core/lazy-cas!"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

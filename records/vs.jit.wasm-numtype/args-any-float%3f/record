@@ -25,8 +25,11 @@ leaf fn 18 "\x02:float64"
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/machine-type
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join :long t1 t2] [:Seqable t0 t1] [:Seqable t1 t1]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/-vconj"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/args-any-float?" ["args" "env"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :var "n"]] [9 :if [10 :op "identical?" ["any" "any"] [11 :call "vs.jit.wasm-numtype/machine-type" [12 :call "vs.jit.wasm-numtype/infer-type" [13 :any "dom nth"] [14 :var "env"]]] [15 :const ":float64"]] [16 :const :true] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]]]] [21 :const :false]]]]]
+cost none :any 2
 caps
 effect 2 read-cell,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

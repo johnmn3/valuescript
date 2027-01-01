@@ -5,8 +5,11 @@ span sha256:c3c030617c2a378c7dea356dc32cb1a5feb638ec004b5b1f5fe889803b55c0ed 106
 module fn fn.wasm sha256:cad6d3c2ec37694036afdc2d096fd4cb4595eb67b2885437d7ed2407c8b08e41 360 kind=1
 leaf fn 0 "vs.core/num-div"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div t0 t1 t5] [:Arith :div t5 t2 t6] [:Arith :div t6 t3 t4]] [:fn [[t0 t1 t2 t3] t4]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--vs-core--num-div--4" ["a" "b" "c" "d"] [1 :any "no-axiom vs.core/num-div"]]
+cost none :any 1
 caps
 effect 4 -
 own 4 b,b,b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

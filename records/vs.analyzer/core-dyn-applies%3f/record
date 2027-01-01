@@ -5,8 +5,11 @@ span sha256:50cb14471e4fcd261d05b32afb92ac89266f1716cc1174ba64befd8814b771f4 116
 module fn fn.wasm sha256:9c0d1fadf97d92cec4ddacc2bbdfbd2491ce57d482bf2b0a07fe5a34ecf9ef07 838 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/core-dyn-applies?" ["sNs" "nm" "ns"] [1 :let "or__0" [2 :any "no-axiom not"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom not"]]]]]]
+cost none :any 2
 caps
 effect 3 any
 own 3 b,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

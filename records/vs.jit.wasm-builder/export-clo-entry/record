@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-gt"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
 typed 0 any,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/export-clo-entry" ["mb" "clo-fi" "entry-fi"] [1 :if [2 :let "or__0" [3 :op ">" ["raw" "raw"] [4 :var "clo-fi"] [5 :const 127]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :op ">" ["raw" "raw"] [10 :var "entry-fi"] [11 :const 127]]]] [12 :const ":overflow"] [13 :let "mx" [14 :call "vs.jit.wasm-builder/meta-export-bytes" [15 :var "mb"]] [16 :let "_" [17 :call "vs.jit.wasm-builder/wasm-buffer-byte" [18 :var "mb"] [19 :const 7]] [20 :let "_'1" [21 :call "vs.jit.wasm-builder/wasm-buffer-byte" [22 :var "mb"] [23 :if [24 :var "mx"] [25 :const 25] [26 :const 17]]] [27 :let "_'2" [28 :call "vs.jit.wasm-builder/wasm-buffer-byte" [29 :var "mb"] [30 :if [31 :var "mx"] [32 :const 3] [33 :const 2]]] [34 :let "_'3" [35 :call "vs.jit.wasm-builder/wasm-buffer-byte" [36 :var "mb"] [37 :const 4]] [38 :let "_'4" [39 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [40 :var "mb"] [41 :op "vector" ["any" "any" "any" "any"] [42 :const 36] [43 :const 99] [44 :const 108] [45 :const 111]]] [46 :let "_'5" [47 :call "vs.jit.wasm-builder/wasm-buffer-byte" [48 :var "mb"] [49 :const 0]] [50 :let "_'6" [51 :call "vs.jit.wasm-builder/wasm-buffer-byte" [52 :var "mb"] [53 :var "clo-fi"]] [54 :let "_'7" [55 :call "vs.jit.wasm-builder/wasm-buffer-byte" [56 :var "mb"] [57 :const 6]] [58 :let "_'8" [59 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [60 :var "mb"] [61 :op "vector" ["any" "any" "any" "any" "any" "any"] [62 :const 36] [63 :const 101] [64 :const 110] [65 :const 116] [66 :const 114] [67 :const 121]]] [68 :let "_'9" [69 :call "vs.jit.wasm-builder/wasm-buffer-byte" [70 :var "mb"] [71 :const 0]] [72 :let "_'10" [73 :call "vs.jit.wasm-builder/wasm-buffer-byte" [74 :var "mb"] [75 :var "entry-fi"]] [76 :let "_'11" [77 :if [78 :var "mx"] [79 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [80 :var "mb"] [81 :var "mx"]] [82 :const nil]] [83 :const ":ok"]]]]]]]]]]]]]]]]
+cost none :callee 14
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,io,any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -11,8 +11,11 @@ leaf fn 4 "vs.jit.wasm-builder/local-get"
 inline vs.jit-wasm/w5-rung-s
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] :long t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t6 t2] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join t2 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:or :boolean :nil]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-arr-ix" ["mb" "ix" "env" "six"] [1 :if [2 :var "six"] [3 :call "vs.jit-wasm/w5-emit-rung" [4 :var "mb"] [5 :var "ix"] [6 :var "env"] [7 :call "vs.jit-wasm/w6-mt-long"]] [8 :call "vs.jit.wasm-builder/local-get" [9 :var "mb"] [10 :call "vs.jit-wasm/w5-rung-s" [11 :var "mb"] [12 :const 0]]]]]
+cost none :callee 7
 caps
 effect 4 io,any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

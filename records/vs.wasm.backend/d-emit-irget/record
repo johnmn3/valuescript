@@ -10,9 +10,12 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-irget" ["cx" "node" "env" "off"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.compiler-utils/pair" [4 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"] [10 :const 24]] [11 :const 127]] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :var "env"] [19 :var "off"]] [20 :const "#'vs.wasm.backend/host-type"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

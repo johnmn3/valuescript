@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.analyzer/cljs-sets?"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/cljs-sets?" ["form" "nm"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :op ">" ["raw" "raw"] [8 :var "n"] [9 :const 0]] [10 :any "no-axiom form-nth"] [11 :const nil]] [12 :if [13 :let "and__0" [14 :op "=" ["raw" "raw"] [15 :var "n"] [16 :const 3]] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom reader-symbol?"] [21 :if [22 :var "and__1"] [23 :let "and__2" [24 :any "no-axiom nil?"] [25 :if [26 :var "and__2"] [27 :let "and__3" [28 :any "= of other than numbers and chars"] [29 :if [30 :var "and__3"] [31 :let "and__4" [32 :any "no-axiom reader-symbol?"] [33 :if [34 :var "and__4"] [35 :let "and__5" [36 :any "no-axiom nil?"] [37 :if [38 :var "and__5"] [39 :any "= of other than numbers and chars"] [40 :var "and__5"]]] [41 :var "and__4"]]] [42 :var "and__3"]]] [43 :var "and__2"]]] [44 :var "and__1"]]] [45 :var "and__0"]]] [46 :const :true] [47 :loop [["i" [48 :const 0]]] [49 :if [50 :op "<" ["raw" "raw"] [51 :var "i"] [52 :var "n"]] [53 :if [54 :call "vs.analyzer/cljs-sets?" [55 :any "no-axiom form-nth"] [56 :var "nm"]] [57 :const :true] [58 :recur [59 :op "+" ["raw" "raw"] [60 :var "i"] [61 :const 1]]]] [62 :const :false]]]]]] [63 :if [64 :any "no-axiom form-vector?"] [65 :let "n'1" [66 :any "no-axiom form-count"] [67 :loop [["i'1" [68 :const 0]]] [69 :if [70 :op "<" ["raw" "raw"] [71 :var "i'1"] [72 :var "n'1"]] [73 :if [74 :call "vs.analyzer/cljs-sets?" [75 :any "no-axiom form-nth"] [76 :var "nm"]] [77 :const :true] [78 :recur [79 :op "+" ["raw" "raw"] [80 :var "i'1"] [81 :const 1]]]] [82 :const :false]]]] [83 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

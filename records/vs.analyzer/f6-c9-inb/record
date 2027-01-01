@@ -14,9 +14,12 @@ leaf fn 7 "vs.analyzer/make-list"
 leaf fn 8 "vs.analyzer/f6-c9-lo"
 leaf fn 9 "vs.analyzer/accumulator-4"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f6-c9-inb" ["v" "b" "deopt" "body"] [1 :let "lt" [2 :call "vs.reader-host/sym" [3 :const :other] [4 :const :other]] [5 :call "vs.analyzer/make-list" [6 :call "vs.analyzer/accumulator-4" [7 :call "vs.analyzer/reader-symbol" [8 :const :other]] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-3" [11 :var "lt"] [12 :var "v"] [13 :call "vs.analyzer/f6-c9-hi" [14 :var "b"]]]] [15 :call "vs.analyzer/make-list" [16 :call "vs.analyzer/accumulator-4" [17 :call "vs.analyzer/reader-symbol" [18 :const :other]] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :var "lt"] [22 :call "vs.analyzer/f6-c9-lo" [23 :var "b"]] [24 :var "v"]]] [25 :var "body"] [26 :var "deopt"]]] [27 :var "deopt"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

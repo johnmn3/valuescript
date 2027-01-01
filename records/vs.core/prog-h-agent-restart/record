@@ -27,6 +27,9 @@ leaf fn 20 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-agent-cast
 inline vs.core/prog-h-ref-validate
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-agent-restart" ["a" "s"] [1 :let "a1" [2 :any "no-axiom vs.core/prog-h-agent-cast"] [3 :let "_" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "op throw"] [7 :var "a1"]] [8 :let "_'1" [9 :any "no-axiom vs.core/prog-h-ref-validate"] [10 :let "_'2" [11 :any "no-axiom vs.core/rt-atom-write!"] [12 :let "_'3" [13 :any "no-axiom vs.core/rt-atom-mark!"] [14 :let "_'4" [15 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [16 :var "s"]]]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-agent-restart vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-agent-restart vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -35,4 +38,4 @@ cons alloc
 effect 2 alloc,read-cell,write-cell,throw,any
 own 2 s,s -> alias:1
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -23,9 +23,12 @@ inline vs.macros/-acc-from
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-value-fields" ["f"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :var "f"]] [4 :var "f"] [5 :if [6 :call "vs.form-runtime/isList" [7 :var "f"]] [8 :let "h" [9 :call "vs.macros/-fnth" [10 :var "f"] [11 :const 0]] [12 :if [13 :any "no-axiom reader-symbol?"] [14 :let "nm" [15 :any "no-axiom reader-symbol-name"] [16 :let "len" [17 :any "count-receiver"] [18 :if [19 :let "or__0" [20 :let "and__0" [21 :op ">" ["raw" "raw"] [22 :var "len"] [23 :const 1]] [24 :if [25 :var "and__0"] [26 :call "vs.macros/-val-eq" [27 :any "no-axiom vs.core/rt-text-subs3"] [28 :const :other]] [29 :var "and__0"]]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :let "and__0'1" [34 :op ">" ["raw" "raw"] [35 :var "len"] [36 :const 0]] [37 :if [38 :var "and__0'1"] [39 :call "vs.macros/-val-eq" [40 :any "no-axiom vs.core/rt-text-subs2"] [41 :const :other]] [42 :var "and__0'1"]]]]] [43 :call "vs.macros/-make-vector" [44 :call "vs.macros/-acc-from" [45 :var "f"] [46 :const 1]]] [47 :const nil]]]] [48 :const nil]]] [49 :const nil]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

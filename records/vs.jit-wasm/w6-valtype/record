@@ -10,8 +10,11 @@ leaf fn 3 "vs.analyzer/ty-double?"
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6-mt-host-f64
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t0 t2] [:Join :long t2 t3] [:Join :long t3 t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w6-valtype" ["b"] [1 :if [2 :let "or__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "= of other than numbers and chars"]]] [8 :const 127] [9 :if [10 :call "vs.analyzer/ty-long?" [11 :var "b"]] [12 :const 126] [13 :if [14 :call "vs.analyzer/ty-double?" [15 :var "b"]] [16 :const 124] [17 :var "b"]]]]]
+cost none :any 3
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -28,9 +28,12 @@ leaf fn 21 "vs.cost.axioms/hex"
 leaf fn 22 "vs.core/num-inc"
 inline vs.cost.axioms/index-in
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/esc" ["s"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "ch" [11 :any "no-axiom vs.core/rt-text-subs3"] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]] [15 :if [16 :any "no-axiom some?"] [17 :any "str of other than a text and a raw number"] [18 :let "j" [19 :call "vs.cost.axioms/index-in" [20 :const "#'vs.cost.axioms/ascii"] [21 :var "ch"]] [22 :let "_" [23 :if [24 :any "no-axiom nil?"] [25 :any "op throw"] [26 :const nil]] [27 :let "c" [28 :op "+" ["raw" "raw"] [29 :const 32] [30 :var "j"]] [31 :let "hi" [32 :op "quot" ["raw" "raw"] [33 :var "c"] [34 :const 16]] [35 :let "lo" [36 :op "rem" ["raw" "raw"] [37 :var "c"] [38 :const 16]] [39 :any "no-axiom str"]]]]]]]]] [40 :var "out"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -10,9 +10,12 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.jit-wasm/w5-typed-raw-slots"
 leaf fn 5 "some?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :sub :long t2 t3] [:Counted [:or :nil t0]] [:Counted t1] [:Counted t4] [:Join :long t5 t6] [:Join t3 :long :long] [:Join t6 :long t2] [:Seqable [:or :nil t0] t5] [:Seqable t1 t7] [:Seqable t4 t8] [:Seqable t7 t4]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-typed-raw-slots-of" ["env" "ts"] [1 :loop [["k" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "k"] [6 :any "count-receiver"]] [7 :let "s" [8 :call "vs.jit-wasm/w5-typed-raw-slots" [9 :var "env"] [10 :any "dom nth"]] [11 :if [12 :any "no-axiom some?"] [13 :var "s"] [14 :recur [15 :op "inc" ["raw"] [16 :var "k"]]]]] [17 :const nil]]]]
+cost none :any 6
 caps
 cons alloc
 effect 2 alloc,read-cell,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

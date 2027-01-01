@@ -17,10 +17,13 @@ leaf fn 10 "vs.analyzer/ty-cyc-sweep"
 leaf fn 11 "get"
 leaf fn 12 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Counted t2] [:Counted t3] [:Seqable t0 t3] [:Seqable t1 t4] [:Seqable t2 t5] [:Seqable t3 t3]] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-cyc-sweeps!" ["ms" "ks" "cv"] [1 :loop [["round" [2 :const 0]] ["g" [3 :loop [["i" [4 :const 0]] ["m" [5 :op "map" []]]] [6 :if [7 :any "op < on a non-number"] [8 :recur [9 :any "op + on a non-number"] [10 :any "no-axiom assoc"]] [11 :var "m"]]]] ["memo" [12 :op "map" []]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :const 4] [16 :var "round"]] [17 :let "_" [18 :any "no-axiom vs.core/rt-drop-own"] [19 :const :true]] [20 :let "r" [21 :call "vs.analyzer/ty-cyc-sweep" [22 :var "ms"] [23 :var "ks"] [24 :var "g"] [25 :var "memo"]] [26 :if [27 :any "no-axiom nil?"] [28 :const :false] [29 :let "env" [30 :any "dom nth"] [31 :let "comp" [32 :loop [["i'1" [33 :const 0]] ["m'1" [34 :op "map" []]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "i'1"] [38 :any "count-receiver"]] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "i'1"] [42 :const 1]] [43 :any "no-axiom assoc"]] [44 :var "m'1"]]] [45 :if [46 :any "= of other than numbers and chars"] [47 :let "_'1" [48 :any "no-axiom vs.core/rt-drop-own"] [49 :const :true]] [50 :recur [51 :op "+" ["raw" "raw"] [52 :var "round"] [53 :const 1]] [54 :var "comp"] [55 :any "dom nth"]]]]]]]]]]
+cost none :any 7
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-cyc-sweeps! vs.analyzer/ty-cyc-sweep vs.analyzer/ty-ready-in? vs.analyzer/ty-exact? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-exact-mode r:g:vs.analyzer/ty-lo2 r:g:vs.analyzer/ty-rows-cache r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-sub r:g:vs.analyzer/ty-term-cache w:g:vs.analyzer/ty-exact-mode w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-rows-cache w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-term-cache
 own 3 s,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -35,9 +35,12 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-on
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add [:any [:no-instance :Seqable ":long"]] t3 t4] [:Arith :sub :long t5 t6] [:Conj [:or :nil t1] :long t7] [:Counted [:or :nil t1]] [:Join :long t8 t9] [:Join t6 :long t3] [:Join t9 :long t5] [:Seqable [:or :nil t1] t8]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-guard-pairs" ["fn" "env" "pairs"] [1 :if [2 :call "vs.jit-wasm/w5-guarded?" [3 :var "env"]] [4 :let "k" [5 :call "vs.jit-wasm/w5-guard-k" [6 :var "env"]] [7 :let "rp" [8 :call "vs.jit-wasm/w5-collect-pairs" [9 :call "vs.jit-wasm/ir-body" [10 :var "fn"]] [11 :call "vs.jit-wasm/w5-guard-on" [12 :var "env"]] [13 :call "vs.jit-wasm/-vempty"]] [14 :let "nr" [15 :call "vs.jit-wasm/-vcount" [16 :var "rp"]] [17 :loop [["i" [18 :const 0]] ["v" [19 :var "pairs"]]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "i"] [23 :var "nr"]] [24 :recur [25 :op "inc" ["raw"] [26 :var "i"]] [27 :call "vs.jit-wasm/-vconj" [28 :var "v"] [29 :call "vs.jit-wasm/-v2" [30 :op "+" ["box" "box"] [31 :call "vs.jit-wasm/-vnth" [32 :call "vs.jit-wasm/-vnth" [33 :var "rp"] [34 :var "i"]] [35 :const 0]] [36 :var "k"]] [37 :call "vs.jit-wasm/-vnth" [38 :call "vs.jit-wasm/-vnth" [39 :var "rp"] [40 :var "i"]] [41 :const 1]]]]] [42 :var "v"]]]]]] [43 :var "pairs"]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

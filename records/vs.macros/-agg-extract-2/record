@@ -25,9 +25,12 @@ leaf fn 18 "vs.macros/-agg-extract-3"
 inline vs.macros/-kw
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4] [:or :nil t5]] [:any [:no-summary "vs.reader-host/keyword"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-extract-2" ["split" "acc" "rowp" "mode" "bang?" "merge?"] [1 :let "s" [2 :call "vs.macros/-fnth" [3 :var "split"] [4 :const 0]] [5 :let "updv" [6 :call "vs.macros/-agg-assoc-val" [7 :call "vs.macros/-fnth" [8 :var "split"] [9 :const 1]] [10 :var "acc"] [11 :var "bang?"]] [12 :let "updf" [13 :if [14 :any "no-axiom nil?"] [15 :const nil] [16 :call "vs.macros/-agg-value-fields" [17 :var "updv"]]] [18 :if [19 :any "no-axiom nil?"] [20 :call "vs.macros/-kw" [21 :const :other]] [22 :if [23 :any "no-axiom nil?"] [24 :call "vs.macros/-kw" [25 :const :other]] [26 :if [27 :let "or__0" [28 :any "= of other than numbers and chars"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :op ">" ["raw" "raw"] [33 :call "vs.form-runtime/formCount" [34 :var "updf"]] [35 :const 16]]]] [36 :call "vs.macros/-kw" [37 :const :other]] [38 :let "nf" [39 :call "vs.form-runtime/formCount" [40 :var "updf"]] [41 :let "ops" [42 :call "vs.macros/-agg-extract-ops" [43 :var "updf"] [44 :var "nf"] [45 :var "s"] [46 :var "mode"]] [47 :if [48 :any "no-axiom nil?"] [49 :call "vs.macros/-kw" [50 :const :other]] [51 :call "vs.macros/-agg-extract-3" [52 :var "split"] [53 :var "acc"] [54 :var "rowp"] [55 :var "bang?"] [56 :var "merge?"] [57 :call "vs.macros/-vec3" [58 :var "updf"] [59 :var "nf"] [60 :var "ops"]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 6 alloc
 own 6 b,b,s,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

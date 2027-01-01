@@ -5,8 +5,11 @@ span sha256:31145dcde541966a0895aefcd872cbd62d4c1ddb7e9d5f9620ef3fa09d95f6aa 102
 module fn fn.wasm sha256:b2adb1ba9e36b01393e5815f4dee72b6b967942f326667783c644781d29d7769 351 kind=1
 leaf fn 0 "vs.core/host-type-of"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/host-type-of"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-type-of" ["x"] [1 :any "no-axiom vs.core/host-type-of"]]
+cost none :any 1
 caps
 effect 1 -
 own 1 b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

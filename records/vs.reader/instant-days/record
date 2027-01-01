@@ -14,8 +14,11 @@ leaf fn 7 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add :long t4 t5] [:Arith :add :long t6 t7] [:Arith :add t1 :long t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 t5 t6] [:Arith :add t8 :long t9] [:Arith :mul :long t16 t10] [:Arith :mul t17 :long t12] [:Arith :sub :long t11 t20] [:Arith :sub :long t17 t19] [:Arith :sub :long t9 t18] [:Arith :sub t0 :long t23] [:Arith :sub t1 :long t24] [:Arith :sub t11 :long t22] [:Arith :sub t13 :long t14] [:Arith :sub t17 :long t21] [:Arith :sub t2 :long t4] [:Arith :sub t7 :long t3] [:Arith :sub t9 :long t17] [:Join t18 t9 :long] [:Join t19 t17 :long] [:Join t20 t11 :long] [:Join t23 t0 t8] [:Join t24 t15 t16]] [:fn [[t0 t1 t2] t3]]]
 typed 0 long,long,long>long fn$t0
 typed 1 double,double,double>double fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/instant-days" ["year" "month" "day"] [1 :let "y" [2 :op "+" ["raw" "raw"] [3 :if [4 :any "no-axiom vs.core/num-le"] [5 :op "-" ["raw" "raw"] [6 :var "year"] [7 :const 1]] [8 :var "year"]] [9 :const 800]] [10 :let "era" [11 :call "vs.reader/instant-divide" [12 :var "y"] [13 :const 400]] [14 :let "yoe" [15 :op "-" ["raw" "raw"] [16 :var "y"] [17 :op "*" ["raw" "raw"] [18 :var "era"] [19 :const 400]]] [20 :let "mp" [21 :if [22 :op ">" ["raw" "raw"] [23 :var "month"] [24 :const 2]] [25 :op "-" ["raw" "raw"] [26 :var "month"] [27 :const 3]] [28 :op "+" ["raw" "raw"] [29 :var "month"] [30 :const 9]]] [31 :let "doy" [32 :op "+" ["raw" "raw"] [33 :call "vs.reader/instant-divide" [34 :op "+" ["box" "box"] [35 :op "*" ["box" "box"] [36 :const 153] [37 :var "mp"]] [38 :const 2]] [39 :const 5]] [40 :op "-" ["raw" "raw"] [41 :var "day"] [42 :const 1]]] [43 :let "doe" [44 :op "+" ["raw" "raw"] [45 :op "-" ["raw" "raw"] [46 :op "+" ["raw" "raw"] [47 :op "*" ["raw" "raw"] [48 :var "yoe"] [49 :const 365]] [50 :call "vs.reader/instant-divide" [51 :var "yoe"] [52 :const 4]]] [53 :call "vs.reader/instant-divide" [54 :var "yoe"] [55 :const 100]]] [56 :var "doy"]] [57 :op "-" ["raw" "raw"] [58 :op "+" ["raw" "raw"] [59 :op "*" ["raw" "raw"] [60 :var "era"] [61 :const 146097]] [62 :var "doe"]] [63 :const 1011662]]]]]]]]]
+cost none :any 4
 caps
 effect 3 -
 own 3 b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

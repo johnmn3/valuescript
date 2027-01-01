@@ -12,9 +12,12 @@ leaf fn 5 "vs.analyzer/ksr-val"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-vector"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-val-seq" ["forms" "ctx"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.analyzer/reader-accum-new"]] ["bad" [4 :const :false]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :any "no-axiom form-count"]] [9 :let "v" [10 :call "vs.analyzer/ksr-val" [11 :any "no-axiom form-nth"] [12 :var "ctx"]] [13 :recur [14 :op "+" ["raw" "raw"] [15 :var "i"] [16 :const 1]] [17 :if [18 :any "no-axiom nil?"] [19 :var "a"] [20 :call "vs.analyzer/reader-accum-push" [21 :var "a"] [22 :var "v"]]] [23 :let "or__0" [24 :var "bad"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom nil?"]]]]] [29 :if [30 :var "bad"] [31 :const nil] [32 :call "vs.analyzer/make-vector" [33 :var "a"]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/rt-drop-own"
 inline vs.analyzer/tc-rw-onto
 inline vs.analyzer/zh-l
 type 1 [:all [t0 t1 t2] [[:Seqable t0 :string]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/tc-rw" ["x" "cx" "locals" "ns"] [1 :let "s" [2 :any "dom nth"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :var "x"] [6 :if [7 :any "no-axiom form-vector?"] [8 :call "vs.analyzer/make-vector" [9 :call "vs.analyzer/tc-rw-onto" [10 :call "vs.analyzer/reader-accum-new"] [11 :var "x"] [12 :const 0] [13 :var "cx"] [14 :var "locals"] [15 :var "ns"]]] [16 :if [17 :any "no-axiom not"] [18 :var "x"] [19 :if [20 :any "= of other than numbers and chars"] [21 :var "x"] [22 :if [23 :call "vs.analyzer/tc-len?" [24 :var "x"] [25 :var "s"] [26 :var "locals"] [27 :var "ns"]] [28 :any "dom nth"] [29 :if [30 :call "vs.analyzer/tc-stop-head?" [31 :var "x"] [32 :var "ns"]] [33 :var "x"] [34 :let "m" [35 :call "vs.analyzer/tc-cmp" [36 :var "x"] [37 :var "s"] [38 :var "locals"] [39 :var "ns"]] [40 :let "lu__retf911184529_0" [41 :if [42 :any "no-axiom nil?"] [43 :let "c" [44 :call "vs.analyzer/tc-code" [45 :var "x"] [46 :var "s"] [47 :var "locals"] [48 :var "ns"]] [49 :if [50 :any "no-axiom nil?"] [51 :call "vs.analyzer/zh-l" [52 :call "vs.analyzer/tc-rw-onto" [53 :call "vs.analyzer/reader-accum-new"] [54 :var "x"] [55 :const 0] [56 :var "cx"] [57 :var "locals"] [58 :var "ns"]]] [59 :call "vs.analyzer/tc-read" [60 :call "vs.analyzer/tc-rw" [61 :any "dom nth"] [62 :var "cx"] [63 :var "locals"] [64 :var "ns"]] [65 :var "cx"] [66 :any "no-axiom form-nth"] [67 :const nil]]]] [68 :call "vs.analyzer/tc-read" [69 :call "vs.analyzer/tc-rw" [70 :any "dom nth"] [71 :var "cx"] [72 :var "locals"] [73 :var "ns"]] [74 :var "cx"] [75 :const nil] [76 :any "dom nth"]]] [77 :let "_" [78 :any "no-axiom vs.core/rt-drop-own"] [79 :var "lu__retf911184529_0"]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

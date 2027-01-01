@@ -9,9 +9,12 @@ leaf fn 2 "vs.kernel-collections/reader_accum_push"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5] [:Join t2 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-acc-onto-range" ["acc" "coll" "k" "end"] [1 :loop [["i" [2 :var "k"]] ["a" [3 :var "acc"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "end"]] [8 :recur [9 :op "+" ["raw" "raw"] [10 :var "i"] [11 :const 1]] [12 :call "vs.kernel-collections/reader_accum_push" [13 :var "a"] [14 :call "vs.macros/-fnth" [15 :var "coll"] [16 :var "i"]]]] [17 :var "a"]]]]
+cost none :callee 14
 caps
 cons alloc
 effect 4 alloc
 own 4 c,b,b,b -> reuse:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

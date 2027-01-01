@@ -21,8 +21,11 @@ inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-count"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/wmulti-max-slot" ["fn"] [1 :let "n" [2 :call "vs.jit.runtime-abi/arity-count" [3 :var "fn"]] [4 :loop [["i" [5 :const 0]] ["m" [6 :const -1]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "arity" [12 :call "vs.jit.runtime-abi/arity-nth" [13 :var "fn"] [14 :var "i"]] [15 :let "pc" [16 :call "vs.jit.runtime-abi/param-count" [17 :var "arity"]] [18 :let "pairs" [19 :call "vs.jit-wasm/w5-collect-pairs" [20 :call "vs.jit.runtime-abi/ir-body" [21 :var "arity"]] [22 :call "vs.jit-wasm/-wuni-param-env-compute" [23 :var "arity"]] [24 :call "vs.jit-wasm/-vempty"]] [25 :let "am" [26 :loop [["j" [27 :const 0]] ["mm" [28 :op "-" ["raw" "raw"] [29 :var "pc"] [30 :const 1]]]] [31 :if [32 :op "<" ["raw" "raw"] [33 :var "j"] [34 :call "vs.jit-wasm/-vcount" [35 :var "pairs"]]] [36 :recur [37 :op "inc" ["raw"] [38 :var "j"]] [39 :let "s" [40 :call "vs.jit-wasm/-vnth" [41 :call "vs.jit-wasm/-vnth" [42 :var "pairs"] [43 :var "j"]] [44 :const 0]] [45 :if [46 :op ">" ["raw" "raw"] [47 :var "s"] [48 :var "mm"]] [49 :var "s"] [50 :var "mm"]]]] [51 :var "mm"]]] [52 :recur [53 :op "inc" ["raw"] [54 :var "i"]] [55 :if [56 :op ">" ["raw" "raw"] [57 :var "am"] [58 :var "m"]] [59 :var "am"] [60 :var "m"]]]]]]] [61 :var "m"]]]]]
+cost none :callee 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

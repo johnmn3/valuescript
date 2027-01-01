@@ -19,8 +19,11 @@ leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-lt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-xfc-op" ["kind" "a"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const 15] [4 :if [5 :if [6 :op "<" ["raw" "raw"] [7 :var "kind"] [8 :const 1]] [9 :const :true] [10 :op "<" ["raw" "raw"] [11 :const 3] [12 :var "kind"]]] [13 :const 0] [14 :let "nm0" [15 :any "no-axiom vs.core/rt-clo-name"] [16 :let "nm" [17 :if [18 :if [19 :any "no-axiom vs.core/rt-raw?"] [20 :const :false] [21 :any "no-axiom vs.core/rt-str?"]] [22 :var "nm0"] [23 :const :other]] [24 :if [25 :any "= of other than numbers and chars"] [26 :if [27 :any "= of other than numbers and chars"] [28 :const 1] [29 :if [30 :any "= of other than numbers and chars"] [31 :const 2] [32 :const 0]]] [33 :if [34 :any "= of other than numbers and chars"] [35 :if [36 :any "= of other than numbers and chars"] [37 :const 3] [38 :if [39 :any "= of other than numbers and chars"] [40 :const 4] [41 :if [42 :any "= of other than numbers and chars"] [43 :const 5] [44 :if [45 :any "= of other than numbers and chars"] [46 :const 6] [47 :if [48 :any "= of other than numbers and chars"] [49 :const 7] [50 :const 0]]]]]] [51 :if [52 :any "= of other than numbers and chars"] [53 :const 4] [54 :if [55 :any "= of other than numbers and chars"] [56 :const 3] [57 :if [58 :any "= of other than numbers and chars"] [59 :const 11] [60 :if [61 :any "= of other than numbers and chars"] [62 :const 12] [63 :if [64 :any "= of other than numbers and chars"] [65 :const 13] [66 :const 0]]]]]]]]]]]]]
+cost none :any 2
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

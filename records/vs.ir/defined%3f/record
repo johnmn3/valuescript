@@ -4,8 +4,11 @@ source src/vs/ir.vs
 span sha256:702af02abb7f65ad40879c8cf14139c6c3d7c3fe17963f1fcddd33209795f951 53
 module fn fn.wasm sha256:be65cac98360b8e725d4adfc17418eb25dcfc70c2a75b56e51d5b2d1de913558 460 kind=1
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/defined?" ["v"] [1 :if [2 :any "no-axiom quote-nilish?"] [3 :const :false] [4 :const :true]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

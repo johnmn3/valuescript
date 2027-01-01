@@ -18,9 +18,12 @@ leaf fn 11 "def"
 leaf fn 12 "vs.macros/-agg-closure-names?"
 inline vs.macros/-agg-kind-is?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 :string] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-barrier-interval-ok?" ["entries" "g-root" "root-idx" "closure" "qprefix"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "entries"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "e" [11 :call "vs.macros/-fnth" [12 :var "entries"] [13 :var "i"]] [14 :let "r" [15 :call "vs.macros/-fnth" [16 :var "e"] [17 :const 1]] [18 :let "k" [19 :call "vs.macros/-fnth" [20 :var "e"] [21 :const 4]] [22 :if [23 :let "and__0" [24 :op ">" ["raw" "raw"] [25 :var "r"] [26 :var "g-root"]] [27 :if [28 :var "and__0"] [29 :let "and__1" [30 :op "<" ["raw" "raw"] [31 :var "r"] [32 :var "root-idx"]] [33 :if [34 :var "and__1"] [35 :let "or__0" [36 :call "vs.macros/-agg-kind-is?" [37 :var "k"] [38 :const :other]] [39 :if [40 :var "or__0"] [41 :var "or__0"] [42 :let "or__1" [43 :call "vs.macros/-agg-kind-is?" [44 :var "k"] [45 :const :other]] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :if [50 :call "vs.macros/-agg-kind-is?" [51 :var "k"] [52 :const :other]] [53 :call "vs.macros/-agg-closure-names?" [54 :var "closure"] [55 :var "qprefix"] [56 :any "no-axiom str"]] [57 :const :false]]]]]] [58 :var "and__1"]]] [59 :var "and__0"]]] [60 :const :false] [61 :recur [62 :op "+" ["raw" "raw"] [63 :var "i"] [64 :const 1]]]]]]] [65 :const :true]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 5 alloc,io
 own 5 b,b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

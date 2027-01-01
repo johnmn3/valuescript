@@ -16,9 +16,12 @@ leaf fn 9 "vs.analyzer/vs-analyze-child"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.analyzer/form-vec"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-map-node"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-analyze-map0" ["form" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "kacc" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "vacc" [6 :call "vs.analyzer/reader-accum-new"] [7 :let "t" [8 :any "dom deref"] [9 :let "_" [10 :any "dom reset!"] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "n"]] [17 :let "_'1" [18 :call "vs.analyzer/reader-accum-push" [19 :var "kacc"] [20 :call "vs.analyzer/vs-analyze-child" [21 :any "no-axiom form-nth"] [22 :var "scope"] [23 :var "ns"] [24 :var "opts"] [25 :var "i"]]] [26 :let "_'2" [27 :call "vs.analyzer/reader-accum-push" [28 :var "vacc"] [29 :call "vs.analyzer/vs-analyze-child" [30 :any "no-axiom form-nth"] [31 :var "scope"] [32 :var "ns"] [33 :var "opts"] [34 :op "+" ["box" "box"] [35 :var "i"] [36 :const 1]]]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "i"] [40 :const 2]]]]] [41 :let "_'3" [42 :any "dom reset!"] [43 :call "vs.analyzer/make-map-node" [44 :call "vs.analyzer/form-vec" [45 :var "kacc"]] [46 :call "vs.analyzer/form-vec" [47 :var "vacc"]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/rtail w:g:vs.analyzer/rtail
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

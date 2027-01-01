@@ -28,9 +28,12 @@ inline vs.analyzer/eo-m!
 inline vs.analyzer/eo-p!
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-rehome!" ["p" "cv"] [1 :let "n" [2 :any "count-receiver"] [3 :let "m" [4 :any "count-receiver"] [5 :loop [["q" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "q"] [10 :var "n"]] [11 :let "hw" [12 :call "vs.analyzer/eo-vhas?" [13 :any "dom nth"] [14 :var "p"]] [15 :let "hp" [16 :call "vs.analyzer/eo-vhas?" [17 :any "dom nth"] [18 :var "p"]] [19 :let "_" [20 :if [21 :if [22 :let "or__0" [23 :var "hw"] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :var "hp"]]] [28 :any "no-axiom not"] [29 :const :false]] [30 :loop [["i" [31 :const 0]]] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "i"] [35 :var "m"]] [36 :let "a" [37 :any "dom nth"] [38 :let "_'1" [39 :if [40 :call "vs.analyzer/eo-frame-cell?" [41 :var "a"]] [42 :let "_'2" [43 :if [44 :var "hw"] [45 :call "vs.analyzer/eo-rh-add!" [46 :var "q"] [47 :any "dom nth"]] [48 :const nil]] [49 :if [50 :var "hp"] [51 :call "vs.analyzer/eo-rph-add!" [52 :var "q"] [53 :any "dom nth"]] [54 :const nil]]] [55 :if [56 :any "= of other than numbers and chars"] [57 :const nil] [58 :let "_'3" [59 :if [60 :var "hw"] [61 :call "vs.analyzer/eo-m!" [62 :var "q"] [63 :const 2]] [64 :const nil]] [65 :if [66 :var "hp"] [67 :call "vs.analyzer/eo-p!" [68 :var "q"] [69 :const 2]] [70 :const nil]]]]] [71 :recur [72 :op "+" ["raw" "raw"] [73 :var "i"] [74 :const 1]]]]] [75 :const nil]]] [76 :const nil]] [77 :recur [78 :op "+" ["raw" "raw"] [79 :var "q"] [80 :const 1]]]]]] [81 :const nil]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell r:g:vs.analyzer/eo-rh r:g:vs.analyzer/eo-rk r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rp r:g:vs.analyzer/eo-rph w:g:vs.analyzer/eo-rh w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rph
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

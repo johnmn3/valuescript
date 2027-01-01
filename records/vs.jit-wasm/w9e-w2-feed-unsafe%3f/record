@@ -27,9 +27,12 @@ inline vs.jit-wasm/w9e-w2-args-of
 inline vs.jit-wasm/w9e-w2-int-lit?
 inline vs.jit-wasm/w9e-w2-local?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9e-w2-feed-unsafe?" ["arg"] [1 :let "op" [2 :call "vs.jit-wasm/w9e-w2-op-tail" [3 :var "arg"]] [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :let "a" [8 :call "vs.jit-wasm/w9e-w2-args-of" [9 :var "arg"]] [10 :let "ac" [11 :if [12 :any "no-axiom nil?"] [13 :const -1] [14 :call "vs.jit-wasm/ir-count" [15 :var "a"]]] [16 :if [17 :let "or__0" [18 :any "= of other than numbers and chars"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "= of other than numbers and chars"]]] [23 :any "no-axiom not"] [24 :if [25 :let "or__0'1" [26 :any "= of other than numbers and chars"] [27 :if [28 :var "or__0'1"] [29 :var "or__0'1"] [30 :any "= of other than numbers and chars"]]] [31 :if [32 :any "no-axiom not"] [33 :const :true] [34 :let "a0" [35 :call "vs.jit-wasm/ir-nth" [36 :var "a"] [37 :const 0]] [38 :let "a1" [39 :call "vs.jit-wasm/ir-nth" [40 :var "a"] [41 :const 1]] [42 :any "no-axiom not"]]]] [43 :if [44 :let "or__0'2" [45 :any "= of other than numbers and chars"] [46 :if [47 :var "or__0'2"] [48 :var "or__0'2"] [49 :any "= of other than numbers and chars"]]] [50 :const :true] [51 :const :false]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

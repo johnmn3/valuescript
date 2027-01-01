@@ -24,9 +24,12 @@ inline vs.core/prog-h-hof-nth
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-accpush"]] [:any [:no-summary "vs.core/rt-hof-len"]] :long] [:any [:no-summary "vs.core/rt-accvec"]]]]
 typed 0 any,any,long,any>any fn$t0
 typed 1 any,any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-hof-mapn" ["f" "o" "n" "mode"] [1 :let "vs" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "m" [4 :loop [["j" [5 :const 1]] ["m'1" [6 :const -1]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "j"] [10 :var "n"]] [11 :let "it" [12 :any "no-axiom vs.core/rt-lix"] [13 :let "c" [14 :any "no-axiom vs.core/rt-hof-len"] [15 :let "_" [16 :any "no-axiom vs.core/rt-accpush"] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "j"] [20 :const 1]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "m'1"] [24 :const 0]] [25 :var "c"] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "c"] [29 :var "m'1"]] [30 :var "c"] [31 :var "m'1"]]]]]]] [32 :var "m'1"]]] [33 :let "out" [34 :any "no-axiom vs.core/rt-accnew"] [35 :loop [["hi" [36 :const 0]] ["lo" [37 :const 0]]] [38 :if [39 :op "<" ["raw" "raw"] [40 :op "+" ["raw" "raw"] [41 :op "*" ["raw" "raw"] [42 :const 4096] [43 :var "hi"]] [44 :var "lo"]] [45 :var "m"]] [46 :let "a" [47 :any "no-axiom vs.core/rt-accnew"] [48 :let "_'1" [49 :loop [["j'1" [50 :const 0]]] [51 :if [52 :op "<" ["raw" "raw"] [53 :var "j'1"] [54 :op "-" ["raw" "raw"] [55 :var "n"] [56 :const 1]]] [57 :let "_'2" [58 :any "no-axiom vs.core/rt-accpush"] [59 :recur [60 :op "+" ["raw" "raw"] [61 :var "j'1"] [62 :const 1]]]] [63 :var "a"]]] [64 :let "_'3" [65 :let "r" [66 :any "no-axiom vs.core/prog-h-hof-apply"] [67 :if [68 :op "<" ["raw" "raw"] [69 :var "mode"] [70 :const 2]] [71 :any "no-axiom vs.core/rt-accpush"] [72 :any "no-axiom vs.core/prog-h-hof-cat"]]] [73 :recur [74 :if [75 :op "<" ["raw" "raw"] [76 :var "lo"] [77 :const 4095]] [78 :var "hi"] [79 :op "+" ["raw" "raw"] [80 :var "hi"] [81 :const 1]]] [82 :if [83 :op "<" ["raw" "raw"] [84 :var "lo"] [85 :const 4095]] [86 :op "+" ["raw" "raw"] [87 :var "lo"] [88 :const 1]] [89 :const 0]]]]]] [90 :if [91 :any "= of other than numbers and chars"] [92 :any "no-axiom vs.core/rt-accvec"] [93 :any "no-axiom vs.core/rt-seq-from"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

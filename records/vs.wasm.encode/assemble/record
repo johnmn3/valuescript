@@ -32,9 +32,12 @@ inline vs.wasm.encode/column
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vidx
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t1 t2 t3] [:Conj t4 [:or :nil t5] t6] [:Counted [:or :nil t5]] [:Counted t1] [:Counted t4] [:Counted t7] [:Join [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]] t3 t1] [:Join [:tuple] t6 t4] [:Join t7 :long :long] [:Seqable [:or :nil t5] t10] [:Seqable t0 t7] [:Seqable t1 t9] [:Seqable t4 t2] [:Seqable t7 t8] [:Seqable t8 [:or :nil t5]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/assemble" ["spec"] [1 :let "types" [2 :any "dom nth"] [3 :let "dsig" [4 :any "dom nth"] [5 :let "body" [6 :any "dom nth"] [7 :call "vs.wasm.encode/bcat" [8 :any "vector-items"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,any r:g:vs.wasm.encode/od-byte-state
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

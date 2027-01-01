@@ -36,9 +36,12 @@ leaf clo-e666c47bfa66782c 7 "/"
 inline vs.cost.infer/rat-text
 inline vs.cost.infer/v-join
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :coef] t1] [:Get t0 [:key :const] t3] [:Get t1 :string t2] [:Seqable t1 t5] [:Seqable t2 t6] [:Seqable t3 t4] [:Seqable t5 t7]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/lf-text" ["x"] [1 :call "vs.cost.infer/v-join" [2 :const :other] [3 :call "vs.cost.infer/v-cat" [4 :any "vector-items"] [5 :call "vs.cost.infer/v-map" [6 :fn []] [7 :call "vs.cost.infer/v-sort" [8 :call "vs.cost.infer/m-keys" [9 :any "dom get"]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 1 alloc,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

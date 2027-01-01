@@ -16,9 +16,12 @@ inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "reader-symbol-name"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-pmap-head?" ["h" "locals" "macroheads" "defs" "qprefix"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "ns" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "and__0" [9 :call "vs.macros/-val-eq" [10 :var "nm"] [11 :const :other]] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.macros/-val-eq" [21 :var "ns"] [22 :const :other]]]] [23 :if [24 :var "and__1"] [25 :let "and__2" [26 :any "no-axiom not"] [27 :if [28 :var "and__2"] [29 :let "and__3" [30 :any "no-axiom not"] [31 :if [32 :var "and__3"] [33 :any "no-axiom not"] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :const :true] [39 :const :false]]]] [40 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 5 alloc
 own 5 b,b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

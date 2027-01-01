@@ -20,9 +20,12 @@ leaf fn 13 "refer"
 leaf fn 14 "vs.analyzer-scope/spec-opt"
 leaf fn 15 "all"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ns-form-use-ops" ["form" "cur"] [1 :let "len" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 2]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "out"] [9 :let "clause" [10 :any "no-axiom form-nth"] [11 :if [12 :let "and__0" [13 :any "no-axiom form-list?"] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :op ">" ["raw" "raw"] [18 :any "no-axiom form-count"] [19 :const 0]] [20 :if [21 :var "and__1"] [22 :any "no-axiom reader-keyword?"] [23 :var "and__1"]]] [24 :var "and__0"]]] [25 :let "hn" [26 :any "op interop-prop"] [27 :let "clen" [28 :any "no-axiom form-count"] [29 :recur [30 :op "+" ["raw" "raw"] [31 :var "i"] [32 :const 1]] [33 :if [34 :any "= of other than numbers and chars"] [35 :loop [["j" [36 :const 1]] ["out2" [37 :var "out"]]] [38 :if [39 :op "<" ["raw" "raw"] [40 :var "j"] [41 :var "clen"]] [42 :let "op" [43 :call "vs.analyzer/ns-use-op-form" [44 :var "cur"] [45 :any "no-axiom form-nth"]] [46 :recur [47 :op "+" ["raw" "raw"] [48 :var "j"] [49 :const 1]] [50 :if [51 :any "no-axiom nil?"] [52 :var "out2"] [53 :any "conj-receiver"]]]] [54 :var "out2"]]] [55 :if [56 :any "= of other than numbers and chars"] [57 :loop [["j'1" [58 :const 1]] ["out2'1" [59 :var "out"]]] [60 :if [61 :op "<" ["raw" "raw"] [62 :var "j'1"] [63 :var "clen"]] [64 :let "spec" [65 :any "no-axiom form-nth"] [66 :let "r" [67 :if [68 :any "no-axiom form-vector?"] [69 :call "vs.analyzer-scope/spec-opt" [70 :var "spec"] [71 :const :other]] [72 :const nil]] [73 :let "op'1" [74 :if [75 :let "and__0'1" [76 :any "no-axiom reader-keyword?"] [77 :if [78 :var "and__0'1"] [79 :any "= of other than numbers and chars"] [80 :var "and__0'1"]]] [81 :call "vs.analyzer/ns-use-op-form" [82 :var "cur"] [83 :var "spec"]] [84 :const nil]] [85 :recur [86 :op "+" ["raw" "raw"] [87 :var "j'1"] [88 :const 1]] [89 :if [90 :any "no-axiom nil?"] [91 :var "out2'1"] [92 :any "conj-receiver"]]]]]] [93 :var "out2'1"]]] [94 :var "out"]]]]]] [95 :recur [96 :op "+" ["raw" "raw"] [97 :var "i"] [98 :const 1]] [99 :var "out"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,io,any
 own 2 s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

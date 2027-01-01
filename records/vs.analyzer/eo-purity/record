@@ -28,8 +28,11 @@ leaf fn 21 "\x02:latent"
 leaf fn 22 "pure"
 inline vs.analyzer/eo-label-name
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Get t0 [:key :labels] t3] [:Get t0 [:key :latent] t1] [:Join :nil t3 t2]] [:fn [[[:or :nil t0]] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-purity" ["effect"] [1 :let "ls" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :any "dom get"]] [6 :let "known" [7 :loop [["i" [8 :const 0]] ["k" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :const 7]] [14 :recur [15 :op "+" ["raw" "raw"] [16 :var "i"] [17 :const 1]] [18 :if [19 :any "no-axiom contains?"] [20 :any "op + on a non-number"] [21 :var "k"]]] [22 :var "k"]]] [23 :if [24 :any "no-axiom nil?"] [25 :const :other] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "known"] [29 :any "count-receiver"]] [30 :const :other] [31 :if [32 :let "or__0" [33 :any "no-axiom contains?"] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :let "or__1" [38 :any "no-axiom contains?"] [39 :if [40 :var "or__1"] [41 :var "or__1"] [42 :let "or__2" [43 :any "no-axiom contains?"] [44 :if [45 :var "or__2"] [46 :var "or__2"] [47 :any "no-axiom contains?"]]]]]]] [48 :const :other] [49 :if [50 :let "or__0'1" [51 :any "no-axiom contains?"] [52 :if [53 :var "or__0'1"] [54 :var "or__0'1"] [55 :any "no-axiom contains?"]]] [56 :const :other] [57 :if [58 :op "<" ["raw" "raw"] [59 :const 0] [60 :any "count-receiver"]] [61 :const :other] [62 :const :other]]]]]]]]]
+cost none :any 3
 caps
 effect 1 -
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

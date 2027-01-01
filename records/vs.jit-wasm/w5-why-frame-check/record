@@ -28,10 +28,13 @@ inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-frame
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-why-frame-check" ["fn"] [1 :if [2 :call "vs.jit-wasm/w5-rung-why?"] [3 :let "b" [4 :call "vs.jit-wasm/ir-body" [5 :var "fn"]] [6 :if [7 :let "and__0" [8 :call "vs.jit-wasm/w5-rung-scan" [9 :var "b"] [10 :const 1]] [11 :if [12 :var "and__0"] [13 :call "vs.jit-wasm/w5-rung-scan" [14 :var "b"] [15 :const 2]] [16 :var "and__0"]]] [17 :call "vs.jit-wasm/w5-why-line" [18 :const :other] [19 :call "vs.jit-wasm/w5-why-frame" [20 :var "fn"]] [21 :any "str of other than a text and a raw number"]] [22 :const nil]]] [23 :const nil]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-why-frame-check vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 effect 1 alloc,read-cell,write-cell,io,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

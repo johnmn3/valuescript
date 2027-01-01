@@ -21,9 +21,12 @@ leaf fn 13 "vs.compiler-utils/pair-mt"
 leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
 leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-do-value" ["cx" "node" "env"] [1 :let "n" [2 :call "vs.jit-wasm/forms-count" [3 :var "node"]] [4 :if [5 :any "= of other than numbers and chars"] [6 :call "vs.compiler-utils/pair" [7 :const 0] [8 :const 127]] [9 :let "stmts" [10 :call "vs.compiler-utils/form-range" [11 :op "-" ["box" "box"] [12 :var "n"] [13 :const 1]] [14 :fn []]] [15 :let "tail" [16 :call "vs.wasm.backend/d-emit-typed" [17 :var "cx"] [18 :call "vs.jit-wasm/forms-nth" [19 :var "node"] [20 :op "-" ["box" "box"] [21 :var "n"] [22 :const 1]]] [23 :var "env"]] [24 :if [25 :any "= of other than numbers and chars"] [26 :var "tail"] [27 :call "vs.compiler-utils/pair" [28 :call "vs.compiler-utils/dsl-list*" [29 :any "op quote"] [30 :call "vs.compiler-utils/form-conj" [31 :var "stmts"] [32 :call "vs.compiler-utils/pair-form" [33 :var "tail"]]]] [34 :call "vs.compiler-utils/pair-mt" [35 :var "tail"]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -25,9 +25,12 @@ inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-smask
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t2 t3] [:Counted [:or :nil t0]] [:Counted t4] [:Join :long t5 t6] [:Join t3 :long :long] [:Join t6 :long t2] [:Seqable [:or :nil t0] t5] [:Seqable t1 t4] [:Seqable t4 t7]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-typed-raw-slots" ["env" "sig"] [1 :let "ps" [2 :any "dom nth"] [3 :let "n" [4 :any "count-receiver"] [5 :let "m" [6 :call "vs.jit-wasm/w5-guard-mask" [7 :var "env"]] [8 :if [9 :let "or__0" [10 :op "=" ["raw" "raw"] [11 :var "m"] [12 :const 0]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :op ">" ["raw" "raw"] [18 :var "n"] [19 :const 8]] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :op ">" ["raw" "raw"] [25 :call "vs.jit-wasm/w5-guard-smask" [26 :var "env"]] [27 :const 0]] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :op ">" ["raw" "raw"] [33 :call "vs.jit-wasm/w5-guard-amask" [34 :var "env"]] [35 :const 0]] [36 :if [37 :var "or__3"] [38 :var "or__3"] [39 :let "or__4" [40 :op ">" ["raw" "raw"] [41 :call "vs.jit-wasm/w5-guard-dmask" [42 :var "env"]] [43 :const 0]] [44 :if [45 :var "or__4"] [46 :var "or__4"] [47 :op ">" ["raw" "raw"] [48 :call "vs.jit-wasm/w5-guard-fmask" [49 :var "env"]] [50 :const 0]]]]]]]]]]]] [51 :const nil] [52 :loop [["p" [53 :const 0]] ["s" [54 :any "no-axiom vs.core/rt-setof-own"]]] [55 :if [56 :op "<" ["raw" "raw"] [57 :var "p"] [58 :var "n"]] [59 :let "t" [60 :any "dom nth"] [61 :let "g" [62 :call "vs.jit-wasm/w5-guard-has?" [63 :var "m"] [64 :var "p"]] [65 :if [66 :any "= of other than numbers and chars"] [67 :const nil] [68 :if [69 :any "= of other than numbers and chars"] [70 :if [71 :var "g"] [72 :recur [73 :op "+" ["raw" "raw"] [74 :var "p"] [75 :const 1]] [76 :any "conj-receiver"]] [77 :const nil]] [78 :if [79 :var "g"] [80 :const nil] [81 :recur [82 :op "+" ["raw" "raw"] [83 :var "p"] [84 :const 1]] [85 :var "s"]]]]]]] [86 :var "s"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

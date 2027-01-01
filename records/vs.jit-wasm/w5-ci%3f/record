@@ -56,8 +56,11 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/w5-any-n?
 inline vs.jit-wasm/w5-mem-op?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-ci?" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "= of other than numbers and chars"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "= of other than numbers and chars"]]] [14 :const :false] [15 :if [16 :any "= of other than numbers and chars"] [17 :let "or__0'1" [18 :call "vs.jit-wasm/w5-ci?" [19 :call "vs.jit-wasm/ir-if-test" [20 :var "node"]]] [21 :if [22 :var "or__0'1"] [23 :var "or__0'1"] [24 :let "or__1" [25 :call "vs.jit-wasm/w5-ci?" [26 :call "vs.jit-wasm/ir-if-then" [27 :var "node"]]] [28 :if [29 :var "or__1"] [30 :var "or__1"] [31 :call "vs.jit-wasm/w5-ci?" [32 :call "vs.jit-wasm/ir-if-else" [33 :var "node"]]]]]]] [34 :if [35 :any "= of other than numbers and chars"] [36 :call "vs.jit-wasm/w5-any-n?" [37 :fn []] [38 :any "self as a value"] [39 :call "vs.jit-wasm/forms-count" [40 :var "node"]]] [41 :if [42 :any "= of other than numbers and chars"] [43 :let "or__0'2" [44 :any "no-axiom not"] [45 :if [46 :var "or__0'2"] [47 :var "or__0'2"] [48 :call "vs.jit-wasm/w5-any-n?" [49 :fn []] [50 :any "self as a value"] [51 :call "vs.jit-wasm/ir-call-argc" [52 :var "node"]]]]] [53 :if [54 :let "or__0'3" [55 :any "= of other than numbers and chars"] [56 :if [57 :var "or__0'3"] [58 :var "or__0'3"] [59 :any "= of other than numbers and chars"]]] [60 :let "or__0'4" [61 :call "vs.jit-wasm/w5-any-n?" [62 :fn []] [63 :any "self as a value"] [64 :call "vs.jit-wasm/nbinds" [65 :var "node"]]] [66 :if [67 :var "or__0'4"] [68 :var "or__0'4"] [69 :call "vs.jit-wasm/w5-ci?" [70 :call "vs.jit-wasm/ir-body" [71 :var "node"]]]]] [72 :if [73 :any "= of other than numbers and chars"] [74 :call "vs.jit-wasm/w5-any-n?" [75 :fn []] [76 :any "self as a value"] [77 :call "vs.jit-wasm/recur-argc" [78 :var "node"]]] [79 :const :true]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

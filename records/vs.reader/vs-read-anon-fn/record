@@ -27,9 +27,12 @@ leaf fn 20 "%1"
 leaf fn 21 "fn"
 inline vs.reader/vs-read-list
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-read-anon-fn" ["reader"] [1 :let "body" [2 :call "vs.reader/__vs-toJsForm" [3 :call "vs.reader/vs-read-list" [4 :var "reader"]]] [5 :let "_" [6 :call "vs.reader/vs-check-arg-literals" [7 :var "body"]] [8 :let "max-arg" [9 :call "vs.reader/vs-find-max-arg" [10 :var "body"]] [11 :let "fixed" [12 :loop [["i" [13 :const 1]] ["arr" [14 :call "vs.reader/reader-accum-new"]]] [15 :if [16 :any "no-axiom vs.core/num-le"] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :call "vs.reader/reader-accum-push" [22 :var "arr"] [23 :call "vs.reader/reader-symbol" [24 :op "str" ["any" "raw"] [25 :const :other] [26 :var "i"]] [27 :const nil]]]] [28 :var "arr"]]] [29 :let "args" [30 :call "vs.reader/make-vector" [31 :if [32 :call "vs.reader/vs-has-rest-arg?" [33 :var "body"]] [34 :call "vs.reader/reader-accum-push" [35 :call "vs.reader/reader-accum-push" [36 :var "fixed"] [37 :call "vs.reader/reader-symbol" [38 :const :other] [39 :const nil]]] [40 :call "vs.reader/reader-symbol" [41 :const :other] [42 :const nil]]] [43 :var "fixed"]]] [44 :let "body2" [45 :if [46 :call "vs.reader/vs-has-bare-percent?" [47 :var "body"]] [48 :call "vs.reader/make-list" [49 :call "vs.reader/reader-accum-push" [50 :call "vs.reader/reader-accum-push" [51 :call "vs.reader/reader-accum-push" [52 :call "vs.reader/reader-accum-new"] [53 :call "vs.reader/reader-symbol" [54 :const :other] [55 :const nil]]] [56 :call "vs.reader/make-vector" [57 :call "vs.reader/reader-accum-push" [58 :call "vs.reader/reader-accum-push" [59 :call "vs.reader/reader-accum-new"] [60 :call "vs.reader/reader-symbol" [61 :const :other] [62 :const nil]]] [63 :call "vs.reader/reader-symbol" [64 :const :other] [65 :const nil]]]]] [66 :var "body"]]] [67 :var "body"]] [68 :call "vs.reader/make-list" [69 :call "vs.reader/reader-accum-push" [70 :call "vs.reader/reader-accum-push" [71 :call "vs.reader/reader-accum-push" [72 :call "vs.reader/reader-accum-new"] [73 :call "vs.reader/reader-symbol" [74 :const :other] [75 :const nil]]] [76 :var "args"]] [77 :var "body2"]]]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,throw,io,any r:p0 w:p0
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

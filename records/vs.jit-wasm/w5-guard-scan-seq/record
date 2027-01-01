@@ -8,8 +8,11 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w5-guard-scan"
 leaf fn 3 "vs.core/num-ge"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Join :long t4 t5] [:Join :long t6 t7] [:Join t10 t12 t20] [:Join t11 t16 t17] [:Join t11 t17 t4] [:Join t11 t21 t3] [:Join t11 t4 t12] [:Join t11 t5 :long] [:Join t11 t7 t16] [:Join t12 t13 t14] [:Join t12 t2 t13] [:Join t18 t4 t19] [:Join t19 t4 t8] [:Join t2 t3 t22] [:Join t2 t4 t3] [:Join t20 t12 t11] [:Join t3 :long t18] [:Join t3 t22 t2] [:Join t3 t4 t21] [:Join t4 t14 t15] [:Join t4 t15 t6] [:Join t4 t5 :long] [:Join t8 :long t9] [:Join t9 :long t10]] [:fn [[[:or :nil t0] t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-guard-scan-seq" ["c" "n" "mask"] [1 :let "k" [2 :call "vs.jit-wasm/ir-count" [3 :var "c"]] [4 :loop [["j" [5 :const 0]] ["m" [6 :var "mask"]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :var "m"] [10 :recur [11 :op "inc" ["raw"] [12 :var "j"]] [13 :call "vs.jit-wasm/w5-guard-scan" [14 :call "vs.jit-wasm/ir-nth" [15 :var "c"] [16 :var "j"]] [17 :const 0] [18 :var "n"] [19 :var "m"]]]]]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

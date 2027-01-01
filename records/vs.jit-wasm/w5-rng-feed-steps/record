@@ -30,9 +30,12 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t2 t3] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1] :long] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
 typed 0 any,any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rng-feed-steps" ["node" "slots" "j"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :let "slot" [5 :call "vs.jit-wasm/-vnth" [6 :var "slots"] [7 :var "j"]] [8 :if [9 :any "= of other than numbers and chars"] [10 :call "vs.jit-wasm/w5-rng-feed-step" [11 :call "vs.jit-wasm/w5-recur-arg" [12 :var "node"] [13 :var "j"]] [14 :var "slot"]] [15 :if [16 :any "= of other than numbers and chars"] [17 :let "a" [18 :call "vs.jit-wasm/w5-rng-feed-steps" [19 :call "vs.jit-wasm/ir-if-then" [20 :var "node"]] [21 :var "slots"] [22 :var "j"]] [23 :let "b" [24 :call "vs.jit-wasm/w5-rng-feed-steps" [25 :call "vs.jit-wasm/ir-if-else" [26 :var "node"]] [27 :var "slots"] [28 :var "j"]] [29 :if [30 :let "or__0" [31 :any "= of other than numbers and chars"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "= of other than numbers and chars"]]] [36 :const :false] [37 :if [38 :let "and__0" [39 :any "no-axiom not"] [40 :if [41 :var "and__0"] [42 :let "and__1" [43 :any "no-axiom not"] [44 :if [45 :var "and__1"] [46 :any "no-axiom not"] [47 :var "and__1"]]] [48 :var "and__0"]]] [49 :const :false] [50 :if [51 :any "= of other than numbers and chars"] [52 :var "b"] [53 :var "a"]]]]]] [54 :if [55 :any "= of other than numbers and chars"] [56 :let "n" [57 :call "vs.jit-wasm/forms-count" [58 :var "node"]] [59 :if [60 :any "= of other than numbers and chars"] [61 :const 0] [62 :call "vs.jit-wasm/w5-rng-feed-steps" [63 :call "vs.jit-wasm/forms-nth" [64 :var "node"] [65 :op "-" ["box" "box"] [66 :var "n"] [67 :const 1]]] [68 :var "slots"] [69 :var "j"]]]] [70 :if [71 :any "= of other than numbers and chars"] [72 :call "vs.jit-wasm/w5-rng-feed-steps" [73 :call "vs.jit-wasm/ir-body" [74 :var "node"]] [75 :var "slots"] [76 :var "j"]] [77 :const 0]]]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-feed-steps vs.jit-wasm/w5-rng-feed-step vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 3 read-cell,write-cell,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 3 s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

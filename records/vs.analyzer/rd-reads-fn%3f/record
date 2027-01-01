@@ -12,9 +12,12 @@ leaf fn 5 "vs.analyzer/rd-binds"
 leaf fn 6 "vs.analyzer/rd-reads?"
 inline vs.analyzer/rd-reads-arity?
 type 1 [:all [t0 t1] [[:Join :boolean t1 t1]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rd-reads-fn?" ["x" "nm" "sh"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :var "n"]] [9 :let "e" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :true] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]]] [20 :if [21 :any "no-axiom form-vector?"] [22 :call "vs.analyzer/rd-reads-arity?" [23 :var "x"] [24 :var "nm"] [25 :var "sh"] [26 :var "i"]] [27 :if [28 :any "no-axiom form-list?"] [29 :loop [["j" [30 :var "i"]]] [31 :if [32 :op "<" ["raw" "raw"] [33 :var "j"] [34 :var "n"]] [35 :let "a" [36 :any "no-axiom form-nth"] [37 :if [38 :if [39 :any "no-axiom form-list?"] [40 :if [41 :op "<" ["raw" "raw"] [42 :const 0] [43 :any "no-axiom form-count"]] [44 :any "no-axiom form-vector?"] [45 :const :false]] [46 :const :false]] [47 :if [48 :call "vs.analyzer/rd-reads-arity?" [49 :var "a"] [50 :var "nm"] [51 :var "sh"] [52 :const 0]] [53 :const :true] [54 :recur [55 :op "+" ["raw" "raw"] [56 :var "j"] [57 :const 1]]]] [58 :if [59 :call "vs.analyzer/rd-reads?" [60 :var "a"] [61 :var "nm"] [62 :var "sh"]] [63 :const :true] [64 :recur [65 :op "+" ["raw" "raw"] [66 :var "j"] [67 :const 1]]]]]] [68 :const :false]]] [69 :if [70 :call "vs.analyzer/rd-reads?" [71 :var "e"] [72 :var "nm"] [73 :var "sh"]] [74 :const :true] [75 :recur [76 :op "+" ["raw" "raw"] [77 :var "i"] [78 :const 1]]]]]]]] [79 :const :false]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

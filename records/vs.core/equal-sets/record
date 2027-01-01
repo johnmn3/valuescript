@@ -13,9 +13,12 @@ leaf fn 6 "aget"
 leaf fn 7 "vs.core/set-has-arm"
 leaf fn 8 "vs.core/num-add"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/equal-sets" ["a" "b"] [1 :let "ea" [2 :any "no-axiom vs.core/__vs-setSeqArm"] [3 :let "eb" [4 :any "no-axiom vs.core/__vs-setSeqArm"] [5 :if [6 :any "no-axiom vs.core/num-not-equals"] [7 :const :false] [8 :loop [["i" [9 :const 0]] ["ok" [10 :const :true]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :var "ok"] [14 :if [15 :any "no-axiom vs.core/set-has-arm"] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]] [20 :var "ok"]] [21 :recur [22 :any "no-axiom alength"] [23 :const :false]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

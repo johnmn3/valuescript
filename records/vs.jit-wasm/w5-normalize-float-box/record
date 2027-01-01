@@ -22,8 +22,11 @@ leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 17 "\x02:ok"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-normalize-float-box" ["mb"] [1 :let "s" [2 :op "+" ["raw" "raw"] [3 :call "vs.jit-wasm/numbox-scratch" [4 :var "mb"]] [5 :const 1]] [6 :let "_" [7 :call "vs.jit.wasm-builder/local-tee" [8 :var "mb"] [9 :var "s"]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/memory-size" [12 :var "mb"]] [13 :let "_'2" [14 :call "vs.jit.wasm-builder/i32-const-int" [15 :var "mb"] [16 :const 65536]] [17 :let "_'3" [18 :call "vs.jit.wasm-builder/i32-mul" [19 :var "mb"]] [20 :let "_'4" [21 :call "vs.jit.wasm-builder/i32-ge-u" [22 :var "mb"]] [23 :let "_'5" [24 :call "vs.jit.wasm-builder/if-result-i32" [25 :var "mb"]] [26 :let "_'6" [27 :call "vs.jit.wasm-builder/local-get" [28 :var "mb"] [29 :var "s"]] [30 :let "_'7" [31 :call "vs.jit.wasm-builder/wasm-buffer-else" [32 :var "mb"]] [33 :let "_'8" [34 :call "vs.jit.wasm-builder/local-get" [35 :var "mb"] [36 :var "s"]] [37 :let "_'9" [38 :call "vs.jit.wasm-builder/i32-load" [39 :var "mb"] [40 :const 2] [41 :const 0]] [42 :let "_'10" [43 :call "vs.jit.wasm-builder/i32-const" [44 :var "mb"] [45 :const -791621423]] [46 :let "_'11" [47 :call "vs.jit.wasm-builder/i32-eq" [48 :var "mb"]] [49 :let "_'12" [50 :call "vs.jit.wasm-builder/if-result-i32" [51 :var "mb"]] [52 :let "_'13" [53 :call "vs.jit.wasm-builder/local-get" [54 :var "mb"] [55 :var "s"]] [56 :let "_'14" [57 :call "vs.jit.wasm-builder/i32-load" [58 :var "mb"] [59 :const 2] [60 :const 16]] [61 :let "_'15" [62 :call "vs.jit.wasm-builder/f64-convert-i32-s" [63 :var "mb"]] [64 :let "_'16" [65 :call "vs.jit.wasm-builder/wasm-buffer-call" [66 :var "mb"] [67 :call "vs.jit-wasm/wh-fi-box-f64"]] [68 :let "_'17" [69 :call "vs.jit.wasm-builder/wasm-buffer-else" [70 :var "mb"]] [71 :let "_'18" [72 :call "vs.jit.wasm-builder/local-get" [73 :var "mb"] [74 :var "s"]] [75 :let "_'19" [76 :call "vs.jit.wasm-builder/wasm-buffer-end" [77 :var "mb"]] [78 :let "_'20" [79 :call "vs.jit.wasm-builder/wasm-buffer-end" [80 :var "mb"]] [81 :const ":ok"]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 3
 caps
 effect 1 io,any
 own 1 s -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

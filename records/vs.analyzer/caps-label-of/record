@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.analyzer/caps-label-prefixes"
 inline vs.analyzer/caps-key
 type 1 [:fn [[:string] [:or :nil :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-label-of" ["nm"] [1 :let "k" [2 :call "vs.analyzer/caps-key" [3 :var "nm"]] [4 :let "rows" [5 :const "#'vs.analyzer/caps-label-rows"] [6 :let "n" [7 :op "count" ["any"] [8 :var "rows"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :let "r" [16 :any "dom nth"] [17 :if [18 :any "= of other than numbers and chars"] [19 :any "dom nth"] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "i"] [23 :const 1]]]]] [24 :let "ps" [25 :const "#'vs.analyzer/caps-label-prefixes"] [26 :let "m" [27 :op "count" ["any"] [28 :var "ps"]] [29 :loop [["j" [30 :const 0]]] [31 :if [32 :op "<" ["raw" "raw"] [33 :var "j"] [34 :var "m"]] [35 :let "r'1" [36 :any "dom nth"] [37 :if [38 :any "no-axiom string-starts-with?"] [39 :any "dom nth"] [40 :recur [41 :op "+" ["raw" "raw"] [42 :var "j"] [43 :const 1]]]]] [44 :const nil]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

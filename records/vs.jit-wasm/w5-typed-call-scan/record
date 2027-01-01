@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/num-lt"
 inline vs.jit-wasm/w5-typed-sig-in?
 inline vs.jit-wasm/w5-typed-sigs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 [:any [:no-summary "vs.analyzer/ty-typed-sigs"]] t4] [:Counted t3] [:Join t1 t2 t5] [:Join t3 t4 t6] [:Join t3 t5 t7] [:Join t5 t6 t3] [:Join t7 t2 t2] [:Seqable t3 t8] [:Seqable t8 :string]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-typed-call-scan" ["node" "acc"] [1 :let "a" [2 :if [3 :any "= of other than numbers and chars"] [4 :let "nm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "node"]] [7 :let "sigs" [8 :if [9 :any "no-axiom nil?"] [10 :op "vector" []] [11 :call "vs.jit-wasm/w5-typed-sigs" [12 :var "nm"]]] [13 :loop [["k" [14 :const 0]] ["a'1" [15 :var "acc"]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "k"] [19 :any "count-receiver"]] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "k"] [23 :const 1]] [24 :if [25 :call "vs.jit-wasm/w5-typed-sig-in?" [26 :var "a'1"] [27 :any "dom nth"]] [28 :var "a'1"] [29 :any "conj-receiver"]]] [30 :var "a'1"]]]]] [31 :var "acc"]] [32 :let "n" [33 :call "vs.jit-wasm/ir-count" [34 :var "node"]] [35 :loop [["i" [36 :const 0]] ["a'2" [37 :var "a"]]] [38 :if [39 :op "<" ["raw" "raw"] [40 :var "i"] [41 :var "n"]] [42 :recur [43 :op "+" ["raw" "raw"] [44 :var "i"] [45 :const 1]] [46 :call "vs.jit-wasm/w5-typed-call-scan" [47 :call "vs.jit-wasm/ir-nth" [48 :var "node"] [49 :var "i"]] [50 :var "a'2"]]] [51 :var "a'2"]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,read-cell,any r:g:vs.jit-wasm/w5-typed-sigs-fn
 own 2 s,c -> reuse:1
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

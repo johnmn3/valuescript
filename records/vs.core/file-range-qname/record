@@ -5,8 +5,17 @@ span sha256:796f6e08d560345e704f78a344eadc168e57a68f5eb4627dc54e5f44726fb1f4 46
 module fn fn.wasm sha256:3dcd4785833a576ddbf7166bec735d833d645415dc6bd16ec09fd27565e04f20 336 kind=1
 leaf fn 0 "vs.core/FileRange"
 type 1 [:fn [[] :string]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/file-range-qname" [] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

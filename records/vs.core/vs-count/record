@@ -22,8 +22,11 @@ leaf fn 15 "vs.core/line-view?"
 leaf fn 16 "vs.core/line-view-count"
 leaf fn 17 "vs.core/count-nonslab"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/hash-map-count"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-count" ["coll"] [1 :let "tb" [2 :any "no-axiom type-byte"] [3 :if [4 :any "no-axiom vs.core/prog-h-tuple?"] [5 :any "no-axiom vs.core/rt-seqn"] [6 :if [7 :any "= of other than numbers and chars"] [8 :any "no-axiom vs.core/hash-map-count"] [9 :if [10 :any "= of other than numbers and chars"] [11 :any "no-axiom vs.core/__vs-amCount"] [12 :if [13 :any "= of other than numbers and chars"] [14 :any "no-axiom vs.core/vector-count"] [15 :if [16 :any "= of other than numbers and chars"] [17 :any "no-axiom vs.core/set-count"] [18 :if [19 :any "= of other than numbers and chars"] [20 :any "no-axiom vs.core/list-count"] [21 :if [22 :let "or__0" [23 :any "no-axiom vs.core/coll-node?"] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :any "no-axiom vs.core/coll-lazy?"]]] [28 :loop [["cur" [29 :var "coll"]] ["n" [30 :const 0]]] [31 :let "c" [32 :loop [["x" [33 :var "cur"]]] [34 :if [35 :any "no-axiom vs.core/coll-lazy?"] [36 :recur [37 :any "no-axiom vs.core/host-lazy-realize"]] [38 :var "x"]]] [39 :if [40 :any "no-axiom nil?"] [41 :var "n"] [42 :if [43 :any "no-axiom vs.core/coll-node?"] [44 :recur [45 :any "no-axiom vs.core/cons-rest"] [46 :op "+" ["raw" "raw"] [47 :var "n"] [48 :const 1]]] [49 :op "+" ["raw" "raw"] [50 :var "n"] [51 :any "no-axiom vs.core/coll-count-rest"]]]]]] [52 :if [53 :any "no-axiom vs.core/line-view?"] [54 :any "no-axiom vs.core/line-view-count"] [55 :any "no-axiom vs.core/count-nonslab"]]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,11 @@ span sha256:82557f081d5bfb9c05fa23fa38d665bee5d94df5feb4d96dbd61bd8d9a9c46ad 63
 module fn fn.wasm sha256:7daa7c156577ca8dc377aff28507f5661349211487f6f80dcfe5b630d5273c5b 458 kind=1
 leaf fn 0 "vs.jit-wasm/fn-recur-feed-unsafe"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-fn-recur-safe?" ["fn"] [1 :any "no-axiom not"]]
+cost none :any 1
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

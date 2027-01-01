@@ -26,9 +26,12 @@ inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/line-view-vec-put
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any :recursive-type] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-seqat"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-line-at" ["e" "v" "g" "p"] [1 :let "cstr" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "leaf" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "vhi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :loop [] [8 :let "cs" [9 :any "op call"] [10 :let "csv" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/rt-vec0"] [14 :var "cs"]] [15 :let "cur" [16 :if [17 :op "<" ["raw" "raw"] [18 :var "g"] [19 :any "no-axiom vs.core/rt-vcount"]] [20 :any "no-axiom vs.core/rt-seqat"] [21 :any "no-axiom vs.core/rt-nil"]] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :let "le" [25 :any "no-axiom vs.core/line-range-eol"] [26 :let "s" [27 :if [28 :if [29 :any "= of other than numbers and chars"] [30 :any "= of other than numbers and chars"] [31 :const :false]] [32 :var "leaf"] [33 :any "no-axiom vs.core/line-range-line"]] [34 :if [35 :any "no-axiom vs.core/lazy-cas!"] [36 :var "s"] [37 :recur]]]] [38 :var "cur"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

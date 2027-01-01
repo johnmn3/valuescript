@@ -20,9 +20,12 @@ leaf clo-7009f3caae5cf0c3 0 "nth"
 leaf clo-7009f3caae5cf0c3 1 "second"
 leaf clo-7009f3caae5cf0c3 2 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t4] [:Join :boolean t5 t6] [:Join t0 t12 t4] [:Join t11 t10 [:or :nil t11]] [:Join t2 [:or :nil t7] [:or :nil t7]] [:Join t6 :boolean t8] [:Join t7 :boolean t5] [:Join t8 :boolean t3] [:Join t9 :nil t10] [:Seqable t1 t9] [:Seqable t11 t14] [:Seqable t4 t12] [:Seqable t9 t13]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/slot-clash?" ["x" "ps" "any?"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :let "and__0" [5 :op "identical?" ["any" "any"] [6 :const ":local"] [7 :any "no-axiom first"]] [8 :if [9 :var "and__0"] [10 :op "<" ["raw" "raw"] [11 :const 2] [12 :any "count-receiver"]] [13 :var "and__0"]]] [14 :let "p" [15 :call "vs.cost.infer/v-some" [16 :fn []] [17 :var "ps"]] [18 :if [19 :any "no-axiom nil?"] [20 :const :false] [21 :let "or__0" [22 :var "any?"] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :any "no-axiom vs.core/num-not-equals"]]]]] [27 :let "n" [28 :any "count-receiver"] [29 :loop [["k" [30 :const 0]]] [31 :if [32 :any "no-axiom vs.core/num-ge"] [33 :const :false] [34 :if [35 :call "vs.cost.infer/slot-clash?" [36 :any "dom nth"] [37 :var "ps"] [38 :var "any?"]] [39 :const :true] [40 :recur [41 :op "inc" ["raw"] [42 :var "k"]]]]]]]] [43 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -35,9 +35,12 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type] :string [:any [:no-summary "vs.jit-wasm/-wcoff"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-unintern-arm" ["cx" "node" "env" "unfi" "noff"] [1 :let "s" [2 :op "+" ["raw" "raw"] [3 :call "vs.jit-wasm/numbox-scratch" [4 :call "vs.wasm.backend/cx-mb" [5 :var "cx"]]] [6 :const 1]] [7 :let "op" [8 :call "vs.wasm.backend/d-host-operand" [9 :var "cx"] [10 :call "vs.jit-wasm/call-arg" [11 :var "node"] [12 :const 0]] [13 :var "env"]] [14 :if [15 :any "op < on a non-number"] [16 :call "vs.compiler-utils/pair" [17 :call "vs.wasm.backend/dcall-form" [18 :var "cx"] [19 :call "vs.compiler-utils/dsl-list1" [20 :var "op"]] [21 :var "noff"] [22 :call "vs.jit-wasm/wu-fi-d1"]] [23 :const "#'vs.wasm.backend/host-type"]] [24 :let "ls" [25 :call "vs.wasm.backend/lsym" [26 :var "s"]] [27 :call "vs.compiler-utils/pair" [28 :call "vs.compiler-utils/dsl-list6" [29 :any "op quote"] [30 :const ":-"] [31 :const ":i32"] [32 :call "vs.compiler-utils/dsl-list3" [33 :any "op quote"] [34 :call "vs.compiler-utils/dsl-list4" [35 :any "op quote"] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :var "ls"] [39 :var "op"]] [40 :const ":offset"] [41 :const 16]] [42 :const 256]] [43 :call "vs.wasm.backend/call-fi" [44 :var "cx"] [45 :var "unfi"] [46 :call "vs.compiler-utils/dsl-list1" [47 :var "ls"]]] [48 :call "vs.wasm.backend/dcall-form" [49 :var "cx"] [50 :call "vs.compiler-utils/dsl-list1" [51 :var "ls"]] [52 :var "noff"] [53 :call "vs.jit-wasm/wu-fi-d1"]]] [54 :const "#'vs.wasm.backend/host-type"]]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 5 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 5 s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

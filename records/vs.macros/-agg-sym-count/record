@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-add"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-sym-count" ["f" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :call "vs.macros/-val-eq" [5 :any "no-axiom reader-symbol-name"] [6 :var "nm"]] [7 :const 1] [8 :const 0]] [9 :if [10 :let "or__0" [11 :call "vs.form-runtime/isList" [12 :var "f"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.form-runtime/isVector" [17 :var "f"]]]] [18 :loop [["i" [19 :const 0]] ["c" [20 :const 0]]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "i"] [24 :call "vs.form-runtime/formCount" [25 :var "f"]]] [26 :recur [27 :op "+" ["raw" "raw"] [28 :var "i"] [29 :const 1]] [30 :op "+" ["raw" "raw"] [31 :var "c"] [32 :call "vs.macros/-agg-sym-count" [33 :call "vs.macros/-fnth" [34 :var "f"] [35 :var "i"]] [36 :var "nm"]]]] [37 :var "c"]]] [38 :const 0]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

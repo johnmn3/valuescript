@@ -38,6 +38,9 @@ inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] :nil :long t0 t1 t2] [:any [:no-summary "vs.core/rt-call2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-state-commit-loop-w!" ["a" "f" "x" "y" "n" "q0" "q1" "q2"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "no-axiom vs.core/prog-h-state-pinned-apply"] [12 :let "own" [13 :any "no-axiom vs.core/prog-h-state-own?"] [14 :if [15 :any "= of other than numbers and chars"] [16 :let "_" [17 :any "no-axiom vs.core/rt-atom-retire!"] [18 :let "_'1" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom vs.core/rt-atom-mark!"] [22 :const nil]] [23 :any "no-axiom vs.core/prog-h-state-tail"]]] [24 :let "_'2" [25 :if [26 :any "no-axiom vs.core/num-ge"] [27 :any "no-axiom vs.core/rt-epoch-unpin"] [28 :const nil]] [29 :if [30 :op "<" ["raw" "raw"] [31 :var "i"] [32 :const 1000]] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "i"] [36 :const 1]]] [37 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-state-commit-loop-w! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-state-commit-loop-w! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -46,4 +49,4 @@ cons alloc
 effect 8 alloc,read-cell,write-cell,throw,any latent=1
 own 8 s,s,s,s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

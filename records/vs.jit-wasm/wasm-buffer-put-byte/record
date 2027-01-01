@@ -5,8 +5,11 @@ span sha256:55ac7723983035bee9ba569dc92e7ccd91c4b34d3bf61054e54d2d8fc28d4c30 82
 module fn fn.wasm sha256:c49ae075415b1a19cb7eef69917cb5133496f2c34cdc665365ab73480afbc483 373 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-put-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wasm-buffer-put-byte" ["mb" "b"] [1 :call "vs.jit.wasm-builder/wasm-buffer-put-byte" [2 :var "mb"] [3 :var "b"]]]
+cost none :callee 1
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

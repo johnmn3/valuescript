@@ -6,11 +6,14 @@ module fn fn.wasm sha256:8321e0f38b381d219aba744293ca4771f5a5bbbe9491fb3b15ead05
 leaf fn 0 "vs.analyzer/par-site?-judge"
 leaf fn 1 "par"
 leaf fn 2 "vs.analyzer/pass-fire!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/par-site?" ["site" "locals" "ns"] [1 :let "r" [2 :call "vs.analyzer/par-site?-judge" [3 :var "site"] [4 :var "locals"] [5 :var "ns"]] [6 :let "_" [7 :if [8 :var "r"] [9 :call "vs.analyzer/pass-fire!" [10 :const :other]] [11 :const nil]] [12 :var "r"]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/par-site? vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f1-walk-q r:g:vs.analyzer/par-inner r:g:vs.analyzer/par-mode r:g:vs.analyzer/par-wide r:g:vs.analyzer/pass-trace-armed r:g:vs.analyzer/pass-trace-env-seen r:g:vs.analyzer/pass-trace-rec r:g:vs.analyzer/pl-lets r:g:vs.analyzer/pl-mode w:g:vs.analyzer/par-mode w:g:vs.analyzer/par-wide w:g:vs.analyzer/pass-trace-env-seen w:g:vs.analyzer/pass-trace-rec w:g:vs.analyzer/pl-mode
 own 3 s,s,s -> scalar
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

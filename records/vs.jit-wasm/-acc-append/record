@@ -20,9 +20,12 @@ inline vs.jit-wasm/-acc-data-copy
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t1 :long t3] [:Join :long t3 t4] [:Num t1]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-acc-append" ["d" "n" "x"] [1 :let "d2" [2 :if [3 :let "or__0" [4 :any "no-axiom not"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom not"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :any "no-axiom vs.core/num-ge"]]]]] [14 :call "vs.jit-wasm/-acc-data-copy" [15 :var "d"] [16 :var "n"] [17 :call "vs.jit-wasm/-acc-cap-for" [18 :op "inc" ["box"] [19 :var "n"]]]] [20 :var "d"]] [21 :let "_" [22 :call "vs.jit-wasm/frame-set-slot-int" [23 :var "d2"] [24 :var "n"] [25 :var "x"]] [26 :let "_'1" [27 :call "vs.jit-wasm/frame-set-slot-int" [28 :var "d2"] [29 :const -2] [30 :op "inc" ["box"] [31 :var "n"]]] [32 :var "d2"]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell r:p0 w:p0
 own 3 c,c,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

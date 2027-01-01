@@ -23,9 +23,12 @@ leaf fn 16 "vs.wasm.backend/d-emit-rung"
 leaf fn 17 "vs.wasm.backend/d-rung-divmod-ab"
 inline vs.wasm.backend/gap!
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-rung-divmod" ["cx" "node" "env" "op"] [1 :let "_" [2 :if [3 :op "<" ["raw" "raw"] [4 :call "vs.jit-wasm/-wcoff" [5 :var "node"]] [6 :const 0]] [7 :call "vs.wasm.backend/gap!" [8 :const :other]] [9 :const nil]] [10 :let "a" [11 :call "vs.wasm.backend/d-emit-rung" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 0]] [16 :var "env"] [17 :call "vs.jit-wasm/w6-mt-long"]] [18 :let "b" [19 :call "vs.wasm.backend/d-emit-rung" [20 :var "cx"] [21 :call "vs.jit-wasm/call-arg" [22 :var "node"] [23 :const 1]] [24 :var "env"] [25 :call "vs.jit-wasm/w6-mt-long"]] [26 :call "vs.wasm.backend/d-rung-divmod-ab" [27 :var "cx"] [28 :var "node"] [29 :var "op"] [30 :var "a"] [31 :var "b"]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

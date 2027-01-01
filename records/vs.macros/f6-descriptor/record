@@ -6,9 +6,12 @@ module fn fn.wasm sha256:70857859893900cb0dd7a9e2aa22586c89692e18add264a0a622cb4
 leaf fn 0 "\x02:step"
 leaf fn 1 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-descriptor" ["rf"] [1 :op "map" ["any" "any"] [2 :const ":step"] [3 :var "rf"]]]
+cost none :no-axiom 1
 caps
 cons alloc
 effect 1 alloc
 own 1 c -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

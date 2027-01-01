@@ -5,9 +5,12 @@ span sha256:92df512055ae1558ab7901c49fe60a6f276588f83d578333553107e3c66a982c 52
 module fn fn.wasm sha256:6718bcfee44670cfe95c0bff09ab188e110bafe2886daf948ec1e2e54514bdea 356 kind=1
 leaf fn 0 "vs.core/prog-h-assoc!"
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--assoc!--3" ["t" "k" "v"] [1 :any "no-axiom vs.core/prog-h-assoc!"]]
+cost none :any 1
 caps
 cons alloc
 effect 3 alloc,write-cell,throw,any w:p0
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

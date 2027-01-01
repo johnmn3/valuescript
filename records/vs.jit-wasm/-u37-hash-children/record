@@ -19,9 +19,12 @@ inline vs.jit-wasm/-cid-i32
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-u37-form-block?
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 [:or :nil t1]] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-u37-hash-children" ["hash" "c"] [1 :let "n" [2 :call "vs.jit-wasm/frame-count" [3 :var "c"]] [4 :let "h1" [5 :call "vs.jit-wasm/-cid-i32" [6 :call "vs.jit-wasm/-cid-i32" [7 :call "vs.jit-wasm/-cid-byte" [8 :var "hash"] [9 :const 18]] [10 :call "vs.jit-wasm/frame-slot-int" [11 :var "c"] [12 :const -6]]] [13 :var "n"]] [14 :loop [["i" [15 :const 0]] ["acc" [16 :var "h1"]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "i"] [20 :var "n"]] [21 :recur [22 :op "inc" ["raw"] [23 :var "i"]] [24 :let "a1" [25 :call "vs.jit-wasm/-cid-byte" [26 :var "acc"] [27 :const 1]] [28 :let "raw" [29 :call "vs.jit-wasm/frame-slot-int" [30 :var "c"] [31 :any "no-axiom vs.core/num-int"]] [32 :let "ch" [33 :call "vs.jit-wasm/frame-slot-offset" [34 :var "c"] [35 :any "no-axiom vs.core/num-int"]] [36 :if [37 :op "<" ["raw" "raw"] [38 :var "raw"] [39 :const 65536]] [40 :call "vs.jit-wasm/-cid-i32" [41 :var "a1"] [42 :var "raw"]] [43 :if [44 :any "no-axiom number?"] [45 :call "vs.jit-wasm/-u37-ref-other" [46 :var "a1"] [47 :var "ch"]] [48 :if [49 :call "vs.jit-wasm/-ir-node-block?" [50 :var "ch"]] [51 :call "vs.jit-wasm/-u37-hash-flat-node" [52 :var "a1"] [53 :var "ch"]] [54 :if [55 :call "vs.jit-wasm/-u37-form-block?" [56 :var "ch"]] [57 :call "vs.jit-wasm/-u37-hash-children" [58 :call "vs.jit-wasm/-cid-byte" [59 :var "a1"] [60 :const 3]] [61 :var "ch"]] [62 :call "vs.jit-wasm/-u37-ref-other" [63 :var "a1"] [64 :var "ch"]]]]]]]]]] [65 :var "acc"]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -34,9 +34,12 @@ leaf fn 27 "vs.analyzer/vs-foreign-nodes"
 inline vs.analyzer/js-module-refusal
 inline vs.analyzer/parse-ns-form
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "make-ns-node"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-ns" ["form" "scope" "ns" "opts"] [1 :let "ctx" [2 :call "vs.analyzer/parse-ns-form" [3 :var "form"]] [4 :let "node" [5 :any "no-axiom make-ns-node"] [6 :let "tctx" [7 :if [8 :any "= of other than numbers and chars"] [9 :var "ns"] [10 :var "ctx"]] [11 :let "_" [12 :if [13 :call "vs.analyzer/opt-allow-unresolved" [14 :var "opts"]] [15 :call "vs.analyzer-scope/nsc-register!" [16 :var "tctx"]] [17 :const nil]] [18 :let "lf" [19 :if [20 :call "vs.analyzer/opt-allow-unresolved" [21 :var "opts"]] [22 :call "vs.analyzer/ns-load-form" [23 :call "vs.analyzer-scope/nsc-name" [24 :var "tctx"]] [25 :var "tctx"]] [26 :const nil]] [27 :let "node1" [28 :if [29 :any "no-axiom nil?"] [30 :var "node"] [31 :call "vs.analyzer/make-do-node" [32 :call "vs.analyzer/form-vec" [33 :call "vs.analyzer/accumulator-2" [34 :var "node"] [35 :call "vs.analyzer/vs-analyze" [36 :var "lf"] [37 :var "scope"] [38 :var "tctx"] [39 :var "opts"]]]]]] [40 :let "jr" [41 :if [42 :call "vs.analyzer/opt-allow-unresolved" [43 :var "opts"]] [44 :call "vs.analyzer/js-module-refusal" [45 :var "tctx"]] [46 :const nil]] [47 :let "node2" [48 :if [49 :any "no-axiom nil?"] [50 :var "node1"] [51 :call "vs.analyzer/make-do-node" [52 :call "vs.analyzer/form-vec" [53 :call "vs.analyzer/accumulator-2" [54 :var "node1"] [55 :call "vs.analyzer/vs-analyze" [56 :var "jr"] [57 :var "scope"] [58 :var "tctx"] [59 :var "opts"]]]]]] [60 :if [61 :op "=" ["raw" "raw"] [62 :const 0] [63 :op "+" ["raw" "raw"] [64 :call "vs.analyzer-scope/nsmod-count" [65 :call "vs.analyzer-scope/nsc-wasm-modules" [66 :var "tctx"]]] [67 :call "vs.analyzer-scope/nsmod-count" [68 :call "vs.analyzer-scope/nsc-wit-modules" [69 :var "tctx"]]]]] [70 :var "node2"] [71 :call "vs.analyzer/make-do-node" [72 :call "vs.analyzer/form-vec" [73 :call "vs.analyzer/vs-foreign-nodes" [74 :var "node2"] [75 :var "tctx"] [76 :var "scope"] [77 :var "opts"]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

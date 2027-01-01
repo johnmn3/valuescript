@@ -21,9 +21,12 @@ inline vs.macros/-agg-defs-index
 inline vs.macros/-agg-epochs-lookup
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 [:any [:interop "undefined"]] t2 t3 t4 [:or :nil t5]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-barrier-census-ok?" ["entries" "defs" "qprefix" "closure" "gname" "g-epoch" "mark-epochs"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "closure"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "nm" [11 :call "vs.macros/-fnth" [12 :var "closure"] [13 :var "i"]] [14 :let "q" [15 :any "str of other than a text and a raw number"] [16 :if [17 :op "<" ["raw" "raw"] [18 :call "vs.macros/-agg-defs-index" [19 :var "defs"] [20 :var "q"]] [21 :const 0]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :const 1]]] [26 :let "ent" [27 :call "vs.macros/-agg-defs-find" [28 :var "defs"] [29 :var "q"]] [30 :let "ev" [31 :call "vs.macros/-agg-census-event" [32 :var "entries"] [33 :var "q"] [34 :const :other]] [35 :if [36 :let "and__0" [37 :any "no-axiom not"] [38 :if [39 :var "and__0"] [40 :let "and__1" [41 :any "= of other than numbers and chars"] [42 :if [43 :var "and__1"] [44 :let "and__2" [45 :call "vs.macros/-val-eq" [46 :call "vs.macros/-fnth" [47 :var "ev"] [48 :const 3]] [49 :call "vs.macros/-fnth" [50 :var "ent"] [51 :const 4]]] [52 :if [53 :var "and__2"] [54 :let "and__3" [55 :any "= of other than numbers and chars"] [56 :if [57 :var "and__3"] [58 :let "and__4" [59 :any "no-axiom nil?"] [60 :if [61 :var "and__4"] [62 :if [63 :call "vs.macros/-val-eq" [64 :var "nm"] [65 :var "gname"]] [66 :any "no-axiom nil?"] [67 :let "me" [68 :call "vs.macros/-agg-epochs-lookup" [69 :var "mark-epochs"] [70 :var "q"]] [71 :let "or__0" [72 :any "no-axiom nil?"] [73 :if [74 :var "or__0"] [75 :var "or__0"] [76 :any "no-axiom vs.core/num-le"]]]]] [77 :var "and__4"]]] [78 :var "and__3"]]] [79 :var "and__2"]]] [80 :var "and__1"]]] [81 :var "and__0"]]] [82 :recur [83 :op "+" ["raw" "raw"] [84 :var "i"] [85 :const 1]]] [86 :const :false]]]]]]] [87 :const :true]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 7 alloc,io
 own 7 b,b,b,b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

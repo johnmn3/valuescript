@@ -14,9 +14,12 @@ leaf fn 7 "/"
 leaf fn 8 "vs.analyzer-scope/nsc-add-refer!"
 leaf fn 9 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "= of other than numbers and chars"] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "k"] [15 :var "n"]] [16 :let "_" [17 :let "r" [18 :call "vs.analyzer-scope/frame-slot-string" [19 :var "refers"] [20 :var "k"]] [21 :let "_'1" [22 :if [23 :let "and__0" [24 :any "no-axiom not"] [25 :if [26 :var "and__0"] [27 :call "vs.analyzer-scope/nsc-private?" [28 :var "tgt"] [29 :var "r"]] [30 :var "and__0"]]] [31 :call "vs.analyzer-scope/sc-throw!" [32 :any "str of other than a text and a raw number"]] [33 :const nil]] [34 :call "vs.analyzer-scope/nsc-add-refer!" [35 :var "ctx"] [36 :var "r"] [37 :any "no-axiom str"]]]] [38 :recur [39 :op "+" ["raw" "raw"] [40 :var "k"] [41 :const 1]]]] [42 :const nil]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc,read-cell,any r:p2
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -27,9 +27,12 @@ leaf fn 20 "}"
 inline vs.analyzer/lazy-quote-form?
 inline vs.analyzer/lazy-sym-text
 type 1 [:fn [[[:any [:no-summary "form-nth"]] :boolean] [:or :nil :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/lazy-const-text" ["v" "q?"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "= of other than numbers and chars"] [6 :const :other] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :other] [10 :if [11 :any "no-axiom js-string?"] [12 :call "vs.analyzer/lazy-str-text" [13 :var "v"]] [14 :if [15 :any "no-axiom reader-keyword?"] [16 :call "vs.analyzer/lazy-kw-text" [17 :var "v"]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :let "nm" [21 :any "no-axiom reader-symbol-name"] [22 :if [23 :var "q?"] [24 :call "vs.analyzer/lazy-sym-text" [25 :var "v"]] [26 :if [27 :let "and__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "and__0"] [31 :let "or__0" [32 :any "= of other than numbers and chars"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "= of other than numbers and chars"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :any "= of other than numbers and chars"]]]]] [42 :var "and__0"]]] [43 :var "nm"] [44 :const nil]]]] [45 :if [46 :any "no-axiom form-list?"] [47 :if [48 :var "q?"] [49 :call "vs.analyzer/lazy-items-text" [50 :var "v"] [51 :const :other] [52 :const :other] [53 :const :true]] [54 :if [55 :call "vs.analyzer/lazy-quote-form?" [56 :var "v"]] [57 :call "vs.analyzer/lazy-const-text" [58 :any "no-axiom form-nth"] [59 :const :true]] [60 :const nil]]] [61 :if [62 :any "no-axiom form-vector?"] [63 :call "vs.analyzer/lazy-items-text" [64 :var "v"] [65 :const :other] [66 :const :other] [67 :var "q?"]] [68 :if [69 :any "no-axiom form-map?"] [70 :call "vs.analyzer/lazy-items-text" [71 :var "v"] [72 :const :other] [73 :const :other] [74 :var "q?"]] [75 :const nil]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,io,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

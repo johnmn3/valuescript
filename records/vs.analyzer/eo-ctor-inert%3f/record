@@ -17,9 +17,12 @@ inline vs.analyzer/eo-ctor-atom?
 inline vs.analyzer/eo-vhas?
 inline vs.analyzer/zh-empty-lit?
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-ctor-inert?" ["v" "ps"] [1 :if [2 :call "vs.analyzer/eo-ctor-atom?" [3 :var "v"]] [4 :const :true] [5 :if [6 :call "vs.analyzer/zh-empty-lit?" [7 :var "v"]] [8 :const :true] [9 :if [10 :if [11 :any "no-axiom form-list?"] [12 :any "= of other than numbers and chars"] [13 :const :false]] [14 :let "g" [15 :any "no-axiom form-nth"] [16 :let "c" [17 :any "no-axiom form-nth"] [18 :if [19 :if [20 :any "no-axiom reader-symbol?"] [21 :if [22 :let "sn" [23 :any "no-axiom reader-symbol-ns"] [24 :if [25 :any "no-axiom nil?"] [26 :const :true] [27 :any "= of other than numbers and chars"]]] [28 :any "= of other than numbers and chars"] [29 :const :false]] [30 :const :false]] [31 :if [32 :call "vs.analyzer/eo-vhas?" [33 :var "ps"] [34 :const :other]] [35 :const :false] [36 :let "or__0" [37 :call "vs.analyzer/eo-ctor-atom?" [38 :var "c"]] [39 :if [40 :var "or__0"] [41 :var "or__0"] [42 :call "vs.analyzer/zh-empty-lit?" [43 :var "c"]]]]] [44 :const :false]]]] [45 :const :false]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

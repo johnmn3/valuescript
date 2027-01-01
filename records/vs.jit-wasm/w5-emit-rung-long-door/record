@@ -25,8 +25,11 @@ leaf fn 18 "vs.jit-wasm/w5-emit-door-x-end"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-mmap-scratch
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-long-door" ["mb" "node" "env"] [1 :let "t" [2 :call "vs.jit-wasm/w5-mmap-scratch" [3 :var "mb"]] [4 :let "noff" [5 :call "vs.jit-wasm/-wcoff" [6 :var "node"]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "noff"] [10 :const 0]] [11 :call "vs.jit-wasm/emit-gap"] [12 :let "tp" [13 :call "vs.jit-wasm/w5-emit-door-x" [14 :var "mb"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :var "env"] [19 :const 126] [20 :var "t"]] [21 :let "_" [22 :call "vs.jit-wasm/w5-emit-guard-test-one" [23 :var "mb"] [24 :var "t"]] [25 :let "_'1" [26 :call "vs.jit.wasm-builder/if-result" [27 :var "mb"] [28 :const 126]] [29 :let "_'2" [30 :call "vs.jit-wasm/w5-emit-unbox-q" [31 :var "mb"] [32 :var "t"]] [33 :let "_'3" [34 :call "vs.jit.wasm-builder/wasm-buffer-else" [35 :var "mb"]] [36 :let "_'4" [37 :call "vs.jit.wasm-builder/local-get" [38 :var "mb"] [39 :var "t"]] [40 :let "_'5" [41 :call "vs.jit-wasm/w5-emit-dcall" [42 :var "mb"] [43 :var "noff"] [44 :call "vs.jit-wasm/wu-fi-d1"]] [45 :let "_'6" [46 :call "vs.jit.wasm-builder/local-set" [47 :var "mb"] [48 :var "t"]] [49 :let "_'7" [50 :call "vs.jit-wasm/w5-emit-lng-of" [51 :var "mb"] [52 :var "t"]] [53 :let "_'8" [54 :call "vs.jit.wasm-builder/wasm-buffer-end" [55 :var "mb"]] [56 :call "vs.jit-wasm/w5-emit-door-x-end" [57 :var "mb"] [58 :var "tp"] [59 :const 126]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 3 io,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -21,9 +21,12 @@ leaf fn 14 "vs.core/num-equals"
 inline vs.core/flat-map-key
 inline vs.core/flat-map-ord
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/flat-map-kv-v" ["fm" "col"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "n"] [8 :const 1]] [9 :any "no-axiom vs.core/rt-nil"] [10 :loop [["j" [11 :const 0]] ["o" [12 :any "no-axiom vs.core/rt-accnew"]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "j"] [16 :var "n"]] [17 :let "i" [18 :any "no-axiom vs.core/flat-map-ord"] [19 :recur [20 :op "+" ["raw" "raw"] [21 :var "j"] [22 :const 1]] [23 :any "no-axiom vs.core/rt-accpush"]]] [24 :any "no-axiom vs.core/rt-accvec"]]]]]]]
+cost none :any 2
 caps
 cons alloc raw-memory
 effect 2 alloc,any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

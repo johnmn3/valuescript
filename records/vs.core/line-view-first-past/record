@@ -8,8 +8,11 @@ leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/num-lt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-first-past" ["offs" "vlim"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :any "no-axiom vs.core/rt-seqat"] [6 :var "vlim"]] [7 :recur [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 1]]] [11 :var "i"]]]]
+cost none :any 5
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

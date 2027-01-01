@@ -15,9 +15,12 @@ leaf fn 8 "vs.jit-wasm/wasm-intern-str"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/w9e-none?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/def-lazy-meta-leaf" ["node"] [1 :let "m" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "n" [6 :if [7 :call "vs.jit-wasm/w9e-none?" [8 :var "m"]] [9 :const 0] [10 :if [11 :any "= of other than numbers and chars"] [12 :call "vs.jit-wasm/frame-count" [13 :var "m"]] [14 :const 0]]] [15 :let "t" [16 :loop [["p" [17 :const 0]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :any "op + on a non-number"] [21 :var "n"]] [22 :let "k" [23 :call "vs.jit-wasm/frame-slot-offset" [24 :var "m"] [25 :any "no-axiom vs.core/num-int"]] [26 :if [27 :let "or__0" [28 :any "= of other than numbers and chars"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "and__0" [33 :any "no-axiom reader-keyword?"] [34 :if [35 :var "and__0"] [36 :any "= of other than numbers and chars"] [37 :var "and__0"]]]]] [38 :call "vs.jit-wasm/frame-slot-offset" [39 :var "m"] [40 :any "no-axiom vs.core/num-int"]] [41 :recur [42 :any "op + on a non-number"]]]] [43 :const nil]]] [44 :if [45 :call "vs.jit-wasm/w9e-none?" [46 :var "t"]] [47 :const -1] [48 :call "vs.jit-wasm/wasm-intern-str" [49 :var "t"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,io,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

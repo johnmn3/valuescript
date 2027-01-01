@@ -6,8 +6,11 @@ module fn fn.wasm sha256:2fdfd340a68b757a98a2969788a3bb8a76439e79f1c953f11433bec
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-u37-off?" ["hash" "x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "= of other than numbers and chars"] [6 :const :false] [7 :const :true]]]]
+cost none :any 2
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

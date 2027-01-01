@@ -35,9 +35,12 @@ leaf clo-14150aa2a4bb8ca1 0 "vs.core/prog--nth--2"
 leaf clo-14150aa2a4bb8ca1 1 "vs.core/prog-h-future-join"
 leaf clo-099c6e3cb2a8c1c7 0 "vs.core/prog--reset!--2"
 type 1 [:all [t0] [] [:fn [[[:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-vec0"]]]] t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-par-dispatch" ["f" "cs"] [1 :loop [["bs" [2 :var "cs"]] ["acc" [3 :any "no-axiom vs.core/rt-vec0"]]] [4 :let "batch" [5 :any "no-axiom vs.core/prog--vec--1"] [6 :let "k" [7 :any "no-axiom vs.core/rt-vcount"] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "k"] [11 :const 0]] [12 :var "acc"] [13 :let "futs" [14 :loop [["i" [15 :const 0]] ["fs" [16 :any "no-axiom vs.core/rt-vec0"]]] [17 :if [18 :any "op < on a non-number"] [19 :let "b" [20 :any "no-axiom vs.core/prog--nth--2"] [21 :recur [22 :any "op + on a non-number"] [23 :any "no-axiom vs.core/rt-vconj"]]] [24 :var "fs"]]] [25 :let "parts" [26 :let "box" [27 :any "no-axiom vs.core/prog--atom--1"] [28 :loop [["i'1" [29 :const 0]] ["ps" [30 :any "no-axiom vs.core/rt-vec0"]] ["bad" [31 :const :false]]] [32 :if [33 :any "op < on a non-number"] [34 :let "r" [35 :any "op try"] [36 :if [37 :any "no-axiom vs.core/rt-ident?"] [38 :recur [39 :any "op + on a non-number"] [40 :var "ps"] [41 :const :true]] [42 :recur [43 :any "op + on a non-number"] [44 :any "no-axiom vs.core/rt-vconj"] [45 :var "bad"]]]] [46 :if [47 :var "bad"] [48 :any "op throw"] [49 :var "ps"]]]]] [50 :recur [51 :any "no-axiom vs.core/prog--drop--2"] [52 :any "no-axiom vs.core/prog--into"]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,io,any latent=0
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

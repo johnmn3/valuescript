@@ -8,8 +8,11 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 inline vs.jit-wasm/w5-op
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-mmap-store-op" ["mb" "op"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "_" [4 :call "vs.jit-wasm/w5-op" [5 :var "mb"] [6 :const 54]] [7 :let "_'1" [8 :call "vs.jit-wasm/w5-op" [9 :var "mb"] [10 :const 2]] [11 :call "vs.jit-wasm/w5-op" [12 :var "mb"] [13 :const 0]]]] [14 :if [15 :any "= of other than numbers and chars"] [16 :let "_'2" [17 :call "vs.jit-wasm/w5-op" [18 :var "mb"] [19 :const 254]] [20 :let "_'3" [21 :call "vs.jit-wasm/w5-op" [22 :var "mb"] [23 :const 23]] [24 :let "_'4" [25 :call "vs.jit-wasm/w5-op" [26 :var "mb"] [27 :const 2]] [28 :call "vs.jit-wasm/w5-op" [29 :var "mb"] [30 :const 0]]]]] [31 :if [32 :any "= of other than numbers and chars"] [33 :let "_'5" [34 :call "vs.jit-wasm/w5-op" [35 :var "mb"] [36 :const 58]] [37 :let "_'6" [38 :call "vs.jit-wasm/w5-op" [39 :var "mb"] [40 :const 0]] [41 :call "vs.jit-wasm/w5-op" [42 :var "mb"] [43 :const 0]]]] [44 :if [45 :any "= of other than numbers and chars"] [46 :let "_'7" [47 :call "vs.jit-wasm/w5-op" [48 :var "mb"] [49 :const 59]] [50 :let "_'8" [51 :call "vs.jit-wasm/w5-op" [52 :var "mb"] [53 :const 1]] [54 :call "vs.jit-wasm/w5-op" [55 :var "mb"] [56 :const 0]]]] [57 :if [58 :any "= of other than numbers and chars"] [59 :let "_'9" [60 :call "vs.jit-wasm/w5-op" [61 :var "mb"] [62 :const 55]] [63 :let "_'10" [64 :call "vs.jit-wasm/w5-op" [65 :var "mb"] [66 :const 3]] [67 :call "vs.jit-wasm/w5-op" [68 :var "mb"] [69 :const 0]]]] [70 :let "_'11" [71 :call "vs.jit-wasm/w5-op" [72 :var "mb"] [73 :const 254]] [74 :let "_'12" [75 :call "vs.jit-wasm/w5-op" [76 :var "mb"] [77 :const 24]] [78 :let "_'13" [79 :call "vs.jit-wasm/w5-op" [80 :var "mb"] [81 :const 3]] [82 :call "vs.jit-wasm/w5-op" [83 :var "mb"] [84 :const 0]]]]]]]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

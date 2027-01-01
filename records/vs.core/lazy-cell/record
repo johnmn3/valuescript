@@ -5,9 +5,12 @@ span sha256:955301cc34039a4fef1ca9fc31b57933b9e1aceff2a63064310fd499ac2bdd68 136
 module fn fn.wasm sha256:c2b1b9968f2bfb27bdebf6442e469c0595a0b0944154d549a0a88930122cdd74 575 kind=1
 leaf fn 0 "vs.core/frame-create"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/lazy-cell" ["x" "s"] [1 :let "b" [2 :any "no-axiom vs.core/frame-create"] [3 :let "_" [4 :any "no-axiom vs.core/frame-set-slot-offset"] [5 :let "_'1" [6 :any "no-axiom vs.core/frame-set-slot-offset"] [7 :var "b"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 c,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -19,9 +19,12 @@ leaf fn 12 "vs.core/line-view-grow-once!"
 inline vs.core/line-view-offs-count
 inline vs.core/line-view-past?
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-trunc"]] [:any :recursive-type]] [:any :recursive-type]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/line-view-nth-d" ["v" "i" "d"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "i"] [4 :const 0]] [5 :var "d"] [6 :let "e" [7 :any "no-axiom vs.core/line-view-entry"] [8 :let "g" [9 :op "+" ["raw" "raw"] [10 :any "no-axiom vs.core/rt-seqat"] [11 :var "i"]] [12 :let "vlim" [13 :any "no-axiom vs.core/rt-struct-get"] [14 :loop [] [15 :let "offs" [16 :any "op call"] [17 :let "n" [18 :any "no-axiom vs.core/line-view-offs-count"] [19 :if [20 :if [21 :op "<" ["raw" "raw"] [22 :var "g"] [23 :var "n"]] [24 :op "<" ["raw" "raw"] [25 :any "no-axiom vs.core/rt-seqat"] [26 :var "vlim"]] [27 :const :false]] [28 :any "no-axiom vs.core/line-view-line-at"] [29 :if [30 :any "no-axiom vs.core/line-view-past?"] [31 :var "d"] [32 :let "_" [33 :any "no-axiom vs.core/line-view-grow-once!"] [34 :recur]]]]]]]]]]]]
+cost none :any 7
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,any
 own 3 s,b,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

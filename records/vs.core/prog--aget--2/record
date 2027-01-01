@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/prog-h-aget-nil"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-lt"
 type 1 [:fn [[[:any :call-any] [:or :long :nil]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--aget--2" ["x" "k"] [1 :let "r" [2 :any "no-axiom vs.core/rt-aget-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :if [6 :op "rt-map?" ["any"] [7 :var "x"]] [8 :any "no-axiom vs.core/-c2-get3"] [9 :let "v" [10 :if [11 :var "k"] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :if [15 :any "op < on a non-number"] [16 :any "no-axiom vs.core/rt-aget1"] [17 :any "no-axiom vs.core/rt-nil"]] [18 :any "no-axiom vs.core/rt-nil"]] [19 :any "no-axiom vs.core/rt-nil"]] [20 :if [21 :var "v"] [22 :var "v"] [23 :any "no-axiom vs.core/prog-h-aget-nil"]]]] [24 :var "r"]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

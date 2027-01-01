@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/rt-text-subs2"
 inline vs.macros/-agg-defs-name?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-resolve-qname" ["rf" "defs" "qprefix"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "ns" [4 :any "no-axiom reader-symbol-ns"] [5 :if [6 :any "no-axiom not"] [7 :any "no-axiom str"] [8 :if [9 :call "vs.macros/-agg-defs-name?" [10 :var "defs"] [11 :var "qprefix"] [12 :var "nm"]] [13 :any "str of other than a text and a raw number"] [14 :let "suffix" [15 :any "str of other than a text and a raw number"] [16 :let "sl" [17 :op "count-text" ["any"] [18 :var "suffix"]] [19 :let "n" [20 :call "vs.form-runtime/formCount" [21 :var "defs"]] [22 :loop [["i" [23 :const 0]] ["found" [24 :const nil]] ["cnt" [25 :const 0]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :var "n"]] [30 :let "q" [31 :call "vs.macros/-fnth" [32 :call "vs.macros/-fnth" [33 :var "defs"] [34 :var "i"]] [35 :const 0]] [36 :if [37 :let "and__0" [38 :op ">" ["raw" "raw"] [39 :any "count-receiver"] [40 :var "sl"]] [41 :if [42 :var "and__0"] [43 :call "vs.macros/-val-eq" [44 :any "no-axiom vs.core/rt-text-subs2"] [45 :var "suffix"]] [46 :var "and__0"]]] [47 :recur [48 :op "+" ["raw" "raw"] [49 :var "i"] [50 :const 1]] [51 :var "q"] [52 :op "+" ["raw" "raw"] [53 :var "cnt"] [54 :const 1]]] [55 :recur [56 :op "+" ["raw" "raw"] [57 :var "i"] [58 :const 1]] [59 :var "found"] [60 :var "cnt"]]]] [61 :if [62 :op "=" ["raw" "raw"] [63 :var "cnt"] [64 :const 1]] [65 :var "found"] [66 :const nil]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

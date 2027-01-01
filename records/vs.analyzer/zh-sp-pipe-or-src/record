@@ -8,10 +8,13 @@ leaf fn 1 "vs.analyzer/zh-sp-fresh?"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/f1-core-head?"
 leaf fn 4 "vs.analyzer/zh-push-var!"
-type 1 [:all [t0 t1 t2] [[:Join :nil [:or :nil t1] t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2] [[:Join :nil [:or :nil t1] t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-sp-pipe-or-src" ["x" "locals" "ns"] [1 :let "p" [2 :call "vs.analyzer/zh-sp-pipe" [3 :var "x"] [4 :var "locals"] [5 :var "ns"]] [6 :if [7 :any "no-axiom not"] [8 :var "p"] [9 :if [10 :call "vs.analyzer/zh-sp-fresh?" [11 :var "x"] [12 :var "locals"] [13 :var "ns"] [14 :const 0] [15 :const nil]] [16 :let "_" [17 :if [18 :any "no-axiom form-list?"] [19 :let "h" [20 :any "no-axiom form-nth"] [21 :if [22 :if [23 :any "no-axiom reader-symbol?"] [24 :any "no-axiom nil?"] [25 :const :false]] [26 :if [27 :call "vs.analyzer/f1-core-head?" [28 :var "h"] [29 :any "no-axiom reader-symbol-name"] [30 :var "locals"] [31 :var "ns"]] [32 :const nil] [33 :call "vs.analyzer/zh-push-var!" [34 :var "h"]]] [35 :const nil]]] [36 :const nil]] [37 :var "x"]] [38 :const nil]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/zh-site-vars w:g:vs.analyzer/zh-site-vars
 own 3 s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

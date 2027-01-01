@@ -14,9 +14,12 @@ leaf fn 7 "inf"
 leaf fn 8 "-Infinity"
 leaf fn 9 "-inf"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/f64-form" ["v"] [1 :let "s" [2 :any "no-axiom str"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "vs.compiler-utils/dsl-list2" [6 :any "op quote"] [7 :const :other]] [8 :if [9 :any "= of other than numbers and chars"] [10 :call "vs.compiler-utils/dsl-list2" [11 :any "op quote"] [12 :const :other]] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "vs.compiler-utils/dsl-list2" [16 :any "op quote"] [17 :const :other]] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :var "s"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

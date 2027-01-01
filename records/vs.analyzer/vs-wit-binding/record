@@ -34,9 +34,12 @@ leaf fn 27 "vs.analyzer/accumulator-1"
 leaf fn 28 "vs.analyzer/accumulator-3"
 inline vs.analyzer/vs-foreign-body
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[:string t0 [:fn [[:string] :string]] [:fn [[:string] [:or :nil t1]]] [:fn [[t0] t2]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-wit-binding" ["path" "f" "ex-of" "sig-of" "fdata" "init"] [1 :let "nm" [2 :call "vs.analyzer/wit-name" [3 :var "f"]] [4 :let "ex" [5 :call "@ex-of" [6 :var "nm"]] [7 :let "np" [8 :any "no-axiom form-count"] [9 :let "post" [10 :any "str of other than a text and a raw number"] [11 :let "psig" [12 :call "@sig-of" [13 :var "post"]] [14 :let "n" [15 :any "no-axiom form-count"] [16 :let "params" [17 :call "vs.analyzer/reader-accum-new"] [18 :let "_" [19 :loop [["i" [20 :const 0]]] [21 :if [22 :any "op < on a non-number"] [23 :let "_'1" [24 :call "vs.analyzer/accumulator-push" [25 :var "params"] [26 :call "vs.analyzer/reader-symbol" [27 :any "str of other than a text and a raw number"]]] [28 :recur [29 :any "op + on a non-number"]]] [30 :const nil]]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-4" [33 :call "vs.analyzer/reader-symbol" [34 :const :other]] [35 :call "vs.analyzer/reader-symbol" [36 :any "str of other than a text and a raw number"]] [37 :call "vs.analyzer/make-vector" [38 :var "params"]] [39 :call "vs.analyzer/vs-foreign-body" [40 :call "vs.analyzer/make-list" [41 :call "vs.analyzer/accumulator-concat" [42 :call "vs.analyzer/accumulator-4" [43 :call "vs.reader-host/sym" [44 :const :other] [45 :const :other]] [46 :call "vs.analyzer/reader-symbol" [47 :const :other]] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/accumulator-2" [50 :call "vs.analyzer/reader-symbol" [51 :const :other]] [52 :call "@fdata" [53 :var "f"]]]] [54 :call "vs.analyzer/vs-wit-core-fn" [55 :var "path"] [56 :var "ex"] [57 :var "np"]]] [58 :call "vs.analyzer/accumulator-2" [59 :if [60 :any "no-axiom nil?"] [61 :const nil] [62 :call "vs.analyzer/vs-wit-core-fn" [63 :var "path"] [64 :var "post"] [65 :any "no-axiom form-count"]]] [66 :call "vs.analyzer/make-vector" [67 :var "params"]]]]] [68 :var "init"]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 6 alloc,any latent=2,3,4
 own 6 b,s,b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -18,9 +18,12 @@ inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-set-new
 inline vs.jit.wasm-builder/wasm-buffer-set-has
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-set-add" ["mb" "si" "k"] [1 :let "s0" [2 :call "vs.jit.wasm-builder/frame-slot-offset" [3 :var "mb"] [4 :any "no-axiom vs.core/num-int"]] [5 :let "s" [6 :if [7 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [8 :var "s0"]] [9 :let "s'1" [10 :call "vs.jit.wasm-builder/-wasm-buffer-set-new" [11 :const 4]] [12 :let "_" [13 :call "vs.jit.wasm-builder/frame-set-slot-offset" [14 :var "mb"] [15 :any "no-axiom vs.core/num-int"] [16 :var "s'1"]] [17 :var "s'1"]]] [18 :var "s0"]] [19 :let "_'1" [20 :if [21 :any "no-axiom not"] [22 :let "n" [23 :call "vs.jit.wasm-builder/frame-slot-int" [24 :var "s"] [25 :const 0]] [26 :let "cap" [27 :call "vs.jit.wasm-builder/frame-count" [28 :var "s"]] [29 :let "s2" [30 :if [31 :op ">" ["raw" "raw"] [32 :op "+" ["raw" "raw"] [33 :var "n"] [34 :const 2]] [35 :var "cap"]] [36 :let "ns" [37 :call "vs.jit.wasm-builder/-wasm-buffer-set-new" [38 :op "*" ["box" "box"] [39 :const 2] [40 :op "+" ["box" "box"] [41 :var "n"] [42 :const 1]]]] [43 :let "_'2" [44 :loop [["t" [45 :const 0]]] [46 :if [47 :any "no-axiom vs.core/num-le"] [48 :let "_'3" [49 :call "vs.jit.wasm-builder/frame-set-slot-int" [50 :var "ns"] [51 :any "no-axiom vs.core/num-int"] [52 :call "vs.jit.wasm-builder/frame-slot-int" [53 :var "s"] [54 :any "no-axiom vs.core/num-int"]]] [55 :recur [56 :op "inc" ["raw"] [57 :var "t"]]]] [58 :const nil]]] [59 :let "_'4" [60 :call "vs.jit.wasm-builder/frame-set-slot-offset" [61 :var "mb"] [62 :any "no-axiom vs.core/num-int"] [63 :var "ns"]] [64 :var "ns"]]]] [65 :var "s"]] [66 :let "_'5" [67 :call "vs.jit.wasm-builder/frame-set-slot-int" [68 :var "s2"] [69 :op "+" ["box" "box"] [70 :const 1] [71 :var "n"]] [72 :var "k"]] [73 :call "vs.jit.wasm-builder/frame-set-slot-int" [74 :var "s2"] [75 :const 0] [76 :op "+" ["box" "box"] [77 :var "n"] [78 :const 1]]]]]]] [79 :const nil]] [80 :const nil]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell
 own 3 b,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

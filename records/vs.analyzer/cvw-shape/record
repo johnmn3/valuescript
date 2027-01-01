@@ -28,9 +28,12 @@ inline vs.analyzer/cvw-ctor-key
 inline vs.analyzer/cvw-distinct?
 inline vs.analyzer/cvw-map-names
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/cvw-shape" ["f" "ns"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "w" [4 :any "no-axiom form-count"] [5 :if [6 :if [7 :op ">" ["raw" "raw"] [8 :var "w"] [9 :const 0]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "w"] [13 :const 9]] [14 :any "no-axiom nil?"] [15 :const :false]] [16 :const :false]] [17 :op "vector" ["any" "any" "any" "any" "any"] [18 :const 0] [19 :const nil] [20 :const 0] [21 :var "w"] [22 :const :other]] [23 :const nil]]] [24 :if [25 :any "no-axiom form-map?"] [26 :let "n" [27 :any "no-axiom form-count"] [28 :if [29 :if [30 :op ">" ["raw" "raw"] [31 :var "n"] [32 :const 0]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "n"] [36 :const 17]] [37 :if [38 :op "=" ["raw" "raw"] [39 :const 0] [40 :op "bit-and" ["raw" "raw"] [41 :var "n"] [42 :const 1]]] [43 :any "no-axiom nil?"] [44 :const :false]] [45 :const :false]] [46 :const :false]] [47 :let "names" [48 :call "vs.analyzer/cvw-map-names" [49 :var "f"]] [50 :if [51 :any "no-axiom nil?"] [52 :const nil] [53 :if [54 :call "vs.analyzer/cvw-distinct?" [55 :var "names"]] [56 :any "vector-items"] [57 :const nil]]]] [58 :const nil]]] [59 :if [60 :any "no-axiom form-list?"] [61 :let "c" [62 :call "vs.analyzer/rv-ctor" [63 :var "f"] [64 :var "ns"]] [65 :if [66 :any "no-axiom nil?"] [67 :const nil] [68 :let "w'1" [69 :any "no-axiom form-count"] [70 :if [71 :op "<" ["raw" "raw"] [72 :var "w'1"] [73 :const 9]] [74 :any "vector-items"] [75 :const nil]]]]] [76 :const nil]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,io,any r:g:vs.analyzer/view-types
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

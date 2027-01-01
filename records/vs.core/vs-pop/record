@@ -5,8 +5,11 @@ span sha256:86eab5100dad0689a631a1a5321418c363efa14a67cbd33b64d19365979a875b 156
 module fn fn.wasm sha256:ec872fcae958cefc9e2e44240cbe47fe4e389a5ae9354bb7448cdd96f52843df 351 kind=1
 leaf fn 0 "vs.core/prog--pop--1"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-vpop"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-pop" ["coll"] [1 :any "no-axiom vs.core/prog--pop--1"]]
+cost none :any 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

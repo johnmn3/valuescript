@@ -14,8 +14,11 @@ leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/ir-count"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w7i-contains?" ["n" "target" "loop-stop"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "= of other than numbers and chars"] [6 :const :false] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :true] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :false] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :any "= of other than numbers and chars"] [19 :var "and__0"]]] [20 :const :false] [21 :let "nn" [22 :call "vs.jit-wasm/w7i-node-ref-count" [23 :var "tk"]] [24 :let "hit" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom vs.core/num-ge"] [29 :const :false] [30 :let "c" [31 :call "vs.jit-wasm/ir-get" [32 :var "n"] [33 :call "vs.jit-wasm/w7i-node-ref" [34 :var "tk"] [35 :var "i"]]] [36 :if [37 :any "no-axiom nil?"] [38 :recur [39 :any "op inc on a non-number"]] [40 :if [41 :call "vs.jit-wasm/w7i-contains?" [42 :var "c"] [43 :var "target"] [44 :var "loop-stop"]] [45 :const :true] [46 :recur [47 :any "op inc on a non-number"]]]]]]] [48 :if [49 :var "hit"] [50 :const :true] [51 :let "sn" [52 :call "vs.jit-wasm/w7i-seq-ref-count" [53 :var "tk"]] [54 :loop [["i'1" [55 :const 0]]] [56 :if [57 :any "no-axiom vs.core/num-ge"] [58 :const :false] [59 :let "c'1" [60 :call "vs.jit-wasm/ir-get" [61 :var "n"] [62 :call "vs.jit-wasm/w7i-seq-ref" [63 :var "tk"] [64 :var "i'1"]]] [65 :if [66 :any "no-axiom nil?"] [67 :recur [68 :op "inc" ["raw"] [69 :var "i'1"]]] [70 :let "k" [71 :call "vs.jit-wasm/ir-count" [72 :var "c'1"]] [73 :let "h" [74 :loop [["j" [75 :const 0]]] [76 :if [77 :any "no-axiom vs.core/num-ge"] [78 :const :false] [79 :if [80 :call "vs.jit-wasm/w7i-contains?" [81 :call "vs.jit-wasm/ir-nth" [82 :var "c'1"] [83 :var "j"]] [84 :var "target"] [85 :var "loop-stop"]] [86 :const :true] [87 :recur [88 :any "op inc on a non-number"]]]]] [89 :if [90 :var "h"] [91 :const :true] [92 :recur [93 :op "inc" ["raw"] [94 :var "i'1"]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

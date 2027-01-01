@@ -6,6 +6,9 @@ module fn fn.wasm sha256:046dc5fe89034c94ab3fe234546bb0efb0d9de5b66b17171975cbb3
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/prog-h-pcalls-of"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/thread-pcalls" [] [1 :any "no typed core"]]
+cost none :any 1
 caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
 caps-path wasi:cli/stderr vs.core/thread-pcalls vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/thread-pcalls vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
@@ -17,4 +20,4 @@ cons alloc
 effect 0+ alloc,read-cell,write-cell,throw,any
 own 0+ - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

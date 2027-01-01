@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.reader/cursor-slice"
 leaf fn 6 "vs.reader/vs-hex4?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-unicode-char?" ["reader"] [1 :let "and__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom vs.core/num-ge"] [7 :if [8 :var "and__1"] [9 :call "vs.reader/vs-hex4?" [10 :call "vs.reader/cursor-slice" [11 :var "reader"] [12 :op "+" ["box" "box"] [13 :call "vs.reader/cursor-pos" [14 :var "reader"]] [15 :const 1]] [16 :op "+" ["box" "box"] [17 :call "vs.reader/cursor-pos" [18 :var "reader"]] [19 :const 5]]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,io r:p0
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

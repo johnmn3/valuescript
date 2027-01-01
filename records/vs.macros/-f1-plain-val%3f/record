@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/num-lt"
 inline vs.macros/-f1-in?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-plain-val?" ["t" "bound"] [1 :if [2 :any "no-axiom nil?"] [3 :const :true] [4 :if [5 :any "no-axiom number?"] [6 :const :true] [7 :if [8 :any "no-axiom reader-keyword?"] [9 :const :true] [10 :if [11 :call "vs.form-runtime/isVector" [12 :var "t"]] [13 :const :true] [14 :if [15 :any "no-axiom form-map?"] [16 :const :true] [17 :if [18 :let "and__0" [19 :call "vs.form-runtime/isList" [20 :var "t"]] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :op ">" ["raw" "raw"] [25 :call "vs.form-runtime/formCount" [26 :var "t"]] [27 :const 0]] [28 :if [29 :var "and__1"] [30 :any "no-axiom reader-symbol?"] [31 :var "and__1"]]] [32 :var "and__0"]]] [33 :let "h" [34 :call "vs.macros/-fnth" [35 :var "t"] [36 :const 0]] [37 :let "hs" [38 :any "no-axiom reader-symbol-ns"] [39 :let "hn" [40 :any "no-axiom reader-symbol-name"] [41 :let "and__0'1" [42 :let "or__0" [43 :any "no-axiom nil?"] [44 :if [45 :var "or__0"] [46 :var "or__0"] [47 :call "vs.macros/-val-eq" [48 :var "hs"] [49 :const :other]]]] [50 :if [51 :var "and__0'1"] [52 :let "and__1'1" [53 :call "vs.macros/-f1-plain-head?" [54 :var "hn"]] [55 :if [56 :var "and__1'1"] [57 :let "and__2" [58 :any "no-axiom not"] [59 :if [60 :var "and__2"] [61 :any "no-axiom not"] [62 :var "and__2"]]] [63 :var "and__1'1"]]] [64 :var "and__0'1"]]]]]] [65 :const :false]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

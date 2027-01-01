@@ -16,8 +16,11 @@ leaf fn 9 "pure"
 leaf fn 10 "impure"
 inline vs.analyzer/eo-bucket
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-kind-find" ["q"] [1 :let "t" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "b" [7 :any "dom nth"] [8 :loop [["i" [9 :op "-" ["raw" "raw"] [10 :any "count-receiver"] [11 :const 1]]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :const 0]] [16 :const nil] [17 :let "e" [18 :any "dom nth"] [19 :if [20 :any "= of other than numbers and chars"] [21 :if [22 :any "= of other than numbers and chars"] [23 :const nil] [24 :if [25 :any "= of other than numbers and chars"] [26 :let "k" [27 :any "dom nth"] [28 :if [29 :let "or__0" [30 :any "= of other than numbers and chars"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "= of other than numbers and chars"]]] [35 :recur [36 :op "-" ["raw" "raw"] [37 :var "i"] [38 :const 1]]] [39 :var "k"]]] [40 :recur [41 :op "-" ["raw" "raw"] [42 :var "i"] [43 :const 1]]]]] [44 :recur [45 :op "-" ["raw" "raw"] [46 :var "i"] [47 :const 1]]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 read-cell r:g:vs.analyzer/eo-table
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

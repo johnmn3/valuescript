@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-strlist-append" ["l" "s"] [1 :let "n" [2 :if [3 :any "= of other than numbers and chars"] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "l"]]] [7 :let "nl" [8 :call "vs.analyzer-scope/frame-create" [9 :const "#'vs.analyzer-scope/-FORM-LIST-TK"] [10 :op "+" ["box" "box"] [11 :var "n"] [12 :const 1]]] [13 :let "_" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n"]] [20 :let "_'1" [21 :call "vs.analyzer-scope/frame-set-slot-offset" [22 :var "nl"] [23 :var "i"] [24 :call "vs.analyzer-scope/frame-slot-offset" [25 :var "l"] [26 :var "i"]]] [27 :recur [28 :op "+" ["raw" "raw"] [29 :var "i"] [30 :const 1]]]] [31 :const nil]]] [32 :let "_'2" [33 :call "vs.analyzer-scope/frame-set-slot-string" [34 :var "nl"] [35 :var "n"] [36 :var "s"]] [37 :var "nl"]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,read-cell r:p0
 own 2 b,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

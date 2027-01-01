@@ -7,8 +7,11 @@ leaf fn 0 "vs.jit-wasm/w5-env-empty"
 leaf fn 1 "vs.jit-wasm/w3-emit-call"
 leaf fn 2 "\x02:emitted"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/emit-wat-call" ["mb" "node" "pos"] [1 :let "_" [2 :call "vs.jit-wasm/w3-emit-call" [3 :var "mb"] [4 :var "node"] [5 :call "vs.jit-wasm/w5-env-empty"]] [6 :const ":emitted"]]]
+cost none :callee 5
 caps
 effect 3 any
 own 3 s,s,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

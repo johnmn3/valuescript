@@ -47,9 +47,12 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-self-call" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ss" [5 :call "vs.jit-wasm/call-self-slot" [6 :var "node"]] [7 :let "rb" [8 :call "vs.jit-wasm/w5-env-get" [9 :var "env"] [10 :var "ss"]] [11 :let "argc" [12 :call "vs.jit-wasm/ir-call-argc" [13 :var "node"]] [14 :let "mm" [15 :call "vs.jit-wasm/multi-maxarity" [16 :var "mb"]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :call "vs.compiler-utils/pair" [20 :call "vs.wasm.backend/call-fi" [21 :var "cx"] [22 :call "vs.jit-wasm/self-funcidx" [23 :var "mb"]] [24 :call "vs.compiler-utils/form-concat" [25 :call "vs.compiler-utils/form-concat" [26 :call "vs.compiler-utils/dsl-list1" [27 :var "argc"]] [28 :call "vs.compiler-utils/form-range" [29 :var "argc"] [30 :fn []]]] [31 :call "vs.compiler-utils/form-range-from" [32 :var "argc"] [33 :var "mm"] [34 :fn []]]]] [35 :const "#'vs.wasm.backend/host-type"]] [36 :let "ts" [37 :call "vs.jit-wasm/w5-typed-self-of" [38 :var "mb"]] [39 :if [40 :let "and__0" [41 :any "no-axiom some?"] [42 :if [43 :var "and__0"] [44 :let "and__1" [45 :call "vs.jit-wasm/w5-typed-self-fits?" [46 :var "node"] [47 :var "env"] [48 :any "dom nth"]] [49 :if [50 :var "and__1"] [51 :any "no-axiom vs.core/num-ge"] [52 :var "and__1"]]] [53 :var "and__0"]]] [54 :call "vs.wasm.backend/d-emit-typed-self-call" [55 :var "cx"] [56 :var "node"] [57 :var "env"] [58 :any "dom nth"] [59 :any "dom nth"]] [60 :call "vs.compiler-utils/pair" [61 :call "vs.wasm.backend/call-fi" [62 :var "cx"] [63 :call "vs.jit-wasm/self-funcidx" [64 :var "mb"]] [65 :call "vs.compiler-utils/form-range" [66 :var "argc"] [67 :fn []]]] [68 :var "rb"]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

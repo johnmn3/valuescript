@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/num-lt"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-is?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol-name"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-param-at" ["ps" "n" "i"] [1 :if [2 :if [3 :any "no-axiom form-vector?"] [4 :any "= of other than numbers and chars"] [5 :const :false]] [6 :let "p" [7 :any "no-axiom form-nth"] [8 :if [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom nil?"] [12 :const :false]] [13 :let "nm" [14 :any "no-axiom reader-symbol-name"] [15 :if [16 :any "= of other than numbers and chars"] [17 :const nil] [18 :if [19 :loop [["k" [20 :const 0]]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "k"] [24 :var "n"]] [25 :if [26 :any "= of other than numbers and chars"] [27 :recur [28 :op "+" ["raw" "raw"] [29 :var "k"] [30 :const 1]]] [31 :if [32 :let "or__0" [33 :call "vs.analyzer/zh-is?" [34 :any "no-axiom form-nth"] [35 :const :other]] [36 :if [37 :var "or__0"] [38 :var "or__0"] [39 :call "vs.analyzer/zh-binds?" [40 :any "no-axiom form-nth"] [41 :var "nm"]]]] [42 :const :false] [43 :recur [44 :op "+" ["raw" "raw"] [45 :var "k"] [46 :const 1]]]]] [47 :const :true]]] [48 :var "nm"] [49 :const nil]]]] [50 :const nil]]] [51 :const nil]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

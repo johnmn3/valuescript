@@ -11,9 +11,12 @@ leaf fn 4 "charCodeAt"
 leaf fn 5 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-all-digits?" ["s"] [1 :let "n" [2 :any "op interop-prop"] [3 :if [4 :any "= of other than numbers and chars"] [5 :const :false] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :let "c" [13 :any "op interop"] [14 :if [15 :let "and__0" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0"] [19 :any "no-axiom vs.core/num-le"] [20 :var "and__0"]]] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "i"] [24 :const 1]]] [25 :const :false]]] [26 :const :true]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,io
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

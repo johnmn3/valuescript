@@ -13,8 +13,11 @@ leaf fn 6 "second"
 leaf fn 7 "nth"
 leaf fn 8 "vs.cost.infer/self-ref?"
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Counted t0] [:Counted t1] [:Join t2 t3 t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/method-ok?" ["f"] [1 :let "and__0" [2 :any "no-axiom vector?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :op "identical?" ["any" "any"] [7 :const ":fn"] [8 :any "no-axiom first"]] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "= of other than numbers and chars"] [13 :if [14 :var "and__2"] [15 :let "and__3" [16 :any "= of other than numbers and chars"] [17 :if [18 :var "and__3"] [19 :any "no-axiom not"] [20 :var "and__3"]]] [21 :var "and__2"]]] [22 :var "and__1"]]] [23 :var "and__0"]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

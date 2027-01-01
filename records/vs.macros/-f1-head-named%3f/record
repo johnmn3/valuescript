@@ -11,9 +11,12 @@ leaf fn 4 "vs.macros/-strict-eq"
 leaf fn 5 "clojure.core"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-head-named?" ["f" "nm"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "f"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :op ">" ["raw" "raw"] [9 :call "vs.form-runtime/formCount" [10 :var "f"]] [11 :const 0]] [12 :if [13 :var "and__1"] [14 :any "no-axiom reader-symbol?"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :let "h" [18 :call "vs.macros/-fnth" [19 :var "f"] [20 :const 0]] [21 :let "hs" [22 :any "no-axiom reader-symbol-ns"] [23 :let "and__0'1" [24 :call "vs.macros/-val-eq" [25 :any "no-axiom reader-symbol-name"] [26 :var "nm"]] [27 :if [28 :var "and__0'1"] [29 :let "or__0" [30 :any "no-axiom nil?"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :call "vs.macros/-val-eq" [35 :var "hs"] [36 :const :other]]]] [37 :var "and__0'1"]]]]] [38 :const :false]]]
+cost none :callee 3
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

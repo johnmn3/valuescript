@@ -19,9 +19,12 @@ leaf fn 12 "vs.analyzer/ty-join-out"
 leaf fn 13 "vs.analyzer/ty-unify!"
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Counted t2] [:Counted t3] [:Get t0 [:key :pf] [:or :nil [:atom t4]]] [:Get t4 t5 [:or :nil t6]] [:Join :nil t7 [:or :nil t3]] [:Seqable [:or :nil t6] t2] [:Seqable t1 t8] [:Seqable t10 [:any :ambiguous]] [:Seqable t2 t10] [:Seqable t3 [:any :ambiguous]] [:Seqable t5 t9] [:Seqable t6 t7] [:Seqable t8 t5]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-pf-close!" ["cx" "monos"] [1 :let "pf" [2 :any "dom get"] [3 :let "_" [4 :if [5 :any "no-axiom some?"] [6 :loop [["g" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "g"] [11 :any "count-receiver"]] [12 :let "_'1" [13 :let "mono" [14 :any "dom nth"] [15 :let "e" [16 :any "dom get"] [17 :let "bvs" [18 :if [19 :any "no-axiom nil?"] [20 :const nil] [21 :any "dom nth"]] [22 :if [23 :any "no-axiom some?"] [24 :let "fs" [25 :any "dom nth"] [26 :let "ss" [27 :any "dom nth"] [28 :loop [["i" [29 :const 0]]] [30 :if [31 :op "<" ["raw" "raw"] [32 :var "i"] [33 :any "count-receiver"]] [34 :let "_'2" [35 :call "vs.analyzer/ty-unify!" [36 :any "dom nth"] [37 :loop [["j" [38 :const 0]] ["acc" [39 :any "dom nth"]]] [40 :if [41 :op "<" ["raw" "raw"] [42 :var "j"] [43 :any "count-receiver"]] [44 :let "f" [45 :any "dom nth"] [46 :recur [47 :op "+" ["raw" "raw"] [48 :var "j"] [49 :const 1]] [50 :if [51 :any "= of other than numbers and chars"] [52 :var "acc"] [53 :call "vs.analyzer/ty-join-out" [54 :var "acc"] [55 :var "f"]]]]] [56 :var "acc"]]]] [57 :recur [58 :op "+" ["raw" "raw"] [59 :var "i"] [60 :const 1]]]] [61 :const nil]]]]] [62 :const nil]]]]] [63 :recur [64 :op "+" ["raw" "raw"] [65 :var "g"] [66 :const 1]]]] [67 :const nil]]] [68 :const nil]] [69 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-ctr r:g:vs.analyzer/ty-lo2 r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-sub r:p0.pf w:g:vs.analyzer/ty-ctr w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-sub
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

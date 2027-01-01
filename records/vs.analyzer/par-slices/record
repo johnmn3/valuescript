@@ -34,9 +34,12 @@ inline vs.analyzer/par-s
 inline vs.analyzer/par-t
 inline vs.analyzer/par-v
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/par-slices" ["ps" "k"] [1 :let "pn" [2 :call "vs.analyzer/par-t" [3 :const :other] [4 :var "k"]] [5 :let "pw" [6 :call "vs.analyzer/par-t" [7 :const :other] [8 :var "k"]] [9 :call "vs.analyzer/par-l3" [10 :call "vs.analyzer/par-v" [11 :const :other]] [12 :var "ps"] [13 :call "vs.analyzer/par-l3" [14 :call "vs.analyzer/par-s" [15 :const :other]] [16 :call "vs.analyzer/make-vector" [17 :call "vs.analyzer/accumulator-4" [18 :var "pn"] [19 :call "vs.analyzer/par-l2" [20 :call "vs.analyzer/par-c" [21 :const :other]] [22 :var "ps"]] [23 :var "pw"] [24 :call "vs.analyzer/par-l3" [25 :call "vs.analyzer/par-c" [26 :const :other]] [27 :const 4] [28 :call "vs.analyzer/make-list" [29 :call "vs.analyzer/accumulator-1" [30 :call "vs.analyzer/par-v" [31 :const :other]]]]]]] [32 :call "vs.analyzer/par-l4" [33 :call "vs.analyzer/par-s" [34 :const :other]] [35 :call "vs.analyzer/par-l3" [36 :call "vs.analyzer/par-s" [37 :const :other]] [38 :var "pn"] [39 :const 65]] [40 :const 1] [41 :call "vs.analyzer/par-l3" [42 :call "vs.analyzer/par-c" [43 :const :other]] [44 :call "vs.analyzer/par-l3" [45 :call "vs.analyzer/par-s" [46 :const :other]] [47 :var "pn"] [48 :call "vs.analyzer/par-l3" [49 :call "vs.analyzer/par-c" [50 :const :other]] [51 :var "pw"] [52 :const 1]]] [53 :var "pw"]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

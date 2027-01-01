@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Join :nil t4 t3] [:Join t2 t4 t4] [:Num t4]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/s-index" ["s" "ch" "from"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom vs.core/num-ge"] [7 :const nil] [8 :if [9 :any "= of other than numbers and chars"] [10 :var "i"] [11 :recur [12 :op "inc" ["raw"] [13 :var "i"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

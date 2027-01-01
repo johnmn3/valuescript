@@ -23,9 +23,12 @@ leaf fn 16 "vs.analyzer/make-vector"
 inline vs.analyzer/h8-has?
 inline vs.analyzer/h8-local
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/h8-sub" ["x" "names" "locals" "ns"] [1 :if [2 :call "vs.analyzer/h8-no-enter?" [3 :var "x"]] [4 :var "x"] [5 :if [6 :any "no-axiom form-list?"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :if [10 :op "=" ["raw" "raw"] [11 :var "n"] [12 :const 0]] [13 :var "x"] [14 :call "vs.analyzer/make-list" [15 :loop [["i" [16 :const 1]] ["a" [17 :call "vs.analyzer/accumulator-1" [18 :let "h" [19 :any "no-axiom form-nth"] [20 :if [21 :any "no-axiom reader-symbol?"] [22 :var "h"] [23 :call "vs.analyzer/h8-sub" [24 :var "h"] [25 :var "names"] [26 :var "locals"] [27 :var "ns"]]]]]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :var "n"]] [32 :let "e" [33 :any "no-axiom form-nth"] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "i"] [37 :const 1]] [38 :call "vs.analyzer/reader-accum-push" [39 :var "a"] [40 :if [41 :if [42 :call "vs.analyzer/h8-cand?" [43 :var "e"] [44 :var "locals"] [45 :var "ns"]] [46 :if [47 :call "vs.analyzer/h8-kept?" [48 :var "x"] [49 :var "i"]] [50 :const :false] [51 :call "vs.analyzer/h8-has?" [52 :var "names"] [53 :any "no-axiom reader-symbol-name"]]] [54 :const :false]] [55 :call "vs.analyzer/h8-local" [56 :any "no-axiom reader-symbol-name"]] [57 :call "vs.analyzer/h8-sub" [58 :var "e"] [59 :var "names"] [60 :var "locals"] [61 :var "ns"]]]]]] [62 :var "a"]]]]]] [63 :if [64 :any "no-axiom form-vector?"] [65 :call "vs.analyzer/make-vector" [66 :let "n'1" [67 :any "no-axiom form-count"] [68 :loop [["i'1" [69 :const 0]] ["a'1" [70 :call "vs.analyzer/reader-accum-new"]]] [71 :if [72 :op "<" ["raw" "raw"] [73 :var "i'1"] [74 :var "n'1"]] [75 :recur [76 :op "+" ["raw" "raw"] [77 :var "i'1"] [78 :const 1]] [79 :call "vs.analyzer/reader-accum-push" [80 :var "a'1"] [81 :call "vs.analyzer/h8-sub" [82 :any "no-axiom form-nth"] [83 :var "names"] [84 :var "locals"] [85 :var "ns"]]]] [86 :var "a'1"]]]]] [87 :var "x"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,b,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

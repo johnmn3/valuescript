@@ -13,9 +13,12 @@ inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w8j-number?
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:or :boolean :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w6nb-seq" ["c"] [1 :let "n" [2 :if [3 :call "vs.jit-wasm/w8j-number?" [4 :var "c"]] [5 :call "vs.jit-wasm/ir-count" [6 :var "c"]] [7 :const 0]] [8 :if [9 :op ">" ["raw" "raw"] [10 :var "n"] [11 :const 0]] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "n"]] [18 :if [19 :call "vs.jit-wasm/w6nb-walk" [20 :call "vs.jit-wasm/ir-nth" [21 :var "c"] [22 :var "i"]]] [23 :const :true] [24 :recur [25 :op "inc" ["raw"] [26 :var "i"]]]] [27 :const :false]]] [28 :call "vs.jit-wasm/w6nb-walk" [29 :var "c"]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

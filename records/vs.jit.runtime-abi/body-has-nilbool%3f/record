@@ -5,8 +5,11 @@ span sha256:fe9813ed9789cee61620dd37eb5093255658337dd783921d5407ba88df05f9b8 67
 module fn fn.wasm sha256:a51db99d3920d8877fecac2cffa54ca0d5f7468e653042310c108fc2f78daa31 365 kind=1
 leaf fn 0 "vs.jit-wasm/-body-has-nilbool-slab"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-body-has-nilbool-slab"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/body-has-nilbool?" ["f"] [1 :call "vs.jit-wasm/-body-has-nilbool-slab" [2 :var "f"]]]
+cost none :callee 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

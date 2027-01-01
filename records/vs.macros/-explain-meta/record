@@ -27,9 +27,12 @@ inline vs.macros/-form-head-name
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-explain-meta" ["e"] [1 :let "head" [2 :call "vs.macros/-form-head-name" [3 :var "e"]] [4 :if [5 :call "vs.macros/-val-eq" [6 :var "head"] [7 :const :other]] [8 :if [9 :op ">" ["raw" "raw"] [10 :call "vs.form-runtime/formCount" [11 :var "e"]] [12 :const 3]] [13 :call "vs.macros/-vec2" [14 :const :other] [15 :const :other]] [16 :call "vs.macros/-vec2" [17 :const :other] [18 :const nil]]] [19 :if [20 :let "or__0" [21 :call "vs.macros/-val-eq" [22 :var "head"] [23 :const :other]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :call "vs.macros/-val-eq" [29 :var "head"] [30 :const :other]] [31 :if [32 :var "or__1"] [33 :var "or__1"] [34 :call "vs.macros/-val-eq" [35 :var "head"] [36 :const :other]]]]]] [37 :call "vs.macros/-vec2" [38 :const :other] [39 :const nil]] [40 :call "vs.macros/-vec2" [41 :const :other] [42 :const nil]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

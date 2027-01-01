@@ -24,6 +24,9 @@ leaf fn 17 "mmap/i64"
 leaf fn 18 "vs.core/num-le"
 inline vs.core/prog-h-fileseq-join
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accnew"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fileseq-children" ["p"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :loop [["cookie" [4 :const 0]]] [5 :let "r" [6 :call "wasi/path-readdir" [7 :var "p"] [8 :var "cookie"]] [9 :if [10 :any "no-axiom vs.core/rt-num?"] [11 :var "o"] [12 :let "len" [13 :any "no-axiom vs.core/rt-strlen"] [14 :let "base" [15 :any "no-axiom vs.core/rt-blob-off"] [16 :let "nx" [17 :loop [["off" [18 :const 0]] ["last" [19 :const -1]]] [20 :if [21 :any "no-axiom vs.core/num-le"] [22 :let "nl" [23 :call "mmap/i32" [24 :op "+" ["box" "box" "box"] [25 :var "base"] [26 :var "off"] [27 :const 16]]] [28 :if [29 :any "no-axiom vs.core/num-le"] [30 :let "nm" [31 :any "no-axiom vs.core/rt-ssub"] [32 :let "_" [33 :if [34 :if [35 :any "= of other than numbers and chars"] [36 :const :true] [37 :any "= of other than numbers and chars"]] [38 :var "o"] [39 :any "no-axiom vs.core/rt-accpush"]] [40 :recur [41 :op "+" ["raw" "raw"] [42 :op "+" ["raw" "raw"] [43 :var "off"] [44 :const 24]] [45 :var "nl"]] [46 :call "mmap/i64" [47 :op "+" ["box" "box"] [48 :var "base"] [49 :var "off"]]]]]] [50 :var "last"]]] [51 :var "last"]]] [52 :if [53 :if [54 :op "=" ["raw" "raw"] [55 :var "len"] [56 :const 16384]] [57 :any "no-axiom vs.core/num-ge"] [58 :const :false]] [59 :recur [60 :var "nx"]] [61 :var "o"]]]]]]]]]]
+cost none :any 2
 caps wasi:filesystem/preopens wasi:filesystem/types
 caps-direct wasi:filesystem/preopens wasi/path-readdir
 caps-direct wasi:filesystem/types wasi/path-readdir
@@ -33,4 +36,4 @@ cons alloc raw-memory
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

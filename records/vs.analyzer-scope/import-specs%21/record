@@ -12,8 +12,11 @@ leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer-scope/import-spec!"
 leaf fn 7 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3] [[:Join t2 t3 t3] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/import-specs!" ["ctx" "form" "start"] [1 :let "n" [2 :any "no-axiom scope-form-count"] [3 :let "_" [4 :if [5 :op "<" ["raw" "raw"] [6 :var "start"] [7 :var "n"]] [8 :call "vs.analyzer-scope/nsc-add-def!" [9 :var "ctx"] [10 :const :other]] [11 :const nil]] [12 :loop [["i" [13 :var "start"]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "n"]] [18 :let "_'1" [19 :call "vs.analyzer-scope/import-spec!" [20 :var "ctx"] [21 :any "no-axiom form-nth"]] [22 :recur [23 :op "inc" ["raw"] [24 :var "i"]]]] [25 :const nil]]]]]]
+cost none :any 2
 caps
 effect 3 any
 own 3 s,s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -22,9 +22,12 @@ inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] :long]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-ah-need" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :op "=" ["raw" "raw"] [9 :var "tk"] [10 :const 0]] [11 :const 0] [12 :if [13 :op "=" ["raw" "raw"] [14 :var "tk"] [15 :const 1313230368]] [16 :const 0] [17 :if [18 :op "=" ["raw" "raw"] [19 :var "tk"] [20 :const 1313030476]] [21 :let "n" [22 :call "vs.jit-wasm/ir-call-argc" [23 :var "node"]] [24 :let "c" [25 :loop [["i" [26 :const 0]] ["c'1" [27 :const 0]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :var "n"]] [32 :recur [33 :op "inc" ["raw"] [34 :var "i"]] [35 :if [36 :call "vs.jit-wasm/w5-ah-cand-kind?" [37 :call "vs.jit-wasm/call-arg" [38 :var "node"] [39 :var "i"]]] [40 :op "inc" ["raw"] [41 :var "c'1"]] [42 :var "c'1"]]] [43 :var "c'1"]]] [44 :let "m" [45 :loop [["i'1" [46 :const 0]] ["m'1" [47 :call "vs.jit-wasm/w5-ah-need" [48 :call "vs.jit-wasm/call-fn-node" [49 :var "node"]]]]] [50 :if [51 :op "<" ["raw" "raw"] [52 :var "i'1"] [53 :var "n"]] [54 :recur [55 :op "inc" ["raw"] [56 :var "i'1"]] [57 :let "q" [58 :call "vs.jit-wasm/w5-ah-need" [59 :call "vs.jit-wasm/call-arg" [60 :var "node"] [61 :var "i'1"]]] [62 :if [63 :op ">" ["raw" "raw"] [64 :var "q"] [65 :var "m'1"]] [66 :var "q"] [67 :var "m'1"]]]] [68 :var "m'1"]]] [69 :op "+" ["raw" "raw"] [70 :var "c"] [71 :var "m"]]]]] [72 :call "vs.jit-wasm/w5-ah-need-kids" [73 :var "node"] [74 :var "tk"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

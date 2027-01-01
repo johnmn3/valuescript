@@ -8,9 +8,12 @@ leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.macros/expand-deftype-leg-k*"
 type 1 [:all [t0 t1 t2] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/expand-deftype-leg*" ["qname" "tname" "form" "mut"] [1 :call "vs.macros/expand-deftype-leg-k*" [2 :var "qname"] [3 :var "tname"] [4 :var "form"] [5 :var "mut"] [6 :const 2] [7 :call "vs.reader-host/sym" [8 :const :other] [9 :const :other]]]]
+cost none :callee 7
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

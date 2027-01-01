@@ -12,10 +12,13 @@ leaf fn 5 "vs.analyzer/zh-mentions?"
 leaf fn 6 "vs.analyzer/form-set?"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-seed-pos" ["bv" "locals" "ns"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["p" [4 :const 0]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "p"] [9 :const 1]] [10 :var "nv"]] [11 :let "b" [12 :any "no-axiom form-nth"] [13 :let "init" [14 :any "no-axiom form-nth"] [15 :if [16 :any "no-axiom not"] [17 :const -1] [18 :if [19 :call "vs.analyzer/zh-fresh-call?" [20 :var "init"] [21 :var "locals"] [22 :var "ns"]] [23 :if [24 :loop [["q" [25 :const 0]]] [26 :if [27 :any "op < on a non-number"] [28 :if [29 :call "vs.analyzer/zh-mentions?" [30 :var "init"] [31 :any "no-axiom reader-symbol-name"]] [32 :const :false] [33 :recur [34 :any "op + on a non-number"]]] [35 :const :true]]] [36 :var "p"] [37 :const -1]] [38 :if [39 :let "or__0" [40 :any "no-axiom form-list?"] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :let "or__1" [45 :any "no-axiom form-vector?"] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :let "or__2" [50 :any "no-axiom form-map?"] [51 :if [52 :var "or__2"] [53 :var "or__2"] [54 :call "vs.analyzer/form-set?" [55 :var "init"]]]]]]]] [56 :const -1] [57 :recur [58 :op "+" ["raw" "raw"] [59 :var "p"] [60 :const 2]]]]]]]] [61 :const -1]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-seed-pos vs.analyzer/zh-fresh-call? vs.analyzer/eo-on? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-table w:g:vs.analyzer/eo-mode
 own 3 b,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

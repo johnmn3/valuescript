@@ -9,8 +9,11 @@ leaf fn 2 "vs.jit-wasm/w5-value-mt"
 leaf fn 3 "vs.jit-wasm/w6-mt-host"
 leaf fn 4 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Arith :sub :long t1 t2] [:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t3] [:Counted [:or :nil t0]] [:Join :long t11 t12] [:Join :long t13 t9] [:Join :long t14 t15] [:Join :long t16 t14] [:Join :long t17 t18] [:Join :long t4 t5] [:Join :long t6 t7] [:Join :long t7 t8] [:Join :long t8 t13] [:Join :long t9 t10] [:Join :nil t19 t20] [:Join [:or :long :nil] [:or :nil t0] [:or :nil t0]] [:Join [:tuple t1 t1] :nil t19] [:Join t1 :long t6] [:Join t14 :long t22] [:Join t14 t21 t25] [:Join t14 t22 t29] [:Join t14 t29 t30] [:Join t15 t24 t26] [:Join t15 t25 t27] [:Join t17 :long t21] [:Join t17 t26 t28] [:Join t18 t28 t17] [:Join t2 :long :long] [:Join t21 t12 t24] [:Join t30 t27 t16] [:Join t5 :long t1] [:Join t6 t10 t23] [:Join t6 t23 t11] [:Seqable [:or :nil t0] t4]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-door-operand?" ["a" "env"] [1 :let "and__0" [2 :op "<" ["raw" "raw"] [3 :call "vs.jit-wasm/w5-rung-mt" [4 :var "a"] [5 :var "env"]] [6 :const 0]] [7 :if [8 :var "and__0"] [9 :any "= of other than numbers and chars"] [10 :var "and__0"]]]]
+cost none :callee 3
 caps
 effect 2 read-cell,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

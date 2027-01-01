@@ -37,9 +37,12 @@ inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-int-edge-test" ["cx" "test" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ts" [5 :call "vs.wasm.backend/lsym" [6 :op "+" ["box" "box"] [7 :call "vs.jit-wasm/numbox-scratch" [8 :var "mb"]] [9 :const 1]]] [10 :let "a" [11 :call "vs.compiler-utils/pair-form" [12 :call "vs.wasm.backend/d-emit-typed" [13 :var "cx"] [14 :call "vs.jit-wasm/call-arg" [15 :var "test"] [16 :const 0]] [17 :var "env"]]] [18 :call "vs.compiler-utils/dsl-list6" [19 :any "op quote"] [20 :const ":-"] [21 :const ":i32"] [22 :call "vs.compiler-utils/dsl-list2" [23 :any "op quote"] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :var "ts"] [27 :var "a"]]] [28 :const 0] [29 :call "vs.compiler-utils/dsl-list6" [30 :any "op quote"] [31 :const ":-"] [32 :const ":i32"] [33 :call "vs.compiler-utils/dsl-list3" [34 :any "op quote"] [35 :var "ts"] [36 :call "vs.wasm.backend/int-form" [37 :const 65536]]] [38 :const 1] [39 :call "vs.compiler-utils/dsl-list6" [40 :any "op quote"] [41 :const ":-"] [42 :const ":i32"] [43 :call "vs.compiler-utils/dsl-list3" [44 :any "op quote"] [45 :var "ts"] [46 :call "vs.wasm.backend/slab-end"]] [47 :call "vs.wasm.backend/d-emit-test-generic" [48 :var "cx"] [49 :var "test"] [50 :var "env"]] [51 :call "vs.compiler-utils/dsl-list6" [52 :any "op quote"] [53 :const ":-"] [54 :const ":i32"] [55 :call "vs.compiler-utils/dsl-list3" [56 :any "op quote"] [57 :call "vs.compiler-utils/dsl-list2" [58 :any "op quote"] [59 :var "ts"]] [60 :const -791621423]] [61 :const 1] [62 :call "vs.wasm.backend/d-emit-test-generic" [63 :var "cx"] [64 :var "test"] [65 :var "env"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

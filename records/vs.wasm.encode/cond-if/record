@@ -29,9 +29,12 @@ leaf fn 22 "vs.core/num-add"
 leaf fn 23 "vs.compiler-utils/dsl-list4"
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/cond-if" ["form"] [1 :let "nc" [2 :op "-" ["raw" "raw"] [3 :call "vs.compiler-utils/form-count" [4 :var "form"]] [5 :const 1]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :call "vs.wasm.encode/refuse!" [10 :const :other]] [11 :const nil]] [12 :loop [["i" [13 :op "-" ["raw" "raw"] [14 :var "nc"] [15 :const 4]]] ["built" [16 :call "vs.compiler-utils/form-nth" [17 :var "form"] [18 :var "nc"]]]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "i"] [22 :const 0]] [23 :var "built"] [24 :recur [25 :op "-" ["raw" "raw"] [26 :var "i"] [27 :const 2]] [28 :call "vs.compiler-utils/dsl-list4" [29 :any "op quote"] [30 :call "vs.compiler-utils/form-nth" [31 :var "form"] [32 :op "+" ["box" "box"] [33 :var "i"] [34 :const 1]]] [35 :call "vs.compiler-utils/form-nth" [36 :var "form"] [37 :op "+" ["box" "box"] [38 :var "i"] [39 :const 2]]] [40 :var "built"]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 1 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

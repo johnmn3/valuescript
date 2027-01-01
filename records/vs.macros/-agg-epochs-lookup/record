@@ -10,8 +10,11 @@ leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "vs.core/num-lt"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:interop "undefined"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-epochs-lookup" ["epochs" "q"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "epochs"]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :if [14 :call "vs.macros/-val-eq" [15 :call "vs.macros/-fnth" [16 :call "vs.macros/-fnth" [17 :var "epochs"] [18 :var "i"]] [19 :const 0]] [20 :var "q"]] [21 :call "vs.macros/-fnth" [22 :call "vs.macros/-fnth" [23 :var "epochs"] [24 :var "i"]] [25 :const 1]] [26 :recur [27 :op "+" ["raw" "raw"] [28 :var "i"] [29 :const 1]]]] [30 :const nil]]]]]]
+cost none :any 2
 caps
 effect 2 -
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

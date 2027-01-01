@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/esc-key-ix
 source src/vs/analyzer.vs
 span sha256:a7e6d2ec9637957d32fa697ee6555e7b10192d00e55d5778d4b8a6d70e2d14d6 169
-module fn fn.wasm sha256:1b082766199ccff9c9b44f45a8a37378ab8e97debc6f29ebdaf49b1712f7f399 1086 kind=1
+module fn fn.wasm sha256:ce560ce641b2afbb9d5be7457cb0f1552123178497a9a0c8b9abaf4645ba5135 1058 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/vs-kw-text"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,9 +11,11 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.analyzer/zh-half"
 type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string]] :long]]]
-typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/esc-key-ix" ["m" "kw"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "t" [4 :call "vs.analyzer/vs-kw-text" [5 :var "kw"]] [6 :loop [["j" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "j"] [11 :var "n"]] [12 :if [13 :any "= of other than numbers and chars"] [14 :call "vs.analyzer/zh-half" [15 :var "j"]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "j"] [19 :const 2]]]] [20 :const -1]]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

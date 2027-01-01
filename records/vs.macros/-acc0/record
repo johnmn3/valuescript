@@ -5,9 +5,12 @@ span sha256:9b4adbb705faecd9c9c23273944fc241fe7277ff11f3018709998d66d7b0390c 57
 module fn fn.wasm sha256:becff64f8267250fd3354d63283c14d04dca66929a3e1a99ee9eb3cd470c685f 367 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 type 1 [:fn [[] [:any [:no-summary "vs.kernel-collections/reader_accum_new"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-acc0" [] [1 :call "vs.kernel-collections/reader_accum_new"]]
+cost none :callee 1
 caps
 cons alloc
 effect 0 alloc
 own 0 - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

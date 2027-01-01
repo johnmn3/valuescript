@@ -19,9 +19,12 @@ inline vs.macros/-acc0
 inline vs.macros/-make-vector
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t4] :nil t5] [:Join t5 :nil [:or :nil t6]]] [:fn [[t0 t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-decompose" ["coll" "macroheads" "locals" "defs" "qprefix"] [1 :loop [["c" [2 :var "coll"]] ["ks" [3 :call "vs.macros/-acc0"]] ["gs" [4 :call "vs.macros/-acc0"]] ["m" [5 :const 0]]] [6 :let "kd" [7 :call "vs.macros/-agg-stage-kind" [8 :var "c"] [9 :var "macroheads"] [10 :var "locals"] [11 :var "defs"] [12 :var "qprefix"]] [13 :if [14 :any "no-axiom nil?"] [15 :if [16 :op "=" ["raw" "raw"] [17 :var "m"] [18 :const 0]] [19 :const nil] [20 :call "vs.macros/-vec3" [21 :call "vs.macros/-agg-rev" [22 :call "vs.macros/-make-vector" [23 :var "ks"]]] [24 :call "vs.macros/-agg-rev" [25 :call "vs.macros/-make-vector" [26 :var "gs"]]] [27 :var "c"]]] [28 :recur [29 :call "vs.macros/-fnth" [30 :var "c"] [31 :const 2]] [32 :call "vs.macros/-acc-push" [33 :var "ks"] [34 :var "kd"]] [35 :call "vs.macros/-acc-push" [36 :var "gs"] [37 :call "vs.macros/-fnth" [38 :var "c"] [39 :const 1]]] [40 :op "+" ["raw" "raw"] [41 :var "m"] [42 :const 1]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 5 alloc
 own 5 s,b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

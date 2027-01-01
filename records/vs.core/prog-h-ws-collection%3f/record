@@ -13,8 +13,11 @@ leaf fn 6 "\x02:vs-type"
 leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/-c2-get3"
 type 1 [:fn [[[:any :call-any]] :boolean]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-ws-collection?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :true] [4 :if [5 :any "no-axiom vs.core/rt-lazy?"] [6 :const :true] [7 :if [8 :op "<" ["raw" "raw"] [9 :const 0] [10 :any "no-axiom vs.core/rt-seqkind"]] [11 :const :true] [12 :if [13 :any "no-axiom vs.core/rt-text?"] [14 :const :true] [15 :if [16 :op "rt-map?" ["any"] [17 :var "x"]] [18 :any "no-axiom vs.core/rt-nil?"] [19 :const :false]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,9 +5,12 @@ span sha256:a974b3e42b3d99b933017a106daa49d82a25c2c1e87358951c90aa83f0b769c8 64
 module fn fn.wasm sha256:4d8a9232736de38bec15a457fa7705020425f44a3987747efc57362d2b9a4ff1 515 kind=1
 leaf fn 0 "vs.macros/f6-stage-veto"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-xf-veto" ["xf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :call "vs.macros/f6-stage-veto" [5 :var "xf"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

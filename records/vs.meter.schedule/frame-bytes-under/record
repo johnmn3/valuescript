@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 t6 t7] [:Arith :add t4 t2 t5] [:Get t0 [:key :s2] t11] [:Get t10 [:key :activation-bytes] t4] [:Get t10 [:key :value-bytes] t8] [:Get t11 [:key :frame] t10] [:Get t8 t9 t6] [:Join t5 t7 t3] [:Seqable t1 t9]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,any,long>long fn$t0
 typed 1 any,any,double>double fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.meter.schedule/frame-bytes-under" ["sigma" "local-types" "max-operand-bytes"] [1 :let "f" [2 :any "dom get"] [3 :let "vb" [4 :any "dom get"] [5 :let "ts" [6 :any "no-axiom vec"] [7 :let "n" [8 :op "count" ["any"] [9 :var "ts"]] [10 :loop [["i" [11 :const 0]] ["acc" [12 :op "+" ["raw" "raw"] [13 :any "dom get"] [14 :var "max-operand-bytes"]]]] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "i"] [18 :var "n"]] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]] [22 :op "+" ["raw" "raw"] [23 :var "acc"] [24 :any "dom get"]]] [25 :var "acc"]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

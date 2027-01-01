@@ -13,8 +13,11 @@ leaf fn 6 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 7 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 8 "vs.jit-wasm/ir-count"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :long t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rung-scan-kids" ["node" "tk" "mode"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "hit" [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :const :false] [10 :let "c" [11 :call "vs.jit-wasm/ir-get" [12 :var "node"] [13 :call "vs.jit-wasm/w7i-node-ref" [14 :var "tk"] [15 :var "i"]]] [16 :if [17 :any "no-axiom nil?"] [18 :recur [19 :any "op inc on a non-number"]] [20 :if [21 :call "vs.jit-wasm/w5-rung-scan" [22 :var "c"] [23 :var "mode"]] [24 :const :true] [25 :recur [26 :any "op inc on a non-number"]]]]]]] [27 :if [28 :var "hit"] [29 :const :true] [30 :let "sn" [31 :call "vs.jit-wasm/w7i-seq-ref-count" [32 :var "tk"]] [33 :loop [["i'1" [34 :const 0]]] [35 :if [36 :any "no-axiom vs.core/num-ge"] [37 :const :false] [38 :let "c'1" [39 :call "vs.jit-wasm/ir-get" [40 :var "node"] [41 :call "vs.jit-wasm/w7i-seq-ref" [42 :var "tk"] [43 :var "i'1"]]] [44 :if [45 :any "no-axiom nil?"] [46 :recur [47 :op "inc" ["raw"] [48 :var "i'1"]]] [49 :let "k" [50 :call "vs.jit-wasm/ir-count" [51 :var "c'1"]] [52 :let "h" [53 :loop [["j" [54 :const 0]]] [55 :if [56 :any "no-axiom vs.core/num-ge"] [57 :const :false] [58 :if [59 :call "vs.jit-wasm/w5-rung-scan" [60 :call "vs.jit-wasm/ir-nth" [61 :var "c'1"] [62 :var "j"]] [63 :var "mode"]] [64 :const :true] [65 :recur [66 :any "op inc on a non-number"]]]]] [67 :if [68 :var "h"] [69 :const :true] [70 :recur [71 :op "inc" ["raw"] [72 :var "i'1"]]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

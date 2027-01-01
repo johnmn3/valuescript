@@ -29,9 +29,12 @@ leaf fn 22 "conj"
 leaf fn 23 "vs.core/rt-supersede"
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Assoc t2 :long :string t6] [:Assoc t3 :long t4 t5] [:Conj t7 t3 t8] [:Conj t9 t4 t10] [:Counted t11] [:Counted t12] [:Counted t1] [:Get t2 :long t14] [:Get t2 t11 [:or :nil t15]] [:Get t6 t12 [:or :nil t13]] [:Join [:tuple] t10 t9] [:Join [:tuple] t8 t7] [:Join t11 t15 t21] [:Join t11 t20 t18] [:Join t11 t7 t20] [:Join t12 t13 t28] [:Join t12 t27 t25] [:Join t12 t9 t27] [:Join t16 t17 t11] [:Join t18 t11 t19] [:Join t21 t11 t22] [:Join t22 t19 t3] [:Join t23 t24 t12] [:Join t25 t12 t26] [:Join t28 t12 t29] [:Join t29 t26 t4] [:Seqable t0 t16] [:Seqable t1 t30] [:Seqable t11 t17] [:Seqable t12 t24] [:Seqable t16 t23] [:Seqable t30 :long]] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-gz-twin-round" ["ps" "cand" "cls"] [1 :loop [["i" [2 :const 0]] ["groups" [3 :op "map" []]] ["cls2" [4 :op "map" []]] ["k" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :any "count-receiver"]] [10 :let "c" [11 :any "dom nth"] [12 :let "v" [13 :any "dom nth"] [14 :let "p" [15 :any "dom nth"] [16 :let "ix" [17 :call "vs.analyzer/ty-out-ix" [18 :any "dom nth"]] [19 :let "sg" [20 :any "no-axiom assoc"] [21 :let "old" [22 :any "dom get"] [23 :let "cur" [24 :any "dom get"] [25 :let "hit" [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :loop [["j" [30 :const 0]]] [31 :if [32 :op "<" ["raw" "raw"] [33 :var "j"] [34 :any "count-receiver"]] [35 :if [36 :any "= of other than numbers and chars"] [37 :any "dom nth"] [38 :recur [39 :op "+" ["raw" "raw"] [40 :var "j"] [41 :const 1]]]] [42 :const nil]]]] [43 :if [44 :any "no-axiom nil?"] [45 :recur [46 :op "+" ["raw" "raw"] [47 :var "i"] [48 :const 1]] [49 :any "no-axiom assoc"] [50 :any "no-axiom assoc"] [51 :op "+" ["raw" "raw"] [52 :var "k"] [53 :const 1]]] [54 :recur [55 :op "+" ["raw" "raw"] [56 :var "i"] [57 :const 1]] [58 :var "groups"] [59 :any "no-axiom assoc"] [60 :var "k"]]]]]]]]]]] [61 :op "vector" ["raw" "raw"] [62 :var "cls2"] [63 :var "k"]]]]]
+cost none :any 9
 caps
 cons alloc
 effect 3 alloc
 own 3 s,b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

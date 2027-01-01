@@ -25,9 +25,12 @@ inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 type 1 [:fn [[:string] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-guard-test-str" ["p"] [1 :let "lp" [2 :call "vs.wasm.backend/lsym" [3 :var "p"]] [4 :call "vs.compiler-utils/dsl-list6" [5 :any "op quote"] [6 :const ":-"] [7 :const ":i32"] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :var "lp"] [11 :call "vs.wasm.backend/int-form" [12 :const 65536]]] [13 :const 0] [14 :call "vs.compiler-utils/dsl-list6" [15 :any "op quote"] [16 :const ":-"] [17 :const ":i32"] [18 :call "vs.compiler-utils/dsl-list3" [19 :any "op quote"] [20 :var "lp"] [21 :call "vs.wasm.backend/slab-end"]] [22 :const 0] [23 :call "vs.compiler-utils/dsl-list3" [24 :any "op quote"] [25 :call "vs.compiler-utils/dsl-list2" [26 :any "op quote"] [27 :var "lp"]] [28 :const -1684234958]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 b -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

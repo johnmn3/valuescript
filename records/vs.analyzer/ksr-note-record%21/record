@@ -27,9 +27,12 @@ inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-qname
 inline vs.analyzer/ksr-rec-entry
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ksr-note-record!" ["form" "ns" "nm"] [1 :let "fv" [2 :if [3 :op ">" ["raw" "raw"] [4 :any "no-axiom form-count"] [5 :const 2]] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :any "no-axiom form-vector?"] [10 :let "fields" [11 :loop [["i" [12 :const 0]] ["a" [13 :call "vs.analyzer/reader-accum-new"]] ["bad" [14 :const :false]]] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "i"] [18 :any "no-axiom form-count"]] [19 :let "f" [20 :any "no-axiom form-nth"] [21 :if [22 :any "no-axiom reader-symbol?"] [23 :recur [24 :op "+" ["raw" "raw"] [25 :var "i"] [26 :const 1]] [27 :call "vs.analyzer/reader-accum-push" [28 :var "a"] [29 :any "no-axiom reader-keyword"]] [30 :var "bad"]] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "i"] [34 :const 1]] [35 :var "a"] [36 :const :true]]]] [37 :if [38 :var "bad"] [39 :const nil] [40 :call "vs.analyzer/make-vector" [41 :var "a"]]]]] [42 :if [43 :any "no-axiom nil?"] [44 :const nil] [45 :let "q" [46 :call "vs.analyzer/ksr-qname" [47 :var "ns"] [48 :var "nm"]] [49 :let "cq" [50 :call "vs.analyzer/ksr-qname" [51 :var "ns"] [52 :any "str of other than a text and a raw number"]] [53 :let "cur" [54 :any "dom deref"] [55 :let "old" [56 :call "vs.analyzer/ksr-rec-entry" [57 :var "q"]] [58 :if [59 :any "no-axiom nil?"] [60 :any "dom reset!"] [61 :if [62 :call "vs.analyzer/mx=" [63 :any "no-axiom form-nth"] [64 :var "fields"]] [65 :const nil] [66 :any "dom reset!"]]]]]]]]] [67 :const nil]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/ksr-recs w:g:vs.analyzer/ksr-recs
 own 3 b,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

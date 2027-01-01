@@ -26,10 +26,13 @@ inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-coll-root-mt
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-vector" ["mb" "node" "env"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/host-call-abi" [4 :var "mb"]] [5 :if [6 :var "and__0"] [7 :any "= of other than numbers and chars"] [8 :var "and__0"]]] [9 :call "vs.jit-wasm/emit-gap"] [10 :let "vn" [11 :if [12 :call "vs.jit-wasm/host-call-abi" [13 :var "mb"]] [14 :call "vs.jit-wasm/w5-vlit-n" [15 :var "node"]] [16 :const 0]] [17 :let "vfi" [18 :if [19 :op ">" ["raw" "raw"] [20 :var "vn"] [21 :const 0]] [22 :call "vs.jit-wasm/wext-d-funcidx" [23 :var "vn"]] [24 :const -1]] [25 :let "noff" [26 :if [27 :any "no-axiom vs.core/num-ge"] [28 :call "vs.jit-wasm/w5-vlit-off"] [29 :const -1]] [30 :if [31 :any "no-axiom vs.core/num-ge"] [32 :call "vs.jit-wasm/w5-emit-vlit" [33 :var "mb"] [34 :var "node"] [35 :var "env"] [36 :var "vn"] [37 :var "noff"] [38 :var "vfi"]] [39 :let "_" [40 :let "cb" [41 :call "vs.jit-wasm/coll-base" [42 :var "mb"]] [43 :let "_'1" [44 :call "vs.jit.wasm-builder/wasm-buffer-call" [45 :var "mb"] [46 :op "+" ["box" "box"] [47 :var "cb"] [48 :const 0]]] [49 :let "n" [50 :call "vs.jit-wasm/ir-vec-count" [51 :var "node"]] [52 :loop [["i" [53 :const 0]]] [54 :if [55 :op "<" ["raw" "raw"] [56 :var "i"] [57 :var "n"]] [58 :let "_'2" [59 :call "vs.jit-wasm/w5-emit-coll-item" [60 :var "mb"] [61 :call "vs.jit-wasm/vec-item" [62 :var "node"] [63 :var "i"]] [64 :var "env"]] [65 :let "_'3" [66 :call "vs.jit.wasm-builder/wasm-buffer-call" [67 :var "mb"] [68 :op "+" ["box" "box"] [69 :var "cb"] [70 :const 1]]] [71 :recur [72 :op "inc" ["raw"] [73 :var "i"]]]]] [74 :const nil]]]]]] [75 :call "vs.jit-wasm/w5-coll-root-mt" [76 :var "mb"]]]]]]]]]
+cost none :callee 3
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-vector vs.jit-wasm/w5-emit-coll-item vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,io,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

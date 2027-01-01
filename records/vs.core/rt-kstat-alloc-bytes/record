@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/rt-kstat-free"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-class-block-size"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/rt-kstat-alloc-bytes" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-classes"] [3 :let "a15" [4 :any "no-axiom vs.core/rt-kstat-c15"] [5 :let "t" [6 :loop [["c" [7 :const 0]] ["acc" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "c"] [12 :const 15]] [13 :recur [14 :op "+" ["raw" "raw"] [15 :var "c"] [16 :const 1]] [17 :op "+" ["raw" "raw"] [18 :var "acc"] [19 :op "*" ["raw" "raw"] [20 :any "no-axiom vs.core/rt-kstat-at"] [21 :any "no-axiom vs.core/rt-class-block-size"]]]] [22 :op "+" ["raw" "raw"] [23 :var "acc"] [24 :any "no-axiom vs.core/rt-kstat-at"]]]] [25 :let "_" [26 :any "no-axiom vs.core/rt-kstat-free"] [27 :let "_'1" [28 :any "no-axiom vs.core/rt-kstat-free"] [29 :var "t"]]]]]]]
+cost none :any 2
 caps
 effect 0 any
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

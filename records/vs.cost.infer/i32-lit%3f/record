@@ -13,8 +13,11 @@ leaf fn 6 "nth"
 leaf fn 7 "vs.core/num-integer?"
 leaf fn 8 "vs.core/num-le"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/i32-lit?" ["x"] [1 :let "and__0" [2 :op "identical?" ["any" "any"] [3 :const ":lit"] [4 :any "no-axiom first"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "= of other than numbers and chars"] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "no-axiom vs.core/num-integer?"] [13 :if [14 :var "and__2"] [15 :let "cmp__0" [16 :any "dom nth"] [17 :let "and__0'1" [18 :any "no-axiom vs.core/num-le"] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom vs.core/num-le"] [22 :var "and__0'1"]]]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]]]
+cost none :any 4
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,6 +4,9 @@ source src/vs/cost/infer.vs
 span sha256:b716513c2a686385084094cb580a6773f01f230de2e835ab11074b7ef3616bb9 30
 module value value.wasm sha256:be77a39571e0078e8d409df69afc1858eda7f7fc0a99816c64a7553319db34e9 319 kind=2
 type 1 :long
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/cap" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,11 @@ span sha256:b6bbd39f5a26cfe733c022edad95d1ff489d0fd91b3d8f7865ba80d30247695c 87
 module fn fn.wasm sha256:b0643ba499360302ab0fcbcc0a06dbc42415d2a04ceb7c6a645e11b756d647bd 355 kind=1
 leaf fn 0 "vs.core/num-mulp"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t0 t1 t4] [:Arith :mul t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--vs-core--num-mulp--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-mulp"]]
+cost none :any 1
 caps
 effect 3 -
 own 3 b,b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

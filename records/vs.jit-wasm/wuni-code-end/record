@@ -18,8 +18,11 @@ leaf fn 11 "\x02:ok"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/wasm-buffer-length
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] t2 t3] [:Join :long t4 t2] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wuni-code-end" ["mb" "positions"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 11]] [5 :let "end-pos" [6 :call "vs.jit-wasm/wasm-buffer-length" [7 :var "mb"]] [8 :let "body-size" [9 :op "-" ["raw" "raw"] [10 :var "end-pos"] [11 :call "vs.jit-wasm/-vnth" [12 :var "positions"] [13 :const 3]]] [14 :let "sec-size" [15 :op "-" ["raw" "raw"] [16 :var "end-pos"] [17 :call "vs.jit-wasm/-vnth" [18 :var "positions"] [19 :const 1]]] [20 :let "_'1" [21 :call "vs.jit.wasm-builder/wasm-buffer-patch5" [22 :var "mb"] [23 :call "vs.jit-wasm/-vnth" [24 :var "positions"] [25 :const 2]] [26 :var "body-size"]] [27 :let "_'2" [28 :call "vs.jit.wasm-builder/wasm-buffer-patch5" [29 :var "mb"] [30 :call "vs.jit-wasm/-vnth" [31 :var "positions"] [32 :const 0]] [33 :var "sec-size"]] [34 :const ":ok"]]]]]]]]
+cost none :callee 2
 caps
 effect 2 read-cell,any
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

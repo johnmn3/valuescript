@@ -5,8 +5,11 @@ span sha256:7b5c7414f9a1b76e034f2fb11b5879cb6253ffc9d0ac917abfd8710288f98365 80
 module fn fn.wasm sha256:47d2eaadf2968b63f09691c3caaf66b668d384b05f57f43d02b0a9740526a0ff 357 kind=1
 leaf fn 0 "vs.jit-wasm/-vconj"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/-vconj"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/env-put" ["env" "sym" "ty"] [1 :call "vs.jit-wasm/-vconj" [2 :call "vs.jit-wasm/-vconj" [3 :var "env"] [4 :var "sym"]] [5 :var "ty"]]]
+cost none :callee 2
 caps
 effect 3 any
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

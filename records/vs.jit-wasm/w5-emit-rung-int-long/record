@@ -14,8 +14,11 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-int-long" ["mb" "node" "env" "op"] [1 :let "_" [2 :call "vs.jit-wasm/w5-emit-rung" [3 :var "mb"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"] [8 :call "vs.jit-wasm/w6-mt-long"]] [9 :if [10 :any "= of other than numbers and chars"] [11 :const nil] [12 :if [13 :any "= of other than numbers and chars"] [14 :let "_'1" [15 :call "vs.jit-wasm/w5-op" [16 :var "mb"] [17 :const 167]] [18 :call "vs.jit-wasm/w5-op" [19 :var "mb"] [20 :const 172]]] [21 :let "_'2" [22 :call "vs.jit-wasm/w5-op" [23 :var "mb"] [24 :const 167]] [25 :let "_'3" [26 :call "vs.jit-wasm/w5-emit-rung" [27 :var "mb"] [28 :call "vs.jit-wasm/call-arg" [29 :var "node"] [30 :const 1]] [31 :var "env"] [32 :call "vs.jit-wasm/w6-mt-long"]] [33 :let "_'4" [34 :call "vs.jit-wasm/w5-op" [35 :var "mb"] [36 :const 167]] [37 :let "_'5" [38 :call "vs.jit-wasm/w5-op" [39 :var "mb"] [40 :const 108]] [41 :call "vs.jit-wasm/w5-op" [42 :var "mb"] [43 :const 172]]]]]]]]]]
+cost none :callee 4
 caps
 effect 4 any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -19,9 +19,12 @@ leaf fn 12 "\\t"
 leaf fn 13 "str"
 leaf fn 14 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-edn-str" ["x"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "c" [11 :any "no-axiom vs.core/byte-subs"] [12 :recur [13 :op "+" ["raw" "raw"] [14 :var "i"] [15 :const 1]] [16 :any "str of other than a text and a raw number"]]] [17 :any "str of other than a text and a raw number"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

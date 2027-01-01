@@ -23,8 +23,11 @@ inline vs.jit-wasm/w5-emit-trunc-sat
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] :long t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t6 t2] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join t2 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long] [:any [:no-summary "vs.jit.wasm-builder/i32-const-int"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-raw-idx" ["mb" "ix" "env" "ik" "li"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.jit.wasm-builder/i32-const-int" [4 :var "mb"] [5 :call "vs.jit-wasm/ir-lit-int" [6 :var "ix"]]] [7 :if [8 :any "= of other than numbers and chars"] [9 :call "vs.jit.wasm-builder/local-get" [10 :var "mb"] [11 :var "li"]] [12 :if [13 :any "= of other than numbers and chars"] [14 :let "_" [15 :call "vs.jit.wasm-builder/local-get" [16 :var "mb"] [17 :var "li"]] [18 :call "vs.jit-wasm/w5-emit-trunc-sat" [19 :var "mb"]]] [20 :if [21 :any "= of other than numbers and chars"] [22 :call "vs.jit-wasm/w5-emit-aidx" [23 :var "mb"] [24 :var "li"]] [25 :if [26 :any "= of other than numbers and chars"] [27 :let "_'1" [28 :call "vs.jit.wasm-builder/local-get" [29 :var "mb"] [30 :var "li"]] [31 :call "vs.jit-wasm/w5-op" [32 :var "mb"] [33 :const 167]]] [34 :let "_'2" [35 :call "vs.jit-wasm/w5-emit-rung" [36 :var "mb"] [37 :var "ix"] [38 :var "env"] [39 :call "vs.jit-wasm/w6-mt-long"]] [40 :call "vs.jit-wasm/w5-op" [41 :var "mb"] [42 :const 167]]]]]]]]]
+cost none :any 2
 caps
 effect 5 any
 own 5 s,s,s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

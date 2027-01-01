@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/rt-vec-lit"
 inline vs.analyzer/caps-var-form
 inline vs.analyzer/caps-var-form?
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:or [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:tuple [:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/caps-redef-pairs" ["b"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "vec?" [4 :any "no-axiom form-vector?"] [5 :loop [["i" [6 :const 0]] ["out" [7 :op "vector" []]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :op "+" ["raw" "raw"] [11 :var "i"] [12 :const 1]] [13 :var "n"]] [14 :let "k" [15 :any "no-axiom form-nth"] [16 :let "v" [17 :any "no-axiom form-nth"] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i"] [21 :const 2]] [22 :if [23 :if [24 :var "vec?"] [25 :any "no-axiom reader-symbol?"] [26 :const :false]] [27 :op "conj" ["any" "any"] [28 :var "out"] [29 :any "vector-items"]] [30 :if [31 :if [32 :var "vec?"] [33 :const :false] [34 :call "vs.analyzer/caps-var-form?" [35 :var "k"]]] [36 :op "conj" ["any" "any"] [37 :var "out"] [38 :op "vector" ["any" "any"] [39 :var "k"] [40 :var "v"]]] [41 :var "out"]]]]]] [42 :var "out"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

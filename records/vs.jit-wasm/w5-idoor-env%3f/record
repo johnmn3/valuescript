@@ -7,8 +7,11 @@ leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-equals"
 inline vs.jit-wasm/w5-idoor-node-key
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Join :long t2 t3] [:Join t3 :long t4] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-idoor-env?" ["node" "env"] [1 :any "= of other than numbers and chars"]]
+cost none :any 1
 caps
 effect 2 read-cell,any
 own 2 b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/-c2-assoc3"
 leaf fn 9 "vs.core/__vs-hmKeysArm"
 leaf fn 10 "vs.core/-c2-get3"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any :recursive-type]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/map-entries-into" ["acc" "m"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "ks" [4 :any "no-axiom vs.core/__vs-amKeysArm"] [5 :let "kn" [6 :any "no-axiom alength"] [7 :loop [["j" [8 :const 0]] ["a" [9 :var "acc"]]] [10 :if [11 :op "=" ["raw" "raw"] [12 :var "j"] [13 :var "kn"]] [14 :var "a"] [15 :let "k" [16 :any "dom aget"] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "j"] [20 :const 1]] [21 :any "no-axiom vs.core/-c2-assoc3"]]]]]]] [22 :let "ks0" [23 :any "no-axiom vs.core/__vs-hmKeysArm"] [24 :if [25 :any "no-axiom nil?"] [26 :var "acc"] [27 :let "kn'1" [28 :any "no-axiom alength"] [29 :loop [["j'1" [30 :const 0]] ["a'1" [31 :var "acc"]]] [32 :if [33 :op "=" ["raw" "raw"] [34 :var "j'1"] [35 :var "kn'1"]] [36 :var "a'1"] [37 :let "k'1" [38 :any "dom aget"] [39 :recur [40 :op "+" ["raw" "raw"] [41 :var "j'1"] [42 :const 1]] [43 :any "no-axiom vs.core/-c2-assoc3"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

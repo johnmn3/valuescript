@@ -13,9 +13,12 @@ leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "vs.jit.wasm-builder/func-section-many"
 inline vs.jit.runtime-abi/typed-fidx
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t4 :long t5] [:Conj t6 t7 t8] [:Counted t3] [:Counted t9] [:Join [:tuple t1 :long :long :long :long] [:tuple t1] t9] [:Join [:tuple] t8 t6] [:Join t6 t5 t4] [:Seqable t9 t7]] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/func-section-many"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/invoke-func-section" ["mb" "tidx" "inv" "ts"] [1 :call "vs.jit.wasm-builder/func-section-many" [2 :var "mb"] [3 :call "vs.jit.runtime-abi/typed-fidx" [4 :if [5 :var "inv"] [6 :op "vector" ["any" "any" "any" "any" "any"] [7 :var "tidx"] [8 :const 3] [9 :const 4] [10 :const 5] [11 :const 6]] [12 :op "vector" ["any"] [13 :var "tidx"]]] [14 :const 11] [15 :var "ts"]]]]
+cost none :no-axiom 6
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

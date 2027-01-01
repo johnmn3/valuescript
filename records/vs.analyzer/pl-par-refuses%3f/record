@@ -25,10 +25,13 @@ leaf fn 18 "inf"
 inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-stops-early?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/pl-par-refuses?" ["site" "locals" "ns"] [1 :if [2 :call "vs.analyzer/pl-on?"] [3 :if [4 :call "vs.analyzer/pl-stops-early?" [5 :any "no-axiom form-nth"]] [6 :const :true] [7 :let "x" [8 :any "no-axiom form-nth"] [9 :let "rp" [10 :call "vs.analyzer/pl-range-parts" [11 :var "x"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :any "no-axiom nil?"] [16 :any "= of other than numbers and chars"] [17 :any "= of other than numbers and chars"]]]]] [18 :const :false]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-par-refuses? vs.analyzer/pl-on? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/pl-lets r:g:vs.analyzer/pl-mode w:g:vs.analyzer/pl-mode
 own 3 s,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

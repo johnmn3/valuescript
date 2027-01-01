@@ -15,9 +15,12 @@ leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/accumulator-2"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :boolean :nil]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f6-apar-subst-children" ["x" "nm" "rhs" "vec?"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.analyzer/reader-accum-new"]] ["done" [4 :const :false]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :any "no-axiom form-count"]] [9 :if [10 :var "done"] [11 :recur [12 :op "+" ["raw" "raw"] [13 :var "i"] [14 :const 1]] [15 :call "vs.analyzer/reader-accum-push" [16 :var "a"] [17 :any "no-axiom form-nth"]] [18 :const :true]] [19 :let "r" [20 :call "vs.analyzer/f6-apar-subst" [21 :any "no-axiom form-nth"] [22 :var "nm"] [23 :var "rhs"]] [24 :recur [25 :op "+" ["raw" "raw"] [26 :var "i"] [27 :const 1]] [28 :call "vs.analyzer/reader-accum-push" [29 :var "a"] [30 :any "no-axiom form-nth"]] [31 :any "= of other than numbers and chars"]]]] [32 :call "vs.analyzer/make-vector" [33 :call "vs.analyzer/accumulator-2" [34 :if [35 :var "vec?"] [36 :call "vs.analyzer/make-vector" [37 :var "a"]] [38 :call "vs.analyzer/make-list" [39 :var "a"]]] [40 :if [41 :var "done"] [42 :const 1] [43 :const 0]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

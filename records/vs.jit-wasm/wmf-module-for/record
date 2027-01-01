@@ -32,9 +32,12 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/wmf-typeidxs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t1]] [:Join :long t3 [:or :nil t4]] [:Join :long t3 [:or :nil t5]] [:Join :long t3 [:or :nil t6]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :keyword]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wmf-module-for" ["mb" "fns" "entry-idx"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.jit-wasm/emit-gap"] [4 :let "k" [5 :call "vs.jit-wasm/-vcount" [6 :var "fns"]] [7 :let "_" [8 :call "vs.jit.wasm-builder/header" [9 :var "mb"]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/type-section-many" [12 :var "mb"] [13 :call "vs.jit-wasm/wmf-functypes" [14 :var "fns"]]] [15 :let "_'2" [16 :call "vs.jit.wasm-builder/func-section-many" [17 :var "mb"] [18 :call "vs.jit-wasm/wmf-typeidxs" [19 :var "k"]]] [20 :let "_'3" [21 :call "vs.jit.wasm-builder/export-func-at" [22 :var "mb"] [23 :var "entry-idx"]] [24 :let "_'4" [25 :let "cs" [26 :call "vs.jit.wasm-builder/code-section-begin" [27 :var "mb"] [28 :var "k"]] [29 :let "_'5" [30 :loop [["i" [31 :const 0]]] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "i"] [35 :var "k"]] [36 :let "_'6" [37 :let "f" [38 :call "vs.jit-wasm/-vnth" [39 :var "fns"] [40 :var "i"]] [41 :let "env" [42 :call "vs.jit-wasm/w4-param-env" [43 :var "f"] [44 :const 124]] [45 :let "body" [46 :call "vs.jit-wasm/ir-body" [47 :var "f"]] [48 :let "b" [49 :call "vs.jit.wasm-builder/func-body-begin" [50 :var "mb"] [51 :const 0]] [52 :let "_'7" [53 :call "vs.jit-wasm/w5-emit-as" [54 :var "mb"] [55 :var "body"] [56 :var "env"] [57 :const 124]] [58 :call "vs.jit.wasm-builder/func-body-end" [59 :var "mb"] [60 :var "b"]]]]]]] [61 :recur [62 :op "inc" ["raw"] [63 :var "i"]]]] [64 :const nil]]] [65 :call "vs.jit.wasm-builder/code-section-end" [66 :var "mb"] [67 :var "cs"]]]] [68 :const ":emitted"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

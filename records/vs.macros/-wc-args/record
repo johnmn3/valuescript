@@ -32,9 +32,12 @@ inline vs.macros/-vec3
 inline vs.macros/-wc-atom?
 inline vs.macros/-wc-sym
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "vs.form-runtime/makeList"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] :string] [:or :nil t0]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-wc-args" ["f" "i" "acc" "C" "cx" "c"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "n"]] [8 :let "a" [9 :call "vs.macros/-fnth" [10 :var "f"] [11 :var "i"]] [12 :if [13 :call "vs.macros/-wc-atom?" [14 :var "a"]] [15 :call "vs.macros/-wc-args" [16 :var "f"] [17 :op "+" ["box" "box"] [18 :var "i"] [19 :const 1]] [20 :call "vs.macros/-form-conj" [21 :var "acc"] [22 :var "a"]] [23 :var "C"] [24 :var "cx"] [25 :var "c"]] [26 :let "t" [27 :call "vs.macros/-wc-sym" [28 :call "vs.macros/-fnth" [29 :var "cx"] [30 :const 0]] [31 :var "c"]] [32 :let "r" [33 :call "vs.macros/-wc-args" [34 :var "f"] [35 :op "+" ["box" "box"] [36 :var "i"] [37 :const 1]] [38 :call "vs.macros/-form-conj" [39 :var "acc"] [40 :var "t"]] [41 :var "C"] [42 :var "cx"] [43 :any "op + on a non-number"]] [44 :if [45 :any "no-axiom nil?"] [46 :const nil] [47 :call "vs.macros/-wc-norm" [48 :var "a"] [49 :call "vs.macros/-vec3" [50 :call "vs.macros/-kw" [51 :const :other]] [52 :var "t"] [53 :call "vs.macros/-fnth" [54 :var "r"] [55 :const 0]]] [56 :var "cx"] [57 :call "vs.macros/-fnth" [58 :var "r"] [59 :const 1]]]]]]]] [60 :call "vs.macros/-wc-plug" [61 :if [62 :call "vs.form-runtime/isVector" [63 :var "f"]] [64 :var "acc"] [65 :call "vs.macros/-make-list" [66 :call "vs.macros/-acc-from" [67 :var "acc"] [68 :const 0]]]] [69 :var "C"] [70 :var "c"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 6 alloc,io,any
 own 6 b,b,s,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

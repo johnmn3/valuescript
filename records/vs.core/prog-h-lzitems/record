@@ -30,9 +30,12 @@ leaf fn 23 "vs.core/rt-scat"
 leaf fn 24 "vs.core/prog-h-throwable"
 leaf fn 25 "throw-error"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]]] [:any [:no-summary "vs.core/rt-items"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-lzitems" ["s"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-lazy?"] [4 :const :true] [5 :if [6 :op "<" ["raw" "raw"] [7 :const 0] [8 :any "no-axiom vs.core/rt-seqkind"]] [9 :const :true] [10 :if [11 :any "no-axiom vs.core/rt-text?"] [12 :const :true] [13 :if [14 :op "rt-map?" ["any"] [15 :var "s"]] [16 :const :true] [17 :any "no-axiom vs.core/rt-nil?"]]]]] [18 :any "no-axiom vs.core/rt-items"] [19 :if [20 :any "no-axiom vs.core/prog-h-ea?"] [21 :any "no-axiom vs.core/prog-h-ea-snapshot"] [22 :if [23 :any "no-axiom vs.core/deferred-text?"] [24 :any "no-axiom vs.core/rt-items"] [25 :if [26 :any "no-axiom vs.core/file-range?"] [27 :any "no-axiom vs.core/rt-items"] [28 :if [29 :any "no-axiom vs.core/line-range?"] [30 :any "no-axiom vs.core/rt-items"] [31 :if [32 :any "no-axiom vs.core/line-view?"] [33 :var "s"] [34 :if [35 :any "no-axiom vs.core/flat-map?"] [36 :any "no-axiom vs.core/flat-map-items"] [37 :if [38 :any "no-axiom vs.core/rt-rec-struct?"] [39 :any "no-axiom vs.core/rt-items"] [40 :any "op throw"]]]]]]]]]]
+cost none :any 3
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

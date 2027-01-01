@@ -15,9 +15,12 @@ leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "get"
 leaf fn 10 "conj"
 type 1 [:fn [[] [:vec :none]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-pend-view" [] [1 :let "st" [2 :any "dom deref"] [3 :let "ps" [4 :any "dom deref"] [5 :if [6 :if [7 :any "no-axiom nil?"] [8 :const :false] [9 :op "<" ["raw" "raw"] [10 :const 0] [11 :any "dom nth"]]] [12 :let "dead" [13 :any "dom nth"] [14 :loop [["i" [15 :const 0]] ["acc" [16 :op "vector" []]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "i"] [20 :op "count" ["any"] [21 :var "ps"]]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :const 1]] [26 :if [27 :any "no-axiom nil?"] [28 :op "conj" ["any" "any"] [29 :var "acc"] [30 :any "dom nth"]] [31 :var "acc"]]] [32 :var "acc"]]]] [33 :var "ps"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 0 alloc,read-cell r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-ss
 own 0 - -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

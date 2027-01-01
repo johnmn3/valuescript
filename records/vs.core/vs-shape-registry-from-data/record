@@ -5,8 +5,11 @@ span sha256:e398cb0743f0f49a6b73693ab60fd1451b8fc8696420738d15bba0a36c01dab8 152
 module fn fn.wasm sha256:f0ca0d366ebe096c63d4ed64e091bac3e2b288895191a6ca554234fd363cf789 363 kind=1
 leaf fn 0 "vs.core/shape-registry-from-data"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/shape-registry-from-data"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-shape-registry-from-data" ["data"] [1 :any "no-axiom vs.core/shape-registry-from-data"]]
+cost none :any 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -19,9 +19,12 @@ inline vs.macros/-f1-flag
 inline vs.macros/-f1-sts
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-lb-self" ["cx" "i" "acc"] [1 :let "fl" [2 :call "vs.macros/-f1-flag" [3 :var "cx"]] [4 :let "sts" [5 :call "vs.macros/-f1-sts" [6 :var "cx"]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "sts"]] [10 :let "a0" [11 :call "vs.macros/-acc-push" [12 :call "vs.macros/-acc-push" [13 :call "vs.macros/-acc-push" [14 :call "vs.macros/-acc-push" [15 :call "vs.macros/-acc0"] [16 :var "i"]] [17 :var "i"]] [18 :var "acc"]] [19 :var "acc"]] [20 :let "a1" [21 :if [22 :var "fl"] [23 :call "vs.macros/-acc-push" [24 :call "vs.macros/-acc-push" [25 :var "a0"] [26 :var "fl"]] [27 :var "fl"]] [28 :var "a0"]] [29 :call "vs.macros/-make-vector" [30 :loop [["j" [31 :const 0]] ["x" [32 :var "a1"]]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "j"] [36 :var "n"]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "j"] [40 :const 1]] [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc-push" [43 :var "x"] [44 :call "vs.macros/-fnth" [45 :var "sts"] [46 :var "j"]]] [47 :call "vs.macros/-fnth" [48 :var "sts"] [49 :var "j"]]]] [50 :var "x"]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

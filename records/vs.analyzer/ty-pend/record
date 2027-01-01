@@ -25,9 +25,12 @@ inline vs.analyzer/ty-quiet?
 inline vs.analyzer/ty-settled?
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] [:tuple]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-pend" [] [1 :let "st" [2 :any "dom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :op "<" ["raw" "raw"] [8 :const 0] [9 :any "dom nth"]]] [10 :let "ps" [11 :any "dom deref"] [12 :let "dead" [13 :any "dom nth"] [14 :let "quiet" [15 :call "vs.analyzer/ty-quiet?"] [16 :let "settled" [17 :call "vs.analyzer/ty-settled?"] [18 :let "out" [19 :loop [["i" [20 :const 0]] ["acc" [21 :op "vector" []]]] [22 :if [23 :any "op < on a non-number"] [24 :recur [25 :any "op + on a non-number"] [26 :if [27 :any "no-axiom nil?"] [28 :op "conj" ["any" "any"] [29 :var "acc"] [30 :any "dom nth"]] [31 :var "acc"]]] [32 :var "acc"]]] [33 :let "_" [34 :any "dom reset!"] [35 :let "_'1" [36 :any "dom reset!"] [37 :let "_'2" [38 :any "dom reset!"] [39 :let "_'3" [40 :any "dom reset!"] [41 :let "_'4" [42 :if [43 :var "quiet"] [44 :any "dom reset!"] [45 :const nil]] [46 :let "_'5" [47 :if [48 :var "settled"] [49 :any "dom reset!"] [50 :const nil]] [51 :var "out"]]]]]]]]]]]] [52 :any "dom deref"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 0 alloc,read-cell,write-cell r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-quiet r:g:vs.analyzer/ty-settled r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-quiet w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-settled w:g:vs.analyzer/ty-ss
 own 0 - -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

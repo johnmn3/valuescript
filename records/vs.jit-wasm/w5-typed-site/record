@@ -37,10 +37,13 @@ inline vs.jit-wasm/w5-typed-callee?
 inline vs.jit-wasm/w5-typed-calls-of
 inline vs.jit-wasm/w5-typed-why
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t2]] [:Join :long t10 t11] [:Join :long t12 t15] [:Join :long t13 t14] [:Join :long t15 t13] [:Join :long t16 t17] [:Join :long t18 t16] [:Join :long t19 t20] [:Join :long t6 t7] [:Join :long t8 t9] [:Join :long t9 t12] [:Join :nil t21 t22] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join [:tuple t3 t3] :nil t21] [:Join t16 :long t24] [:Join t16 t23 t27] [:Join t16 t24 t29] [:Join t16 t29 t30] [:Join t17 t26 t28] [:Join t17 t27 t31] [:Join t19 :long t23] [:Join t19 t28 t32] [:Join t20 t32 t19] [:Join t23 t11 t26] [:Join t3 :long t8] [:Join t30 t31 t18] [:Join t4 :long :long] [:Join t7 :long t3] [:Join t8 t14 t25] [:Join t8 t25 t10] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil [:tuple [:any [:no-summary "vs.analyzer/ty-typed-sigs"]] [:any :ambiguous]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-typed-site" ["mb" "node" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "m" [5 :call "vs.jit-wasm/w5-typed-sig" [6 :var "node"] [7 :var "env"]] [8 :if [9 :any "no-axiom nil?"] [10 :if [11 :let "and__0" [12 :call "vs.jit-wasm/w5-rung-why?"] [13 :if [14 :var "and__0"] [15 :call "vs.jit-wasm/w5-typed-callee?" [16 :var "node"]] [17 :var "and__0"]]] [18 :call "vs.jit-wasm/w5-typed-why" [19 :var "node"] [20 :const :other]] [21 :const nil]] [22 :let "s" [23 :any "dom nth"] [24 :let "fi" [25 :call "vs.jit-wasm/w5-typed-call-fi" [26 :var "mb"] [27 :var "s"]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "fi"] [31 :const 0]] [32 :call "vs.jit-wasm/w5-typed-why" [33 :var "node"] [34 :const :other]] [35 :if [36 :op "<" ["raw" "raw"] [37 :call "vs.jit-wasm/w5-typed-park" [38 :var "mb"] [39 :var "env"] [40 :var "s"]] [41 :const 0]] [42 :call "vs.jit-wasm/w5-typed-why" [43 :var "node"] [44 :const :other]] [45 :op "vector" ["any" "any"] [46 :var "s"] [47 :var "fi"]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-typed-site vs.jit-wasm/w5-typed-sig vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 3 alloc,read-cell,write-cell,io,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

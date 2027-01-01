@@ -6,8 +6,11 @@ module fn fn.wasm sha256:78c445848040b3b15499998bb7a84e36a6f7824dba1aa5c8af42daf
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-truthy?" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :call "vs.macros/-strict-eq" [6 :var "x"] [7 :const :false]] [8 :const :false] [9 :if [10 :call "vs.macros/-strict-eq" [11 :var "x"] [12 :const 0]] [13 :const :false] [14 :if [15 :call "vs.macros/-strict-eq" [16 :var "x"] [17 :const :other]] [18 :const :false] [19 :call "vs.macros/-strict-eq" [20 :var "x"] [21 :var "x"]]]]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

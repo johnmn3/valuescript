@@ -14,10 +14,13 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "nth"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-drop-own"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ns-op-lib-names" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "out"] [9 :let "f" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-keyword?"] [13 :recur [14 :op "+" ["raw" "raw"] [15 :var "i"] [16 :const 1]] [17 :var "out"]] [18 :let "x" [19 :call "vs.analyzer-scope/quoted-form" [20 :var "f"]] [21 :if [22 :any "no-axiom nil?"] [23 :recur [24 :op "+" ["raw" "raw"] [25 :var "i"] [26 :const 1]] [27 :var "out"]] [28 :let "names" [29 :call "vs.analyzer/ns-op-spec-names" [30 :var "x"]] [31 :let "m" [32 :op "count" ["any"] [33 :var "names"]] [34 :let "lu__af1659894131_1_1" [35 :op "+" ["raw" "raw"] [36 :var "i"] [37 :const 1]] [38 :let "lu__af1659894131_1_2" [39 :loop [["j" [40 :const 0]] ["o" [41 :var "out"]]] [42 :if [43 :any "op < on a non-number"] [44 :recur [45 :any "op + on a non-number"] [46 :op "conj" ["any" "any"] [47 :var "o"] [48 :any "dom nth"]]] [49 :var "o"]]] [50 :let "_" [51 :any "no-axiom vs.core/rt-drop-own"] [52 :recur [53 :var "lu__af1659894131_1_1"] [54 :var "lu__af1659894131_1_2"]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

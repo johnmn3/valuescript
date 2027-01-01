@@ -12,9 +12,12 @@ leaf fn 5 "vs.analyzer/eo-str<?"
 leaf fn 6 "conj"
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t3 t4 t5] [:Conj t6 t1 t3] [:Conj t6 t4 t7] [:Counted t0] [:Join [:tuple] t5 t9] [:Join t0 t8 t2] [:Join t6 t3 t8] [:Join t9 t7 t6] [:Seqable t0 t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-sorted-add" ["v" "s"] [1 :if [2 :call "vs.analyzer/eo-vhas?" [3 :var "v"] [4 :var "s"]] [5 :var "v"] [6 :let "n" [7 :any "count-receiver"] [8 :loop [["i" [9 :const 0]] ["out" [10 :op "vector" []]] ["put" [11 :const :false]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "x" [17 :any "dom nth"] [18 :if [19 :if [20 :var "put"] [21 :const :false] [22 :call "vs.analyzer/eo-str<?" [23 :var "s"] [24 :var "x"]]] [25 :recur [26 :op "+" ["raw" "raw"] [27 :var "i"] [28 :const 1]] [29 :op "conj" ["any" "any"] [30 :any "conj-receiver"] [31 :var "x"]] [32 :const :true]] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "i"] [36 :const 1]] [37 :any "conj-receiver"] [38 :var "put"]]]] [39 :if [40 :var "put"] [41 :var "out"] [42 :any "conj-receiver"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc
 own 2 c,c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

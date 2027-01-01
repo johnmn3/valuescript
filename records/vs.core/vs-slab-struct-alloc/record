@@ -5,8 +5,11 @@ span sha256:31f4d4b1455fb2ab799e16bcedc0ab0544512d93b9ea0085a760c5c41c8343be 161
 module fn fn.wasm sha256:6e420d311b63416bce9f23cf77951da4d9d65d695912aa9b75d6f3701a6c3c85 358 kind=1
 leaf fn 0 "vs.core/slab-struct-alloc"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/slab-struct-alloc"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-slab-struct-alloc" ["shape-id" "values"] [1 :any "no-axiom vs.core/slab-struct-alloc"]]
+cost none :any 1
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

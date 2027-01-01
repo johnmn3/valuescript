@@ -9,8 +9,11 @@ leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/builtin-macro-form?" ["name" "form"] [1 :if [2 :call "vs.macros/-cmp-name?" [3 :var "name"]] [4 :let "n" [5 :op "-" ["raw" "raw"] [6 :call "vs.form-runtime/formCount" [7 :var "form"]] [8 :const 1]] [9 :if [10 :call "vs.macros/-val-eq" [11 :var "n"] [12 :const 2]] [13 :const :false] [14 :if [15 :call "vs.macros/-val-eq" [16 :var "n"] [17 :const 0]] [18 :const :false] [19 :const :true]]]] [20 :const :true]]]
+cost none :callee 2
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

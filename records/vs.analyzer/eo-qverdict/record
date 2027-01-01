@@ -26,10 +26,13 @@ leaf fn 19 "vs.analyzer/eo-purity"
 leaf fn 20 "impure"
 inline vs.analyzer/eo-on?
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-qverdict" ["q"] [1 :if [2 :call "vs.analyzer/eo-on?"] [3 :let "k" [4 :call "vs.analyzer/eo-kind-find" [5 :var "q"]] [6 :let "mk" [7 :call "vs.analyzer/eo-mark-find" [8 :var "q"]] [9 :if [10 :any "no-axiom not"] [11 :const :other] [12 :if [13 :any "no-axiom not"] [14 :var "mk"] [15 :let "es" [16 :call "vs.analyzer/eo-entries-of" [17 :var "q"]] [18 :if [19 :any "= of other than numbers and chars"] [20 :const :other] [21 :loop [["i" [22 :const 0]] ["v" [23 :const nil]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i"] [27 :any "count-receiver"]] [28 :let "p" [29 :call "vs.analyzer/eo-purity" [30 :any "dom get"]] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "i"] [34 :const 1]] [35 :if [36 :any "no-axiom nil?"] [37 :var "p"] [38 :if [39 :any "= of other than numbers and chars"] [40 :var "v"] [41 :if [42 :let "or__0" [43 :any "= of other than numbers and chars"] [44 :if [45 :var "or__0"] [46 :var "or__0"] [47 :any "= of other than numbers and chars"]]] [48 :const :other] [49 :const :other]]]]]] [50 :var "v"]]]]]]]]] [51 :const :other]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/eo-qverdict vs.analyzer/eo-on? System/getenv
 cons alloc
 effect 1 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-table w:g:vs.analyzer/eo-mode
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

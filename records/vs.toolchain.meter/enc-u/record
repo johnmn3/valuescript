@@ -10,9 +10,12 @@ leaf fn 3 "conj"
 leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :quot t4 :long t5] [:Arith :rem t4 :long t2] [:Conj t6 t2 t1] [:Conj t6 t3 t7] [:Join [:tuple] t7 t6] [:Join t0 t5 t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/enc-u" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["out" [3 :op "vector" []]]] [4 :let "c" [5 :op "rem" ["raw" "raw"] [6 :var "v'1"] [7 :const 128]] [8 :let "v'2" [9 :op "quot" ["raw" "raw"] [10 :var "v'1"] [11 :const 128]] [12 :if [13 :op ">" ["raw" "raw"] [14 :var "v'2"] [15 :const 0]] [16 :recur [17 :var "v'2"] [18 :any "conj-receiver"]] [19 :any "conj-receiver"]]]]]]
+cost none :any 18
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

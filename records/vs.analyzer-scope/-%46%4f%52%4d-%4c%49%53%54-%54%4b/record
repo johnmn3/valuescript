@@ -4,6 +4,9 @@ source src/vs/analyzer_scope.vs
 span sha256:0c925b6da612a98ab03d42b45d68822f1a492173ae7a80d9bf5549cebc096743 30
 module value value.wasm sha256:a2ab306d276ac8f9d8ac2e285281365731f1391fd4d67e4d4045fc32f71d246e 319 kind=2
 type 1 :long
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/-FORM-LIST-TK" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

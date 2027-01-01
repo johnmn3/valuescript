@@ -18,9 +18,12 @@ leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-add"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-reduced-scan" ["form" "depth"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.macros/f6-sym-named?" [4 :var "form"] [5 :const :other]] [6 :if [7 :let "or__0" [8 :call "vs.form-runtime/isList" [9 :var "form"]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :call "vs.form-runtime/isVector" [15 :var "form"]] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "no-axiom form-map?"] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :call "vs.reader-host/isSet" [25 :var "form"]]]]]]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "depth"] [29 :const 64]] [30 :let "n" [31 :call "vs.form-runtime/formCount" [32 :var "form"]] [33 :loop [["i" [34 :const 0]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "i"] [38 :var "n"]] [39 :if [40 :call "vs.macros/f6-reduced-scan" [41 :call "vs.macros/-fnth" [42 :var "form"] [43 :var "i"]] [44 :op "+" ["box" "box"] [45 :var "depth"] [46 :const 1]]] [47 :const :true] [48 :recur [49 :op "+" ["raw" "raw"] [50 :var "i"] [51 :const 1]]]] [52 :const :false]]]] [53 :const :true]] [54 :const :false]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

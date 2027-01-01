@@ -5,8 +5,11 @@ span sha256:e0a652ef1cf1fcec757dfb9acc423ffb2abf58016eead6c4ee223cf1e8d7365b 74
 module fn fn.wasm sha256:1f91e1e834c5fd814e1d7eb6edd84fe7be3da6f1e6761b626272395daedefe59 350 kind=1
 leaf fn 0 "vs.core/rt-flist2"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.compiler-utils/dsl-list2" ["a" "b"] [1 :any "no-axiom vs.core/rt-flist2"]]
+cost none :any 1
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

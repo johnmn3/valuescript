@@ -22,9 +22,12 @@ inline vs.macros/-agg-head-any
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2 t3] [[:Join t1 :nil t2] [:Join t2 :nil t3]] [:fn [[t0] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-find-site" ["f"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "f"]] [4 :let "h" [5 :call "vs.macros/-agg-head-any" [6 :var "f"]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "f"]] [10 :if [11 :let "and__0" [12 :call "vs.macros/-val-eq" [13 :var "h"] [14 :const :other]] [15 :if [16 :var "and__0"] [17 :op "=" ["raw" "raw"] [18 :var "n"] [19 :const 4]] [20 :var "and__0"]]] [21 :call "vs.macros/-vec2" [22 :var "f"] [23 :const :false]] [24 :if [25 :let "and__0'1" [26 :call "vs.macros/-val-eq" [27 :var "h"] [28 :const :other]] [29 :if [30 :var "and__0'1"] [31 :op "=" ["raw" "raw"] [32 :var "n"] [33 :const 2]] [34 :var "and__0'1"]]] [35 :let "in" [36 :call "vs.macros/-agg-find-site" [37 :call "vs.macros/-fnth" [38 :var "f"] [39 :const 1]]] [40 :if [41 :any "no-axiom nil?"] [42 :const nil] [43 :call "vs.macros/-vec2" [44 :call "vs.macros/-fnth" [45 :var "in"] [46 :const 0]] [47 :const :true]]]] [48 :loop [["i" [49 :const 0]]] [50 :if [51 :op "<" ["raw" "raw"] [52 :var "i"] [53 :var "n"]] [54 :let "r" [55 :call "vs.macros/-agg-find-site" [56 :call "vs.macros/-fnth" [57 :var "f"] [58 :var "i"]]] [59 :if [60 :any "no-axiom nil?"] [61 :recur [62 :op "+" ["raw" "raw"] [63 :var "i"] [64 :const 1]]] [65 :var "r"]]] [66 :const nil]]]]]]] [67 :if [68 :call "vs.form-runtime/isVector" [69 :var "f"]] [70 :let "n'1" [71 :call "vs.form-runtime/formCount" [72 :var "f"]] [73 :loop [["i'1" [74 :const 0]]] [75 :if [76 :op "<" ["raw" "raw"] [77 :var "i'1"] [78 :var "n'1"]] [79 :let "r'1" [80 :call "vs.macros/-agg-find-site" [81 :call "vs.macros/-fnth" [82 :var "f"] [83 :var "i'1"]]] [84 :if [85 :any "no-axiom nil?"] [86 :recur [87 :op "+" ["raw" "raw"] [88 :var "i'1"] [89 :const 1]]] [90 :var "r'1"]]] [91 :const nil]]]] [92 :const nil]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

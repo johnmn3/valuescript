@@ -6,9 +6,12 @@ module fn fn.wasm sha256:884a0aaa198bffe8cb7338bc6ee913fe51c7bfa4ec622eff25a39fb
 leaf fn 0 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-sym-is?" ["x" "e"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :call "vs.macros/-val-eq" [10 :any "no-axiom reader-symbol-name"] [11 :var "e"]] [12 :var "and__1"]]] [13 :var "and__0"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

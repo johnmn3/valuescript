@@ -22,9 +22,12 @@ leaf clo-6569f7a3bb32b696 0 "\x02:src"
 leaf clo-6569f7a3bb32b696 1 "get"
 leaf clo-6569f7a3bb32b696 2 "vs.cost.infer/fresh-src?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :axioms] t5] [:Get t0 [:key :self] t6] [:Get t0 [:key :src] t2] [:Get t2 :nil :keyword] [:Get t3 [:key :answers] t4] [:Get t5 [:tuple :nil :nil] t3] [:Join [:tuple] [:tuple t10] t12] [:Join [:tuple] [:vec t15] [:tuple]] [:Join [:tuple] t14 t11] [:Join t1 :nil t7] [:Join t11 t12 t13] [:Join t11 t13 t14] [:Join t7 :nil t8] [:Join t8 :nil t9] [:Join t9 :nil t10] [:Seqable t10 t16] [:Seqable t11 t15] [:Seqable t15 t17]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/raw-result?" ["ctx" "body"] [1 :let "ls" [2 :call "vs.cost.infer/v-remove" [3 :fn []] [4 :call "vs.cost.infer/results" [5 :var "body"]]] [6 :let "and__0" [7 :op "<" ["raw" "raw"] [8 :const 0] [9 :op "count" ["any"] [10 :var "ls"]]] [11 :if [12 :var "and__0"] [13 :call "vs.cost.infer/v-every?" [14 :fn []] [15 :var "ls"]] [16 :var "and__0"]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

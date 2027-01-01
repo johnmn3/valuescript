@@ -22,8 +22,11 @@ leaf fn 15 "vs.compiler-utils/dsl-list4"
 leaf fn 16 "vs.core/rt-lng-bits"
 leaf fn 17 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-mmap-op" ["op" "a" "vs"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :const ":i32"] [8 :var "a"]]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :var "a"]]] [16 :if [17 :any "= of other than numbers and chars"] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :call "vs.compiler-utils/dsl-list2" [21 :any "op quote"] [22 :var "a"]]] [23 :if [24 :any "= of other than numbers and chars"] [25 :call "vs.compiler-utils/dsl-list2" [26 :any "op quote"] [27 :call "vs.compiler-utils/dsl-list2" [28 :any "op quote"] [29 :var "a"]]] [30 :if [31 :any "= of other than numbers and chars"] [32 :call "vs.compiler-utils/dsl-list2" [33 :any "op quote"] [34 :var "a"]] [35 :if [36 :any "= of other than numbers and chars"] [37 :call "vs.compiler-utils/dsl-list3" [38 :any "op quote"] [39 :const ":i64"] [40 :var "a"]] [41 :if [42 :any "= of other than numbers and chars"] [43 :call "vs.compiler-utils/dsl-list2" [44 :any "op quote"] [45 :call "vs.compiler-utils/dsl-list5" [46 :any "op quote"] [47 :const ":i32"] [48 :var "a"] [49 :call "vs.compiler-utils/form-nth" [50 :var "vs"] [51 :const 0]] [52 :call "vs.compiler-utils/form-nth" [53 :var "vs"] [54 :const 1]]]] [55 :call "vs.compiler-utils/dsl-list2" [56 :any "op quote"] [57 :call "vs.compiler-utils/dsl-list4" [58 :any "op quote"] [59 :const ":i32"] [60 :var "a"] [61 :call "vs.compiler-utils/form-nth" [62 :var "vs"] [63 :const 0]]]]]]]]]]]]
+cost none :any 2
 caps
 effect 3 any
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

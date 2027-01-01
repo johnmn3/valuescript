@@ -23,6 +23,9 @@ leaf fn 16 "\x02:uuid"
 inline vs.core/prog-h-hex8
 inline vs.core/prog-h-uuid-of
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--random-uuid--0" [] [1 :let "h" [2 :any "no-axiom vs.core/rt-scat"] [3 :let "v" [4 :any "no-axiom vs.core/prog--bit-or--2"] [5 :any "no-axiom vs.core/prog-h-uuid-of"]]]]
+cost none :any 2
 caps wasi:clocks/monotonic-clock wasi:clocks/wall-clock
 caps-path wasi:clocks/monotonic-clock vs.core/prog--random-uuid--0 vs.core/prog-h-rand-next vs.core/prog-h-rand-seed System/nanoTime
 caps-path wasi:clocks/wall-clock vs.core/prog--random-uuid--0 vs.core/prog-h-rand-next vs.core/prog-h-rand-seed System/currentTimeMillis
@@ -30,4 +33,4 @@ cons alloc
 effect 0 alloc,throw,any
 own 0 - -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

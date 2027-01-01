@@ -11,8 +11,11 @@ leaf fn 4 "vs.analyzer/ty-ss"
 leaf fn 5 "vs.analyzer/ty-lo2"
 leaf fn 6 "vs.analyzer/ty-seen"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] :nil] :nil]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-cyc-back!" ["s0" "p0" "ss0"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "_'2" [6 :any "dom reset!"] [7 :let "_'3" [8 :any "dom reset!"] [9 :any "dom reset!"]]]]]]
+cost none :any 2
 caps
 effect 3 write-cell w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-sub
 own 3 s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

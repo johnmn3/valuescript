@@ -5,10 +5,13 @@ span sha256:229e8567762e0a7c5e6cbf25e2416a81fc3e7519c63aa48a3691e287e7b865ac 52
 module fn fn.wasm sha256:24898950493e49ddc54bb7b63c01a0299217804f3693815d0ada38e22f1c2c79 376 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rng-call-env"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rng-call" ["node"] [1 :call "vs.jit-wasm/w5-rng-call-env" [2 :var "node"] [3 :const nil]]]
+cost none :callee 1
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-call vs.jit-wasm/w5-rng-call-env vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 1 alloc,read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

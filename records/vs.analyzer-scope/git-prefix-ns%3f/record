@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "io.gitlab."
 inline vs.analyzer-scope/git-prefix?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/git-prefix-ns?" ["ns"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :if [4 :call "vs.analyzer-scope/git-prefix?" [5 :var "ns"] [6 :const :other]] [7 :const :true] [8 :call "vs.analyzer-scope/git-prefix?" [9 :var "ns"] [10 :const :other]]] [11 :const :false]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

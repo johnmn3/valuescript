@@ -33,9 +33,12 @@ inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 type 1 [:all [t0 t1] [[:Join :keyword t1 :string] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/binop!" ["st" "form" "hint" "labels"] [1 :let "a" [2 :call "vs.compiler-utils/form-nth" [3 :var "form"] [4 :const 1]] [5 :let "b" [6 :call "vs.compiler-utils/form-nth" [7 :var "form"] [8 :const 2]] [9 :let "t" [10 :if [11 :let "and__0" [12 :call "vs.wasm.encode/number-form?" [13 :var "a"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :let "tb" [19 :call "vs.wasm.encode/ftype" [20 :var "st"] [21 :var "b"] [22 :var "hint"]] [23 :let "_" [24 :call "vs.wasm.encode/enc!" [25 :var "st"] [26 :var "a"] [27 :var "tb"] [28 :var "labels"]] [29 :call "vs.wasm.encode/widen" [30 :var "tb"] [31 :call "vs.wasm.encode/enc!" [32 :var "st"] [33 :var "b"] [34 :var "hint"] [35 :var "labels"]]]]] [36 :let "ta" [37 :call "vs.wasm.encode/enc!" [38 :var "st"] [39 :var "a"] [40 :var "hint"] [41 :var "labels"]] [42 :call "vs.wasm.encode/widen" [43 :var "ta"] [44 :call "vs.wasm.encode/enc!" [45 :var "st"] [46 :var "b"] [47 :var "ta"] [48 :var "labels"]]]]] [49 :let "_'1" [50 :if [51 :any "no-axiom nil?"] [52 :call "vs.wasm.encode/refuse!" [53 :any "str of other than a text and a raw number"]] [54 :const nil]] [55 :let "_'2" [56 :call "vs.wasm.encode/op!" [57 :var "st"] [58 :call "vs.wasm.encode/binop-opcode" [59 :call "vs.compiler-utils/form-nth" [60 :var "form"] [61 :const 0]] [62 :var "t"]] [63 :var "t"]] [64 :var "t"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,6 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:751c34ed6b62162ac78950b32b134930a4def7a6cb2ed40a31100eabc75c3d48 28
 module value value.wasm sha256:bda89b35bee68a48ea69276e5ca17e78cb708241ec0cb2c9a7e0dc2e9c2028f6 315 kind=2
 type 1 :long
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/ir-node-shape-count" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

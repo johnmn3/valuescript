@@ -23,9 +23,12 @@ leaf fn 16 "vs.core/rt-vec-lit"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rv-ctor" ["f" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :op ">" ["raw" "raw"] [5 :any "no-axiom form-count"] [6 :const 1]] [7 :const :false]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :call "vs.analyzer/rv-usym?" [12 :var "h"]] [13 :let "hn" [14 :any "no-axiom reader-symbol-name"] [15 :let "ln" [16 :any "no-axiom string-length"] [17 :let "tn" [18 :if [19 :any "= of other than numbers and chars"] [20 :let "t" [21 :any "no-axiom form-nth"] [22 :if [23 :call "vs.analyzer/rv-usym?" [24 :var "t"]] [25 :any "no-axiom reader-symbol-name"] [26 :const nil]]] [27 :if [28 :if [29 :op ">" ["raw" "raw"] [30 :var "ln"] [31 :const 1]] [32 :any "no-axiom string-ends-with?"] [33 :const :false]] [34 :any "no-axiom vs.core/byte-subs"] [35 :const nil]]] [36 :let "from" [37 :if [38 :any "= of other than numbers and chars"] [39 :const 2] [40 :const 1]] [41 :if [42 :any "no-axiom nil?"] [43 :const nil] [44 :let "names" [45 :call "vs.analyzer/view-type-fields" [46 :var "tn"] [47 :call "vs.analyzer-scope/nsc-name" [48 :var "ns"]]] [49 :if [50 :any "no-axiom nil?"] [51 :const nil] [52 :if [53 :if [54 :op ">" ["raw" "raw"] [55 :any "no-axiom form-count"] [56 :const 0]] [57 :any "= of other than numbers and chars"] [58 :const :false]] [59 :let "a0" [60 :any "no-axiom form-nth"] [61 :if [62 :if [63 :call "vs.analyzer/rv-usym?" [64 :var "a0"]] [65 :any "no-axiom string-starts-with?"] [66 :const :false]] [67 :const nil] [68 :op "vector" ["any" "any"] [69 :var "names"] [70 :var "from"]]]] [71 :const nil]]]]]]]]] [72 :const nil]]] [73 :const nil]]]
+cost none :any 3
 caps
 cons alloc
 effect 2 alloc,read-cell,any r:g:vs.analyzer/view-types
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

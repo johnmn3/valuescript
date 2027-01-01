@@ -43,9 +43,12 @@ inline vs.core/prog-h-inst-class
 inline vs.core/prog-h-inst-impl
 inline vs.core/prog-h-inst?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--inst-ms*--1" ["x"] [1 :let "p" [2 :any "no-axiom vs.core/inst-protocol"] [3 :let "k" [4 :any "no-axiom vs.core/prog-h-proto-key"] [5 :let "f" [6 :any "no-axiom vs.core/prog-h-inst-impl"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :if [10 :any "no-axiom vs.core/prog-h-inst?"] [11 :any "no-axiom vs.core/-c2-get3"] [12 :let "d" [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :any "no-axiom vs.core/rt-nil"] [16 :any "no-axiom vs.core/prog-h-inst-impl"]] [17 :if [18 :any "no-axiom vs.core/rt-nil?"] [19 :any "op throw"] [20 :any "no-axiom vs.core/rt-call1"]]]] [21 :any "no-axiom vs.core/rt-call1"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

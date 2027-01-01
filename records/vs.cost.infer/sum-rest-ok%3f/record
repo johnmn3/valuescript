@@ -34,9 +34,12 @@ leaf clo-c784210ecb06f87b 0 "nth"
 leaf clo-c784210ecb06f87b 1 "vs.cost.infer/sum-rest-ok?"
 inline vs.cost.infer/m-has?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t0 t3 t2] [:Join t1 [:or :nil t6] t5] [:Join t2 t3 t4] [:Join t5 [:or :nil t6] [:or :nil t6]] [:Seqable [:or :nil t3] t3] [:Seqable t3 t3] [:Seqable t4 t3]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/sum-rest-ok?" ["x" "var?"] [1 :let "ok" [2 :fn []] [3 :let "bind-ok" [4 :fn []] [5 :let "case__0" [6 :any "no-axiom first"] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :true] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :true] [13 :if [14 :any "= of other than numbers and chars"] [15 :let "and__0" [16 :var "var?"] [17 :if [18 :var "and__0"] [19 :any "= of other than numbers and chars"] [20 :var "and__0"]]] [21 :if [22 :any "= of other than numbers and chars"] [23 :let "and__0'1" [24 :call "vs.cost.infer/m-has?" [25 :const "#'vs.cost.infer/sum-heads"] [26 :any "no-axiom second"]] [27 :if [28 :var "and__0'1"] [29 :call "vs.cost.infer/v-every?" [30 :var "ok"] [31 :any "dom nth"]] [32 :var "and__0'1"]]] [33 :if [34 :any "= of other than numbers and chars"] [35 :let "and__0'2" [36 :call "vs.cost.infer/v-every?" [37 :var "bind-ok"] [38 :any "no-axiom second"]] [39 :if [40 :var "and__0'2"] [41 :any "lcall"] [42 :var "and__0'2"]]] [43 :if [44 :any "= of other than numbers and chars"] [45 :let "and__0'3" [46 :call "vs.cost.infer/v-every?" [47 :var "bind-ok"] [48 :any "no-axiom second"]] [49 :if [50 :var "and__0'3"] [51 :any "lcall"] [52 :var "and__0'3"]]] [53 :if [54 :any "= of other than numbers and chars"] [55 :let "and__0'4" [56 :any "lcall"] [57 :if [58 :var "and__0'4"] [59 :let "and__1" [60 :any "lcall"] [61 :if [62 :var "and__1"] [63 :any "lcall"] [64 :var "and__1"]]] [65 :var "and__0'4"]]] [66 :if [67 :any "= of other than numbers and chars"] [68 :call "vs.cost.infer/v-every?" [69 :var "ok"] [70 :any "no-axiom second"]] [71 :if [72 :any "= of other than numbers and chars"] [73 :call "vs.cost.infer/v-every?" [74 :var "ok"] [75 :any "no-axiom second"]] [76 :if [77 :any "= of other than numbers and chars"] [78 :any "lcall"] [79 :const :false]]]]]]]]]]]]]]]
+cost none :any 6
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

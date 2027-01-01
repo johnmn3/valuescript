@@ -6,8 +6,11 @@ module fn fn.wasm sha256:49049eb41698d6e786d6315bd941c1042ab8f6f31942816be59809e
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-zero-slots" ["blk" "n"] [1 :let "_" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "n"]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/frame-set-slot-int" [10 :var "blk"] [11 :any "no-axiom vs.core/num-int"] [12 :const 0]] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]]] [16 :const nil]]] [17 :var "blk"]]]
+cost none :any 11
 caps
 effect 2 write-cell w:p0
 own 2 c,b -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

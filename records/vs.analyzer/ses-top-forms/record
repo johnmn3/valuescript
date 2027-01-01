@@ -39,9 +39,12 @@ inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-gensym-form!
 inline vs.analyzer/mx-macro-for-head
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ses-top-forms" ["form" "scope" "ns"] [1 :let "_" [2 :call "vs.analyzer/mx-gensym-form!" [3 :var "form"]] [4 :if [5 :let "and__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :op ">" ["raw" "raw"] [11 :any "no-axiom form-count"] [12 :const 0]] [13 :if [14 :var "and__1"] [15 :any "no-axiom reader-symbol?"] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "h" [19 :any "no-axiom form-nth"] [20 :let "hn" [21 :any "no-axiom reader-symbol-name"] [22 :let "hs" [23 :any "no-axiom reader-symbol-ns"] [24 :if [25 :let "and__0'1" [26 :any "= of other than numbers and chars"] [27 :if [28 :var "and__0'1"] [29 :let "or__0" [30 :any "no-axiom nil?"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :let "or__1" [35 :any "= of other than numbers and chars"] [36 :if [37 :var "or__1"] [38 :var "or__1"] [39 :any "= of other than numbers and chars"]]]]] [40 :var "and__0'1"]]] [41 :call "vs.analyzer/make-list" [42 :call "vs.analyzer/mx-acc-from" [43 :var "form"] [44 :const 1] [45 :any "no-axiom form-count"]]] [46 :if [47 :let "and__0'2" [48 :any "no-axiom nil?"] [49 :if [50 :var "and__0'2"] [51 :let "or__0'1" [52 :any "= of other than numbers and chars"] [53 :if [54 :var "or__0'1"] [55 :var "or__0'1"] [56 :any "= of other than numbers and chars"]]] [57 :var "and__0'2"]]] [58 :call "vs.analyzer/ses-defn-store" [59 :var "form"] [60 :var "h"] [61 :var "hn"] [62 :var "ns"]] [63 :if [64 :any "no-axiom not"] [65 :call "vs.analyzer/make-list" [66 :call "vs.analyzer/accumulator-1" [67 :call "vs.analyzer/rt-loc-macro" [68 :call "vs.analyzer/mx-expand" [69 :call "vs.analyzer/mx-macro-for-head" [70 :var "h"] [71 :var "ns"]] [72 :call "vs.analyzer/auto-kw-normalize" [73 :var "form"] [74 :var "ns"]] [75 :var "scope"] [76 :var "ns"]] [77 :var "form"] [78 :var "hn"]]]] [79 :const nil]]]]]]] [80 :const nil]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc,read-cell,write-cell,throw,io,any r:g:vs.analyzer/mx-table w:g:vs.analyzer/mx-gensym-n w:g:vs.analyzer/mx-gensym-tag
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

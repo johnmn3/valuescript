@@ -12,9 +12,12 @@ leaf fn 5 "\x02:src"
 leaf fn 6 "get"
 leaf fn 7 "vs.cost.infer/fresh-src?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :axioms] t5] [:Get t0 [:key :held] t6] [:Get t0 [:key :src] t2] [:Get t2 :nil :keyword] [:Get t3 [:key :answers] t4] [:Get t5 [:tuple :nil :nil] t3] [:Seqable t1 t8] [:Seqable t6 t7]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/arg-raw?" ["ctx" "x"] [1 :let "k" [2 :any "no-axiom second"] [3 :if [4 :op "identical?" ["any" "any"] [5 :const ":const"] [6 :var "k"]] [7 :call "vs.cost.infer/raw-number?" [8 :var "ctx"] [9 :var "x"]] [10 :if [11 :op "identical?" ["any" "any"] [12 :const ":var"] [13 :var "k"]] [14 :if [15 :call "vs.cost.infer/raw-number?" [16 :var "ctx"] [17 :var "x"]] [18 :call "vs.cost.infer/fresh-src?" [19 :var "ctx"] [20 :any "dom get"] [21 :op "vector" []] [22 :var "x"]] [23 :const :false]] [24 :const :false]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

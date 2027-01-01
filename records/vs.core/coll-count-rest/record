@@ -35,9 +35,12 @@ leaf fn 28 "count: can't apply to "
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:fn [[[:any :recursive-type]] [:any [:interop "length"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/coll-count-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :if [5 :any "no-axiom ref-instance?"] [6 :let "tb" [7 :any "no-axiom type-byte"] [8 :if [9 :if [10 :any "= of other than numbers and chars"] [11 :const :true] [12 :if [13 :any "= of other than numbers and chars"] [14 :const :true] [15 :if [16 :any "= of other than numbers and chars"] [17 :const :true] [18 :if [19 :any "= of other than numbers and chars"] [20 :const :true] [21 :any "= of other than numbers and chars"]]]]] [22 :any "no-axiom vs.core/vs-count"] [23 :any "no-axiom vs.core/-hostless-wall"]]] [24 :if [25 :any "op call"] [26 :if [27 :any "no-axiom vs.core/coll-jsmap-tagged?"] [28 :op "quot" ["raw" "raw"] [29 :any "no-axiom alength"] [30 :const 2]] [31 :any "no-axiom alength"]] [32 :if [33 :any "= of other than numbers and chars"] [34 :if [35 :any "= of other than numbers and chars"] [36 :any "op throw"] [37 :any "op interop-prop"]] [38 :if [39 :any "= of other than numbers and chars"] [40 :any "no-axiom vs.core/-hostless-wall"] [41 :any "op throw"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,throw,io,any
 own 1 s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

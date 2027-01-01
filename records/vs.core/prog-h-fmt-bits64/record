@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 "vs.core/num-bnot"
 type 1 [:all [t0] [] [:fn [[:long t0] :string]]]
 typed 0 long,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-bits64" ["v" "k"] [1 :let "hi" [2 :any "no-axiom vs.core/num-ushr"] [3 :let "lo" [4 :op "bit-and" ["raw" "raw"] [5 :var "v"] [6 :const 4294967295]] [7 :let "b" [8 :if [9 :any "= of other than numbers and chars"] [10 :const 16] [11 :const 8]] [12 :loop [["h" [13 :var "hi"]] ["l" [14 :var "lo"]] ["out" [15 :const :other]]] [16 :if [17 :if [18 :any "= of other than numbers and chars"] [19 :any "= of other than numbers and chars"] [20 :const :false]] [21 :if [22 :any "= of other than numbers and chars"] [23 :const :other] [24 :var "out"]] [25 :let "lq" [26 :any "no-axiom vs.core/rt-floor-div"] [27 :let "d" [28 :op "-" ["raw" "raw"] [29 :var "l"] [30 :op "*" ["raw" "raw"] [31 :var "lq"] [32 :var "b"]]] [33 :let "hq" [34 :any "no-axiom vs.core/rt-floor-div"] [35 :let "hr" [36 :op "-" ["raw" "raw"] [37 :var "h"] [38 :op "*" ["raw" "raw"] [39 :var "hq"] [40 :var "b"]]] [41 :recur [42 :var "hq"] [43 :op "+" ["raw" "raw"] [44 :var "lq"] [45 :op "*" ["raw" "raw"] [46 :var "hr"] [47 :if [48 :any "= of other than numbers and chars"] [49 :const 268435456] [50 :const 536870912]]]] [51 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

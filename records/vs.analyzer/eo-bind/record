@@ -25,9 +25,12 @@ leaf fn 18 "vs.analyzer/eo-join"
 inline vs.analyzer/eo-pat-rest
 inline vs.analyzer/f1-locals0
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj t0 [:any [:no-summary "reader-symbol-name"]] t11] [:Conj t11 t2 t12] [:Conj t5 t6 t7] [:Conj t8 [:any [:no-summary "form-nth"]] t5] [:Conj t9 [:tuple [:or :long :string] [:or :long :string] [:or :long :string]] t10] [:Counted t2] [:Counted t9] [:Join t0 t7 t8] [:Join t12 t14 t4] [:Join t2 t13 t9] [:Join t2 t15 t6] [:Join t8 t0 t14] [:Join t9 [:vec [:tuple :long :long :string]] t15] [:Join t9 t10 t13] [:Seqable t16 :long] [:Seqable t17 t18] [:Seqable t2 t16] [:Seqable t9 t17]] [:fn [[t0 t1 t2 [:or :nil t3]] t4]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/eo-bind" ["env" "pat" "v" "rec?"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "_" [4 :if [5 :var "rec?"] [6 :any "dom reset!"] [7 :const nil]] [8 :op "conj" ["any" "any"] [9 :any "conj-receiver"] [10 :var "v"]]] [11 :if [12 :let "or__0" [13 :any "no-axiom form-vector?"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom form-map?"]]] [18 :let "names" [19 :call "vs.macros/add-binding-locals" [20 :var "pat"] [21 :call "vs.analyzer/f1-locals0"]] [22 :let "as" [23 :call "vs.analyzer/eo-pat-as" [24 :var "pat"]] [25 :let "rst" [26 :call "vs.analyzer/eo-pat-rest" [27 :var "pat"]] [28 :let "part" [29 :call "vs.analyzer/eo-ext" [30 :var "v"] [31 :const :other]] [32 :let "both" [33 :call "vs.analyzer/eo-join" [34 :var "v"] [35 :var "part"]] [36 :let "n" [37 :any "no-axiom form-count"] [38 :loop [["i" [39 :const 0]] ["e" [40 :var "env"]]] [41 :if [42 :op "<" ["raw" "raw"] [43 :var "i"] [44 :var "n"]] [45 :let "nm" [46 :any "no-axiom form-nth"] [47 :recur [48 :op "+" ["raw" "raw"] [49 :var "i"] [50 :const 1]] [51 :op "conj" ["any" "any"] [52 :any "conj-receiver"] [53 :if [54 :any "= of other than numbers and chars"] [55 :var "v"] [56 :if [57 :any "= of other than numbers and chars"] [58 :var "both"] [59 :var "part"]]]]]] [60 :var "e"]]]]]]]]] [61 :var "env"]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/eo-binds r:g:vs.analyzer/eo-rch r:g:vs.analyzer/eo-rf w:g:vs.analyzer/eo-binds
 own 4 c,s,s,b -> reuse:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

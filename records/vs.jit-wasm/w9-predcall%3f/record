@@ -30,9 +30,12 @@ inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-predcall?" ["node"] [1 :let "g" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "= of other than numbers and chars"] [7 :let "args" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]] [11 :if [12 :any "= of other than numbers and chars"] [13 :let "pred" [14 :call "vs.jit-wasm/ir-nth" [15 :var "args"] [16 :const 1]] [17 :if [18 :any "= of other than numbers and chars"] [19 :let "pslot" [20 :call "vs.jit-wasm/w9-sole-param-slot" [21 :var "pred"]] [22 :if [23 :op "<" ["raw" "raw"] [24 :var "pslot"] [25 :const 0]] [26 :const :false] [27 :let "body" [28 :call "vs.jit-wasm/ir-get" [29 :var "pred"] [30 :const :other]] [31 :if [32 :any "= of other than numbers and chars"] [33 :let "bfn" [34 :call "vs.jit-wasm/ir-get" [35 :var "body"] [36 :const :other]] [37 :if [38 :any "= of other than numbers and chars"] [39 :if [40 :any "= of other than numbers and chars"] [41 :let "bargs" [42 :call "vs.jit-wasm/ir-get" [43 :var "body"] [44 :const :other]] [45 :if [46 :any "= of other than numbers and chars"] [47 :let "lhs" [48 :call "vs.jit-wasm/ir-nth" [49 :var "bargs"] [50 :const 0]] [51 :let "cap" [52 :call "vs.jit-wasm/ir-nth" [53 :var "bargs"] [54 :const 1]] [55 :if [56 :any "= of other than numbers and chars"] [57 :if [58 :any "= of other than numbers and chars"] [59 :if [60 :call "vs.jit-wasm/w9-el?" [61 :call "vs.jit-wasm/ir-get" [62 :var "lhs"] [63 :const :other]] [64 :var "pslot"]] [65 :if [66 :any "no-axiom nil?"] [67 :const :false] [68 :if [69 :call "vs.jit-wasm/w7i-refs-slot?" [70 :var "cap"] [71 :var "pslot"]] [72 :const :false] [73 :call "vs.jit-wasm/w9-pure-cap?" [74 :var "cap"]]]] [75 :const :false]] [76 :const :false]] [77 :const :false]]]] [78 :const :false]]] [79 :const :false]] [80 :const :false]]] [81 :const :false]]]]] [82 :const :false]]] [83 :const :false]]] [84 :const :false]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

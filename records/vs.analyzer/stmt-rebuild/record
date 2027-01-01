@@ -11,10 +11,13 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/vs-stmt-form"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-list"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] :long [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/stmt-rebuild" ["form" "lo" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["j" [6 :const 0]] ["changed" [7 :const :false]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "j"] [11 :var "n"]] [12 :let "f" [13 :any "no-axiom form-nth"] [14 :let "g" [15 :if [16 :op "<" ["raw" "raw"] [17 :var "j"] [18 :var "lo"]] [19 :const nil] [20 :call "vs.analyzer/vs-stmt-form" [21 :var "f"] [22 :var "scope"] [23 :var "ns"]]] [24 :let "_" [25 :call "vs.analyzer/reader-accum-push" [26 :var "acc"] [27 :if [28 :any "no-axiom nil?"] [29 :var "f"] [30 :var "g"]]] [31 :recur [32 :op "+" ["raw" "raw"] [33 :var "j"] [34 :const 1]] [35 :if [36 :any "no-axiom nil?"] [37 :var "changed"] [38 :const :true]]]]]] [39 :if [40 :var "changed"] [41 :call "vs.analyzer/make-list" [42 :var "acc"]] [43 :const nil]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,any
 own 4 s,b,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

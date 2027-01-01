@@ -15,8 +15,11 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.toolchain.meter/leb-end"
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t3 t4 t5] [:Arith :add t3 t6 t7] [:Arith :mul t8 :long t4] [:Arith :mul t9 :long t6] [:Arith :sub t8 :long t9] [:Counted t2] [:Join :long t7 t3] [:Join t1 :long :long] [:Seqable t0 t8] [:Seqable t2 t10]] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/name-is?" ["bs" "p" "want"] [1 :let "and__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "and__0"] [5 :let "q" [6 :call "vs.toolchain.meter/leb-end" [7 :var "bs"] [8 :var "p"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :const :true] [14 :if [15 :any "= of other than numbers and chars"] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "i"] [19 :const 1]]] [20 :const :false]]]]] [21 :var "and__0"]]]]
+cost none :any 2
 caps
 effect 3 -
 own 3 b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

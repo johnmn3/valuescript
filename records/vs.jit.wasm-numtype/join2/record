@@ -8,8 +8,11 @@ leaf fn 1 "identical?"
 leaf fn 2 "\x02:mixed"
 leaf fn 3 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2] [[:Join t0 :keyword t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.wasm-numtype/join2" ["a" "b"] [1 :if [2 :any "= of other than numbers and chars"] [3 :var "a"] [4 :if [5 :let "or__0" [6 :op "identical?" ["any" "any"] [7 :var "a"] [8 :const ":unknown"]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :op "identical?" ["any" "any"] [13 :var "b"] [14 :const ":unknown"]]]] [15 :const ":unknown"] [16 :const ":mixed"]]]]
+cost none :any 2
 caps
 effect 2 -
 own 2 c,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

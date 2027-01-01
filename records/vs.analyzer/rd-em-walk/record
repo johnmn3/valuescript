@@ -24,9 +24,12 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-em-map?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/rd-em-walk" ["x" "ns"] [1 :if [2 :call "vs.analyzer/rd-em-has?" [3 :var "x"] [4 :var "ns"]] [5 :let "n" [6 :any "no-axiom form-count"] [7 :let "k" [8 :if [9 :any "no-axiom form-list?"] [10 :call "vs.analyzer/rd-em-consumer" [11 :var "x"] [12 :var "ns"]] [13 :const -1]] [14 :let "a" [15 :loop [["i" [16 :const 0]] ["a'1" [17 :call "vs.analyzer/reader-accum-new"]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "i"] [21 :var "n"]] [22 :let "e" [23 :any "no-axiom form-nth"] [24 :let "e2" [25 :if [26 :if [27 :any "= of other than numbers and chars"] [28 :call "vs.analyzer/rd-em-map?" [29 :var "e"] [30 :var "ns"]] [31 :const :false]] [32 :call "vs.analyzer/f6-direct-l3" [33 :call "vs.analyzer/f6-direct-sym" [34 :const :other]] [35 :call "vs.analyzer/rd-em-walk" [36 :any "no-axiom form-nth"] [37 :var "ns"]] [38 :call "vs.analyzer/rd-em-walk" [39 :any "no-axiom form-nth"] [40 :var "ns"]]] [41 :call "vs.analyzer/rd-em-walk" [42 :var "e"] [43 :var "ns"]]] [44 :recur [45 :op "+" ["raw" "raw"] [46 :var "i"] [47 :const 1]] [48 :call "vs.analyzer/reader-accum-push" [49 :var "a'1"] [50 :var "e2"]]]]] [51 :var "a'1"]]] [52 :if [53 :any "no-axiom form-list?"] [54 :call "vs.analyzer/make-list" [55 :var "a"]] [56 :call "vs.analyzer/make-vector" [57 :var "a"]]]]]] [58 :var "x"]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

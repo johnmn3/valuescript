@@ -24,10 +24,13 @@ leaf fn 17 "vs.analyzer/f1-note-def!"
 inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-push-helper!
 type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-sp-emit!" ["kind" "ns"] [1 :let "nm" [2 :any "no-axiom str"] [3 :if [4 :call "vs.analyzer/zh-helper-has?" [5 :var "nm"]] [6 :const nil] [7 :let "d" [8 :call "vs.analyzer/zh-sp-helper-def" [9 :var "kind"]] [10 :let "_" [11 :call "vs.analyzer/zh-push-helper!" [12 :var "d"]] [13 :let "_'1" [14 :call "vs.analyzer/agg-note-def!" [15 :var "d"] [16 :var "ns"]] [17 :let "_'2" [18 :call "vs.analyzer/f1-note-def!" [19 :var "d"] [20 :var "ns"]] [21 :const nil]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-sp-emit! vs.analyzer/f1-note-def! vs.analyzer/f1-on? System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-def-epochs r:g:vs.analyzer/agg-defs r:g:vs.analyzer/agg-mark-epoch r:g:vs.analyzer/auto-walk-busy r:g:vs.analyzer/f1-mode r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f1-walk-q r:g:vs.analyzer/par-lights r:g:vs.analyzer/par-wide r:g:vs.analyzer/zh-helpers r:g:vs.analyzer/zh-top w:g:vs.analyzer/agg-def-epochs w:g:vs.analyzer/agg-defs w:g:vs.analyzer/f1-mode w:g:vs.analyzer/f1-verdicts w:g:vs.analyzer/par-lights w:g:vs.analyzer/zh-helpers
 own 2 b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,11 @@ span sha256:02fe72116d25e448b279054eff5675d96319db29f7bc2d085fc86c6ae5b1483a 57
 module fn fn.wasm sha256:2320968c645a3be36715fb4bfa6d9e1cd4051e0f2530fac4c6f11221a206ef80 445 kind=1
 leaf fn 0 "_boolBox"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/boolbox-abi" ["mb"] [1 :if [2 :any "op interop-prop"] [3 :const :true] [4 :const :false]]]
+cost none :any 2
 caps
 effect 1 io
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -4,8 +4,17 @@ source src/vs/jit_wasm.vs
 span sha256:fc06d25e5a1297ee741195fefbc7a05cbea5b43ce83caf3a114e9824233027d7 21
 module fn fn.wasm sha256:ea06b0fba41c58667605779207b11f20cda6f848ae41dd5ad4af366a9a9e3906 315 kind=1
 type 1 [:fn [[] :long]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wh-fi-in1" [] [1 :const 7]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

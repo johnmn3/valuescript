@@ -21,9 +21,12 @@ inline vs.macros/-list4
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/defmethod-core" ["name" "dispatch-val" "rest"] [1 :call "vs.macros/-list4" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :var "dispatch-val"] [6 :call "vs.macros/-make-list" [7 :call "vs.macros/-acc-into" [8 :call "vs.macros/-acc1" [9 :call "vs.macros/-sym" [10 :const :other]]] [11 :var "rest"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 3 alloc
 own 3 s,s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

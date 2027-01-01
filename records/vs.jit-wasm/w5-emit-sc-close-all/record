@@ -27,8 +27,11 @@ inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-raw-mt?
 inline vs.jit-wasm/w5-sc-raw-park
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t5 t6] [:Arith :add [:any [:arity "vs.core/num-add" 3]] t7 t8] [:Arith :sub :long t9 t10] [:Arith :sub t2 :long t13] [:Arith :sub t5 :long t11] [:Arith :sub t7 :long t12] [:Counted [:or :nil t1]] [:Join :long t14 t15] [:Join t10 :long :long] [:Join t13 t11 t5] [:Join t13 t12 t7] [:Join t15 :long t9] [:Seqable [:or :nil t1] t14]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-sc-close-all" ["mb" "env" "from" "to" "rmt"] [1 :if [2 :op ">" ["raw" "raw"] [3 :var "from"] [4 :var "to"]] [5 :if [6 :call "vs.jit-wasm/w5-sc-raw-mt?" [7 :var "rmt"]] [8 :let "sc" [9 :call "vs.jit-wasm/w5-sc-raw-park" [10 :var "mb"] [11 :var "env"] [12 :var "rmt"]] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :let "_" [16 :call "vs.jit.wasm-builder/local-set" [17 :var "mb"] [18 :var "sc"]] [19 :let "_'1" [20 :call "vs.jit-wasm/w5-emit-sc-close-neutral-all" [21 :var "mb"] [22 :var "env"] [23 :var "from"] [24 :var "to"]] [25 :call "vs.jit.wasm-builder/local-get" [26 :var "mb"] [27 :var "sc"]]]] [28 :const nil]]] [29 :let "b" [30 :call "vs.jit-wasm/w5-sc-base" [31 :var "mb"] [32 :var "env"]] [33 :loop [["k" [34 :op "-" ["raw" "raw"] [35 :var "from"] [36 :const 1]]]] [37 :if [38 :any "no-axiom vs.core/num-ge"] [39 :let "_'2" [40 :call "vs.jit-wasm/w5-emit-sc-close-pass" [41 :var "mb"] [42 :var "env"] [43 :op "+" ["box" "box"] [44 :var "b"] [45 :var "k"]]] [46 :recur [47 :op "-" ["raw" "raw"] [48 :var "k"] [49 :const 1]]]] [50 :const nil]]]]] [51 :const nil]]]
+cost none :callee 6
 caps
 effect 5 read-cell,io,any
 own 5 s,s,b,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

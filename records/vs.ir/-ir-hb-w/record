@@ -12,9 +12,12 @@ inline vs.ir/-ir-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3] [:Arith :mul :long t4 :long] [:Arith :mul :long t5 :long] [:Arith :sub :long t2 t4] [:Arith :sub :long t3 t5]] [:fn [[t0 :long t1 :long] :long]]]
 typed 0 any,long,long,long>long fn$t0
 typed 1 any,long,double,long>long fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/-ir-hb-w" ["buf" "n" "base" "j"] [1 :let "p" [2 :op "+" ["raw" "raw"] [3 :var "base"] [4 :any "no-axiom vs.core/num-shl"]] [5 :call "vs.ir/-ir-i32" [6 :op "bit-or" ["box" "box"] [7 :any "no-axiom vs.core/num-shl"] [8 :op "bit-or" ["box" "box"] [9 :any "no-axiom vs.core/num-shl"] [10 :op "bit-or" ["box" "box"] [11 :any "no-axiom vs.core/num-shl"] [12 :op "bit-and" ["box" "box"] [13 :call "vs.ir/-ir-hb-byte" [14 :var "buf"] [15 :var "n"] [16 :op "+" ["box" "box"] [17 :var "p"] [18 :const 3]]] [19 :const 255]]]]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 4 alloc
 own 4 b,b,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -14,8 +14,11 @@ leaf fn 7 "vs.core/rt-idx"
 leaf fn 8 "vs.core/prog-h-lzpartpad"
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :sub :long t3 t4] [:Arith :sub :long t5 t6] [:Join t0 :double t9] [:Join t0 t9 t7] [:Join t1 :double t10] [:Join t1 t10 t8] [:Join t7 t0 t3] [:Join t8 t1 t5]] [:fn [[t0 t1 [:any :call-any] t2] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--partition--4" ["n" "step" "pad" "c"] [1 :any "no-axiom vs.core/prog-h-lzpartpad"]]
+cost none :any 1
 caps
 effect 4 any
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

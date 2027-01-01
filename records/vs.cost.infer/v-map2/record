@@ -10,9 +10,12 @@ leaf fn 3 "nth"
 leaf fn 4 "conj"
 leaf fn 5 "vs.core/rt-supersede"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t5 t2 t6] [:Counted t3] [:Counted t4] [:Join [:tuple] t6 t5] [:Seqable t3 t0] [:Seqable t4 t1]] [:fn [[[:fn [[t0 t1] t2]] t3 t4] t5]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/v-map2" ["f" "a" "b"] [1 :let "n" [2 :if [3 :op "<" ["raw" "raw"] [4 :any "count-receiver"] [5 :any "count-receiver"]] [6 :any "count-receiver"] [7 :any "count-receiver"]] [8 :loop [["i" [9 :const 0]] ["out" [10 :op "vector" []]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :any "conj-receiver"]] [19 :var "out"]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 3 alloc,any latent=0
 own 3 b,s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-lt"
 inline vs.jit-wasm/w5-sc-k
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Counted [:or :nil t1]] [:Join :long t5 t6] [:Join t4 :long t7] [:Join t6 :long t3] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:or :nil t1] t2] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-fn-cx?" ["mb" "env0" "n"] [1 :let "and__0" [2 :op ">" ["raw" "raw"] [3 :var "n"] [4 :const 0]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom vs.core/num-le"] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :call "vs.jit-wasm/w5-sc-on?" [13 :var "mb"] [14 :var "env0"]] [15 :if [16 :var "and__2"] [17 :op "<" ["raw" "raw"] [18 :const 3] [19 :call "vs.jit-wasm/w5-sc-k" [20 :var "env0"]]] [21 :var "and__2"]]] [22 :var "and__1"]]] [23 :var "and__0"]]]]
+cost none :any 8
 caps
 effect 3 read-cell,io,any
 own 3 s,b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

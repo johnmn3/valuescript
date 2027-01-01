@@ -5,8 +5,11 @@ span sha256:ad1db4293d8380d40de33ef89f9f2f4b6426cd02b6c77df1cb905e2e17461f90 58
 module fn fn.wasm sha256:eabd11151494d6d8b3dbfe894954fe978ca3f6a77d70ec63f81e82c766f8d211 354 kind=1
 leaf fn 0 "vs.ir/__vs-f64ToI32Pair"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-f64ToI32Pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/vs-float64-to-int32-pair" ["f"] [1 :call "vs.ir/__vs-f64ToI32Pair" [2 :var "f"]]]
+cost none :callee 1
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

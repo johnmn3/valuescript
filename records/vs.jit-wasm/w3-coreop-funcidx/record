@@ -14,8 +14,11 @@ leaf fn 7 "assoc"
 leaf fn 8 "seq"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w3-coreop-funcidx" ["name" "argc"] [1 :if [2 :let "and__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :const 8] [9 :if [10 :let "and__0'1" [11 :any "= of other than numbers and chars"] [12 :if [13 :var "and__0'1"] [14 :any "= of other than numbers and chars"] [15 :var "and__0'1"]]] [16 :const 9] [17 :if [18 :let "and__0'2" [19 :any "= of other than numbers and chars"] [20 :if [21 :var "and__0'2"] [22 :any "= of other than numbers and chars"] [23 :var "and__0'2"]]] [24 :const 10] [25 :if [26 :let "and__0'3" [27 :any "= of other than numbers and chars"] [28 :if [29 :var "and__0'3"] [30 :any "= of other than numbers and chars"] [31 :var "and__0'3"]]] [32 :const 11] [33 :if [34 :let "and__0'4" [35 :any "= of other than numbers and chars"] [36 :if [37 :var "and__0'4"] [38 :any "= of other than numbers and chars"] [39 :var "and__0'4"]]] [40 :const 12] [41 :if [42 :let "and__0'5" [43 :any "= of other than numbers and chars"] [44 :if [45 :var "and__0'5"] [46 :any "= of other than numbers and chars"] [47 :var "and__0'5"]]] [48 :const 13] [49 :if [50 :let "and__0'6" [51 :any "= of other than numbers and chars"] [52 :if [53 :var "and__0'6"] [54 :any "= of other than numbers and chars"] [55 :var "and__0'6"]]] [56 :const 14] [57 :const -1]]]]]]]]]
+cost none :any 3
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

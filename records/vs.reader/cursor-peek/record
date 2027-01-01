@@ -9,9 +9,12 @@ leaf fn 2 "vs.reader/cursor-pos"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.reader/cursor-slice"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:any [:no-summary "vs.reader/cursor-pos"]] t1 t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:any [:no-summary "vs.reader/cursor-slice"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/cursor-peek" ["reader" "off"] [1 :let "b" [2 :call "vs.reader/cursor-peek-byte" [3 :var "reader"] [4 :var "off"]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "b"] [8 :const 0]] [9 :const nil] [10 :let "i" [11 :op "+" ["raw" "raw"] [12 :call "vs.reader/cursor-pos" [13 :var "reader"]] [14 :var "off"]] [15 :call "vs.reader/cursor-slice" [16 :var "reader"] [17 :var "i"] [18 :op "+" ["box" "box"] [19 :var "i"] [20 :const 1]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell r:p0
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

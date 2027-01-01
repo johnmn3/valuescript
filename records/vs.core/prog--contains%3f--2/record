@@ -38,8 +38,11 @@ leaf fn 31 "vs.core/rt-seqn"
 leaf fn 32 "vs.core/rt-call2"
 leaf fn 33 "vs.core/rt-truthy?"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--contains?--2" ["c" "k"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :op "rt-map?" ["any"] [7 :var "c"]] [8 :any "no-axiom vs.core/rt-map-has?"] [9 :if [10 :any "no-axiom vs.core/rt-text?"] [11 :if [12 :any "no-axiom vs.core/rt-num?"] [13 :let "i" [14 :any "no-axiom vs.core/rt-trunc"] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "i"] [18 :const 0]] [19 :const :false] [20 :op "<" ["raw" "raw"] [21 :var "i"] [22 :any "no-axiom vs.core/rt-text-count"]]]] [23 :any "op throw"]] [24 :let "sk" [25 :any "no-axiom vs.core/rt-seqkind"] [26 :if [27 :any "= of other than numbers and chars"] [28 :if [29 :any "no-axiom vs.core/flat-map?"] [30 :any "no-axiom vs.core/flat-map-contains?"] [31 :if [32 :any "no-axiom vs.core/rt-rec-struct?"] [33 :call "vs.core/prog--contains?--2" [34 :any "no-axiom vs.core/prog-h-rec-mat"] [35 :var "k"]] [36 :const :false]]] [37 :if [38 :any "no-axiom vs.core/prog-h-pred-seq?"] [39 :any "op throw"] [40 :if [41 :any "no-axiom vs.core/rt-raw?"] [42 :const :false] [43 :if [44 :if [45 :any "no-axiom vs.core/rt-float?"] [46 :const :false] [47 :any "no-axiom vs.core/prog-h-pred-int?"]] [48 :let "i'1" [49 :any "no-axiom vs.core/rt-int"] [50 :if [51 :op "<" ["raw" "raw"] [52 :var "i'1"] [53 :const 0]] [54 :const :false] [55 :let "n" [56 :any "no-axiom vs.core/rt-seqn"] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "i'1"] [60 :var "n"]] [61 :const :true] [62 :const :false]]]]] [63 :const :false]]]]]]]] [64 :any "no-axiom vs.core/rt-truthy?"]]]]
+cost none :any 2
 caps
 effect 2 throw,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

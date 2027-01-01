@@ -75,9 +75,12 @@ inline vs.core/prog-h-sq-c
 inline vs.core/prog-h-sq-flat
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[:long t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-sq0" ["x" "env"] [1 :if [2 :any "no-axiom vs.core/rt-sym?"] [3 :any "no-axiom vs.core/prog-h-l2"] [4 :if [5 :any "no-axiom vs.core/prog-h-rd-head?"] [6 :any "no-axiom vs.core/prog--nth--2"] [7 :if [8 :any "no-axiom vs.core/prog-h-rd-head?"] [9 :any "op throw"] [10 :if [11 :op "rt-map?" ["any"] [12 :var "x"]] [13 :if [14 :any "no-axiom vs.core/prog-h-host-obj?"] [15 :any "no-axiom vs.core/prog-h-l2"] [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :if [19 :any "no-axiom vs.core/rt-set?"] [20 :any "no-axiom vs.core/prog-h-sq-apply"] [21 :any "no-axiom vs.core/prog-h-sq-apply"]] [22 :var "x"]]] [23 :if [24 :any "no-axiom vs.core/prog--vector?--1"] [25 :any "no-axiom vs.core/prog-h-sq-apply"] [26 :if [27 :if [28 :any "no-axiom vs.core/rt-klist?"] [29 :const :true] [30 :any "no-axiom vs.core/prog--seq?--1"]] [31 :if [32 :any "no-axiom vs.core/rt-nil?"] [33 :any "no-axiom vs.core/prog-h-l1"] [34 :any "no-axiom vs.core/prog-h-l2"]] [35 :if [36 :if [37 :any "no-axiom vs.core/rt-kw?"] [38 :const :true] [39 :if [40 :any "no-axiom vs.core/rt-str?"] [41 :const :true] [42 :if [43 :any "no-axiom vs.core/prog--number?--1"] [44 :const :true] [45 :any "no-axiom vs.core/rt-char?"]]]] [46 :var "x"] [47 :any "no-axiom vs.core/prog-h-l2"]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,io,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

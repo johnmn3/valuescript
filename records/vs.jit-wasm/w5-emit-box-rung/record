@@ -37,9 +37,12 @@ inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-s
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-emit-box-rung" ["mb" "et"] [1 :if [2 :call "vs.analyzer/ty-double?" [3 :var "et"]] [4 :let "noff" [5 :call "vs.jit-wasm/wasm-intern-str" [6 :const :other]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "noff"] [10 :const 0]] [11 :call "vs.jit-wasm/emit-gap"] [12 :let "_" [13 :call "vs.jit.wasm-builder/wasm-buffer-call" [14 :var "mb"] [15 :call "vs.jit-wasm/wh-fi-box-f64"]] [16 :call "vs.jit-wasm/w5-emit-dcall" [17 :var "mb"] [18 :var "noff"] [19 :call "vs.jit-wasm/wu-fi-d1"]]]]] [20 :let "_'1" [21 :call "vs.jit.wasm-builder/local-set" [22 :var "mb"] [23 :call "vs.jit-wasm/w5-rung-s" [24 :var "mb"] [25 :const 0]]] [26 :call "vs.jit-wasm/w5-emit-box-local" [27 :var "mb"] [28 :call "vs.jit-wasm/w5-rung-s" [29 :var "mb"] [30 :const 0]] [31 :call "vs.jit-wasm/w6-mt-long"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,throw,io,any r:g:vs.jit-wasm/w5-unboxed-def
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

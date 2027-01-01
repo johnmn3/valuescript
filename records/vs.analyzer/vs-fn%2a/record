@@ -10,10 +10,13 @@ leaf fn 3 "vs.analyzer/ns-op-throw"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-fn"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-fn*" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/fn*-bad-params?" [3 :var "form"]] [4 :call "vs.analyzer/vs-analyze" [5 :call "vs.analyzer/ns-op-throw" [6 :const :other] [7 :const :other]] [8 :var "scope"] [9 :var "ns"] [10 :var "opts"]] [11 :call "vs.analyzer/vs-fn" [12 :var "form"] [13 :var "scope"] [14 :var "ns"] [15 :var "opts"]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-fn* vs.analyzer/vs-fn vs.analyzer/sbv-fn-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/def-init-fn r:g:vs.analyzer/shape-off-keys w:g:vs.analyzer/def-init-fn w:g:vs.analyzer/shape-off-keys
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -82,9 +82,12 @@ leaf fn 75 "with-pprint-dispatch"
 leaf fn 76 "write"
 leaf fn 77 "write-out"
 type 1 [:all [t0] [] [:fn [[t0] [:any :union-width]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer-scope/carried-publics" ["nm"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "vector-items"] [4 :if [5 :any "= of other than numbers and chars"] [6 :any "vector-items"] [7 :if [8 :any "= of other than numbers and chars"] [9 :any "vector-items"] [10 :if [11 :any "= of other than numbers and chars"] [12 :op "vector" ["any" "any"] [13 :const :other] [14 :const :other]] [15 :if [16 :any "= of other than numbers and chars"] [17 :op "vector" ["any" "any"] [18 :const :other] [19 :const :other]] [20 :if [21 :any "= of other than numbers and chars"] [22 :any "vector-items"] [23 :if [24 :any "= of other than numbers and chars"] [25 :any "vector-items"] [26 :const nil]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

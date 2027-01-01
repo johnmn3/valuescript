@@ -33,10 +33,13 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-upd!
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-lin-update" ["x" "a" "locals" "ns"] [1 :let "t2" [2 :call "vs.analyzer/zh-target" [3 :var "x"] [4 :var "a"] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :let "k" [11 :op "+" ["raw" "raw"] [12 :any "dom deref"] [13 :const 1]] [14 :let "_" [15 :any "dom reset!"] [16 :let "_'1" [17 :call "vs.analyzer/zh-upd!"] [18 :let "ts" [19 :call "vs.reader-host/sym" [20 :any "str of other than a text and a raw number"] [21 :const nil]] [22 :let "ks" [23 :call "vs.reader-host/sym" [24 :any "str of other than a text and a raw number"] [25 :const nil]] [26 :let "call" [27 :call "vs.analyzer/zh-l" [28 :call "vs.analyzer/zh-onto" [29 :call "vs.analyzer/accumulator-2" [30 :call "vs.analyzer/zh-hoist" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "ns"]] [34 :call "vs.analyzer/zh-l" [35 :call "vs.analyzer/accumulator-3" [36 :call "vs.analyzer/zh-sym" [37 :const :other]] [38 :var "ts"] [39 :var "ks"]]]] [40 :var "x"] [41 :const 4]]] [42 :call "vs.analyzer/zh-l" [43 :call "vs.analyzer/accumulator-3" [44 :call "vs.analyzer/zh-sym" [45 :const :other]] [46 :call "vs.analyzer/make-vector" [47 :call "vs.analyzer/accumulator-4" [48 :var "ts"] [49 :var "t2"] [50 :var "ks"] [51 :any "no-axiom form-nth"]]] [52 :call "vs.analyzer/zh-l" [53 :call "vs.analyzer/accumulator-4" [54 :call "vs.analyzer/zh-sym" [55 :const :other]] [56 :var "ts"] [57 :var "ks"] [58 :var "call"]]]]]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/zh-helpers r:g:vs.analyzer/zh-hoist-lets r:g:vs.analyzer/zh-n r:g:vs.analyzer/zh-site-vars r:g:vs.analyzer/zh-top r:g:vs.analyzer/zh-upd w:g:vs.analyzer/zh-helpers w:g:vs.analyzer/zh-hoist-lets w:g:vs.analyzer/zh-n w:g:vs.analyzer/zh-site-vars w:g:vs.analyzer/zh-upd
 own 4 s,s,s,s -> shared
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0 cutoff=c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

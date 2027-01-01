@@ -5,9 +5,12 @@ span sha256:6eb8499e7c0e919b65d4e3bec5135efc998c87af3f271fc9013873bd83322a01 57
 module fn fn.wasm sha256:de78c18e2a88cf9340196baa6f453011b4bb98defb60b1dbaf632f2da02f5758 372 kind=1
 leaf fn 0 "vs.jit-wasm/w5-holds?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join :boolean t1 t2] [:Join :boolean t2 t3] [:Join t3 :boolean t7] [:Join t4 :boolean t5] [:Join t5 t0 t9] [:Join t6 :boolean t4] [:Join t7 :boolean t8] [:Join t8 :boolean t6] [:Join t9 t0 t1]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-scope-reads?" ["node" "lh"] [1 :call "vs.jit-wasm/w5-holds?" [2 :var "node"] [3 :const :true] [4 :var "lh"]]]
+cost none :callee 1
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

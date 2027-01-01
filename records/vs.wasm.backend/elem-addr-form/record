@@ -7,8 +7,11 @@ leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00*"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/elem-addr-form" ["base" "k" "idx" "stride"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :var "base"] [6 :var "k"]] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :var "idx"] [10 :var "stride"]]]]
+cost none :any 2
 caps
 effect 4 any
 own 4 s,s,s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

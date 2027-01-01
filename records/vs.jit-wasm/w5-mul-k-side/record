@@ -15,8 +15,11 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-mul-k-side" ["node" "op" "i"] [1 :if [2 :any "no-axiom not"] [3 :const -1] [4 :if [5 :call "vs.jit-wasm/w5-lit-i32?" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :var "i"]]] [9 :const 1] [10 :if [11 :let "and__0" [12 :any "= of other than numbers and chars"] [13 :if [14 :var "and__0"] [15 :call "vs.jit-wasm/w5-lit-i32?" [16 :call "vs.jit-wasm/call-arg" [17 :var "node"] [18 :const 0]]] [19 :var "and__0"]]] [20 :const 0] [21 :const -1]]]]]
+cost none :any 2
 caps
 effect 3 any
 own 3 s,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

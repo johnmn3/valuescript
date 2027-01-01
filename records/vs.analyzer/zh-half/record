@@ -6,8 +6,43 @@ module fn fn.wasm sha256:853c60e76cbe736056bafbe66e61489347710436a014321f8bfee5c
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks,c15 axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/zh-half" ["n"] [1 :loop [["i" [2 :const 0]] ["h" [3 :const 0]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "n"]] [8 :recur [9 :op "+" ["raw" "raw"] [10 :var "i"] [11 :const 2]] [12 :op "+" ["raw" "raw"] [13 :var "h"] [14 :const 1]]] [15 :var "h"]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp c.13 0
+cost lp c.14 0
+cost lp c.15 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp b.13 0
+cost lp b.14 0
+cost lp b.15 0
+cost bound blocks 0
+cost bound c15 0
+cost kept blocks 0
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

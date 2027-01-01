@@ -15,9 +15,12 @@ inline vs.jit.runtime-abi/ra-sc
 inline vs.jit.runtime-abi/ra-so
 inline vs.jit.runtime-abi/ra-ss
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/import-func"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/import-hold-legs" ["mb" "sc"] [1 :if [2 :var "sc"] [3 :let "_" [4 :call "vs.jit.wasm-builder/import-func" [5 :var "mb"] [6 :call "vs.jit.runtime-abi/ra-r"] [7 :call "vs.jit.runtime-abi/ra-hs"] [8 :const 1]] [9 :let "_'1" [10 :call "vs.jit.wasm-builder/import-func" [11 :var "mb"] [12 :call "vs.jit.runtime-abi/ra-r"] [13 :call "vs.jit.runtime-abi/ra-ls"] [14 :const 3]] [15 :let "_'2" [16 :call "vs.jit.wasm-builder/import-func" [17 :var "mb"] [18 :call "vs.jit.runtime-abi/ra-r"] [19 :call "vs.jit.runtime-abi/ra-so"] [20 :const 0]] [21 :let "_'3" [22 :call "vs.jit.wasm-builder/import-func" [23 :var "mb"] [24 :call "vs.jit.runtime-abi/ra-r"] [25 :call "vs.jit.runtime-abi/ra-sc"] [26 :const 3]] [27 :let "_'4" [28 :call "vs.jit.wasm-builder/import-func" [29 :var "mb"] [30 :call "vs.jit.runtime-abi/ra-r"] [31 :call "vs.jit.runtime-abi/ra-ss"] [32 :const 4]] [33 :call "vs.jit.wasm-builder/import-func" [34 :var "mb"] [35 :call "vs.jit.runtime-abi/ra-r"] [36 :call "vs.jit.runtime-abi/ra-cy"] [37 :const 4]]]]]]] [38 :let "_'5" [39 :call "vs.jit.wasm-builder/import-func" [40 :var "mb"] [41 :call "vs.jit.runtime-abi/ra-r"] [42 :call "vs.jit.runtime-abi/ra-hold"] [43 :const 1]] [44 :call "vs.jit.wasm-builder/import-func" [45 :var "mb"] [46 :call "vs.jit.runtime-abi/ra-r"] [47 :call "vs.jit.runtime-abi/ra-rel"] [48 :const 3]]]]]
+cost none :callee 6
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

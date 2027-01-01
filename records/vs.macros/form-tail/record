@@ -5,9 +5,12 @@ span sha256:8e7d774375ce7d7ed42ad202c2d741148493c472cb628d6c5724aab38b5ef18b 37
 module fn fn.wasm sha256:172d0304426206a7a0a6d68f6687ad6f002246a6851eb95c8e68d11e89c40e8a 353 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/form-tail" ["f"] [1 :call "vs.macros/-tail-of" [2 :var "f"] [3 :const 1]]]
+cost none :callee 1
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

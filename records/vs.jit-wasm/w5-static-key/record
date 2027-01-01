@@ -5,8 +5,17 @@ span sha256:b40651bab72996fae49cf6177eaf94b05d00271a1e968f15e7d544e6c4ef8a03 29
 module fn fn.wasm sha256:559873378820b9908dbb7959cd184d42cb278f5f5c2eb16b568c5a05b9651367 338 kind=1
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-static-key" [] [1 :const -7050]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

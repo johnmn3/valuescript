@@ -5,9 +5,12 @@ span sha256:097523c7b23d55f2c9c008390e2295ca6d23e7faa7e548a49a3e8364071796d5 190
 module fn fn.wasm sha256:e5af67db2f2aa55e0c1bbd4d2862611ed53b740670ff4ac3623a5fbb8458ed19 418 kind=1
 leaf fn 0 "vs.core/prog--bit-xor--2"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--bit-xor--8" ["a" "b" "c" "d" "e" "f" "g" "h"] [1 :any "no-axiom vs.core/prog--bit-xor--2"]]
+cost none :any 1
 caps
 cons alloc
 effect 8 alloc,throw,any
 own 8 b,b,b,b,b,b,b,b -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

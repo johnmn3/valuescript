@@ -16,8 +16,11 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.wasm.encode/klet-collect"
 inline vs.wasm.encode/head?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/acc+"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/klet-collect" ["form" "acc"] [1 :if [2 :any "no-axiom not"] [3 :var "acc"] [4 :let "n" [5 :call "vs.compiler-utils/form-count" [6 :var "form"]] [7 :if [8 :call "vs.wasm.encode/head?" [9 :var "form"] [10 :any "op quote"]] [11 :let "rows" [12 :call "vs.wasm.encode/klet-rows" [13 :call "vs.compiler-utils/form-nth" [14 :var "form"] [15 :const 1]]] [16 :let "nr" [17 :call "vs.compiler-utils/form-count" [18 :var "rows"]] [19 :let "a" [20 :loop [["i" [21 :const 0]] ["a'1" [22 :var "acc"]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "i"] [26 :var "nr"]] [27 :recur [28 :op "inc" ["raw"] [29 :var "i"]] [30 :call "vs.compiler-utils/acc+" [31 :var "a'1"] [32 :call "vs.compiler-utils/form-nth" [33 :var "rows"] [34 :var "i"]]]] [35 :var "a'1"]]] [36 :loop [["i'1" [37 :const 2]] ["a'2" [38 :var "a"]]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "i'1"] [42 :var "n"]] [43 :recur [44 :op "inc" ["raw"] [45 :var "i'1"]] [46 :call "vs.wasm.encode/klet-collect" [47 :call "vs.compiler-utils/form-nth" [48 :var "form"] [49 :var "i'1"]] [50 :var "a'2"]]] [51 :var "a'2"]]]]]] [52 :loop [["i'2" [53 :const 1]] ["a'3" [54 :var "acc"]]] [55 :if [56 :op "<" ["raw" "raw"] [57 :var "i'2"] [58 :var "n"]] [59 :recur [60 :op "inc" ["raw"] [61 :var "i'2"]] [62 :call "vs.wasm.encode/klet-collect" [63 :call "vs.compiler-utils/form-nth" [64 :var "form"] [65 :var "i'2"]] [66 :var "a'3"]]] [67 :var "a'3"]]]]]]]
+cost none :any 2
 caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

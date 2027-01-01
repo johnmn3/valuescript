@@ -30,10 +30,13 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted [:or :nil t2]] [:Join :long t3 t4] [:Join :long t5 t6] [:Join :nil t7 t8] [:Join [:tuple t9 t9] :nil t7] [:Join t6 :long t9] [:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] :long [:or :nil t2]] [:or :boolean :long]]]]
 typed 0 any,any,long,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-rng-geo-feeds?" ["node" "slots" "j" "ec"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :let "slot" [5 :call "vs.jit-wasm/-vnth" [6 :var "slots"] [7 :var "j"]] [8 :if [9 :any "= of other than numbers and chars"] [10 :call "vs.jit-wasm/w5-rng-geo-feed?" [11 :call "vs.jit-wasm/w5-recur-arg" [12 :var "node"] [13 :var "j"]] [14 :var "slot"] [15 :var "ec"]] [16 :if [17 :any "= of other than numbers and chars"] [18 :let "a" [19 :call "vs.jit-wasm/w5-rng-geo-feeds?" [20 :call "vs.jit-wasm/ir-if-then" [21 :var "node"]] [22 :var "slots"] [23 :var "j"] [24 :var "ec"]] [25 :let "b" [26 :call "vs.jit-wasm/w5-rng-geo-feeds?" [27 :call "vs.jit-wasm/ir-if-else" [28 :var "node"]] [29 :var "slots"] [30 :var "j"] [31 :var "ec"]] [32 :if [33 :let "or__0" [34 :any "= of other than numbers and chars"] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "= of other than numbers and chars"]]] [39 :const :false] [40 :if [41 :any "= of other than numbers and chars"] [42 :const 1] [43 :var "b"]]]]] [44 :if [45 :any "= of other than numbers and chars"] [46 :let "n" [47 :call "vs.jit-wasm/forms-count" [48 :var "node"]] [49 :if [50 :any "= of other than numbers and chars"] [51 :const 0] [52 :call "vs.jit-wasm/w5-rng-geo-feeds?" [53 :call "vs.jit-wasm/forms-nth" [54 :var "node"] [55 :op "-" ["box" "box"] [56 :var "n"] [57 :const 1]]] [58 :var "slots"] [59 :var "j"] [60 :var "ec"]]]] [61 :if [62 :any "= of other than numbers and chars"] [63 :call "vs.jit-wasm/w5-rng-geo-feeds?" [64 :call "vs.jit-wasm/ir-body" [65 :var "node"]] [66 :var "slots"] [67 :var "j"] [68 :var "ec"]] [69 :const 0]]]]]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-geo-feeds? vs.jit-wasm/w5-rng-geo-feed? vs.jit-wasm/w5-rng-geo-form? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 effect 4 alloc,read-cell,write-cell,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 4 s,b,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -17,9 +17,12 @@ leaf fn 10 "injest.path/x>>"
 leaf fn 11 "vs.analyzer/mx-macro-for-head"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/f1-xthread-form?" ["f" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :op ">" ["raw" "raw"] [5 :any "no-axiom form-count"] [6 :const 1]] [7 :const :false]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "= of other than numbers and chars"] [15 :any "no-axiom nil?"] [16 :const :false]] [17 :const :false]] [18 :let "and__0" [19 :any "no-axiom not"] [20 :if [21 :var "and__0"] [22 :let "and__1" [23 :any "no-axiom not"] [24 :if [25 :var "and__1"] [26 :let "and__2" [27 :let "r" [28 :call "vs.analyzer-scope/nsc-resolve-refer" [29 :var "ns"] [30 :const :other]] [31 :let "or__0" [32 :any "no-axiom nil?"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "= of other than numbers and chars"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :any "= of other than numbers and chars"]]]]]] [42 :if [43 :var "and__2"] [44 :let "and__3" [45 :any "no-axiom nil?"] [46 :if [47 :var "and__3"] [48 :let "n" [49 :any "no-axiom form-count"] [50 :loop [["i" [51 :const 2]]] [52 :if [53 :op "<" ["raw" "raw"] [54 :var "i"] [55 :var "n"]] [56 :let "st" [57 :any "no-axiom form-nth"] [58 :if [59 :let "or__0'1" [60 :any "no-axiom form-list?"] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :let "or__1'1" [65 :any "no-axiom reader-symbol?"] [66 :if [67 :var "or__1'1"] [68 :var "or__1'1"] [69 :any "no-axiom reader-keyword?"]]]]] [70 :recur [71 :op "+" ["raw" "raw"] [72 :var "i"] [73 :const 1]]] [74 :const :false]]] [75 :const :true]]]] [76 :var "and__3"]]] [77 :var "and__2"]]] [78 :var "and__1"]]] [79 :var "and__0"]]] [80 :const :false]]] [81 :const :false]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,b,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

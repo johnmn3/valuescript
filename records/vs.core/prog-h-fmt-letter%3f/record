@@ -5,8 +5,68 @@ span sha256:64f04c4cdc058e46ee9581a607beb3ae6f084b5df2307271455a45b270e72d40 98
 module fn fn.wasm sha256:5f856b42ac3796fe4a479a7a5325be65d2397661a5e4232d7095119b64f13a3e 1218 kind=1
 leaf fn 0 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-fmt-letter?" ["c"] [1 :if [2 :if [3 :op "<" ["raw" "raw"] [4 :var "c"] [5 :const 65]] [6 :const :false] [7 :op "<" ["raw" "raw"] [8 :var "c"] [9 :const 91]]] [10 :const :true] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "c"] [14 :const 97]] [15 :const :false] [16 :op "<" ["raw" "raw"] [17 :var "c"] [18 :const 123]]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp c.13 0
+cost lp c.14 0
+cost lp c.15 0
+cost lp c.16 0
+cost lp c.17 0
+cost lp c.18 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp b.13 0
+cost lp b.14 0
+cost lp b.15 0
+cost lp b.16 0
+cost lp b.17 0
+cost lp b.18 0
+cost lp s.1 248
+cost lp s.2 56
+cost lp s.3 24
+cost lp s.4 8
+cost lp s.5 8
+cost lp s.6 8
+cost lp s.7 24
+cost lp s.8 8
+cost lp s.9 8
+cost lp s.10 8
+cost lp s.11 56
+cost lp s.12 24
+cost lp s.13 8
+cost lp s.14 8
+cost lp s.15 8
+cost lp s.16 24
+cost lp s.17 8
+cost lp s.18 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 248
+cost kept blocks 0
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

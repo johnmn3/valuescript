@@ -11,9 +11,12 @@ leaf fn 4 "vs.core/num-bnot"
 inline vs.ir/ir-hashbuf-u8
 type 1 [:fn [[:char :long] :string]]
 typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/-ir-hb-cp" ["buf" "cp"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "cp"] [4 :const 128]] [5 :call "vs.ir/ir-hashbuf-u8" [6 :var "buf"] [7 :var "cp"]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "cp"] [11 :const 2048]] [12 :call "vs.ir/ir-hashbuf-u8" [13 :call "vs.ir/ir-hashbuf-u8" [14 :var "buf"] [15 :op "+" ["box" "box"] [16 :const 192] [17 :any "no-axiom vs.core/num-ushr"]]] [18 :op "+" ["box" "box"] [19 :const 128] [20 :op "bit-and" ["box" "box"] [21 :var "cp"] [22 :const 63]]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "cp"] [26 :const 65536]] [27 :call "vs.ir/ir-hashbuf-u8" [28 :call "vs.ir/ir-hashbuf-u8" [29 :call "vs.ir/ir-hashbuf-u8" [30 :var "buf"] [31 :op "+" ["box" "box"] [32 :const 224] [33 :any "no-axiom vs.core/num-ushr"]]] [34 :op "+" ["box" "box"] [35 :const 128] [36 :op "bit-and" ["box" "box"] [37 :any "no-axiom vs.core/num-ushr"] [38 :const 63]]]] [39 :op "+" ["box" "box"] [40 :const 128] [41 :op "bit-and" ["box" "box"] [42 :var "cp"] [43 :const 63]]]] [44 :call "vs.ir/ir-hashbuf-u8" [45 :call "vs.ir/ir-hashbuf-u8" [46 :call "vs.ir/ir-hashbuf-u8" [47 :call "vs.ir/ir-hashbuf-u8" [48 :var "buf"] [49 :op "+" ["box" "box"] [50 :const 240] [51 :any "no-axiom vs.core/num-ushr"]]] [52 :op "+" ["box" "box"] [53 :const 128] [54 :op "bit-and" ["box" "box"] [55 :any "no-axiom vs.core/num-ushr"] [56 :const 63]]]] [57 :op "+" ["box" "box"] [58 :const 128] [59 :op "bit-and" ["box" "box"] [60 :any "no-axiom vs.core/num-ushr"] [61 :const 63]]]] [62 :op "+" ["box" "box"] [63 :const 128] [64 :op "bit-and" ["box" "box"] [65 :var "cp"] [66 :const 63]]]]]]]]
+cost none :callee 5
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

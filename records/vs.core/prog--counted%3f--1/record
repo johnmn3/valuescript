@@ -25,8 +25,11 @@ leaf fn 18 "vs.core/rt-rec-struct?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any]] :boolean]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--counted?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-implements?"] [3 :const :true] [4 :if [5 :op "<" ["raw" "raw"] [6 :const 0] [7 :any "no-axiom vs.core/rt-arr-kind"]] [8 :const :false] [9 :if [10 :any "no-axiom vs.core/rt-cell?"] [11 :any "= of other than numbers and chars"] [12 :if [13 :any "no-axiom vs.core/prog-h-pred-vec?"] [14 :const :true] [15 :if [16 :any "no-axiom vs.core/rt-klist?"] [17 :any "no-axiom not"] [18 :any "no-axiom vs.core/prog-h-coll-map?"]]]]]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

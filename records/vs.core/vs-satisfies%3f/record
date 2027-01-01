@@ -5,8 +5,11 @@ span sha256:505086b23d8a54d3fee86dc3aa8bbb8856b25050c15158831a35a698a501dd22 157
 module fn fn.wasm sha256:f839a0caa7d4cc31b79ce52c8c0245304586e1657296d6189b47fdde8bc1f230 350 kind=1
 leaf fn 0 "vs.core/satisfies"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/satisfies"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/vs-satisfies?" ["protocol" "x"] [1 :any "no-axiom vs.core/satisfies"]]
+cost none :any 1
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

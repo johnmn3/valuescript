@@ -17,9 +17,12 @@ leaf fn 10 "vs.core/char-count"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.cost.infer/multi-names"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 t4 t5] [:Counted t6] [:Join t0 t7 t3] [:Join t1 t4 t6] [:Join t3 t2 t7] [:Join t5 t7 t8] [:Join t8 t3 t2] [:Seqable t6 t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/multi-names" ["acc" "x"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :let "and__0" [5 :op "identical?" ["any" "any"] [6 :const ":other"] [7 :any "no-axiom first"]] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "= of other than numbers and chars"] [12 :if [13 :var "and__1"] [14 :any "no-axiom string?"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :any "conj-receiver"] [18 :let "n" [19 :any "count-receiver"] [20 :loop [["k" [21 :const 0]] ["a" [22 :var "acc"]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "k"] [26 :var "n"]] [27 :recur [28 :op "inc" ["raw"] [29 :var "k"]] [30 :call "vs.cost.infer/multi-names" [31 :var "a"] [32 :any "dom nth"]]] [33 :var "a"]]]]] [34 :var "acc"]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 c,b -> reuse:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -21,9 +21,12 @@ inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Join :long t1 t2] [:Join t2 :long t3] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-t1-why" ["env" "what"] [1 :let "_" [2 :if [3 :let "and__0" [4 :call "vs.jit-wasm/w5-rung-why?"] [5 :if [6 :var "and__0"] [7 :call "vs.jit-wasm/w5-rung-frame?" [8 :var "env"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w5-why-line" [11 :const :other] [12 :any "dom deref"] [13 :var "what"]] [14 :const nil]] [15 :const -1]]]
+cost none :callee 4
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-t1-why vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 effect 2 read-cell,write-cell,io,any w:g:vs.jit-wasm/w5-f3-mask-memo
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

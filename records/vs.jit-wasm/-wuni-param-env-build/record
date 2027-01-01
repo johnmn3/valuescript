@@ -28,10 +28,13 @@ inline vs.jit-wasm/w5-rung-env
 inline vs.jit-wasm/w5-uni-sentinel
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-wuni-param-env-build" ["fn" "rung?"] [1 :let "e" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/w5-rng-door-env" [4 :var "fn"] [5 :call "vs.jit-wasm/whost-param-env" [6 :var "fn"]]] [7 :call "vs.jit-wasm/w5-uni-sentinel"] [8 :call "vs.jit-wasm/w6-mt-host"]] [9 :let "e2" [10 :if [11 :call "vs.jit-wasm/body-uses-self-slot" [12 :var "fn"]] [13 :call "vs.jit-wasm/w5-env-put" [14 :var "e"] [15 :call "vs.jit-wasm/ir-self-slot" [16 :var "fn"]] [17 :call "vs.jit-wasm/w6-mt-host"]] [18 :var "e"]] [19 :let "e3" [20 :call "vs.jit-wasm/w5-demote-env" [21 :if [22 :var "rung?"] [23 :call "vs.jit-wasm/w5-rung-env" [24 :var "e2"]] [25 :var "e2"]] [26 :call "vs.jit-wasm/ir-body" [27 :var "fn"]]] [28 :let "nid" [29 :any "dom deref"] [30 :let "tm" [31 :call "vs.jit-wasm/w5-ty-long-mask" [32 :var "fn"]] [33 :let "fm" [34 :if [35 :var "rung?"] [36 :call "vs.jit-wasm/w5-ty-dbl-mask" [37 :var "fn"] [38 :var "nid"]] [39 :const 0]] [40 :if [41 :var "rung?"] [42 :call "vs.jit-wasm/w5-guard-install-f" [43 :var "fn"] [44 :var "e3"] [45 :var "tm"] [46 :var "fm"]] [47 :var "e3"]]]]]]]]]
+cost none :callee 5
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/-wuni-param-env-build vs.jit-wasm/w5-rng-door-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 effect 2 alloc,read-cell,write-cell,io,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

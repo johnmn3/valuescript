@@ -22,9 +22,12 @@ leaf fn 15 "VS_T1"
 leaf fn 16 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-f3-on-bit
 type 1 [:fn [[] [:any [:arity "vs.core/num-add" 12]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-f3-read-mask" [] [1 :op "+" ["raw" "raw" "raw" "raw" "raw" "raw" "raw" "raw" "raw" "raw" "raw" "raw"] [2 :call "vs.jit-wasm/w5-f3-on-bit" [3 :const :other] [4 :const 1]] [5 :call "vs.jit-wasm/w5-f3-on-bit" [6 :const :other] [7 :const 2]] [8 :call "vs.jit-wasm/w5-f3-on-bit" [9 :const :other] [10 :const 4]] [11 :call "vs.jit-wasm/w5-f3-on-bit" [12 :const :other] [13 :const 8]] [14 :call "vs.jit-wasm/w5-f3-on-bit" [15 :const :other] [16 :const 16]] [17 :call "vs.jit-wasm/w5-f3-on-bit" [18 :const :other] [19 :const 32]] [20 :call "vs.jit-wasm/w5-f3-on-bit" [21 :const :other] [22 :const 64]] [23 :call "vs.jit-wasm/w5-f3-on-bit" [24 :const :other] [25 :const 128]] [26 :if [27 :any "= of other than numbers and chars"] [28 :const 256] [29 :const 0]] [30 :call "vs.jit-wasm/w5-f3-on-bit" [31 :const :other] [32 :const 512]] [33 :call "vs.jit-wasm/w5-f3-on-bit" [34 :const :other] [35 :const 1024]] [36 :call "vs.jit-wasm/w5-f3-on-bit" [37 :const :other] [38 :const 2048]]]]
+cost none :callee 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 effect 0 any
 own 0 - -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

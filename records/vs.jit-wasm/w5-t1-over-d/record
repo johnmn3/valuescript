@@ -21,9 +21,12 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-t1-over-k?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-t1-over-d" ["f" "s"] [1 :if [2 :let "and__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :let "op" [9 :call "vs.jit-wasm/w5-rung-op" [10 :var "f"]] [11 :if [12 :let "and__0'1" [13 :any "no-axiom vs.core/num-ge"] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom vs.core/num-le"] [17 :var "and__0'1"]]] [18 :let "d" [19 :call "vs.jit-wasm/call-arg" [20 :var "f"] [21 :const 0]] [22 :if [23 :let "and__0'2" [24 :any "= of other than numbers and chars"] [25 :if [26 :var "and__0'2"] [27 :let "and__1" [28 :any "no-axiom vs.core/num-ge"] [29 :if [30 :var "and__1"] [31 :call "vs.jit-wasm/w5-t1-over-k?" [32 :call "vs.jit-wasm/call-arg" [33 :var "f"] [34 :const 1]] [35 :var "s"]] [36 :var "and__1"]]] [37 :var "and__0'2"]]] [38 :var "d"] [39 :const nil]]] [40 :const nil]]] [41 :const nil]]]
+cost none :any 3
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-t1-over-d vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 2 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

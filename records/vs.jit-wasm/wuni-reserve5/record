@@ -5,8 +5,11 @@ span sha256:7b5ffae4a6ed504a6d418a27eb5e7f59e612f9ddf759f86999a41ebcece24bad 266
 module fn fn.wasm sha256:9e59c7f83580d2a44d00422f80531eefca6ed2456208a88509e14373ac783837 415 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wuni-reserve5" ["mb"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 0]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :const 0]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :const 0]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/wasm-buffer-byte" [15 :var "mb"] [16 :const 0]] [17 :call "vs.jit.wasm-builder/wasm-buffer-byte" [18 :var "mb"] [19 :const 0]]]]]]]
+cost none :callee 2
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

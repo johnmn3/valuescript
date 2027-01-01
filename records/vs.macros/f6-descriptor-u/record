@@ -7,9 +7,30 @@ leaf fn 0 "\x02:step"
 leaf fn 1 "\x02:combiner"
 leaf fn 2 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/f6-descriptor-u" ["rf" "hint"] [1 :op "map" ["any" "any" "any" "any"] [2 :const ":step"] [3 :var "rf"] [4 :const ":combiner"] [5 :var "hint"]]]
+cost lp c.1 39/2
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp s.1 168
+cost lp s.2 8
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost bound blocks 39/2
+cost bound c15 0
+cost bound sigma 168
+cost kept blocks 19
 caps
 cons alloc
 effect 2 alloc
 own 2 c,c -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

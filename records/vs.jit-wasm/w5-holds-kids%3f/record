@@ -30,9 +30,12 @@ leaf clo-959425ba796cc681 4 "vs.core/num-lt"
 leaf clo-a7f6d31e69a7e371 0 "vs.jit-wasm/w5-holds?"
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :boolean t2 t3] [:Join :boolean t3 t4] [:Join t10 t1 t2] [:Join t4 :boolean t8] [:Join t5 :boolean t6] [:Join t6 t1 t10] [:Join t7 :boolean t5] [:Join t8 :boolean t9] [:Join t9 :boolean t7]] [:fn [[[:or :nil t0] :long t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-holds-kids?" ["node" "tk" "lh"] [1 :let "or__0" [2 :call "vs.jit-wasm/w5-any-n?" [3 :fn []] [4 :fn []] [5 :call "vs.jit-wasm/w7i-node-ref-count" [6 :var "tk"]]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "vs.jit-wasm/w5-any-n?" [11 :fn []] [12 :fn []] [13 :call "vs.jit-wasm/w7i-seq-ref-count" [14 :var "tk"]]]]]]
+cost none :callee 5
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

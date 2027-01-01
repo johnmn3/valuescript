@@ -20,9 +20,12 @@ leaf fn 13 "vs.cost.infer/text-node?"
 leaf fn 14 "\x02:call"
 leaf fn 15 "str"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t3]] [:Counted t2] [:Get t0 [:or :nil t3] t4] [:Get t4 [:key :text] t5] [:Join [:tuple :keyword :string t2] :nil t6] [:Join t1 t3 t8] [:Join t6 :nil t7] [:Seqable [:or :nil t11] t10] [:Seqable [:or :nil t3] t11] [:Seqable [:or :nil t9] t12] [:Seqable t10 t2] [:Seqable t3 t9] [:Seqable t8 t3]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/text-node?" ["env" "x"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "= of other than numbers and chars"] [5 :any "= of other than numbers and chars"] [6 :if [7 :any "= of other than numbers and chars"] [8 :any "no-axiom true?"] [9 :if [10 :any "= of other than numbers and chars"] [11 :let "or__0" [12 :any "no-axiom some?"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.cost.infer/text-node?" [17 :var "env"] [18 :any "dom nth"]]]] [19 :if [20 :any "= of other than numbers and chars"] [21 :any "= of other than numbers and chars"] [22 :const :false]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

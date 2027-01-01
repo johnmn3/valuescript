@@ -23,9 +23,12 @@ leaf fn 16 "vs.macros/-f1-kv-call"
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t1 t5 t3] [:Join t2 :nil t5] [:Join t3 :nil t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-kv-apply" ["g" "K" "V"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "hs" [4 :any "no-axiom reader-symbol-ns"] [5 :let "hn" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :call "vs.macros/-val-eq" [14 :var "hs"] [15 :const :other]]]] [16 :if [17 :let "or__0'1" [18 :call "vs.macros/-val-eq" [19 :var "hn"] [20 :const :other]] [21 :if [22 :var "or__0'1"] [23 :var "or__0'1"] [24 :call "vs.macros/-val-eq" [25 :var "hn"] [26 :const :other]]]] [27 :var "K"] [28 :if [29 :let "or__0'2" [30 :call "vs.macros/-val-eq" [31 :var "hn"] [32 :const :other]] [33 :if [34 :var "or__0'2"] [35 :var "or__0'2"] [36 :call "vs.macros/-val-eq" [37 :var "hn"] [38 :const :other]]]] [39 :var "V"] [40 :const nil]]] [41 :const nil]]]] [42 :let "ps" [43 :call "vs.macros/-f1-beta" [44 :var "g"] [45 :const 1]] [46 :if [47 :any "no-axiom nil?"] [48 :const nil] [49 :call "vs.macros/-f1-kv-call" [50 :var "g"] [51 :call "vs.macros/-fnth" [52 :var "ps"] [53 :const 0]] [54 :var "K"] [55 :var "V"] [56 :call "vs.macros/-vec0"]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,any
 own 3 b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

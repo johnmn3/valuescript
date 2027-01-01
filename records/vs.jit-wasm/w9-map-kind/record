@@ -36,9 +36,12 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-interop-method
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-map-kind" ["node"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "a" [6 :call "vs.jit-wasm/-ir-args" [7 :var "node"]] [8 :if [9 :any "= of other than numbers and chars"] [10 :let "f" [11 :call "vs.jit-wasm/ir-nth" [12 :var "a"] [13 :const 0]] [14 :let "tk" [15 :call "vs.jit-wasm/ir-type-key" [16 :var "f"]] [17 :if [18 :op "=" ["raw" "raw"] [19 :var "tk"] [20 :const 1314085197]] [21 :if [22 :any "= of other than numbers and chars"] [23 :const -1] [24 :const 1]] [25 :if [26 :op "=" ["raw" "raw"] [27 :var "tk"] [28 :const 1313623875]] [29 :if [30 :op "<" ["raw" "raw"] [31 :call "vs.jit-wasm/ir-get" [32 :var "f"] [33 :const :other]] [34 :const 0]] [35 :const 1] [36 :const -1]] [37 :if [38 :op "=" ["raw" "raw"] [39 :var "tk"] [40 :const 1313230368]] [41 :let "pslot" [42 :call "vs.jit-wasm/w9-sole-param-slot" [43 :var "f"]] [44 :if [45 :op "<" ["raw" "raw"] [46 :var "pslot"] [47 :const 0]] [48 :const -1] [49 :let "nclosed" [50 :call "vs.jit-wasm/closed-count" [51 :var "f"]] [52 :if [53 :op "=" ["raw" "raw"] [54 :var "nclosed"] [55 :const 1]] [56 :if [57 :call "vs.jit-wasm/w9-map-selfrec?" [58 :var "f"] [59 :var "pslot"]] [60 :const 1] [61 :if [62 :call "vs.jit-wasm/w9-map-capturing?" [63 :var "f"] [64 :var "pslot"]] [65 :const 3] [66 :const -1]]] [67 :if [68 :op ">" ["raw" "raw"] [69 :var "nclosed"] [70 :const 0]] [71 :if [72 :call "vs.jit-wasm/w9-map-capturing?" [73 :var "f"] [74 :var "pslot"]] [75 :const 3] [76 :const -1]] [77 :call "vs.jit-wasm/w9-map-plain-kind" [78 :var "f"] [79 :var "pslot"]]]]]]] [80 :const -1]]]]]] [81 :const -1]]] [82 :const -1]] [83 :const -1]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc,read-cell,any
 own 1 s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -32,9 +32,12 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 :string t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-f1-kv-arm" ["kinds" "allf" "callees" "betas" "k" "init-t" "s-t"] [1 :let "ka" [2 :call "vs.macros/-f1-t" [3 :const :other] [4 :var "k"]] [5 :let "kk" [6 :call "vs.macros/-f1-t" [7 :const :other] [8 :var "k"]] [9 :let "kv" [10 :call "vs.macros/-f1-t" [11 :const :other] [12 :var "k"]] [13 :let "kc" [14 :call "vs.macros/-make-vector" [15 :call "vs.macros/-acc-push" [16 :call "vs.macros/-acc-push" [17 :call "vs.macros/-acc-push" [18 :call "vs.macros/-acc-push" [19 :call "vs.macros/-acc-push" [20 :call "vs.macros/-acc-push" [21 :call "vs.macros/-acc-push" [22 :call "vs.macros/-acc1" [23 :var "kinds"]] [24 :var "allf"]] [25 :var "callees"]] [26 :var "betas"]] [27 :var "ka"]] [28 :var "kk"]] [29 :var "kv"]] [30 :var "k"]]] [31 :let "body" [32 :call "vs.macros/-f1-kv-body" [33 :var "kc"] [34 :const 0] [35 :const :true] [36 :const nil]] [37 :if [38 :any "no-axiom nil?"] [39 :const nil] [40 :call "vs.macros/-make-list" [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc-push" [43 :call "vs.macros/-acc-push" [44 :call "vs.macros/-acc-push" [45 :call "vs.macros/-acc1" [46 :call "vs.reader-host/sym" [47 :const :other] [48 :const :other]]] [49 :call "vs.macros/-list3" [50 :call "vs.macros/-sym" [51 :const :other]] [52 :call "vs.macros/-vec3" [53 :var "ka"] [54 :var "kk"] [55 :var "kv"]] [56 :var "body"]]] [57 :var "init-t"]] [58 :var "s-t"]] [59 :const 0]]]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 7 alloc,any
 own 7 s,s,s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

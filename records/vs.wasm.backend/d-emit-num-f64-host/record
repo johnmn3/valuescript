@@ -41,9 +41,12 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/unbox-f64-inline-form
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/interop-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-emit-num-f64-host" ["cx" "a" "env"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "s" [4 :op "+" ["raw" "raw"] [5 :call "vs.jit-wasm/numbox-scratch" [6 :call "vs.wasm.backend/cx-mb" [7 :var "cx"]]] [8 :const 1]] [9 :let "off" [10 :call "vs.wasm.backend/d-host-operand" [11 :var "cx"] [12 :var "a"] [13 :var "env"]] [14 :if [15 :let "and__0" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0"] [19 :any "no-axiom not"] [20 :var "and__0"]]] [21 :let "ls" [22 :call "vs.wasm.backend/lsym" [23 :var "s"]] [24 :call "vs.compiler-utils/dsl-list6" [25 :any "op quote"] [26 :const ":-"] [27 :const ":f64"] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :call "vs.compiler-utils/dsl-list2" [31 :any "op quote"] [32 :call "vs.compiler-utils/dsl-list3" [33 :any "op quote"] [34 :var "ls"] [35 :var "off"]]] [36 :const -151587082]] [37 :call "vs.wasm.backend/unbox-f64-inline-form" [38 :var "ls"]] [39 :call "vs.compiler-utils/dsl-list2" [40 :any "op quote"] [41 :call "vs.compiler-utils/dsl-list4" [42 :any "op quote"] [43 :var "ls"] [44 :const ":offset"] [45 :const 16]]]]] [46 :call "vs.compiler-utils/dsl-list6" [47 :any "op quote"] [48 :const ":-"] [49 :const ":f64"] [50 :call "vs.compiler-utils/dsl-list3" [51 :any "op quote"] [52 :call "vs.compiler-utils/dsl-list2" [53 :any "op quote"] [54 :var "off"]] [55 :const -151587082]] [56 :call "vs.wasm.backend/unbox-f64-inline-form" [57 :var "off"]] [58 :call "vs.compiler-utils/dsl-list2" [59 :any "op quote"] [60 :call "vs.compiler-utils/dsl-list4" [61 :any "op quote"] [62 :var "off"] [63 :const ":offset"] [64 :const 16]]]]]]] [65 :call "vs.compiler-utils/pair-form" [66 :call "vs.wasm.backend/d-emit-as" [67 :var "cx"] [68 :var "a"] [69 :var "env"] [70 :const 124]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -5,8 +5,11 @@ span sha256:904692ed4959d75cfd968b0f4cd97d879f0b9bdbc4b353af23d5888087758317 102
 module fn fn.wasm sha256:c39c0341c1421cecce82174746c88268686d448359066002a292d230cdddaa2e 638 kind=1
 leaf fn 0 "_wbSlab"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :nil]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/mark-scan-active" ["mb" "b"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 33] [7 :if [8 :var "b"] [9 :const :true] [10 :const nil]]] [11 :const nil]] [12 :const nil]]]
+cost none :any 3
 caps
 effect 2 write-cell,io w:p0
 own 2 s,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

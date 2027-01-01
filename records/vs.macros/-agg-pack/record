@@ -16,9 +16,12 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.form-runtime/makeVector"
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/-agg-pack" ["ops"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "ops"]] [4 :loop [["i" [5 :const 0]] ["mult" [6 :const 1]] ["w0" [7 :const 0]] ["w1" [8 :const 0]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :const 8]] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "i"] [20 :const 1]] [21 :op "*" ["raw" "raw"] [22 :var "mult"] [23 :const 256]] [24 :op "+" ["raw" "raw"] [25 :var "w0"] [26 :op "*" ["raw" "raw"] [27 :call "vs.macros/-fnth" [28 :call "vs.macros/-fnth" [29 :var "ops"] [30 :var "i"]] [31 :const 0]] [32 :var "mult"]]] [33 :var "w1"]] [34 :if [35 :op "=" ["raw" "raw"] [36 :var "i"] [37 :const 8]] [38 :recur [39 :op "+" ["raw" "raw"] [40 :var "i"] [41 :const 1]] [42 :const 256] [43 :var "w0"] [44 :op "+" ["raw" "raw"] [45 :var "w1"] [46 :call "vs.macros/-fnth" [47 :call "vs.macros/-fnth" [48 :var "ops"] [49 :var "i"]] [50 :const 0]]]] [51 :recur [52 :op "+" ["raw" "raw"] [53 :var "i"] [54 :const 1]] [55 :op "*" ["raw" "raw"] [56 :var "mult"] [57 :const 256]] [58 :var "w0"] [59 :op "+" ["raw" "raw"] [60 :var "w1"] [61 :op "*" ["raw" "raw"] [62 :call "vs.macros/-fnth" [63 :call "vs.macros/-fnth" [64 :var "ops"] [65 :var "i"]] [66 :const 0]] [67 :var "mult"]]]]]] [68 :call "vs.macros/-vec2" [69 :var "w0"] [70 :var "w1"]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

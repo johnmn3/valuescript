@@ -5,6 +5,9 @@ span sha256:93d4cdf4da1918dfc6bf2dd34c922323c57d49fba4f86cf33b709c82967bf5fd 227
 module value value.wasm sha256:4f311b1258813e058a01aabb391d6905ec37333b9698b005b2dba29123f5ab56 518 kind=2
 leaf value 0 "src/vs/kernel/wasm/vec.vs:863 vec_conj_off: 1 staging slot, freed at :870; vec.vs:711 vec_conj: 1 tail leaf, at most 6 trie nodes (push_tail :456, or a grown level :791 with new_path), 1 root (:498)"
 type 1 :string
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.axioms/conj-why" [] [1 :any "no typed core"]]
+cost none :any 1
 caps
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -32,8 +32,11 @@ leaf fn 25 "zero?"
 leaf fn 26 "even?"
 leaf fn 27 "odd?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-state-pure-name?" ["nm"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const :true] [4 :if [5 :any "= of other than numbers and chars"] [6 :const :true] [7 :if [8 :any "= of other than numbers and chars"] [9 :const :true] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :true] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :true] [16 :if [17 :any "= of other than numbers and chars"] [18 :const :true] [19 :if [20 :any "= of other than numbers and chars"] [21 :const :true] [22 :if [23 :any "= of other than numbers and chars"] [24 :const :true] [25 :if [26 :any "= of other than numbers and chars"] [27 :const :true] [28 :if [29 :any "= of other than numbers and chars"] [30 :const :true] [31 :if [32 :any "= of other than numbers and chars"] [33 :const :true] [34 :if [35 :any "= of other than numbers and chars"] [36 :const :true] [37 :if [38 :any "= of other than numbers and chars"] [39 :const :true] [40 :if [41 :any "= of other than numbers and chars"] [42 :const :true] [43 :if [44 :any "= of other than numbers and chars"] [45 :const :true] [46 :if [47 :any "= of other than numbers and chars"] [48 :const :true] [49 :if [50 :any "= of other than numbers and chars"] [51 :const :true] [52 :if [53 :any "= of other than numbers and chars"] [54 :const :true] [55 :if [56 :any "= of other than numbers and chars"] [57 :const :true] [58 :if [59 :any "= of other than numbers and chars"] [60 :const :true] [61 :if [62 :any "= of other than numbers and chars"] [63 :const :true] [64 :if [65 :any "= of other than numbers and chars"] [66 :const :true] [67 :if [68 :any "= of other than numbers and chars"] [69 :const :true] [70 :if [71 :any "= of other than numbers and chars"] [72 :const :true] [73 :if [74 :any "= of other than numbers and chars"] [75 :const :true] [76 :any "= of other than numbers and chars"]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

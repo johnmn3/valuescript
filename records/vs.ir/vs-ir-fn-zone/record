@@ -10,8 +10,11 @@ leaf fn 3 "vs.ir/__vs-irFnGetMeta"
 leaf fn 4 "zone"
 leaf fn 5 "get"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irFnGetMeta"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.ir/vs-ir-fn-zone" ["node"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "meta" [6 :call "vs.ir/__vs-irFnGetMeta" [7 :var "node"]] [8 :if [9 :any "no-axiom ref-instance?"] [10 :let "zone" [11 :any "dom get"] [12 :if [13 :any "no-axiom js-string?"] [14 :var "zone"] [15 :const nil]]] [16 :const nil]]] [17 :const nil]] [18 :const nil]]]
+cost none :any 2
 caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

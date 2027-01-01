@@ -14,9 +14,12 @@ leaf fn 7 "vs.toolchain.meter/import-end"
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :long t2 :long] [:Arith :add :long t3 t4] [:Arith :add t5 t10 t11] [:Arith :add t5 t6 t7] [:Arith :add t8 t10 t12] [:Arith :add t8 t6 t3] [:Arith :add t9 t10 t13] [:Arith :add t9 t6 t2] [:Arith :mul t14 :long t6] [:Arith :mul t15 :long t10] [:Arith :sub t14 :long t15] [:Join :long t11 t5] [:Join :long t12 t8] [:Join :long t13 t9] [:Join t1 :long :long] [:Join t4 :long :long] [:Seqable t0 t14]] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/func-imports" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["f" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :let "r" [16 :call "vs.toolchain.meter/import-end" [17 :var "bs"] [18 :var "p"]] [19 :recur [20 :op "+" ["raw" "raw"] [21 :var "i"] [22 :const 1]] [23 :any "dom nth"] [24 :op "+" ["raw" "raw"] [25 :var "f"] [26 :any "dom nth"]]]] [27 :var "f"]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,throw
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

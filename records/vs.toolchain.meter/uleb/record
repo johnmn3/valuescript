@@ -12,8 +12,11 @@ leaf fn 5 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t3 t4 t5] [:Arith :add t3 t6 t2] [:Arith :mul t7 :long t6] [:Arith :mul t8 :long t4] [:Arith :sub t7 :long t8] [:Join :long t5 t3] [:Join t1 :long :long] [:Seqable t0 t7]] [:fn [[t0 t1] t2]]]
 typed 0 any,any>long fn$t0
 typed 1 any,any>double fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.toolchain.meter/uleb" ["bs" "p"] [1 :loop [["p'1" [2 :var "p"]] ["r" [3 :const 0]] ["m" [4 :const 1]]] [5 :let "c" [6 :any "dom nth"] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "c"] [10 :const 128]] [11 :op "+" ["raw" "raw"] [12 :var "r"] [13 :op "*" ["raw" "raw"] [14 :var "c"] [15 :var "m"]]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "p'1"] [19 :const 1]] [20 :op "+" ["raw" "raw"] [21 :var "r"] [22 :op "*" ["raw" "raw"] [23 :op "-" ["raw" "raw"] [24 :var "c"] [25 :const 128]] [26 :var "m"]]] [27 :op "*" ["raw" "raw"] [28 :var "m"] [29 :const 128]]]]]]]
+cost none :any 6
 caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

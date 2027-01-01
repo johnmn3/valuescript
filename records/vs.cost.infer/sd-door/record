@@ -16,9 +16,12 @@ leaf fn 9 "\x02:if"
 leaf fn 10 "vs.core/rt-same?"
 leaf fn 11 "str"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted [:or :nil t3]] [:Counted t2] [:Join [:tuple :keyword :string t2] :nil t4] [:Join t4 :nil t1] [:Seqable [:or :nil t3] t7] [:Seqable [:or :nil t5] t8] [:Seqable [:or :nil t7] t6] [:Seqable t0 t3] [:Seqable t3 t5] [:Seqable t6 t2]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/sd-door" ["n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "= of other than numbers and chars"] [5 :let "init" [6 :any "dom nth"] [7 :let "body" [8 :any "dom nth"] [9 :if [10 :let "and__0" [11 :op "identical?" ["any" "any"] [12 :const ":call"] [13 :any "no-axiom first"]] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :any "= of other than numbers and chars"] [18 :if [19 :var "and__1"] [20 :let "and__2" [21 :any "= of other than numbers and chars"] [22 :if [23 :var "and__2"] [24 :let "and__3" [25 :op "identical?" ["any" "any"] [26 :const ":if"] [27 :any "no-axiom first"]] [28 :if [29 :var "and__3"] [30 :let "and__4" [31 :op "identical?" ["any" "any"] [32 :const ":call"] [33 :any "no-axiom first"]] [34 :if [35 :var "and__4"] [36 :any "= of other than numbers and chars"] [37 :var "and__4"]]] [38 :var "and__3"]]] [39 :var "and__2"]]] [40 :var "and__1"]]] [41 :var "and__0"]]] [42 :any "vector-items"] [43 :const nil]]]] [44 :const nil]]]]
+cost none :any 2
 caps
 cons alloc
 effect 1 alloc
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

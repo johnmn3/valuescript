@@ -5,8 +5,17 @@ span sha256:18a198bf6fdfffed6f47fdf2c54ab739c44e9460f0a43e3622592230f49f4d2f 23
 module fn fn.wasm sha256:480f0233d9198ddadf985bceb09c7e8aab50f0141b55e57d9464a0217e265c92 337 kind=1
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/wext-fi-d6" [] [1 :const 18]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 caps
 effect 0 -
 own 0 - -> scalar
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

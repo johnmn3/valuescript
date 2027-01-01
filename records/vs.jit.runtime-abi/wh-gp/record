@@ -5,9 +5,12 @@ span sha256:16a67db3ef9cf49b08ff940fc23690f6b60e948410fae927d18fc1f0168b65f3 22
 module fn fn.wasm sha256:06deeb0eeed612009ff3b7862c002374d50ad3ed53e18067e186251780892094 352 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/wh-gp" [] [1 :op "vector" ["any"] [2 :const 103]]]
+cost none :no-axiom 1
 caps
 cons alloc
 effect 0 alloc
 own 0 - -> fresh
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/rt-supersede"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-gt"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 :long t4] [:Conj t2 t5 t6] [:Counted t0] [:Counted t7] [:Join [:tuple] t2 t9] [:Join t1 t3 t8] [:Join t8 t4 t3] [:Join t9 t6 t2] [:Seqable t0 t5] [:Seqable t5 t7]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit.runtime-abi/typed-call-fit" ["sigs" "used"] [1 :loop [["k" [2 :const 0]] ["s" [3 :var "used"]] ["acc" [4 :op "vector" []]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "k"] [8 :any "count-receiver"]] [9 :let "b" [10 :op "+" ["raw" "raw"] [11 :const 6] [12 :any "count-receiver"]] [13 :if [14 :op ">" ["raw" "raw"] [15 :op "+" ["raw" "raw"] [16 :var "s"] [17 :var "b"]] [18 :const 127]] [19 :recur [20 :op "inc" ["raw"] [21 :var "k"]] [22 :var "s"] [23 :var "acc"]] [24 :recur [25 :op "inc" ["raw"] [26 :var "k"]] [27 :op "+" ["raw" "raw"] [28 :var "s"] [29 :var "b"]] [30 :any "conj-receiver"]]]] [31 :var "acc"]]]]
+cost none :any 8
 caps
 cons alloc
 effect 2 alloc
 own 2 b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

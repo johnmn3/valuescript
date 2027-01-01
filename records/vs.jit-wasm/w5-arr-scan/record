@@ -16,9 +16,12 @@ leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 10 "vs.jit-wasm/ir-count"
 type 1 [:all [t0 t1 t2 t3] [[:Join t2 :long t3] [:Join t3 :long :long]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w5-arr-scan" ["node" "n" "mask"] [1 :if [2 :any "no-axiom nil?"] [3 :var "mask"] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "= of other than numbers and chars"] [9 :var "mask"] [10 :if [11 :any "= of other than numbers and chars"] [12 :var "mask"] [13 :let "m" [14 :call "vs.jit-wasm/w5-arr-scan-mark" [15 :var "node"] [16 :var "n"] [17 :var "mask"]] [18 :let "nn" [19 :call "vs.jit-wasm/w7i-node-ref-count" [20 :var "tk"]] [21 :let "m1" [22 :loop [["i" [23 :const 0]] ["mm" [24 :var "m"]]] [25 :if [26 :any "no-axiom vs.core/num-ge"] [27 :var "mm"] [28 :let "c" [29 :call "vs.jit-wasm/ir-get" [30 :var "node"] [31 :call "vs.jit-wasm/w7i-node-ref" [32 :var "tk"] [33 :var "i"]]] [34 :recur [35 :op "inc" ["raw"] [36 :var "i"]] [37 :if [38 :any "no-axiom nil?"] [39 :var "mm"] [40 :call "vs.jit-wasm/w5-arr-scan" [41 :var "c"] [42 :var "n"] [43 :var "mm"]]]]]]] [44 :let "sn" [45 :call "vs.jit-wasm/w7i-seq-ref-count" [46 :var "tk"]] [47 :loop [["i'1" [48 :const 0]] ["mm'1" [49 :var "m1"]]] [50 :if [51 :any "no-axiom vs.core/num-ge"] [52 :var "mm'1"] [53 :let "c'1" [54 :call "vs.jit-wasm/ir-get" [55 :var "node"] [56 :call "vs.jit-wasm/w7i-seq-ref" [57 :var "tk"] [58 :var "i'1"]]] [59 :recur [60 :op "inc" ["raw"] [61 :var "i'1"]] [62 :if [63 :any "no-axiom nil?"] [64 :var "mm'1"] [65 :let "k" [66 :call "vs.jit-wasm/ir-count" [67 :var "c'1"]] [68 :loop [["j" [69 :const 0]] ["m2" [70 :var "mm'1"]]] [71 :if [72 :any "no-axiom vs.core/num-ge"] [73 :var "m2"] [74 :recur [75 :op "inc" ["raw"] [76 :var "j"]] [77 :call "vs.jit-wasm/w5-arr-scan" [78 :call "vs.jit-wasm/ir-nth" [79 :var "c'1"] [80 :var "j"]] [81 :var "n"] [82 :var "m2"]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-arr-scan vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 effect 3 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
 own 3 s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

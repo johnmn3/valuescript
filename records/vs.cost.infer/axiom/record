@@ -28,9 +28,12 @@ leaf fn 20 "vs.cost.infer/lf+"
 leaf clo-43c1987695c5cfa8 0 "vs.cost.infer/q"
 inline vs.cost.infer/none!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37] [[:Arith :quot :long t5 t6] [:Arith :quot :long t7 t8] [:Arith :quot [:or :nil t13] t14 t15] [:Arith :quot [:or :nil t16] t17 t18] [:Arith :quot t11 t7 t12] [:Arith :quot t9 t5 t10] [:Arith :rem t14 t21 t22] [:Arith :rem t17 t25 t26] [:Arith :rem t5 t19 t20] [:Arith :rem t7 t23 t24] [:Get t0 [:key :axioms] t32] [:Get t0 [:key :res] t31] [:Get t27 t28 t29] [:Get t27 t30 [:or :nil t9]] [:Get t31 [:key :A] t30] [:Get t31 [:key :B] t28] [:Get t32 [:tuple t2 t3] t27] [:Join :long t20 t19] [:Join :long t24 t23] [:Join [:or :nil t13] t21 t14] [:Join [:or :nil t13] t22 t21] [:Join [:or :nil t16] t25 t17] [:Join [:or :nil t16] t26 t25] [:Join [:tuple :long :long] t33 t34] [:Join [:tuple :long :long] t35 t36] [:Join [:tuple t10 t6] [:tuple t15 t15] t33] [:Join [:tuple t12 t8] [:tuple t18 t18] t35] [:Join t11 t23 t7] [:Join t9 t19 t5] [:Seqable t11 t16] [:Seqable t29 [:or :nil t11]] [:Seqable t4 t37] [:Seqable t9 t13]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.cost.infer/axiom" ["ctx" "node" "op" "reps" "sizes"] [1 :let "r" [2 :any "dom get"] [3 :let "res" [4 :any "dom get"] [5 :if [6 :let "or__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom nil?"]]] [12 :call "vs.cost.infer/none!" [13 :const ":no-axiom"] [14 :var "node"]] [15 :call "vs.cost.infer/lf+" [16 :call "vs.cost.infer/lf" [17 :call "vs.cost.infer/q" [18 :any "dom get"]] [19 :op "map" []]] [20 :call "vs.cost.infer/weigh" [21 :var "node"] [22 :call "vs.cost.infer/v-map" [23 :fn []] [24 :any "dom get"]] [25 :var "sizes"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 5 alloc,throw,any
 own 5 s,s,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

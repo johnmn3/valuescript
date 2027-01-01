@@ -12,9 +12,12 @@ leaf fn 5 "vs.core/rt-hof-at"
 leaf fn 6 "vs.core/rt-accpush"
 leaf fn 7 "vs.core/num-lt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-hof-cat" ["out" "c"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :var "out"] [4 :let "it" [5 :any "no-axiom vs.core/rt-lix"] [6 :let "n" [7 :any "no-axiom vs.core/rt-hof-len"] [8 :loop [["hi" [9 :const 0]] ["lo" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :op "+" ["raw" "raw"] [14 :op "*" ["raw" "raw"] [15 :const 4096] [16 :var "hi"]] [17 :var "lo"]] [18 :var "n"]] [19 :let "_" [20 :any "no-axiom vs.core/rt-accpush"] [21 :recur [22 :if [23 :op "<" ["raw" "raw"] [24 :var "lo"] [25 :const 4095]] [26 :var "hi"] [27 :op "+" ["raw" "raw"] [28 :var "hi"] [29 :const 1]]] [30 :if [31 :op "<" ["raw" "raw"] [32 :var "lo"] [33 :const 4095]] [34 :op "+" ["raw" "raw"] [35 :var "lo"] [36 :const 1]] [37 :const 0]]]] [38 :var "out"]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 c,s -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

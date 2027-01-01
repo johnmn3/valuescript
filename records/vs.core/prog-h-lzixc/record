@@ -22,9 +22,12 @@ leaf clo-a8b29497217ec599 0 "vs.core/prog-h-lzixc"
 inline vs.core/prog-h-lzcc
 inline vs.core/prog-h-lzccs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t4 :long t5] [:Arith :sub t2 :long t8] [:Arith :sub t6 :long t7] [:Join t1 t6 t4] [:Join t5 t2 t6] [:Join t7 :long :long]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog-h-lzixc" ["it" "j" "n" "cname"] [1 :if [2 :any "no-axiom vs.core/num-ge"] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "e" [5 :if [6 :op "<" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "j"] [9 :const 32]] [10 :var "n"]] [11 :op "+" ["raw" "raw"] [12 :var "j"] [13 :const 32]] [14 :var "n"]] [15 :let "t" [16 :any "no-axiom vs.core/lazy-seq-named"] [17 :let "ss" [18 :any "= of other than numbers and chars"] [19 :loop [["q" [20 :op "-" ["raw" "raw"] [21 :var "e"] [22 :const 1]]] ["tail" [23 :var "t"]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "q"] [27 :var "j"]] [28 :var "tail"] [29 :recur [30 :op "-" ["raw" "raw"] [31 :var "q"] [32 :const 1]] [33 :if [34 :var "ss"] [35 :any "no-axiom vs.core/prog-h-lzccs"] [36 :any "no-axiom vs.core/prog-h-lzcc"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 4 alloc,write-cell,any
 own 4 s,b,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

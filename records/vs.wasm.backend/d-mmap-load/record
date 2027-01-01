@@ -47,9 +47,12 @@ inline vs.wasm.backend/d-mmap-op-i32
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-mmap-load" ["cx" "node" "env"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :call "vs.jit-wasm/w5-mmap-scratch" [4 :call "vs.wasm.backend/cx-mb" [5 :var "cx"]]]] [6 :let "op" [7 :call "vs.jit-wasm/w5-rung-op" [8 :var "node"]] [9 :call "vs.compiler-utils/pair" [10 :call "vs.compiler-utils/dsl-list3" [11 :any "op quote"] [12 :call "vs.compiler-utils/dsl-list3" [13 :any "op quote"] [14 :var "t"] [15 :call "vs.compiler-utils/pair-form" [16 :call "vs.wasm.backend/d-emit-as-boxed" [17 :var "cx"] [18 :call "vs.jit-wasm/call-arg" [19 :var "node"] [20 :const 0]] [21 :var "env"] [22 :const "#'vs.wasm.backend/host-type"]]]] [23 :call "vs.compiler-utils/dsl-list6" [24 :any "op quote"] [25 :const ":-"] [26 :const ":i32"] [27 :call "vs.wasm.backend/d-mmap-addr-test" [28 :var "t"]] [29 :call "vs.wasm.backend/d-bi" [30 :var "cx"] [31 :call "vs.wasm.backend/d-mmap-op-i32" [32 :var "op"] [33 :call "vs.wasm.backend/d-mmap-addr" [34 :var "t"]]]] [35 :call "vs.wasm.backend/dcall-form" [36 :var "cx"] [37 :call "vs.compiler-utils/dsl-list1" [38 :var "t"]] [39 :call "vs.jit-wasm/-wcoff" [40 :var "node"]] [41 :call "vs.jit-wasm/wu-fi-d1"]]]] [42 :const "#'vs.wasm.backend/host-type"]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

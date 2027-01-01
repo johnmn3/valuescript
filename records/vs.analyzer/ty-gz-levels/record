@@ -17,9 +17,12 @@ leaf fn 10 "conj"
 leaf fn 11 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-gz-reach
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add t4 :long t5] [:Assoc t6 :long t5 t7] [:Assoc t8 t9 t5 t10] [:Conj t11 t9 t12] [:Counted t0] [:Counted t13] [:Counted t14] [:Counted t3] [:Get t2 t17 [:or :nil t13]] [:Get t3 t17 t4] [:Get t6 :long t15] [:Get t8 t9 t16] [:Join [:or t6 t7] t10 t23] [:Join [:or t6 t7] t12 t22] [:Join [:tuple t0 [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] t21 t18] [:Join [:tuple t11 t8 [:or t6 t7]] t20 t19] [:Join t18 t19 t20] [:Join t18 t20 t21] [:Join t22 t11 t11] [:Join t23 t8 t8] [:Seqable t0 t24] [:Seqable t1 t14] [:Seqable t13 :long] [:Seqable t14 t9] [:Seqable t18 t3] [:Seqable t20 t6] [:Seqable t3 t17]] [:fn [[t0 t1 t2] [:tuple t3 t3]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/ty-gz-levels" ["bvars" "vss" "occ"] [1 :loop [["qh" [2 :const 0]] ["st" [3 :any "vector-items"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "qh"] [7 :any "count-receiver"]] [8 :let "v" [9 :any "dom nth"] [10 :let "lvl" [11 :op "+" ["raw" "raw"] [12 :any "dom get"] [13 :const 1]] [14 :let "is" [15 :any "dom get"] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "qh"] [19 :const 1]] [20 :if [21 :any "no-axiom nil?"] [22 :var "st"] [23 :loop [["k" [24 :const 0]] ["s" [25 :var "st"]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "k"] [29 :any "count-receiver"]] [30 :let "i" [31 :any "dom nth"] [32 :recur [33 :op "+" ["raw" "raw"] [34 :var "k"] [35 :const 1]] [36 :if [37 :any "no-axiom nil?"] [38 :call "vs.analyzer/ty-gz-reach" [39 :any "vector-items"] [40 :any "dom nth"] [41 :var "lvl"]] [42 :var "s"]]]] [43 :var "s"]]]]]]]] [44 :any "vector-items"]]]]
+cost none :any 3
 caps
 cons alloc
 effect 3 alloc
 own 3 c,b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

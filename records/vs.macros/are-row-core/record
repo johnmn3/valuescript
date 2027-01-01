@@ -29,9 +29,12 @@ inline vs.macros/-vec0
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 :string t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.macros/are-row-core" ["expr" "names" "row" "i" "n"] [1 :let "gsyms" [2 :loop [["j" [3 :const 0]] ["acc" [4 :call "vs.macros/-vec0"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "j"] [8 :var "n"]] [9 :recur [10 :op "+" ["raw" "raw"] [11 :var "j"] [12 :const 1]] [13 :call "vs.macros/arr-push" [14 :var "acc"] [15 :call "vs.macros/tmp-sym" [16 :any "no-axiom str"] [17 :var "j"]]]] [18 :var "acc"]]] [19 :let "bindings" [20 :loop [["j'1" [21 :const 0]] ["acc'1" [22 :call "vs.macros/-vec0"]]] [23 :if [24 :op "<" ["raw" "raw"] [25 :var "j'1"] [26 :var "n"]] [27 :recur [28 :op "+" ["raw" "raw"] [29 :var "j'1"] [30 :const 1]] [31 :call "vs.macros/-form-conj2" [32 :var "acc'1"] [33 :call "vs.macros/-fnth" [34 :var "gsyms"] [35 :var "j'1"]] [36 :call "vs.macros/-fnth" [37 :var "row"] [38 :var "j'1"]]]] [39 :var "acc'1"]]] [40 :call "vs.macros/-list3" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :var "bindings"] [44 :call "vs.macros/-list2" [45 :call "vs.macros/-sym" [46 :const :other]] [47 :call "vs.macros/m08-subst" [48 :var "expr"] [49 :var "names"] [50 :var "gsyms"]]]]]]]
+cost none :callee 4
 caps
 cons alloc
 effect 5 alloc,any
 own 5 s,b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

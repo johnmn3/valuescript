@@ -43,9 +43,12 @@ inline vs.core/prog-h-caps-open?
 inline vs.core/prog-h-caps-outside
 inline vs.core/prog-h-caps-refuse
 type 1 [:fn [[[:any :call-any] :string] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/admit-var!" ["v" "where"] [1 :let "c" [2 :any "no-axiom vs.core/prog-h-caps-ceiling"] [3 :if [4 :any "no-axiom vs.core/prog-h-caps-open?"] [5 :var "v"] [6 :let "row" [7 :any "no-axiom vs.core/prog-h-caps-row"] [8 :let "nm" [9 :any "no-axiom vs.core/rt-ssub-r"] [10 :let "in-force" [11 :any "no-axiom vs.core/prog--pr-str--1"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/prog-h-caps-refuse"] [15 :let "bad" [16 :any "no-axiom vs.core/prog-h-caps-outside"] [17 :if [18 :any "no-axiom vs.core/rt-nil?"] [19 :var "v"] [20 :any "no-axiom vs.core/prog-h-caps-refuse"]]]]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell,throw,io,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

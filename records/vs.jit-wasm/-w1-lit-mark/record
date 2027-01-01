@@ -14,9 +14,12 @@ leaf fn 7 "vs.core/rt-scat"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-w1-lit-mark" ["k" "s"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "str of other than a text and a raw number"] [4 :if [5 :any "= of other than numbers and chars"] [6 :any "str of other than a text and a raw number"] [7 :if [8 :any "= of other than numbers and chars"] [9 :if [10 :op ">" ["raw" "raw"] [11 :any "no-axiom vs.core/byte-count"] [12 :const 0]] [13 :if [14 :let "or__0" [15 :any "no-axiom vs.core/rt-str-byte?"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :any "no-axiom vs.core/rt-str-byte?"] [21 :if [22 :var "or__1"] [23 :var "or__1"] [24 :any "no-axiom vs.core/rt-str-byte?"]]]]] [25 :any "str of other than a text and a raw number"] [26 :if [27 :any "no-axiom vs.core/rt-str-byte?"] [28 :any "no-axiom vs.core/rt-scat"] [29 :var "s"]]] [30 :var "s"]] [31 :var "s"]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 2 alloc,any
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

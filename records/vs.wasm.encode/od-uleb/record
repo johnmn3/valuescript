@@ -18,8 +18,11 @@ inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put-uleb
 inline vs.wasm.encode/od-uleb-len
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/od-uleb" ["n"] [1 :let "b" [2 :call "vs.wasm.encode/od-leaf" [3 :call "vs.wasm.encode/od-uleb-len" [4 :var "n"]]] [5 :let "_" [6 :call "vs.wasm.encode/od-put-uleb" [7 :var "b"] [8 :const 0] [9 :var "n"]] [10 :var "b"]]]]
+cost none :callee 3
 caps
 effect 1 read-cell,any r:g:vs.wasm.encode/od-byte-state
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

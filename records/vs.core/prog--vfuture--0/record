@@ -17,9 +17,12 @@ leaf fn 10 "\x02:thunk"
 leaf fn 11 "\x02:slot"
 inline vs.core/prog-h-vfuture-new
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.core/prog--vfuture--0" [] [1 :if [2 :any "no-axiom vs.core/prog-h-mesh-active?"] [3 :let "g" [4 :any "no-axiom vs.core/prog-h-signal-new"] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "g"] [8 :const 0]] [9 :any "no-axiom vs.core/prog-h-vfuture-new"] [10 :any "no-axiom vs.core/prog-h-vfuture-new"]]] [11 :any "no-axiom vs.core/prog-h-vfuture-new"]]]
+cost none :any 2
 caps
 cons alloc
 effect 0 alloc,any
 own 0 - -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

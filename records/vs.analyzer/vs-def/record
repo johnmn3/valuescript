@@ -28,9 +28,12 @@ leaf fn 21 "vs.analyzer/vs-analyze"
 leaf fn 22 "vs.analyzer/vs-def-core"
 inline vs.analyzer/def-reads-local?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.analyzer/vs-def" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/def-reads-local?" [3 :var "form"] [4 :var "scope"]] [5 :let "nsym" [6 :any "no-axiom form-nth"] [7 :let "name" [8 :call "vs.analyzer/cljs-spelled" [9 :var "ns"] [10 :any "no-axiom reader-symbol-name"]] [11 :let "pk" [12 :any "dom deref"] [13 :let "dmeta" [14 :if [15 :any "= of other than numbers and chars"] [16 :any "dom deref"] [17 :const nil]] [18 :let "_p" [19 :if [20 :any "= of other than numbers and chars"] [21 :let "_" [22 :any "dom reset!"] [23 :any "dom reset!"]] [24 :const nil]] [25 :let "_pv" [26 :if [27 :let "or__0" [28 :call "vs.analyzer/meta-form-private?" [29 :call "vs.analyzer/reader-symbol-meta-form" [30 :var "nsym"]]] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :call "vs.analyzer/meta-form-private?" [35 :var "dmeta"]]]] [36 :call "vs.analyzer-scope/nsc-mark-private!" [37 :var "ns"] [38 :var "name"]] [39 :const nil]] [40 :let "_'1" [41 :call "vs.analyzer/ns-add-def" [42 :var "ns"] [43 :var "name"]] [44 :let "_'2" [45 :if [46 :any "no-axiom string-starts-with?"] [47 :const nil] [48 :call "vs.analyzer-scope/nsc-add-def!" [49 :var "ns"] [50 :any "str of other than a text and a raw number"]]] [51 :call "vs.analyzer/vs-analyze" [52 :call "vs.analyzer/def-local-form" [53 :var "form"] [54 :var "ns"] [55 :var "dmeta"]] [56 :var "scope"] [57 :var "ns"] [58 :var "opts"]]]]]]]]]] [59 :call "vs.analyzer/vs-def-core" [60 :var "form"] [61 :var "scope"] [62 :var "ns"] [63 :var "opts"]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/def-meta-form r:g:vs.analyzer/def-meta-kind w:g:vs.analyzer/def-meta-form w:g:vs.analyzer/def-meta-kind
 own 4 s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0,c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -26,9 +26,12 @@ leaf fn 19 ":"
 inline vs.reader/vs-read-token
 inline vs.reader/vs-token-slash
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-keyword"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.reader/vs-read-keyword" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :any "= of other than numbers and chars"] [6 :let "_'1" [7 :call "vs.reader/cursor-advance-byte" [8 :var "reader"]] [9 :let "token" [10 :call "vs.reader/vs-read-token" [11 :var "reader"]] [12 :let "slash" [13 :call "vs.reader/vs-token-slash" [14 :var "token"]] [15 :if [16 :any "no-axiom vs.core/num-ge"] [17 :any "no-axiom reader-keyword"] [18 :any "no-axiom reader-keyword"]]]]] [19 :let "token'1" [20 :call "vs.reader/vs-read-token" [21 :var "reader"]] [22 :let "slash'1" [23 :call "vs.reader/vs-token-slash" [24 :var "token'1"]] [25 :if [26 :any "no-axiom vs.core/num-ge"] [27 :any "no-axiom reader-keyword"] [28 :any "no-axiom reader-keyword"]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 1 alloc,read-cell,write-cell,throw,any r:g:vs.reader/rc-mode r:p0 w:p0
 own 1 b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

@@ -14,9 +14,12 @@ inline vs.jit-wasm/-acc-data
 inline vs.jit-wasm/-acc-data-copy
 inline vs.jit-wasm/-acc-len
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/-acc-seal" ["h" "tk"] [1 :let "d" [2 :call "vs.jit-wasm/-acc-data" [3 :var "h"]] [4 :let "n" [5 :call "vs.jit-wasm/-acc-len" [6 :var "h"]] [7 :if [8 :let "and__0" [9 :any "= of other than numbers and chars"] [10 :if [11 :var "and__0"] [12 :any "= of other than numbers and chars"] [13 :var "and__0"]]] [14 :let "_" [15 :call "vs.jit-wasm/frame-set-slot-int" [16 :var "d"] [17 :const -6] [18 :var "tk"]] [19 :let "_'1" [20 :call "vs.jit-wasm/frame-set-slot-int" [21 :var "d"] [22 :const -1] [23 :const 0]] [24 :var "d"]]] [25 :let "b" [26 :call "vs.jit-wasm/-acc-data-copy" [27 :var "d"] [28 :var "n"] [29 :var "n"]] [30 :let "_'2" [31 :call "vs.jit-wasm/frame-set-slot-int" [32 :var "b"] [33 :const -6] [34 :var "tk"]] [35 :let "_'3" [36 :call "vs.jit-wasm/frame-set-slot-int" [37 :var "b"] [38 :const -1] [39 :const 0]] [40 :var "b"]]]]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 2 alloc,read-cell,write-cell
 own 2 b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

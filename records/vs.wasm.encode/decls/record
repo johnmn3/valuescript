@@ -29,9 +29,12 @@ inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/vec-of
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:tuple [:any [:no-summary "vs.form-runtime/formNth"]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any [:no-summary "vs.core/rt-kw-text"]]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.encode/decls" ["ctx"] [1 :let "td" [2 :call "vs.wasm.encode/items-of" [3 :var "ctx"] [4 :any "op quote"]] [5 :loop [["i" [6 :const 0]] ["v" [7 :op "vector" []]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :op "count" ["any"] [12 :var "td"]]] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]] [16 :let "x" [17 :any "dom nth"] [18 :let "j" [19 :call "vs.wasm.encode/fidx" [20 :var "x"] [21 :const ":-"]] [22 :let "r" [23 :if [24 :any "no-axiom vs.core/num-ge"] [25 :call "vs.wasm.encode/kwv" [26 :call "vs.wasm.encode/fnth" [27 :var "x"] [28 :op "inc" ["box"] [29 :var "j"]]]] [30 :const ":i32"]] [31 :op "conj" ["any" "any"] [32 :var "v"] [33 :any "vector-items"]]]]]] [34 :var "v"]]]]]
+cost none :any 4
 caps
 cons alloc
 effect 1 alloc,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

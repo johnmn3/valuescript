@@ -26,9 +26,12 @@ leaf fn 19 "\x01wasm\x00bit-and"
 inline vs.wasm.backend/d-guard-test-arr
 inline vs.wasm.backend/d-guard-test-dbl
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4] [:or :nil t5]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-guard-test-f" ["mask" "smask" "amask" "dmask" "fmask"] [1 :loop [["p" [2 :const 0]] ["t" [3 :const nil]]] [4 :if [5 :any "op < on a non-number"] [6 :recur [7 :any "op inc on a non-number"] [8 :if [9 :let "or__0" [10 :call "vs.jit-wasm/w5-guard-has?" [11 :var "mask"] [12 :var "p"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :call "vs.jit-wasm/w5-guard-has?" [18 :var "smask"] [19 :var "p"]] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :call "vs.jit-wasm/w5-guard-has?" [25 :var "amask"] [26 :var "p"]] [27 :if [28 :var "or__2"] [29 :var "or__2"] [30 :let "or__3" [31 :call "vs.jit-wasm/w5-guard-has?" [32 :var "dmask"] [33 :var "p"]] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :call "vs.jit-wasm/w5-guard-has?" [38 :var "fmask"] [39 :var "p"]]]]]]]]]] [40 :let "g" [41 :if [42 :call "vs.jit-wasm/w5-guard-has?" [43 :var "mask"] [44 :var "p"]] [45 :call "vs.wasm.backend/d-guard-test-one" [46 :var "p"]] [47 :if [48 :call "vs.jit-wasm/w5-guard-has?" [49 :var "smask"] [50 :var "p"]] [51 :call "vs.wasm.backend/d-guard-test-str" [52 :var "p"]] [53 :if [54 :call "vs.jit-wasm/w5-guard-has?" [55 :var "amask"] [56 :var "p"]] [57 :call "vs.wasm.backend/d-guard-test-arr" [58 :var "p"] [59 :const 1]] [60 :if [61 :call "vs.jit-wasm/w5-guard-has?" [62 :var "dmask"] [63 :var "p"]] [64 :call "vs.wasm.backend/d-guard-test-arr" [65 :var "p"] [66 :const 2]] [67 :call "vs.wasm.backend/d-guard-test-dbl" [68 :var "p"]]]]]] [69 :if [70 :any "no-axiom nil?"] [71 :var "g"] [72 :call "vs.compiler-utils/dsl-list3" [73 :any "op quote"] [74 :var "t"] [75 :var "g"]]]] [76 :var "t"]]] [77 :var "t"]]]]
+cost none :any 5
 caps
 cons alloc
 effect 5 alloc,any
 own 5 s,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

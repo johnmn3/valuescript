@@ -22,9 +22,12 @@ inline vs.jit-wasm/w9-el?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :long t5 t8] [:Join :long t6 t7] [:Join t10 t9 t5] [:Join t4 t2 t10] [:Join t5 :long t6] [:Join t8 t7 t9] [:Num t2]] [:fn [[[:or :nil t0] t1 t2 t3 t4] t5]]]
 typed 0 any,any,long,any,any>any fn$t0
 typed 1 any,any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.jit-wasm/w9-scan-args" ["ba" "k" "i" "pslot" "elem-pos"] [1 :if [2 :any "no-axiom vs.core/num-ge"] [3 :var "elem-pos"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w9-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const -1] [15 :call "vs.jit-wasm/w9-scan-args" [16 :var "ba"] [17 :var "k"] [18 :op "inc" ["box"] [19 :var "i"]] [20 :var "pslot"] [21 :var "i"]]] [22 :if [23 :call "vs.jit-wasm/w7i-refs-slot?" [24 :var "ai"] [25 :var "pslot"]] [26 :const -1] [27 :if [28 :call "vs.jit-wasm/w9-pure-cap?" [29 :var "ai"]] [30 :call "vs.jit-wasm/w9-scan-args" [31 :var "ba"] [32 :var "k"] [33 :op "inc" ["box"] [34 :var "i"]] [35 :var "pslot"] [36 :var "elem-pos"]] [37 :const -1]]]]]]]
+cost none :any 2
 caps
 cons alloc
 effect 5 alloc,read-cell,any
 own 5 s,b,s,b,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

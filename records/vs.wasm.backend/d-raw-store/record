@@ -30,9 +30,12 @@ leaf fn 23 "vs.core/num-equals"
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/d-raw-kind=
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] :long :long [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/w5-aset-stmt-vt"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-raw-store" ["cx" "ix" "env" "ik" "li" "lw" "vt" "sv"] [1 :if [2 :call "vs.analyzer/ty-double?" [3 :var "vt"]] [4 :call "vs.compiler-utils/dsl-list5" [5 :any "op quote"] [6 :call "vs.wasm.backend/d-raw-addr" [7 :var "cx"] [8 :var "ix"] [9 :var "env"] [10 :var "ik"] [11 :var "li"] [12 :var "lw"]] [13 :var "sv"] [14 :const ":offset"] [15 :const 24]] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const ":-"] [19 :const ":none"] [20 :call "vs.wasm.backend/d-raw-kind=" [21 :var "lw"] [22 :const 6]] [23 :call "vs.compiler-utils/dsl-list5" [24 :any "op quote"] [25 :call "vs.wasm.backend/d-raw-addr" [26 :var "cx"] [27 :var "ix"] [28 :var "env"] [29 :var "ik"] [30 :var "li"] [31 :var "lw"]] [32 :if [33 :any "= of other than numbers and chars"] [34 :call "vs.compiler-utils/dsl-list2" [35 :any "op quote"] [36 :var "sv"]] [37 :if [38 :call "vs.analyzer/ty-long?" [39 :var "vt"]] [40 :call "vs.compiler-utils/dsl-list2" [41 :any "op quote"] [42 :var "sv"]] [43 :var "sv"]]] [44 :const ":offset"] [45 :const 24]] [46 :call "vs.compiler-utils/dsl-list5" [47 :any "op quote"] [48 :call "vs.wasm.backend/d-raw-addr" [49 :var "cx"] [50 :var "ix"] [51 :var "env"] [52 :var "ik"] [53 :var "li"] [54 :var "lw"]] [55 :if [56 :any "= of other than numbers and chars"] [57 :call "vs.compiler-utils/dsl-list2" [58 :any "op quote"] [59 :var "sv"]] [60 :if [61 :any "= of other than numbers and chars"] [62 :call "vs.compiler-utils/dsl-list2" [63 :any "op quote"] [64 :call "vs.compiler-utils/dsl-list2" [65 :any "op quote"] [66 :var "sv"]]] [67 :var "sv"]]] [68 :const ":offset"] [69 :const 24]]]]]
+cost none :callee 2
 caps
 cons alloc
 effect 8 alloc,any
 own 8 s,s,s,b,b,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e

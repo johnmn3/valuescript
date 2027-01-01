@@ -51,9 +51,12 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.wasm.backend/d-self-raw-call" ["cx" "node" "env"] [1 :let "ts" [2 :call "vs.jit-wasm/w5-typed-self-of" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]]] [5 :let "fi" [6 :call "vs.jit-wasm/w5-self-raw-fi" [7 :var "env"]] [8 :let "s0" [9 :call "vs.wasm.backend/rung-s" [10 :var "cx"] [11 :const 0]] [12 :if [13 :let "or__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "or__1" [19 :any "no-axiom not"] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :any "no-axiom not"]]]]] [24 :call "vs.wasm.backend/gap!" [25 :const :other]] [26 :let "sig" [27 :any "dom nth"] [28 :let "ps" [29 :any "dom nth"] [30 :let "args" [31 :call "vs.compiler-utils/form-range" [32 :any "count-receiver"] [33 :fn []]] [34 :let "tc" [35 :call "vs.compiler-utils/dsl-list*" [36 :any "op quote"] [37 :call "vs.compiler-utils/form-concat" [38 :call "vs.compiler-utils/dsl-list3" [39 :var "s0"] [40 :var "fi"] [41 :var "sig"]] [42 :var "args"]]] [43 :call "vs.compiler-utils/dsl-list3" [44 :any "op quote"] [45 :call "vs.compiler-utils/dsl-list3" [46 :any "op quote"] [47 :var "tc"] [48 :call "vs.compiler-utils/dsl-list1" [49 :any "op quote"]]] [50 :var "s0"]]]]]]]]]]]
+cost none :callee 3
 caps
 cons alloc
 effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e
