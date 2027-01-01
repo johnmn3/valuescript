@@ -299,6 +299,38 @@
                    (filter (fn [x] (re-matches #"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*" x)) (plan/names-made (plan/deps-part rd logical) n)))]
     (when (seq names) [[:eval nsf] [:eval (str "(declare " (str/join " " names) ")")]])))
 
+(declare word-in?)
+(defn taken-in-whole
+  "the namespaces whose names a file takes whole, by its ns form nsf (or nil): each of a (:use …) clause, and of a (:require …)
+   one each spec with `:refer :all`; and by its text t, each it requires or uses at the top level where such a word stands.
+   MEASURED (2027-01-01, usermanager's 150 files): every ns form split for it took 0.9 s of a first launch, so only one with such a word is"
+  [nsf t]
+  (let [inner (fn [x] (let [x (str/trim x)] (ses/split-forms (.slice x 1 (dec (.-length x))))))
+        named (fn [c] (rd/requires (str "(ns x " c ")") "clj"))
+        all? (fn [x] (some? (re-find #":refer\s+:all" x)))]
+    (vec (distinct (concat (when (and nsf (or (word-in? nsf "(:use") (word-in? nsf ":all"))) (mapcat (fn [c] (cond (str/starts-with? c "(:use") (named c)
+                                                           (and (str/starts-with? c "(:require") (all? c)) (mapcat (fn [x] (when (all? x) (named (str "(:require " x ")")))) (inner c))))
+                                             (map str/trim (inner nsf))))
+                           (when (or (<= 0 (records/find-bytes t "(use " 0)) (<= 0 (records/find-bytes t ":refer :all" 0))) (rd/top-level-requires t)))))))
+
+(defn- served-names-given
+  "names-given for those of the namespaces ns that the served stream holds (its bundle's file eve): the evals that make their
+   public names known before the stream's records are installed. The private ones are read from the source the stream was
+   compiled from (its files.sha256, under root). MEASURED before (2027-01-01): `(:use [clojure.java.io :only (as-file copy)])`,
+   clojure.java.shell's, and `:refer :all` of it took no name, `Unable to resolve symbol: copy in this context`"
+  [root eve ns]
+  (let [text (if (seq ns) (plan/stream-part eve (fs/read-text eve)) "")
+        files (delay (map (fn [l] (last (str/split l #"  "))) (str/split-lines (or (fs/read-text (str (fs/dirname eve) "/files.sha256")) ""))))]
+    (vec (mapcat (fn [n]
+                   (let [path (str "/" (str/replace (str/replace n "." "/") "-" "_")) lead (str "\nG " n "\n") i (records/find-bytes text lead 0)]
+                     (when-let [f (when (<= 0 i) (first (filter (fn [f] (some (fn [x] (str/ends-with? f (str path x))) [".vs" ".cljc" ".clj"])) @files)))]
+                       (let [ends (filter pos? [(records/find-bytes text "\nG " (inc i)) (records/find-bytes text "\nE\n" (inc i))])
+                             private (into #{} (keep (fn [x] (when (re-find #"^\((defn-|\S+\s+\^(:private|\{[^}]*:private true))" x) (ses/def-head x)))
+                                                     (ses/split-forms (or (fs/read-text (str root "/" f)) ""))))
+                             names (remove private (plan/names-made (.slice text i (if (empty? ends) (.-length text) (reduce min ends))) n))]
+                         (when (seq names) [[:eval (str "(ns " n ")")] [:eval (str "(declare " (str/join " " names) ")")]])))))
+                 ns))))
+
 (defn- inc-steps
   "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
    stands as its records -> {:steps (ses/run-requests) :types :stream :lacks}. Of the files that stand, and of the served
@@ -373,6 +405,7 @@
                       (map (fn [[i takes]] [(str "unit-" (tag (:logical (nth part (dec i)))) ".vsrb")
                                             (fn [t] (when-let [m (plan/asked-lacking t takes)] (if (empty? m) "" (plan/unit-bundle-of rd rec m))))]) (:units given))))
      :first (vec (mapcat (fn [f] (let [l (:logical f)] (when-not (contains? changed l) (when-let [n (get whole l)] (names-given rd rec l (:nsf f) n))))) part))
+     :taken (when stream (vec (distinct (mapcat (fn [f] (taken-in-whole (:nsf f) (text-of (:logical f)))) loaded))))   ;; of the stream's namespaces or another's
      :steps (loop [i 0 facts [] out []]
               (if (>= i (count part))
                 out
@@ -487,8 +520,9 @@
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream takes bundle-of lacks callers edited asks lacking other? keep-in] known :first} eve whole? stamp!]
-  (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
+  [ctx img key lay rec {:keys [steps types stream takes bundle-of lacks callers edited asks lacking other? keep-in taken] own :first} eve whole? stamp!]
+  (let [known (into (served-names-given (:vsroot ctx) eve taken) own)
+        rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
         base stream   ;; the stream's bundle; `stream` is the requests' below
         ;; what comes before the first file it compiles, after the stream's bundle: the session started ahead was given these of the
         ;; launch before, and stands when they are the first of this one's

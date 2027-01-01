@@ -801,6 +801,14 @@
         (is (= [] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" ["lib/mac"])) ["lib/mac"])))))
     (fs/rm-rf root)))
 
+(deftest whose-names-a-file-takes-whole
+  (let [t (fn [nsf] (run/taken-in-whole nsf ""))]
+    (is (= ["a.b" "c"] (t "(ns p (:use [a.b :only (x y)] c) (:require [d :as e] [f :refer [g]]))")) "each of a :use")
+    (is (= ["h"] (t "(ns p \"doc\" (:require [d :as e] [h :as i :refer :all] [f :refer [all]]))")) "of a :require, the one that says so")
+    (is (= [] (t "(ns p (:require [d :as e]))")))
+    (is (= ["q.r"] (run/taken-in-whole nil "(use 'q.r)\n(println 1)\n")) "a use at the top level")
+    (is (= [] (run/taken-in-whole nil "(require 'q.r)\n")))))
+
 (deftest what-a-session-was-given-is-kept-for-the-last-few
   ;; MEASURED before (2027-01-01): the fifth set of libraries used ended the launch, `RUN-TRIP … vs.main.fs/dir?`
   (let [top "/.ahead-scratch" keep! (fn [n] (run/ahead-keep! (str top "/" n) "eve" "takes" [[:inst "u.vsrb" n]] nil))]
