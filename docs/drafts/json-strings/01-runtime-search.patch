@@ -1,0 +1,157 @@
+diff --git a/src/vs/cljs/json.vs b/src/vs/cljs/json.vs
+index 06d4860a5a5..1d5f40870ff 100644
+--- a/src/vs/cljs/json.vs
++++ b/src/vs/cljs/json.vs
+@@ -32,53 +32,52 @@
+         c (hex-digit (.charCodeAt s (+ p 2))) d (hex-digit (.charCodeAt s (+ p 3)))]
+     (if (or (< a 0) (< b 0) (< c 0) (< d 0)) -1 (+ (* 4096 a) (* 256 b) (* 16 c) d))))
+ 
++(defn- unescape-u
++  "the \\uXXXX escape whose backslash is at q, a surrogate pair too: [text index-after-it]"
++  [s q]
++  (let [u (hex4 s (+ q 2))]
++    (cond
++      (< u 0) (fail s q "bad \\u escape")
++      (and (>= u 55296) (<= u 56319)
++           (= (.charCodeAt s (+ q 6)) 92)
++           (= (.charCodeAt s (+ q 7)) 117))
++      (let [lo (hex4 s (+ q 8))]
++        (if (and (>= lo 56320) (<= lo 57343))
++          [(char (+ 65536 (* 1024 (- u 55296)) (- lo 56320))) (+ q 12)]
++          [(char 65533) (+ q 6)]))
++      (and (>= u 55296) (<= u 57343)) [(char 65533) (+ q 6)]
++      :else [(char u) (+ q 6)])))
++
++(defn- unescape-1
++  "the text of the two-byte escape whose second byte is d, nil when JSON has none"
++  [d]
++  (cond (= d 34) "\"" (= d 110) "\n" (= d 92) "\\" (= d 116) "\t" (= d 114) "\r" (= d 47) "/"
++        (= d 98) "\b" (= d 102) "\f" :else nil))
++
+ (defn- read-string-escaped
+-  "a string token holding an escape, from its opening quote at p: [value end], read a character at a time — the runs
+-   between escapes cut whole with subs (read-string-at cuts a token with none)"
++  "a string token holding an escape, from its opening quote at p: [value end]. The runs between escapes are cut whole
++   with subs, and the next quote and the next backslash are found by the runtime's search (read-string-at cuts a token
++   with none); each is searched again only once the walk has passed it, so a text is searched once for each"
+   [s p]
+-  (let [n (count s)]
+-    (loop [q (inc p)
+-           from (inc p)
++  (let [n (count s)
++        next-of (fn [t from] (let [i (clojure.string/index-of s t from)] (if (nil? i) n i)))]
++    (loop [from (inc p)
++           qm (next-of "\"" (inc p))
++           bm (next-of "\\" (inc p))
+            parts []]
+-      (if (>= q n)
+-        (fail s p "unterminated string")
+-        (let [c (.charCodeAt s q)]
+-          (cond
+-            (= c 34) [(apply str (conj parts (subs s from q))) (inc q)]
+-            (= c 92)
+-            (let [d (.charCodeAt s (inc q))
+-                  parts (conj parts (subs s from q))]
+-              (if (= d 117)
+-                (let [u (hex4 s (+ q 2))]
+-                  (cond
+-                    (< u 0) (fail s q "bad \\u escape")
+-                    (and (>= u 55296) (<= u 56319)
+-                         (= (.charCodeAt s (+ q 6)) 92)
+-                         (= (.charCodeAt s (+ q 7)) 117))
+-                    (let [lo (hex4 s (+ q 8))]
+-                      (if (and (>= lo 56320) (<= lo 57343))
+-                        (recur (+ q 12) (+ q 12)
+-                               (conj parts
+-                                     (char (+ 65536 (* 1024 (- u 55296))
+-                                              (- lo 56320)))))
+-                        (recur (+ q 6) (+ q 6) (conj parts (char 65533)))))
+-                    (and (>= u 55296) (<= u 57343))
+-                    (recur (+ q 6) (+ q 6) (conj parts (char 65533))) :else
+-                    (recur (+ q 6) (+ q 6) (conj parts (char u)))))
+-                (let [e (cond
+-                          (= d 110) (char 10)
+-                          (= d 116) (char 9)
+-                          (= d 114) (char 13)
+-                          (= d 98) (char 8)
+-                          (= d 102) (char 12)
+-                          (= d 34) "\""
+-                          (= d 92) "\\"
+-                          (= d 47) "/"
+-                          :else nil)]
+-                  (if (nil? e)
+-                    (fail s q "bad escape")
+-                    (recur (+ q 2) (+ q 2) (conj parts e))))))
+-            :else (recur (inc q) from parts)))))))
++      (cond
++        (and (= qm n) (= bm n)) (fail s p "unterminated string")
++        (< qm bm) [(apply str (conj parts (subs s from qm))) (inc qm)]
++        :else
++        (let [d (.charCodeAt s (inc bm))
++              u (if (= d 117) (unescape-u s bm) nil)
++              e (if (nil? u) (unescape-1 d) (nth u 0))
++              q (if (nil? u) (+ bm 2) (nth u 1))]
++          (when (nil? e) (fail s bm "bad escape"))
++          (recur q
++                 (if (< qm q) (next-of "\"" q) qm)
++                 (next-of "\\" q)
++                 (conj (conj parts (subs s from bm)) e)))))))
+ 
+ (defn- read-string-at
+   "a string token from its opening quote at p: [value end]. A token with no escape — the base64 body a host frame
+@@ -175,25 +174,39 @@
+   (let [h "0123456789abcdef"]
+     (str "\\u00" (subs h (quot c 16) (+ 1 (quot c 16))) (subs h (rem c 16) (+ 1 (rem c 16))))))
+ 
++(defn- escape-of [c]
++  (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t"
++        (= c 8) "\\b" (= c 12) "\\f" (< c 32) (u-escape c) :else nil))
++
++(defn- quote-long
++  "quote-str of a long text by the runtime's own search and replace, one pass a character that JSON escapes and the text
++   holds: the backslash first, since the others write one"
++  [s]
++  (loop [c -1 s (if (nil? (clojure.string/index-of s "\\")) s (clojure.string/replace s "\\" "\\\\"))]
++    (cond (= c 32) (str "\"" s "\"")
++          (= c -1) (recur 0 (if (nil? (clojure.string/index-of s "\"")) s (clojure.string/replace s "\"" "\\\"")))
++          :else (let [t (str (char c))]
++                  (recur (inc c) (if (nil? (clojure.string/index-of s t)) s (clojure.string/replace s t (escape-of c))))))))
++
+ (defn quote-str
+   "the JSON string literal of `s`: the quote, the backslash and the control characters escaped; other bytes as they are"
+   [s]
+-  (let [n (count s)
+-        plain? (loop [i 0]
+-                 (if (= i n)
+-                   true
+-                   (let [c (.charCodeAt s i)] (if (or (< c 32) (= c 34) (= c 92)) false (recur (inc i))))))]
+-    (if plain?
+-      (str "\"" s "\"")
+-      (loop [i 0 from 0 out ["\""]]
+-        (if (= i n)
+-          (apply str (conj out (subs s from n) "\""))
+-          (let [c (.charCodeAt s i)
+-                e (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t"
+-                        (= c 8) "\\b" (= c 12) "\\f" (< c 32) (u-escape c) :else nil)]
+-            (if (nil? e)
+-              (recur (inc i) from out)
+-              (recur (inc i) (inc i) (conj out (subs s from i) e)))))))))
++  (let [n (count s)]
++    (if (> n 128)
++      (quote-long s)
++      (let [plain? (loop [i 0]
++                     (if (= i n)
++                       true
++                       (let [c (.charCodeAt s i)] (if (or (< c 32) (= c 34) (= c 92)) false (recur (inc i))))))]
++        (if plain?
++          (str "\"" s "\"")
++          (loop [i 0 from 0 out ["\""]]
++            (if (= i n)
++              (apply str (conj (conj out (subs s from n)) "\""))
++              (let [e (escape-of (.charCodeAt s i))]
++                (if (nil? e)
++                  (recur (inc i) from out)
++                  (recur (inc i) (inc i) (conj (conj out (subs s from i)) e)))))))))))
+ 
+ (defn nan?
+   "is `x` NaN — the one number neither below nor at-or-above 0 (MEASURED: `(= x x)` is true for NaN on this runtime)"

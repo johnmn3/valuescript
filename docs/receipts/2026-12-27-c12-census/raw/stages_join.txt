@@ -1,0 +1,6 @@
+count (mapv line)                               10.61  50000
+count (doall (map line))                        14.25  50000
+count (doall (map inc))                          3.67  50000
+apply str (interpose nl (map line))             34.25  1312480
+str/join nl (map line)                          10.61  1312480
+str/join nl (mapv line)                         10.61  1312480

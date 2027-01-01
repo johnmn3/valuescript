@@ -1,0 +1,22 @@
+diff --git a/scripts/vs-wasm-leg b/scripts/vs-wasm-leg
+index 00e87d9a198..5e492543ff1 100755
+--- a/scripts/vs-wasm-leg
++++ b/scripts/vs-wasm-leg
+@@ -3410,7 +3410,7 @@ run_program() {
+   "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 ${rsa[@]+"${rsa[@]}"} --dir "$PWD::/" "$RUN_TMP/$stem.wasm" ${PROG_ARGS[@]+"${PROG_ARGS[@]}"} \
+     2> >(tee "$RUN_TMP/run.err" >&2)
+   rc=$?
+-  wait $! 2>/dev/null
++  wait ${!:-} 2>/dev/null
+   [ "$rc" = 0 ] || trap_frames "$RUN_TMP/$stem.wasm" "$RUN_TMP/run.err" "$RUN_TMP/$stem.names"
+   exit "$rc"
+ }
+@@ -4462,7 +4462,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args
+     "$VSROOT/src/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
+       ${args[@]+-- "${args[@]}"} 2> >(tee "$t/run.err" >&2)
+     rc=$?
+-    wait $! 2>/dev/null
++    wait ${!:-} 2>/dev/null
+     # the frames: through the threads module's own map when it carries one (THE MESH LINK, mesh_link_map — no rebase, no
+     # python3), else rebased onto the plain module (the transform keeps every function's index: mesh_trace_rebase)
+     if [ "$rc" != 0 ] && grep -aq 'sourceMappingURL' "$t/$stem.threads.wasm" 2>/dev/null; then

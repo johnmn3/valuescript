@@ -1,0 +1,67 @@
+--- a/docs/perf-research/impl/PATHS.md	2026-12-30 05:44:25.745152094 +0000
++++ b/docs/perf-research/impl/PATHS.md	2026-12-30 05:45:27.011320060 +0000
+@@ -15,30 +15,36 @@
+ 
+ ## Status
+ 
++**Re-read against the source on 2026-12-30, at main 958fa00a9e2.** The table as last filled (2026-12-02) still called most
++of these levers "planned" or "not started". Each state below was read in the source at that commit. "Landed" means the
++code is there; it does not say a gain was measured, and the before → after column stays empty where no receipt was read.
++The commit column names the commit that introduced the code where its message says so. The sections after the table are the
++plan as written on 2026-12-02.
++
+ | lever | stage | state | before → after (native ns/op) | tests | commit |
+ |---|---|---|---|---|---|
+-| deref-atom-first | A | planned (unit A) | | | |
+-| reset-direct-write | A | planned (unit A) | | | |
+-| get-door | A + B | (a) planned (unit A) · (b) the number key's scratch probe and (d) the one-row keyword read: kernel, Stage B · (c) the hash in the keyword block: NOT BUILT — a block layout change, needs a ruling | | | |
+-| nth-direct-leaf | A + B | (a) planned (unit A) · (b) O(1) position and count on an ASCII leaf: kernel, Stage B | | | |
+-| seq-entry-kind-first | A | (a) planned (unit A) · (c) planned (unit A) · (b) a list step without a seal: needs a ruling, switch only (Stage B, with seal-at-crossing) | | | |
+-| str-concat-once | B | moved to Stage B: the one-leaf build is `scat`'s (kernel); nothing in core.vs can do it | | | |
+-| vec-reduce-kernel | A | (a) on main already — to confirm by measurement · (b) planned (unit A): a prefilter of existing rows; the raw row is Stage B | | | |
+-| identical-inline | C | not started | | | |
+-| literal-eq-inline | C | not started | | | |
+-| vec-assoc-in-place | C | not started (transient rewrite: no ruling; in-place for a sole holder: switch only) | | | |
+-| protocol-direct-call | C | not started (cache half; raw-argument half: switch only) | | | |
+-| seq-loop-cursor | C | not started | | | |
+-| map-literal-no-temporaries | C | not started | | | |
+-| unshared-atom-loop | C | not started | | | |
+-| record-struct | C | not started (plan first) | | | |
++| deref-atom-first | A | landed: `deref` asks for an atom or volatile first (core.vs, THE ATOM FIRST) |  | `paths_direct_entries_test.vs` |  |
++| reset-direct-write | A | landed (core.vs, THE DIRECT WRITE) |  | `paths_direct_entries_test.vs` |  |
++| get-door | A + B | (a) landed, now one kernel row at the call: THE GET DOOR (analyzer.vs `gd-*`, program_runtime.vs `$pm_get_door`) · (b) landed: a number key probes from the thread's key scratch (`$pg_hm_get_num`) · (c), (d) not re-read |  | `paths_direct_entries_test.vs` | `e6d379f4f9c` |
++| nth-direct-leaf | A + B | (a) landed (core.vs `prog--nth--2` / `--3`) · (b) O(1) position on an ASCII leaf landed (program_runtime.vs `$str_upos`, P7) |  | `paths_direct_entries_test.vs` |  |
++| seq-entry-kind-first | A | (a), (c) landed (core.vs `vs-first`, `prog-h-lzixc`) · (b) a list step without a seal landed after the ruling of 2026-12-02 (eve.vs THE PENDING LIST SEAL) |  | `paths_direct_entries_test.vs` | (b) `debc03671d3` |
++| str-concat-once | B | landed: `(str s n)` writes the digits into the one result leaf (`rt-scat-int`) |  |  | `6df642e755d` |
++| vec-reduce-kernel | A | (a), (b) landed (core.vs `prog--reduce--3`, `prog-h-reduced?`) · the raw `reduced?` row that answers every kind is not built: `prog-h-reduced?`'s own note leaves it to the kernel |  | `paths_direct_entries_test.vs` |  |
++| identical-inline | C | landed as **THE SAME-WORD TEST** (P10; jit_wasm.vs `w5-ident-test?`, backend.vs `d-ident-test`): in test position, over locals and keyword literals, the same word answers inline; any other pair takes the call |  | `p10_ident_test.vs` | `92482b1a999` |
++| literal-eq-inline | C | landed as **THE SMALL-INTEGER TEST** (T5 way 3; jit_wasm.vs `w5-eqk-box-test?`, backend.vs `d-eqk-box-test`): `=` / `not=` of a boxed local and an integer literal 1 to 65,535, in test position. A keyword literal is identical-inline's arm |  |  | `41f43077efa`, `6c6cdacb472`, `8d5d471c9e3` |
++| vec-assoc-in-place | C | the transient rewrite landed as **P9** (analyzer.vs `zh-init-ok?`: a loop accumulator seeded from a local vector), and **THE ASSOC CHAIN** (`prog-h-ac-*`: assocs with no named answer between them). An in-place write decided at run time for a sole holder is absent: the ruling of 2026-12-23 allows only what the compiler proves (docs/memory-model.md) |  | `zh_local_seed_test.vs` | `f72cf0fbae4`, `52ab21b599b` |
++| protocol-direct-call | C | the cache half landed as **THE PROTOCOL CALL-SITE CACHE** (P2; program_runtime.vs `$ptc_entry`, macros.vs `rt-ptc-call1` to `3`). The raw-argument half: no trace found |  |  | `caf78897e81` |
++| seq-loop-cursor | C | landed: a hand-written walk of `(seq X)` runs over an index while X is a vector (analyzer.vs THE SEQ CURSOR) |  |  | `fbd2c19ca55` |
++| map-literal-no-temporaries | C | landed as **THE LITERAL ON THE DATA STACK**: a map of 4 to 32 pairs, a set of up to 64 items, a vector of 7 to 64 (jit_wasm.vs `w5-dslit-name`) |  | `dstack_test.vs` | `e41e5a89724`, landing #22 `e8153743cd1` |
++| unshared-atom-loop | C | landed as **THE UNSHARED ATOM / CELL** (ESC; analyzer.vs `ua-let-form`): an atom or volatile that only its frame touches is loop locals |  | `unshared_atom_test.vs` | source `c93494bdcf5`; later ESC commits 2026-12-06 and 12-07 |
++| record-struct | C | landed: a defrecord instance is one struct block |  |  | `f775a231e10`, `69bc00f60e1` |
+ | frame-aggregates-never-built | C | on main already — to confirm by measurement | | | |
+ | view-type-land | C | on main already — to confirm by measurement | | | |
+-| small-vector-tuple-default | C | measure first | | | |
+-| multimethod-exact-path | B | not started | | | |
+-| known-swap-fn-test | B | not started | | | |
+-| swap-known-arith-entry | B | not started | | | |
+-| seal-at-crossing | B | not started (switch only: needs John's ruling) | | | |
++| small-vector-tuple-default | C | dropped: GEOMEAN-LEVERS §4.4, "no scoreboard row has that shape" |  |  |  |
++| multimethod-exact-path | B | landed as **THE EXACT DOOR** (program_runtime.vs `$mfn_call`, `$mfn_door`). Until `d9f5a4d7c2f` no user call reached the door at the call site |  |  | `c49f68dc6d4`, `b432630dfcc`, `d9f5a4d7c2f` |
++| known-swap-fn-test | B | landed as P8: the fn's name is read once into one word and compared with constants (program_runtime.vs `$ksw_word`, `$f_ksw`), where it was read byte by byte up to seven times |  |  | `b263fd4a08e` |
++| swap-known-arith-entry | B | landed for `+` of two integers (`rt-swap-add2`) |  |  | `864d8ba08a5` |
++| seal-at-crossing | B | landed as **THE PENDING SEALS** (eve.vs `coll_pending_p`, `list_seal_pending`): maps, vectors, lists and their nodes are sealed when their digest is first needed, on by default. Ruled 2026-12-02 |  |  | `c620bb48be8`, `debc03671d3` |
+ | vswap-plain-write | — | **REFUSED, not built**: a volatile is an ephemeral atom by standing ruling (core.vs "prog--vswap!--3 is prog--swap!--3"), and a plain write loses updates under the auto-parallel runtime | | | |
+ 
+ ## Unit A — Stage A, core.vs entries (ONE harvest, ONE probe pair)
+@@ -92,6 +98,7 @@
+ **Moved to Stage B (each needs a kernel row or a kernel edit)**: `str-concat-once`; the O(1) position and the count of
+ an ASCII leaf; the number key's probe from the thread key scratch; a raw `reduced?` row.
+ 
++**Fixed since** (program_runtime.vs `rt-str-char-at` converts NaN to index 0 and answers not-found past the range).
+ **A defect the hand check found on the SHIPPED pair** (builder ff7d2555465f66ff, tree 33ba6f44a5e; not made by this
+ unit): `(get "abc" ##NaN)` TRAPS the instance — wasm `invalid conversion to integer` inside the kernel row
+ `str-char-at`, which truncates its key with a trapping conversion; a key past the i32 range (1e300) is the same

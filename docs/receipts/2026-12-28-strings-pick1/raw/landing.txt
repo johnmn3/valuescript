@@ -1,0 +1,11 @@
+Mon Dec 28 17:08:13 UTC 2026
+VS-BUILD stale set: 0 records in 0 files (12:09:23 PM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (12:09:24 PM ET)
+VS-BUILD RECORDS-CHECK: definitions 23861 · stale 0 · doubled 0 · layout value 17656 c (12:10:14 PM ET)
+VS-BUILD linked /tmp/claude-0/s/511435110100/scratchpad/p1/land/link/byform.wasm 7741c96927ecb319 (12:30:42 PM ET)
+VS-BUILD land: SPEED-GATE: new 7741c96927ecb319 11.56 s · previous 7b174cfe60108016 12.89 s · ratio 0.90 (tolerance 1.036) -> PASS (12:42:19 PM ET) BYFORM-LAND DONE: nine files in /tmp/claude-0/s/511435110100/scratchpad/p1/land/link/land (12:42:19 PM ET)  (12:42:19 PM ET)
+VS-BUILD INSTALLED builder 7741c96927ecb319 core 1898d63b804fe75b kernel 8f37b6e82e2b1a13 runtime cba89232d69736b6 (12:42:20 PM ET)
+VS-BUILD callees: UNRESOLVED-CALLEES: sites=1172 names=42 allowed=1172 stale=0 -> CLEAN (12:43:06 PM ET)
+VS-BUILD records: the landing wrote none (clean) (12:43:06 PM ET)
+VS-BUILD dev image (its own process, rc 0): vs: compiling the build (toolchain/vs-build.vs) (once per build) ... (01:09:52 PM ET)
+VS-BUILD re-stamp: the universe minted by the installed pair 7741c96927ecb319 (rc 0, 897 s) (01:25:44 PM ET)

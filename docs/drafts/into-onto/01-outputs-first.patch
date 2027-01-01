@@ -1,0 +1,44 @@
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index b66f00f0690..7aaea5d2f29 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -262,7 +262,7 @@
+ (declare prog-h-var-field-miss! prog-h-var-remove-watch prog-h-var-root! prog-h-var-set-check prog-h-var-set-validator prog-h-var-state prog-h-var-validate)
+ (declare prog-h-var-swap! prog-h-var-meta-swap!)
+ (declare prog-h-vfuture-force prog-h-vfuture-from-slot prog-h-vfuture-new prog-h-vfuture-settle! prog-h-vfuture? prog-h-vs-type)
+-(declare prog-h-walk-rec prog-h-xf-face prog-h-xf-stepfn prog-h-xf-segfn prog-h-xf-fnstage-before prog-h-xf-tuple prog-h-editable? prog-h-into-rf prog-h-transduce prog-h-xfname prog-h-xfseqn register-shape rt-acc-cat rt-acc-empty?)
++(declare prog-h-walk-rec prog-h-xf-face prog-h-xf-stepfn prog-h-xf-segfn prog-h-xf-fnstage-before prog-h-xf-tuple prog-h-editable? prog-h-into-rf prog-h-into-onto-rf prog-h-into-many? prog-h-transduce prog-h-xfname prog-h-xfseqn register-shape rt-acc-cat rt-acc-empty?)
+ (declare rt-acc-pop! rt-acc-set rt-acc-sized rt-acc? rt-acclist rt-accnew)
+ (declare rt-accpush rt-accvec rt-addr rt-afn rt-aget1 rt-alloc-big rt-alloc-blocks)
+ (declare rt-alloc-free-blocks rt-alloc-free-pairs rt-alloc-release-pages rt-alloc-set-id rt-alloc-trace-off rt-alloc-trace-on)
+@@ -8523,7 +8523,11 @@
+   ;; carries to's metadata and conj-rf's identity completion lets halt-when's payload through, as the transient path does
+   (if (if (prog-h-editable? to) (if (prog-h-pred-vec? to) (< (rt-count to) 1) true) false)
+     (prog--transduce--4 xf (prog-h-into-rf (prog--meta--1 to)) (prog--transient--1 to) from)
+-    (prog--transduce--4 xf (prog-h-conj-rf) to from)))
++    ;; a vector that holds items, core's own stages: the outputs fill a transient of their own and go onto to once, by into/2,
++    ;; which copies to only when they outnumber it. A fn stage (a program's, halt-when) may read the accumulator: as before
++    (if (if (prog-h-into-many? from) (if (prog-h-xf-plain? xf) (if (prog-h-editable? to) (prog-h-pred-vec? to) false) false) false)
++      (prog--transduce--4 xf (prog-h-into-onto-rf to) (prog--transient--1 (rt-vec0)) from)
++      (prog--transduce--4 xf (prog-h-conj-rf) to from))))
+ ;; an IEditableCollection, the targets Clojure's into/3 fills through a transient: a vector, a hash map or set — no
+ ;; sorted collection, no record or deftype instance, no host object (a map carrying a class's :vs-type)
+ (defn prog-h-editable? [x]
+@@ -8537,6 +8541,17 @@
+ (defn prog-h-into-rf [tm]
+   (rt-afn [1 (fn [t] (let [p (prog--persistent!--1 t)] (if (rt-nil? tm) p (prog--with-meta--2 p tm))))
+            2 (fn [t x] (prog--conj!--2 t x))]))
++;; a source known to hold ten items or more, a vector or a Long range: under that a transient of their own costs more than it
++;; saves. MEASURED (2026-12-31, pair 9348ccaf2ab0c62a against 7060839db2199883, one thread, onto 5 and 100 items): 1 item
++;; 0.79-0.82 of the speed, 3 items 0.80-1.02, 10 items 0.98-1.24, 100 items 1.14-2.55, 1,000 items 2.1-3.3
++(defn prog-h-into-many? [from]
++  (if (rt-vec? from)
++    (> (rt-vcount from) 9)
++    (if (= (prog-h-gen-kind from) 1) (> (num-long (frame-slot-int from 7)) 9) false)))
++;; the same onto a vector that holds items: the join is in the completion, so what a completion answers without it stays
++(defn prog-h-into-onto-rf [to]
++  (rt-afn [1 (fn [t] (prog--into to (prog--persistent!--1 t)))
++           2 (fn [t x] (prog--conj!--2 t x))]))
+ 
+ 
+ ;; map/3 — f over the pairs, one pair a step, up to the shorter coll · mapv/3 — its vector · mapcat/3 — as mapcat/2

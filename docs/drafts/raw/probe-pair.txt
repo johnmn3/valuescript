@@ -1,0 +1,129 @@
+Probe pair, 2026-12-29. Old: builder 7741c969 (this branch). Probe: 81ef7f2633879a7c = this branch at 0132bfa3beb plus
+kernel-reads/01, /02 and vec-assoc/01, /02 together (vec-assoc 02's $tv_set in place of 01's). The pair is not committed.
+Build: kernel census 3319 written / 0 refused / 0 failed; encode parity 3319/3319 equal, 0 differ; records 23,841, stale 0,
+doubled 0; kernel.wasm 9820dde55047f581, the build's two routes byte-equal. 11:20:58 AM to 12:39:45 PM ET.
+Tests on the probe pair: VS-TEST: files=3 pass=3 fail=0 walled=0 (vec_assoc_guard, text_class_cas_identity,
+format_parse_and_bytes).
+
+INSTRUCTIONS AN OPERATION, prim_rows.clj, callgrind, n = 10,000 against 20,000, 11 calls a row. Two runs a pair, equal.
+row              old        probe
+vec-assoc        1,329.9    639.5
+str-concat       2,532.1    2,282.1
+stored-record    9,330.5    8,853.6
+stored-map2      13,697.7   13,188.0
+stored-vec2      10,991.0   10,448.5
+record-field     148.0      216.0     the 68 are all in the frame exit; see below
+Rows 175 to 195 of the profile otherwise differ by 0.6 or less.
+
+record-field: in a program holding only that row, the frame exit is 16.0 on both pairs and the profile is the same line by
+line. The exit's short way needs no materialized scope open and no frame mark at its depth. In prim_rows the earlier rows
+leave a different state on the probe pair: vec-assoc does, see the end of this file. Its time does not differ (below).
+
+NANOSECONDS AN OPERATION, prim_rows.clj, n = 100,000, 4 workers, three runs a pair taken in turn: median of the medians (range)
+row              old                        probe
+vec-assoc        190.1 (185.7-196.1)        92.9 (92.9-94.5)
+str-concat       220.9 (219.0-236.3)        203.9 (203.6-208.1)
+stored-record    1214.0 (1212.7-1267.5)     1199.3 (1170.0-1202.4)
+stored-map2      1821.0 (1785.2-1942.2)     1789.7 (1786.0-1859.5)
+stored-vec2      1446.4 (1409.5-1525.4)     1536.4 (1475.3-1625.8)
+record-field     14.2 (14.2-14.3)           14.2 (14.1-14.5)
+The box was noisy: vec-nth, whose instructions are equal, read 12.5 to 24.0 ns on one pair. The stored rows' time is not
+distinguishable; stored-vec2's median went UP while its instructions went down.
+
+INSTRUCTIONS AN OPERATION, vector loops, one loop a process, 1 worker (loops at the end). base 100000: the values are past
+65,535, so a value slot holds a box. size 16 is below patch 02's 32-element threshold. n = 1,000 against 2,000.
+loop          size base   |   old insns/op |  probe | change
+store-only      16      0 |    1880.3 |    1888.3 | +0.4 % 
+store-only      16 100000 |    3371.8 |    3341.4 | -0.9 % 
+store-only    1000      0 |    1860.4 |    1168.8 | -37.2 % 
+store-only    1000 100000 |    3426.9 |    2503.0 | -27.0 % 
+bump            16      0 |   19545.0 |   19590.0 | +0.2 % 
+bump            16 100000 |   22408.8 |   22112.1 | -1.3 % 
+bump          1000      0 |   19885.9 |   19425.0 | -2.3 % 
+bump          1000 100000 |   22354.4 |   27275.1 | +22.0 % 
+read9           16      0 |  173208.7 |  173549.8 | +0.2 % 
+read9           16 100000 |  189277.3 |  191552.4 | +1.2 % 
+read9         1000      0 |  173065.7 |  176862.7 | +2.2 % 
+read9         1000 100000 |  192182.0 |  210586.3 | +9.6 % 
+plain-assoc     16      0 |   22507.5 |   22721.3 | +1.0 % 
+plain-assoc     16 100000 |   25417.5 |   24945.0 | -1.9 % 
+plain-assoc   1000      0 |   57833.0 |   57736.4 | -0.2 % 
+plain-assoc   1000 100000 |   60599.5 |   61053.9 | +0.7 % 
+plain-read9     16      0 |   30931.6 |   30922.0 | -0.0 % 
+plain-read9     16 100000 |   38064.8 |   38173.1 | +0.3 % 
+plain-read9   1000      0 |   63959.3 |   64744.1 | +1.2 % 
+plain-read9   1000 100000 |   72565.7 |   71938.5 | -0.9 % 
+
+The large boxed ones again, n = 3,000 against 6,000:
+loop          size base   |   old insns/op |  probe | change
+store-only    1000 100000 |    3580.2 |    2715.5 | -24.2 % 
+bump          1000 100000 |   22599.6 |   23722.9 | +5.0 % 
+read9         1000 100000 |  188894.6 |  208209.8 | +10.2 % 
+
+Both pairs give the same answers in every loop. Repeating a loop at another n moves it: bump 1000 100000 read +22.0 % and
+then +5.0 %, read9 1000 100000 +9.6 % and then +10.2 %. So a change of a few per cent here is not a result.
+
+NOT PART OF THE DRAFTS, seen on both pairs: `nth` on a TRANSIENT vector is 17,976 instructions a call (read9, 1000, base 0).
+prog--nth--2 has a direct arm for a vector and none for a transient, so it walks every other test and ends in
+coll-nth-checked (9,786 of them). read9 on the JVM: 152 ns an operation; here 20,598.
+
+THE LOOPS
+(defn store-only [n size base]
+  (loop [i 0 v (transient (vec (range size)))]
+    (if (< i n) (recur (inc i) (assoc! v (rem i size) (+ base i))) (count (persistent! v)))))
+(defn bump [n size base]
+  (loop [i 0 v (transient (vec (range base (+ base size))))]
+    (if (< i n) (let [j (rem i size)] (recur (inc i) (assoc! v j (inc (nth v j))))) (nth (persistent! v) 0))))
+(defn read9 [n size base]
+  (loop [i 0 acc 0 v (transient (vec (range base (+ base size))))]
+    (if (< i n)
+      (let [j (rem i size)
+            s (loop [k 0 s 0] (if (< k 9) (recur (inc k) (+ s (nth v (rem (+ j k) size)))) s))]
+        (recur (inc i) (+ acc s) (assoc! v j (+ base j))))
+      (+ acc (count (persistent! v))))))
+(defn plain-assoc [n size base]
+  (loop [i 0 v (vec (range size))] (if (< i n) (recur (inc i) (assoc v (rem i size) (+ base i))) (count v))))
+(defn plain-read9 [n size base]
+  (loop [i 0 acc 0 v (vec (range base (+ base size)))]
+    (if (< i n)
+      (let [j (rem i size)
+            s (loop [k 0 s 0] (if (< k 9) (recur (inc k) (+ s (nth v (rem (+ j k) size)))) s))]
+        (recur (inc i) (+ acc s) (assoc v j (+ base j))))
+      (+ acc (count v)))))
+(defn row [nm f n size base]
+  (dotimes [_ 3] (f n size base))
+  (let [r (f n size base)
+        ts (sort (mapv (fn [_] (let [t (System/nanoTime)] (f n size base) (/ (- (System/nanoTime) t) (double n)))) (range 7)))]
+
+HELD BLOCKS, live blocks (vs.memstat) inside one running function, against its start, after each 200 calls of a loop of
+2,000 stores of longs past 65,535 into 1,000 elements. Two processes, one a pair.
+calls   assoc old   assoc probe   assoc! old   assoc! probe
+  200       -994        100939         -116           -100
+  400      -1009         85800           98          -2204
+  600      -1026         69663          -51          67155
+  800      -1044         54526          107          62973
+ 1000      -1062         38390          -44          60869
+ 1200      -1080         23255          114          58758
+ 1400      -1098          7120          -37          54577
+ 1600      -1116        106009          121          52471
+On the probe pair blocks climb to 106,009 and are then freed in one sweep, again and again: bounded, not a leak without
+end. Patch 02 releases the old block through $pstore once a run, into an outer scope, which it opens.
+
+record-field IS the drafts' doing (this corrects the note above): on the probe pair the frame exit reads 18.4 -> 86.6
+instructions from the second run of vec-assoc onward and through the next row, at every n from 1,000 to 20,000, and never
+on the old pair. The small program compiled the loop differently, so it proved nothing. The open scope is 02's.
+
+THE LEAK SOAK, test/perf/soak.vs, base / early / late / end (it passes when end <= base + 2,000 and late <= early + 5 %)
+main's pair 7b174cfe60108016   SOAK: rounds=24 swaps=144000 base=42644 early=60764 late=66971 end=58838 -> GROWS
+old   1 SOAK: rounds=24 swaps=144000 base=42651 early=52948 late=52972 end=51662 -> LEAKS
+old   2 SOAK: rounds=24 swaps=144000 base=42651 early=52011 late=54611 end=54149 -> LEAKS
+old   3 SOAK: rounds=24 swaps=144000 base=42651 early=52509 late=54883 end=52991 -> LEAKS
+probe 1 SOAK: rounds=24 swaps=144000 base=42644 early=53202 late=54075 end=52424 -> LEAKS
+probe 2 SOAK: rounds=24 swaps=144000 base=42644 early=52400 late=55895 end=54645 -> GROWS
+probe 3 SOAK: rounds=24 swaps=144000 base=42644 early=53833 late=54504 end=52566 -> LEAKS
+probe 0 SOAK: rounds=24 swaps=144000 base=42644 early=52016 late=53348 end=53227 -> LEAKS
+It fails on every pair, main's shipped one included, so neither these drafts nor pick 1 began it. docs/maintenance.md
+records it inside its bound on 2026-12-04 (13,169 against 12,334). What changed since was not looked for.
+Other tests on the probe pair: transients, transient_owner, gap_coll_c6_sorted_transients, gap_coll_parity_transients,
+retire_write_leak, thread_smoke, reduced_tag_tally: files=8 pass=7 fail=0 walled=1. The walled one is scope_threads: its
+compile met the 600 s bound while other probes ran beside it.

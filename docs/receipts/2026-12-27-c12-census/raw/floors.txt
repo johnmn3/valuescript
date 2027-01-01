@@ -1,0 +1,22 @@
+floor_format_pad n=20000 rc=0 hash=803b1786b19857c2 #museum units 20000 allocs 42904 ns 157020121
+floor_format_pad n=200000 rc=0 hash=77b19b6f7d924495 #museum units 200000 allocs 402888 ns 1449066796
+floor_str_join n=50000 rc=0 hash=6e539bf1d93a9da3 #museum units 50000 allocs 17387785 ns 6208906463
+floor_str_join n=500000 rc=134 hash=e3b0c44298fc1c14 
+floor_split_parse n=50000 rc=0 hash=7d1318a7faf2157e #museum units 50000 allocs 689746 ns 238656235
+floor_split_parse n=500000 rc=0 hash=3e8ef638e4f4ccaa #museum units 500000 allocs 7298038 ns 2359511853
+stages n=20000 rc=0 hash=633fe21e3242410d 
+stages n=20000 rc=0 hash=633fe21e3242410d 
+format_parse n=20000 rc=0 hash=86014a6fe9a72de0 
+format_parse n=20000 rc=0 hash=86014a6fe9a72de0 
+DONE
+floor_str_join n=50000 rc=0 hash=6e539bf1d93a9da3 #museum units 50000 allocs 317095 ns 97769125
+floor_str_join n=500000 rc=0 hash=ad92efac20d250aa #museum units 500000 allocs 4831564 ns 1224961396
+stages_join n=50000 rc=0 hash=6dd89f309c640e2c 
+stages_join n=50000 rc=0 hash=6dd89f309c640e2c 
+DONE2
+idea_ascii_upper n=50000 rc=0 hash=6e539bf1d93a9da3 #museum units 50000 allocs 1763401 ns 420748784
+idea_ascii_upper n=500000 rc=0 hash=ad92efac20d250aa #museum units 500000 allocs 21449064 ns 6164070322
+DONE3
+string_ctor_trap n=50000 rc=0 hash=6e539bf1d93a9da3 #museum units 50000 allocs 17387785 ns 4055104514
+string_ctor_trap n=500000 rc=134 hash=e3b0c44298fc1c14 
+DONE4

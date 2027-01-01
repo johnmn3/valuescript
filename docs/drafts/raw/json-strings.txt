@@ -1,0 +1,6 @@
+# steps2.vs, 100,000 log lines (6,428,280 characters) in 1,000-line texts, native, pair 7b174cfe60108016, VS_F6=0, 2026-12-29 ET
+before: json write 1000s 7037 ms -> 6728480 | json read 1000s 4041 ms -> 6428280
+after:  json write 1000s 221 ms -> 6728480 | json read 1000s 2804 ms -> 6428280
+
+# steps5.vs, the same pair: ns an iteration
+20000 conj 1 141 | (conj (conj o a) b) 259 | (conj o a b) 8560 | (conj o a b c) 12704

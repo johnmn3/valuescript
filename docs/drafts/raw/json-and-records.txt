@@ -1,0 +1,40 @@
+2026-12-30, compiled whole, under wasmtime, sides in turn, a pair build beside them (load 8 to 10).
+
+== json.vs, 100,000 log lines (6.4 MB). [ms, characters] each; old = main, 01, 02 = 01 then 02
+lines 100000
+bench texts equal true
+read old [9689 6428280] 01 [2727 6428280] 02 [873 6428280] | write 01 [401 6728480]
+read old [4644 6428280] 01 [1740 6428280] 02 [722 6428280] | write 01 [492 6728480]
+read old [4301 6428280] 01 [1728 6428280] 02 [714 6428280] | write 01 [463 6728480]
+allocs read old 714912 01 642551 02 33311
+
+== 20,000 lines (1.3 MB), old write included
+bench texts equal true true
+read old [1180 1276748] 01 [340 1276748] 02 [109 1276748] | write old [4170 1336788] 01 [140 1336788]
+read old [1993 1276748] 01 [624 1276748] 02 [195 1276748] | write old [3267 1336788] 01 [65 1336788]
+read old [838 1276748] 01 [349 1276748] 02 [121 1276748] | write old [3216 1336788] 01 [61 1336788]
+allocs read old 133588 01 126704 02 5141
+
+== records-offsets/01: 3,405 real records parsed, old and new; mods = modules read
+records 3405 bytes 5121669
+pass 0 old ms,mods [1210 4253] new ms,mods [694 4253]
+pass 1 old ms,mods [1333 4253] new ms,mods [720 4253]
+pass 2 old ms,mods [1523 4253] new ms,mods [894 4253]
+pass 3 old ms,mods [1258 4253] new ms,mods [858 4253]
+allocs old [447710 4253] new [186490 4253]
+records 3405 bytes 5121669
+pass 0 old ms,mods [1689 4253] new ms,mods [890 4253]
+pass 1 old ms,mods [1200 4253] new ms,mods [700 4253]
+pass 2 old ms,mods [1234 4253] new ms,mods [752 4253]
+pass 3 old ms,mods [1263 4253] new ms,mods [719 4253]
+allocs old [447710 4253] new [186490 4253]
+records 3405 bytes 5121669
+pass 0 old ms,mods [1209 4253] new ms,mods [723 4253]
+pass 1 old ms,mods [2275 4253] new ms,mods [895 4253]
+pass 2 old ms,mods [1968 4253] new ms,mods [1250 4253]
+pass 3 old ms,mods [2271 4253] new ms,mods [1116 4253]
+allocs old [447710 4253] new [186490 4253]
+records 3405 bytes 5121669
+different 0
+
+vs_json_test and hi_json_test on copies wired to 02: 35 passed, 0 failed. The drafts' own tests: 6,616 passed, 0 failed.

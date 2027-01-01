@@ -1,0 +1,10 @@
+library-walk/01 on pair 846a5b2384a40031, whole-program compile, stock wasmtime, 2026-12-30 6:57 PM ET. One text in four namespaces:
+
+(ns vs.zzopt {:vs/auto-walk true})
+(defn fill [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) v)))
+
+namespaces: vs.zzdef no mark; vs.zzopt {:vs/auto-walk true}; k.def no mark; k.off {:vs/auto-walk false}. 20,000 conj:
+
+equal true
+allocations, 20,000 conj: vs. plain 81223 vs. opted in 705 program 705 program opted out 81223
+ns a conj 11135 399 407 11425

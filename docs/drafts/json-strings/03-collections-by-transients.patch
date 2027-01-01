@@ -1,0 +1,177 @@
+--- a/src/vs/cljs/json.vs
++++ b/src/vs/cljs/json.vs
+@@ -107,24 +107,26 @@
+ 
+ (declare read-value)
+ 
++;; THE COLLECTIONS BUILT HERE ARE TRANSIENTS, by hand: the compiler makes a loop's own `conj` / `assoc` an update in place
++;; in a program's namespace and not in a vs. one (analyzer.vs auto-walk-eligible?), where each is a new collection.
+ (defn- read-array [s p obj-fn arr-fn]
+   (let [p (ws s (inc p))]
+     (if (= (.charCodeAt s p) 93)
+       [(arr-fn []) (inc p)]
+-      (loop [p p out []]
++      (loop [p p out (transient [])]
+         (let [r (read-value s p obj-fn arr-fn)
+-              out (conj out (nth r 0))
++              out (conj! out (nth r 0))
+               q (ws s (nth r 1))
+               c (.charCodeAt s q)]
+           (cond (= c 44) (recur (ws s (inc q)) out)
+-                (= c 93) [(arr-fn out) (inc q)]
++                (= c 93) [(arr-fn (persistent! out)) (inc q)]
+                 :else (fail s q "expected , or ]")))))))
+ 
+ (defn- read-object [s p obj-fn arr-fn]
+   (let [p (ws s (inc p))]
+     (if (= (.charCodeAt s p) 125)
+       [(obj-fn []) (inc p)]
+-      (loop [p p out []]
++      (loop [p p out (transient [])]
+         (if (not (= (.charCodeAt s p) 34))
+           (fail s p "expected a string key")
+           (let [kr (read-string-at s p)
+@@ -132,11 +134,11 @@
+             (if (not (= (.charCodeAt s q) 58))
+               (fail s q "expected :")
+               (let [r (read-value s (ws s (inc q)) obj-fn arr-fn)
+-                    out (conj out [(nth kr 0) (nth r 0)])
++                    out (conj! out [(nth kr 0) (nth r 0)])
+                     q (ws s (nth r 1))
+                     c (.charCodeAt s q)]
+                 (cond (= c 44) (recur (ws s (inc q)) out)
+-                      (= c 125) [(obj-fn out) (inc q)]
++                      (= c 125) [(obj-fn (persistent! out)) (inc q)]
+                       :else (fail s q "expected , or }"))))))))))
+ 
+ (defn- read-value [s p obj-fn arr-fn]
+@@ -156,8 +158,8 @@
+       :else (fail s p "unexpected token"))))
+ 
+ (defn- pairs->map [pairs]
+-  (loop [ps pairs m {}]
+-    (if (empty? ps) m (let [kv (first ps)] (recur (rest ps) (assoc m (nth kv 0) (nth kv 1)))))))
++  (loop [ps (seq pairs) m (transient {})]
++    (if (nil? ps) (persistent! m) (let [kv (first ps)] (recur (next ps) (assoc! m (nth kv 0) (nth kv 1)))))))
+ 
+ (defn read-str
+   "the value of the JSON text `s`: objects as maps with string keys (or obj-fn of their [key value] pairs), arrays as
+@@ -205,36 +207,37 @@
+   [x]
+   (if (or (nan? x) (= x (/ 1 0.0)) (= x (/ -1 0.0))) "null" (str x)))
+ 
++;; write-seq, write-map, write-to: `out` is a transient vector of the text's pieces, each answers it
+ (declare write-to)
+ 
+ (defn- write-seq [xs out]
+-  (loop [xs (seq xs) out (conj out "[") first? true]
++  (loop [xs (seq xs) out (conj! out "[") first? true]
+     (if (nil? xs)
+-      (conj out "]")
+-      (recur (next xs) (write-to (first xs) (if first? out (conj out ","))) false))))
++      (conj! out "]")
++      (recur (next xs) (write-to (first xs) (if first? out (conj! out ","))) false))))
+ 
+ (defn- write-map [m out]
+-  (loop [es (seq m) out (conj out "{") first? true]
++  (loop [es (seq m) out (conj! out "{") first? true]
+     (if (nil? es)
+-      (conj out "}")
++      (conj! out "}")
+       (let [e (first es)
+             k (key e)
+             ks (cond (keyword? k) (name k) (string? k) k :else (str k))]
+-        (recur (next es) (write-to (val e) (conj (if first? out (conj out ",")) (quote-str ks) ":")) false)))))
++        (recur (next es) (write-to (val e) (conj! (conj! (if first? out (conj! out ",")) (quote-str ks)) ":")) false)))))
+ 
+ (defn- write-to [x out]
+   (cond
+-    (nil? x) (conj out "null")
+-    (boolean? x) (conj out (if x "true" "false"))
+-    (number? x) (conj out (number-str x))
+-    (keyword? x) (conj out (quote-str (name x)))
+-    (string? x) (conj out (quote-str x))
++    (nil? x) (conj! out "null")
++    (boolean? x) (conj! out (if x "true" "false"))
++    (number? x) (conj! out (number-str x))
++    (keyword? x) (conj! out (quote-str (name x)))
++    (string? x) (conj! out (quote-str x))
+     (map? x) (write-map x out)
+     (or (vector? x) (seq? x) (list? x) (set? x)) (write-seq x out)
+-    (symbol? x) (conj out (quote-str (str x)))
+-    :else (conj out (quote-str (str x)))))
++    (symbol? x) (conj! out (quote-str (str x)))
++    :else (conj! out (quote-str (str x)))))
+ 
+ (defn write-str
+   "the JSON text of `x` (maps, vectors, seqs, sets, strings, keywords by name, numbers, booleans, nil)"
+   [x]
+-  (apply str (write-to x [])))
++  (apply str (persistent! (write-to x (transient [])))))
+--- a/src/vs/json.vs
++++ b/src/vs/json.vs
+@@ -24,12 +24,13 @@
+     (long x)
+     x))
+ 
++;; transients by hand, as vs.cljs.json's collections are (its comment above read-array)
+ (defn- -obj-kw [pairs]
+-  (loop [ps pairs m {}]
+-    (if (empty? ps) m (let [kv (first ps)] (recur (rest ps) (assoc m (keyword (nth kv 0)) (-num (nth kv 1))))))))
++  (loop [ps (seq pairs) m (transient {})]
++    (if (nil? ps) (persistent! m) (let [kv (first ps)] (recur (next ps) (assoc! m (keyword (nth kv 0)) (-num (nth kv 1))))))))
+ (defn- -obj-str [pairs]
+-  (loop [ps pairs m {}]
+-    (if (empty? ps) m (let [kv (first ps)] (recur (rest ps) (assoc m (nth kv 0) (-num (nth kv 1))))))))
++  (loop [ps (seq pairs) m (transient {})]
++    (if (nil? ps) (persistent! m) (let [kv (first ps)] (recur (next ps) (assoc! m (nth kv 0) (-num (nth kv 1))))))))
+ (defn- -arr [v] (mapv -num v))
+ 
+ (defn parse
+--- /dev/null
++++ b/test/vs/vs_json_collections_test.vs
+@@ -0,0 +1,44 @@
++(ns vs-json-collections-test
++  "vs.json and vs.cljs.json build their vectors, maps and texts in transients: every size a collection changes its shape
++   at reads and writes back, nested ones too, a repeated key keeps its last value, and what they answer is persistent."
++  (:require [clojure.string :as str]
++            [clojure.test :refer [deftest is testing]]
++            [vs.cljs.json :as j]
++            [vs.json :as json]))
++
++(def sizes [0 1 2 7 8 9 16 31 32 33 64 65 1056 1057])
++
++(defn array-text [n] (str "[" (str/join "," (range n)) "]"))
++(defn object-text [n] (str "{" (str/join "," (map (fn [i] (str "\"k" i "\":" i)) (range n))) "}"))
++
++(deftest arrays-of-every-size
++  (doseq [n sizes]
++    (is (= (vec (range n)) (json/parse (array-text n))) n)
++    (is (vector? (json/parse (array-text n))) n)
++    (is (= (array-text n) (json/stringify (vec (range n)))) n)
++    (is (= (array-text n) (json/stringify (apply list (range n)))) n)))
++
++(deftest objects-of-every-size
++  (doseq [n sizes]
++    (is (= (into {} (map (fn [i] [(keyword (str "k" i)) i]) (range n))) (json/parse (object-text n))) n)
++    (is (= n (count (json/parse (object-text n)))) n)
++    (let [m (into {} (map (fn [i] [(str "k" i) (str i)]) (range n)))]
++      (is (= m (j/read-str (j/write-str m))) n))))
++
++(deftest nested
++  (let [row (fn [i] {:id i :name (str "user " i) :tags ["a" "b" (str i)] :pos {:x i :y nil} :none [] :empty {}})
++        rows (mapv row (range 40))]
++    (is (= rows (json/parse (json/stringify rows)))))
++  (let [deep (reduce (fn [v _] [v {"v" v}]) [] (range 6))]
++    (is (= deep (j/read-str (j/write-str deep)))))
++  (is (= "[[],{},[{}],{\"a\":[]}]" (j/write-str [[] {} [{}] {"a" []}]))))
++
++(deftest a-repeated-key
++  (is (= {:a "2"} (json/parse "{\"a\":\"1\",\"a\":\"2\"}")))
++  (is (= {"a" "2" "b" "x"} (j/read-str "{\"a\":\"1\",\"b\":\"x\",\"a\":\"2\"}"))))
++
++(deftest the-answers-are-persistent
++  (let [v (j/read-str "[\"a\",\"b\"]") m (j/read-str "{\"a\":\"1\"}") k (json/parse "{\"a\":\"1\"}")]
++    (is (= [["a" "b" "c"] ["a" "b" "d"] ["a" "b"]] [(conj v "c") (conj v "d") v]))
++    (is (= [{"a" "1" "b" "2"} {"a" "3"} {"a" "1"}] [(assoc m "b" "2") (assoc m "a" "3") m]))
++    (is (= [{:a "1" :b "2"} {} {:a "1"}] [(assoc k :b "2") (dissoc k :a) k]))))
