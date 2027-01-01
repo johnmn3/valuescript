@@ -18,6 +18,7 @@
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
             [vs.interop]
+            [cohost.core-rest :as core-rest]
             [vs.repl.vocab :as vocab])
   (:refer-clojure :exclude [bytes]))
 
@@ -34,6 +35,18 @@
 (def journal (atom []))             ;; completed inputs, in order: {:session id :ns … :text …}
 (def classpath (atom []))           ;; absolute source roots
 
+(def ^:private more-core-names
+  "clojure.core's names the analyzer's roster lacks and the vocabulary serves (-overrides); pmap is VS's macro, and the
+   function where it stands as a value"
+  ["pmap" "iteration" "doubles" "floats" "to-array-2d" "*compiler-options*" "*fn-loader*"])
+
+(defn- refer-more-core!
+  "more-core-names referred in context c, but for a name the namespace's own ns form refers or excludes"
+  [c]
+  (doseq [n more-core-names]
+    (when-not (or (vs.analyzer-scope/nsc-resolve-refer-var c n) (vs.analyzer-scope/nsc-excluded? c n))
+      (vs.analyzer-scope/nsc-add-refer! c n (str "clojure.core/" n)))))
+
 (defn nsc-for
   "the NsContext of namespace `nm`, made on first use"
   [nm]
@@ -42,6 +55,7 @@
         ;; the session vars resolve through the analyzer as this namespace's defs (a user program cannot build
         ;; the analyzer's allowUnresolved options object: vs/repl/REPL-DECISIONS.md, E10)
         (doseq [v (ev/all-own-names)] (vs.analyzer-scope/nsc-add-def! c v))
+        (refer-more-core! c)
         (swap! namespaces assoc nm c)
         ;; the analyzer's registry of namespaces (UP1 C2): a later `:refer :all` / `use` of nm refers its defs
         (vs.analyzer-scope/nsc-register! c)
@@ -515,6 +529,22 @@
                       (cond (nil? i) (if (= l k) "" r) (= k (subs l 0 i)) (subs l (inc i)) :else r)))
           d (str/split-lines (or (System/getenv "VS_JAVA_PROPS") ""))))
 
+;; (doubles x), (floats x): casts to double[] and float[], as Clojure's are
+(defn- array-cast [cls x]
+  (if (or (nil? x) (= cls (vs.interop/class-name-of x)))
+    x
+    (throw (vs.core/prog-h-throwable "java.lang.ClassCastException" (str "class " (vs.interop/class-name-of x) " cannot be cast to class " cls)))))
+
+(defn- r-to-array-2d [coll]
+  (if (coll? coll)
+    (to-array (mapv to-array coll))
+    (throw (vs.core/prog-h-throwable "java.lang.ClassCastException" (str "class " (vs.interop/class-name-of coll) " cannot be cast to class java.util.Collection")))))
+
+(defn- r-pmap
+  "pmap where it stands as a value: a call of it is VS's macro"
+  ([f coll] (thread-pmap f coll))
+  ([f coll & colls] (thread-pmap (fn [xs] (ev/invoke f xs)) (apply map vector coll colls))))
+
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
    divergences above"
@@ -528,6 +558,12 @@
    ;; string? ROW, vs.core/prog--string?--1, which src/repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
+   ;; names a compiled program has and the generator's tables do not. MEASURED before (2027-01-01, each public name of
+   ;; clojure.core 1.12.1 asked of a program's REPL): `default-data-readers`, `Inst`, `doubles`, `floats`, `to-array-2d`,
+   ;; `iteration`, `*compiler-options*`, `*fn-loader*` and `(partial pmap inc)` were "Unable to resolve symbol"
+   "default-data-readers-map" (fn [] (vs.core/default-data-readers-map)) "inst-protocol" (fn [] (vs.core/inst-protocol))
+   "doubles" (fn [xs] (array-cast "[D" xs)) "floats" (fn [xs] (array-cast "[F" xs)) "to-array-2d" r-to-array-2d
+   "iteration" core-rest/iteration "pmap" r-pmap "*compiler-options*" nil "*fn-loader*" nil
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
@@ -765,6 +801,7 @@
         p (str nm "/")
         had (keep (fn [k] (when (str/starts-with? k p) (subs k (count p)))) (keys @ev/globals))]
     (doseq [o (concat (ev/all-own-names) (get @pending-defs nm) had)] (vs.analyzer-scope/nsc-add-def! c o))
+    (refer-more-core! c)
     (swap! namespaces assoc nm c)
     (vs.analyzer-scope/nsc-register! c)
     (vs.core/prog-h-ns-create! nm)          ;; ONE REGISTRY (vs-cohost unit 1): see nsc-for
@@ -1247,6 +1284,7 @@
         c (vs.analyzer-scope/parse-ns-form f)
         nm (str (second x))]
     (doseq [o (ev/all-own-names)] (vs.analyzer-scope/nsc-add-def! c o))
+    (refer-more-core! c)
     (swap! namespaces assoc nm c)
     (vs.analyzer-scope/nsc-register! c)
     (swap! loaded conj nm)
