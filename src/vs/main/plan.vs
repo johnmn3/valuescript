@@ -21,7 +21,7 @@
             [vs.toolchain.records :as records]
             [vs.toolchain.session :as ses]))
 
-(def ^:private head "vs-run-plan 2")
+(def ^:private head "vs-run-plan 3")
 
 (defn- lines [t] (remove (fn [l] (= l "")) (str/split-lines (or t ""))))
 (defn- unit-file [rd logical kind] (str rd "/units/" logical kind))
@@ -39,14 +39,14 @@
 (defn back! [rd] (when (fs/file? (str rd "/plan.aside")) (fs/rename (str rd "/plan.aside") (str rd "/plan"))))
 
 (defn write!
-  "the plan written: {:vars :use :session :java :dial :files [[signature path] …] :dirs [[signature path] …]
+  "the plan written: {:vars :use :session :java :dial :files [[signature path] …] :dirs [[signature stat path] …]
    :units [{:mark :nt :heads :tsha :quiet :ns :logical :path :all} …]}"
   [rd p]
   (let [opt (fn [k w] (when-let [v (get p k)] [(str w " " (if (true? v) "1" v))]))]
     (put! (str rd "/plan")
           (str (str/join "\n" (concat [head (str "vars " (:vars p))] (opt :use "use") (opt :session "session") (opt :java "java") (opt :dial "dial")
                                       (map (fn [[s f]] (str "f " s " " f)) (:files p))
-                                      (map (fn [[s f]] (str "d " s " " f)) (:dirs p))
+                                      (map (fn [[s t f]] (str "d " s " " t " " f)) (:dirs p))
                                       (map (fn [u] (str "u " (str/join "\t" (concat [(:mark u) (:nt u) (:heads u) (:tsha u) (if (:quiet u) "1" "0") (:ns u) (:logical u) (:path u)]
                                                                                     (sort (:all u))))))
                                            (:units p))))
@@ -62,7 +62,7 @@
                   (let [[k r] (two l)]
                     (case k
                       "f" (update p :files conj (two r))
-                      "d" (update p :dirs conj (two r))
+                      "d" (update p :dirs conj (let [[s r] (two r)] (into [s] (two r))))
                       "u" (let [[mark nt heads tsha quiet ns logical path & all] (str/split r #"\t" -1)]
                             (update p :units conj {:mark mark :nt nt :heads heads :tsha tsha :quiet (= quiet "1") :ns ns :logical logical :path path :all (vec all)}))
                       "use" (assoc p :use r)

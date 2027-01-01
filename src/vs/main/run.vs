@@ -889,16 +889,18 @@
                                                (not-any? (fn [d] (fs/under? (:path u) d)) ds))) units))
                 _ (when ahead? (ahead! ctx rd rec (keep (fn [u] (first (get redone (:logical u)))) units)))
                 _ (doseq [[l [u at]] redone] (plan/keep-unit! rd rec l u at (fn [_] nil) lim (not (contains? loaded l))))
+                _ (step! rd "parts of the files kept")
                 keep? (seat?)
                 run-units (mapv (fn [u] (or (first (get redone (:logical u))) (plan/run-part rd (:logical u)))) units)
-                how (when (every? some? run-units) (start-list! ctx rd rec core run-units))]
+                how (when (every? some? run-units) (start-list! ctx rd rec core run-units))
+                _ (step! rd "objects and run list")]
             (when (seq shared)
               (give-store! ctx key rec none (map (fn [u] (let [t (text-of (:logical u))] (assoc u :text t :forms (ses/split-forms t)))) shared)))
             (when how
               (when (and keep? (or (seq moved) (seq loaded)))
-                (plan/write! rd (assoc pl :units units :files (map (fn [[_ f]] [(sig-of f) f]) (:files pl)))))
+                (plan/write! rd (assoc pl :units units :files (map (fn [[_ f]] [(sig-of f) f]) (:files pl)) :dirs (map (fn [[s _ d]] [s (sig-of d) d]) (:dirs pl)))))
               (fs/unlink (str rd "/partial"))
-              (when keep? (launch-put! (launch-file ctx0 abs workers) how (map second (:files pl)) (map second (:dirs pl)) sig-of dir-of))
+              (when keep? (launch-put! (launch-file ctx0 abs workers) how (map second (:files pl)) (map peek (:dirs pl)) sig-of dir-of))
               (run-exec ctx how workers args capture))))))))
 
 (defn- planned-run
@@ -912,7 +914,7 @@
    than it was. Anything else — a folder that lists another name, a moved image, front or stream, a file of new facts, a
    refused harvest — is nil"
   [ctx0 file workers args capture]
-  (let [abs (fs/abs-file (:pwd ctx0) file) img0 (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx0 "VS_RUN_SESSION"))) (b/session-image ctx0))
+  (let [_ (step! nil "front started") abs (fs/abs-file (:pwd ctx0) file) img0 (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx0 "VS_RUN_SESSION"))) (b/session-image ctx0))
         img (when img0 (b/path ctx0 img0))
         {:keys [key rd lay rec]} (when (and img (fs/file? img) (fs/file? abs)) (run-tree ctx0 img abs))
         pl (when (and rd (not (fs/file? (str rd "/session.unfit"))) (not (fs/file? (str rd "/harvest.unplaced")))) (plan/read-plan rd (plan-vars ctx0)))
@@ -921,7 +923,10 @@
     (when core
       (let [ctx (plan/context (b/table-ctx ctx0) pl)
             sig-of (memo1 (fn [p] (or (fs/stat-sig p) "-")))
-            dir-of (memo1 dir-sig)
+            ;; a folder is listed only when it is not the one the plan listed: a name that comes or goes changes its own
+            ;; signature. MEASURED before (2026-12-31, usermanager, one line edited): its 172 folders were listed, 0.7 s
+            listed (into {} (map (fn [[s t d]] [d [s t]]) (:dirs pl)))
+            dir-of (memo1 (fn [d] (let [now (sig-of d) [s t] (get listed d)] (if (= t now) s (dir-sig d)))))
             units (:units pl)
             by-path (into {} (map (fn [u] [(fs/absolute (:pwd ctx0) (:path u)) u]) units))
             moved (mapv second (remove (fn [[s f]] (= s (sig-of f))) (:files pl)))
@@ -935,8 +940,8 @@
                           (when-not (= (:tsha u) (ses/sha t)) (assoc u :text t))))
             old-text (fn [u] (some (fn [f] (let [t (fs/read-text f)] (when (and t (= (:tsha u) (ses/sha t))) t)))
                                    [(str lay "/" (:logical u)) (str rd "/units/" (:logical u) ".src")]))]
-        (when (and (every? (fn [f] (and (contains? by-path f) (fs/file? f))) moved) (every? (fn [[s d]] (= s (dir-of d))) (:dirs pl)))
-          (let [edited (into {} (keep (fn [f] (when-let [u (read-unit (get by-path f))]
+        (when (and (every? (fn [f] (and (contains? by-path f) (fs/file? f))) moved) (every? (fn [[s _ d]] (= s (dir-of d))) (:dirs pl)))
+          (let [_ (step! nil "files and folders looked at") edited (into {} (keep (fn [f] (when-let [u (read-unit (get by-path f))]
                                                 (let [fs (ses/split-forms (:text u)) nsf (ses/ns-form fs)]
                                                   [(:logical u) (assoc u :forms fs :nsf (or nsf (when (= own (:logical u)) "(ns user)")) :digs (mapv ses/sha fs)
                                                                        :nt (ses/sha (names-text fs)) :heads (heads-mark fs) :old (old-text u) :was u)])))
@@ -973,7 +978,7 @@
         abs (fs/abs-file (:pwd ctx) file)
         ;; each input's signature from before its text is read: one edited meanwhile is seen by the next launch
         sig-of (memo1 (fn [p] (or (fs/stat-sig p) "-")))
-        dir-of (memo1 dir-sig)
+        dir-of (memo1 (fn [d] (sig-of d) (dir-sig d)))
         _ (sig-of abs)
         ;; the compile's own decision (build.vs served-ctx, as compile-here makes it): the libraries the served stream
         ;; carries leave the composed chain, and its bundle is installed instead. MEASURED before (2026-12-19 7:30 AM ET,
@@ -1047,7 +1052,7 @@
             planned (fn [none]
                       {:vars (plan-vars ctx0) :use (env ctx "VS_EVE_STREAM_USE") :session (some? (env ctx "VS_EVE_STREAM_SESSION"))
                        :java (let [j (env ctx "VS_JAVA_ROOTS")] (when-not (= j (env ctx0 "VS_JAVA_ROOTS")) j)) :dial (:dial cm)
-                       :files (map (fn [f] [(sig-of f) f]) inputs) :dirs (map (fn [d] [(dir-of d) d]) dirs)
+                       :files (map (fn [f] [(sig-of f) f]) inputs) :dirs (map (fn [d] [(dir-of d) (sig-of d) d]) dirs)
                        :units (mapv (fn [u l]
                                       (let [m (get marks+ (:logical u))]
                                         {:mark (:mark m) :nt (:nt m) :all (:all m) :heads (heads-mark (:forms u)) :tsha (ses/sha (:text u))
