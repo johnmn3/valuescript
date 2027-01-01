@@ -463,11 +463,13 @@
 ;; ── requests ─────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn request!
   "sends the op (a vector [family verb arg …]) as a request: its rid. The family must be served (else it throws
-   `no host serves op family :x`). Nothing is read; (await! rid) takes the answer."
+   `no host serves op family :x`). Nothing is read; (await! rid) takes the answer. Its frame goes to fd 1 whatever *out* is
+   bound to: nobody else can answer it. MEASURED before (2027-01-01): a proc-run inside `with-out-str` put its frame in the
+   string, and ended `the host closed before answering`."
   [op]
   (require-family! (first op))
   (let [rid (swap! -next-rid inc)]
-    (-send! rid op)
+    (binding [*out* System/out] (-send! rid op))
     rid))
 
 (defn answer
