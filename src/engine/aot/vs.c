@@ -2904,6 +2904,7 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
 #define PREP_REPL 2   /* the REPL's entry and start image: stamp out/prepared-repl */
 #define PREP_CC 4     /* the C compiler, precompiled at the factory (cc-wasm-boot --prepare): stamp prepared beside it (cc_stamp). Before, the first
                        * `vs run` compiled it: MEASURED 2026-12-27, 27.7 s of a 212.7 s first launch, on all 4 cores */
+#define PREP_SES 8    /* THE SESSION's saved start (vs-embed-native --save-start), beside the dev image's native object: stamp out/prepared-session */
 /* the C compiler is a user's, in their cache, not the tree's: so is its stamp (a second user of this tree, or an emptied cache, gets
  * it again). 0: none to prepare ($VS_CC_WASM names the user's own) */
 static int cc_stamp(char *out, size_t n) {
@@ -2923,8 +2924,13 @@ static void prepare(const char *outd, int what, int behind) {
   char cc[PATH_MAX + 32], cstamp[PATH_MAX + 32];
   snprintf(cc, sizeof cc, "%s/cc-wasm-boot", outd);
   if (!exists(cc) || !cc_stamp(cstamp, sizeof cstamp)) what &= ~PREP_CC;
+  char ses[PATH_MAX + 32], img[PATH_MAX + 64], sstamp[PATH_MAX + 32];
+  snprintf(ses, sizeof ses, "%s/vs-embed-native", outd);
+  snprintf(img, sizeof img, "%s/../../../vs/kernel/wasm/valuescript-dev.wasm", outd);   /* <tree>/src/engine/aot/out */
+  snprintf(sstamp, sizeof sstamp, "%s/prepared-session", outd);
+  if (!exists(ses) || !exists(img)) what &= ~PREP_SES;
   if (!what) return;
-  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0) + ((what & PREP_CC) != 0), k = 0;
+  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0) + ((what & PREP_CC) != 0) + ((what & PREP_SES) != 0), k = 0;
   if (what == PREP_REPL) fprintf(stderr, "vs: preparing the REPL (once per install or upgrade; nothing is compiled)\n");
   else fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
   const char *es = getenv("VS_E_SNAP");
@@ -2937,6 +2943,17 @@ static void prepare(const char *outd, int what, int behind) {
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
   }
   if (what & PREP_E) put_file(stamp, "");
+  if (what & PREP_SES) {
+    time_t t3 = time(0);
+    fprintf(stderr, "vs:   %d/%d compile session's start ... ", ++k, n);
+    char dir[PATH_MAX + 32];
+    snprintf(dir, sizeof dir, "%s::/", outd);
+    char *av[] = {ses, "--save-start", "--dir", dir, img, "session", 0};
+    const char *set[] = {"VS_AOT_NO_COMPILE=1", 0};   /* the image's native object is the pack's: a miss is the pack's defect */
+    prepare_step(ses, av, 0, set, 0);
+    fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t3));
+    put_file(sstamp, "");
+  }
   if (what & PREP_CC) {
     time_t t2 = time(0);
     fprintf(stderr, "vs:   %d/%d C compiler ... ", ++k, n);
@@ -2969,7 +2986,7 @@ static int repl_launch(int argc, char **argv) {
  * else (John via the coordinator, 2026-12-13: the first `vs -e` spent 31.5 s of its 70.0 s baking the REPL's two images,
  * MEASURED on a fresh clone at 3298335813a): the REPL on the REPL's first launch, the -e evaluator on any other.
  * `vs upgrade` still prepares both (the upgrade leaves every command hot, John 2026-12-08). A command that compiles a program also
- * gets the C compiler. The guard is aot/test/prepare-lazy.c. */
+ * gets the C compiler and the compile session's saved start. The guard is aot/test/prepare-lazy.c. */
 static int compiles(int argc, char **argv) {
   static const char *verbs[] = {"run", "compile", "test", "build", 0};
   for (int i = 0; argc > 1 && verbs[i]; i++) if (!strcmp(argv[1], verbs[i])) return 1;
@@ -2982,6 +2999,8 @@ static void prepare_once(const char *outd, int argc, char **argv) {
   snprintf(stamp, sizeof stamp, "%s/%s", outd, repl ? "prepared-repl" : "prepared");
   int what = exists(unp) && newer(unp, stamp) ? repl ? PREP_REPL : PREP_E : 0;
   if (exists(unp) && compiles(argc, argv) && cc_stamp(stamp, sizeof stamp) && newer(unp, stamp)) what |= PREP_CC;
+  snprintf(stamp, sizeof stamp, "%s/prepared-session", outd);
+  if (exists(unp) && compiles(argc, argv) && newer(unp, stamp)) what |= PREP_SES;
   if (what) prepare(outd, what, 1);
 }
 
@@ -3029,7 +3048,7 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
   }
-  prepare(outd, PREP_E | PREP_REPL | PREP_CC, 0);
+  prepare(outd, PREP_E | PREP_REPL | PREP_CC | PREP_SES, 0);
   fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
   if (*argc <= 2) exit(0);
   argv[1] = argv[0];

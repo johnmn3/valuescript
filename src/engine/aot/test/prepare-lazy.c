@@ -14,6 +14,9 @@
  * A command that compiles a program also prepares the C compiler (cc-wasm-boot --prepare-behind; its
  * stamp is beside it, in the user's cache), once a cache.
  *
+ * It prepares the compile session's saved start too (vs-embed-native --save-start over the dev image; stamp
+ * out/prepared-session), once a pack.
+ *
  * It needs <aot>/out/vs built from this <aot>'s vs.c (aot/build.c). PREPARE_TEST_AOT / PREPARE_TEST_VS name another
  * <aot> or vs. It prints PASS or FAIL for each check and exits 0 only when all pass.
  */
@@ -77,23 +80,25 @@ static void expect(int ok, const char *what) {
 static int cc_ready(void) { char p[PATH_MAX * 2]; snprintf(p, sizeof p, "%s/xdg/vs/cc-wasm/prepared", T); return has(p); }
 static int said(const char *s) { return strstr(ERR, s) != 0; }
 
-/* the C compiler's stand-in (this test under its name): what it was asked, a line a run */
-static int cc_asked(const char *want) {
+/* the stand-ins of the C compiler and of the session's embedder (this test under their names): what each was asked, a line a run */
+static int asked(const char *tool, const char *want) {
   char p[PATH_MAX * 2], b[256];
-  snprintf(p, sizeof p, "%s/cc-wasm-boot.asked", OUTT);
+  snprintf(p, sizeof p, "%s/%s.asked", OUTT, tool);
   FILE *f = fopen(p, "r");
   size_t k = f ? fread(b, 1, sizeof b - 1, f) : 0;
   b[k] = 0;
   if (f) fclose(f);
   return strcmp(b, want) == 0;
 }
+static int cc_asked(const char *want) { return asked("cc-wasm-boot", want); }
 
 int main(int argc, char **argv) {
-  if (strstr(argv[0], "/cc-wasm-boot")) {
+  if (strstr(argv[0], "/cc-wasm-boot") || strstr(argv[0], "/vs-embed-native")) {
     char l[PATH_MAX + 8];
     snprintf(l, sizeof l, "%s.asked", argv[0]);
     FILE *f = fopen(l, "a");
     if (f) { fprintf(f, "%s\n", argc > 1 ? argv[1] : ""); fclose(f); }
+    if (strstr(argv[0], "/vs-embed-native")) return 0;
     snprintf(l, sizeof l, "mkdir -p %s/vs/cc-wasm && : > %s/vs/cc-wasm/prepared", getenv("XDG_CACHE_HOME"), getenv("XDG_CACHE_HOME"));
     return system(l) != 0;
   }
@@ -130,6 +135,11 @@ int main(int argc, char **argv) {
   copy(vsbin, q, 0755);
   snprintf(q, sizeof q, "%s/cc-wasm-boot", OUTT);
   copy(me, q, 0755);
+  snprintf(q, sizeof q, "%s/vs-embed-native", OUTT);
+  copy(me, q, 0755);
+  snprintf(p, sizeof p, "%s/tree/src/vs/kernel/wasm", T); mkdirs(p);
+  snprintf(p, sizeof p, "%s/tree/src/vs/kernel/wasm/valuescript-dev.wasm", T);
+  put(p, "");
   if (!engine_manifest_write(AOTT, OUTT)) { fprintf(stderr, "prepare-lazy-test: the manifest\n"); return 2; }
   snprintf(p, sizeof p, "%s/stub/out", T); mkdirs(p);
   snprintf(p, sizeof p, "%s/stub/out/vs-aot", T);
@@ -160,8 +170,11 @@ int main(int argc, char **argv) {
   expect(!said("preparing"), "second REPL launch: prepares nothing");
   /* the C compiler: for the commands that compile a program, once, at the install and not inside the program's compile */
   expect(cc_asked("") && !cc_ready(), "-e and the REPL: no C compiler is fetched");
+  expect(asked("vs-embed-native", ""), "-e and the REPL: no compile session's start is made");
   vs("run nothing.clj");
   expect(said("C compiler") && cc_asked("--prepare-behind\n") && cc_ready(), "first run after an unpack: prepares the C compiler");
+  expect(said("compile session's start") && asked("vs-embed-native", "--save-start\n") && stamp("prepared-session"),
+         "first run after an unpack: prepares the compile session's start");
   expect(!said("evaluator") && !said("REPL start"), "first run after an -e: prepares nothing else");
   vs("run nothing.clj");
   expect(!said("preparing") && cc_asked("--prepare-behind\n"), "second run: prepares nothing");
@@ -169,6 +182,7 @@ int main(int argc, char **argv) {
   unlink(p);
   vs("run nothing.clj");
   expect(said("C compiler") && cc_asked("--prepare-behind\n--prepare-behind\n"), "a run with another cache: prepares its C compiler");
+  expect(asked("vs-embed-native", "--save-start\n"), "a run with another cache: the session's start is the install's, not made again");
   /* a newer pack unpacked: -e prepares its evaluator again, still not the REPL */
   {
     struct timeval tv[2];

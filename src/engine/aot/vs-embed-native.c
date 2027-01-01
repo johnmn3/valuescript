@@ -4,6 +4,8 @@
  *
  *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
+ *   vs-embed-native --save-start --dir <host>::<guest> <image.wasm> session   keeps the image as its init leaves it, for the
+ *                   sessions after to start from (THE SESSION'S SAVED START, below; the install's step, vs.c THE PREPARE)
  *   vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]   the worker mesh
  *                   (vs-embed-native-mesh.c: vs-embed mesh's protocol, src/term/hosts/c/mesh.c, over native modules)
  *
@@ -2100,13 +2102,163 @@ static void feed(const void *b, size_t n, int close_after) {
   pthread_cond_broadcast(&sjq.cv);
   pthread_mutex_unlock(&sjq.mu);
 }
+/* ── THE SESSION'S SAVED START: the image as its init leaves it (every var of the language interned and given its value),
+ * saved once per install beside the image's native object as <module.so>.start and mapped copy-on-write by every session
+ * after, as the -e evaluator and the REPL start (toolchain/eval-snap.vs). MEASURED before (2026-12-31, linux-x86_64, a
+ * usermanager launch after one edit): a session ran that init again, 1,163 to 1,470 ms before its first answer; from the
+ * saved start 170 to 206 ms, the launch's compiled records byte for byte the same.
+ *   --save-start: made by THE PREPARE (vs.c), never by a launch. The image runs with NO environment, so the file can hold no
+ * value of one; it is cut where the boot main first asks for the arguments. What the init asked for by name is kept in
+ * the file: a process that has one of those variables set runs the init itself. Anything else asked of the host before the
+ * cut (a file, the clock, every variable) is an answer another launch may not have: no start is saved.
+ * The file: st_head · the names, a line each · the mutable globals in index order · at ST_MEM the memory. */
+#define ST_MAGIC 0x3154535353565356ull
+#define ST_MEM ((off_t) 1 << 20)
+typedef struct { uint64_t magic, mem; uint32_t nfuncs, nglobals, main, trip, names, pad; } st_head;
+static int st_saving;
+static char st_path[4600], st_names[4096];
+static st_head st_h;
+static void st_no(const char *why) { fprintf(stderr, "vs-embed-native: no saved start: %s\n", why); exit(1); }
+static int32_t st_other(void) { st_no("the image's init asks the host for more than a variable"); return 0; }
+static uint32_t st_mutable(uint64_t *at, int in) {
+  const vsmod_desc *d = img_mod->d;
+  uint32_t n = 0;
+  for (uint32_t g = d->nglobals_imported; g < d->nglobals; g++) {
+    if (d->gsigs[g][1] != 'm') continue;
+    uint64_t *x = img_I->globals + (g - d->nglobals_imported);
+    if (at && in) *x = at[n]; else if (at) at[n] = *x;
+    n++;
+  }
+  return n;
+}
+/* one empty string for an environment: with none at all the image asks for no name (program_runtime.vs getenv) */
+static int32_t st_environ_sizes(vs_inst *I, int32_t count_p, int32_t size_p) {
+  if (!span(I, (uint32_t) count_p, 4) || !span(I, (uint32_t) size_p, 4)) return E_INVAL;
+  put32(I, (uint32_t) count_p, 1);
+  put32(I, (uint32_t) size_p, 1024);
+  return E_SUCCESS;
+}
+/* the boot's own walk for its switches (boot.vs enc-policy!) gives no name: these are its names. It stages them in the 2 KB before
+ * the strings it asks for, so one this list lacks is seen here and no start is saved */
+static int st_switches(const uint8_t *m, uint32_t buf) {
+  static const char *const sw[] = {"VS_SLAB_ENCRYPT", "VS_EVE_DOORBELL", "VS_CACHE_PATH", "VS_TALLY_FLUSH", "VS_TALLY_FLUSH_T", "VS_EEK",
+                                   "VS_TALLY_STATS", "VS_U1_OFF", 0};
+  int seen = 0;
+  for (uint32_t p = buf < 2064 ? 0 : buf - 2064; p + 3 <= buf; p++) {
+    if (memcmp(m + p, "VS_", 3)) continue;
+    int k = 0;
+    while (sw[k] && (p + strlen(sw[k]) > buf || memcmp(m + p, sw[k], strlen(sw[k])))) k++;
+    if (!sw[k]) return 0;
+    seen++;
+  }
+  for (int k = 0; seen && sw[k]; k++) sprintf(st_names + strlen(st_names), "%s\n", sw[k]);
+  return seen;
+}
+static int32_t st_environ(vs_inst *I, int32_t ptrs, int32_t buf) {
+  if (!span(I, (uint32_t) ptrs, 4) || !span(I, (uint32_t) buf, 1024)) return E_INVAL;
+  const char *b = (const char *) I->mem + (uint32_t) buf;
+  size_t n = memcmp(b, "\1getenv=", 8) ? 0 : strnlen(b + 8, 1016), k = strlen(st_names);
+  if (!n && !k && st_switches(I->mem, (uint32_t) buf)) n = 0;
+  else if (!n || n == 1016 || memchr(b + 8, '\n', n)) st_no("the image's init asks for the whole environment");
+  else if (k + n + 2 > sizeof st_names) st_no("the image's init asks for too many variables");
+  else { memcpy(st_names + k, b + 8, n); memcpy(st_names + k + n, "\n", 2); }
+  put32(I, (uint32_t) ptrs, (uint32_t) buf);
+  memset(I->mem + (uint32_t) buf, 0, 1024);
+  return E_SUCCESS;
+}
+static int32_t st_save(vs_inst *I, int32_t a, int32_t b) {
+  (void) I; (void) a; (void) b;
+  static const uint8_t zero[4096];
+  char tmp[4700];
+  st_h.magic = ST_MAGIC;
+  st_h.mem = img_mem->size;
+  st_h.nfuncs = img_mod->d->nfuncs;
+  st_h.nglobals = st_mutable(NULL, 0);
+  st_h.names = (uint32_t) strlen(st_names);
+  size_t gn = st_h.nglobals * sizeof(uint64_t);
+  if (sizeof st_h + st_h.names + gn > (size_t) ST_MEM) st_no("more globals than its head holds");
+  uint64_t *g = malloc(gn + 8);
+  st_mutable(g, 0);
+  snprintf(tmp, sizeof tmp, "%s.%d.tmp", st_path, (int) getpid());
+  int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+  if (fd < 0) st_no(strerror(errno));
+  int ok = pwrite(fd, &st_h, sizeof st_h, 0) == (ssize_t) sizeof st_h
+           && pwrite(fd, st_names, st_h.names, sizeof st_h) == (ssize_t) st_h.names
+           && pwrite(fd, g, gn, (off_t) (sizeof st_h + st_h.names)) == (ssize_t) gn;
+  for (uint64_t o = 0; ok && o < st_h.mem; o += 4096)   /* a page of zeros is a hole */
+    if (memcmp(img_mem->base + o, zero, 4096)) ok = pwrite(fd, img_mem->base + o, 4096, ST_MEM + (off_t) o) == 4096;
+  ok = ok && !ftruncate(fd, ST_MEM + (off_t) st_h.mem) && !close(fd) && !rename(tmp, st_path);
+  if (!ok) { int e = errno; unlink(tmp); st_no(strerror(e)); }
+  exit(0);
+}
+/* the boot main and the driver's catch by the image's name table: `_start` names both the boot main and, after it, the driver */
+static void st_functions(const char *image) {
+  char p[4600];
+  size_t n = 0, l = strlen(image);
+  snprintf(p, sizeof p, "%.*s.names", (int) (l > 5 && !strcmp(image + l - 5, ".wasm") ? l - 5 : l), image);
+  char *d = (char *) read_file(p, &n);
+  long m = -1, t = -1;
+  for (char *x = d, *e; d && (e = memchr(x, '\n', (size_t) (d + n - x))); x = e + 1) {
+    char *tab = memchr(x, '\t', (size_t) (e - x));
+    if (!tab) continue;
+    if (m < 0 && e - tab == 7 && !memcmp(tab, "\t_start", 7)) m = atol(x);
+    if (t < 0 && e - tab == 17 && !memcmp(tab, "\tprogram/leg!trip", 17)) t = atol(x);
+  }
+  free(d);
+  if (m < 0 || t < 0) st_no("the image's name table names no boot main and no catch");
+  st_h.main = (uint32_t) m;
+  st_h.trip = (uint32_t) t;
+}
+/* 1: the session ran from its saved start. 0: none for this process, its `_start` runs; nothing was changed */
+static int st_run(thr_t *th) {
+#ifdef _WIN32   /* a file cannot be mapped over the reserved window (vs-embed-native-mesh.c msnap_map_packed): its own init */
+  return 0;
+#endif
+  st_head h;
+  int fd = open(st_path, O_RDONLY | O_CLOEXEC);
+  if (fd < 0) return 0;
+  struct stat st;
+  if (pread(fd, &h, sizeof h, 0) != (ssize_t) sizeof h || h.magic != ST_MAGIC || h.nfuncs != img_mod->d->nfuncs
+      || h.main >= h.nfuncs || h.trip >= h.nfuncs || h.names >= sizeof st_names || h.nglobals != st_mutable(NULL, 0)
+      || fstat(fd, &st) || (uint64_t) st.st_size != (uint64_t) ST_MEM + h.mem) { close(fd); return 0; }
+  size_t gn = h.nglobals * sizeof(uint64_t);
+  uint64_t *g = malloc(gn + 8);
+  int ok = pread(fd, st_names, h.names, sizeof h) == (ssize_t) h.names
+           && pread(fd, g, gn, (off_t) (sizeof h + h.names)) == (ssize_t) gn;
+  st_names[ok ? h.names : 0] = 0;
+  for (char *x = st_names, *e; ok && (e = strchr(x, '\n')); x = e + 1) { *e = 0; ok = !getenv(x); }
+  if (ok && h.mem > img_mem->size) ok = vs_memory_grow(img_I, (uint32_t) ((h.mem - img_mem->size) >> 16)) >= 0;
+  if (ok && mmap(img_mem->base, h.mem, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, ST_MEM) == MAP_FAILED)
+    die("the saved start cannot be mapped");
+  close(fd);
+  if (ok) st_mutable(g, 1);
+  free(g);
+  if (!ok) return 0;
+  if (salt_fresh(img_mem->base)) die("no random bytes");
+  fprintf(stderr, "vs-embed-native: the image goes on from the saved start\n");
+  int64_t a[MAXARG] = {0};
+  char *why = NULL;
+  int r = pcall(th, func_ref(img_mod, img_I, h.main), a, NULL, &why);
+  if (!r && !th->host.trapped && why && !strncmp(why, "thrown Wasm exception", 21)) {   /* the driver's catch: it reports the throw and exits */
+    int64_t t[MAXARG] = {last_exn_word};
+    free(why);
+    why = NULL;
+    r = pcall(th, func_ref(img_mod, img_I, h.trip), t, NULL, &why);
+  }
+  if (r) th->host.t.exit_code = 0;
+  if (!r && th->host.trapped) fprintf(stderr, "vs-embed-native: image trapped: %s\n", why);
+  free(why);
+  return 1;
+}
 /* the image's imports: WASI (vs-load's), with fd_read, fd_write and the environment shadowed (above) */
 static int img_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
   (void) ctx;
   (void) m;
   if (im->kind == VSMOD_FUNC && !strcmp(im->module, WASI)) {
     void *fn = NULL;
-    if (!strcmp(im->name, "fd_read") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_read;
+    if (st_saving) fn = !strcmp(im->name, "args_sizes_get") ? (void *) st_save : !strcmp(im->name, "environ_sizes_get") ? (void *) st_environ_sizes
+                        : !strcmp(im->name, "environ_get") ? (void *) st_environ : !strcmp(im->name, "random_get") ? wasi_fn(im) : (void *) st_other;
+    else if (!strcmp(im->name, "fd_read") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_read;
     else if (!strcmp(im->name, "fd_write") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_write;
     else if (!strcmp(im->name, "environ_sizes_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_sizes_get;
     else if (!strcmp(im->name, "environ_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_get;
@@ -2128,9 +2280,12 @@ static void *session_main(void *arg) {
       const vs_ref *r = func_ref(img_mod, img_I, (uint32_t) img_mod->d->start);
       ((void (*)(vs_inst *)) r->fn)(r->inst);
     }
-    const vs_ref *st = img_func("_start");
-    if (st) ((void (*)(vs_inst *)) st->fn)(st->inst);
-    th->host.t.exit_code = 0;
+    if (st_saving || !st_run(th)) {
+      const vs_ref *st = img_func("_start");
+      if (st) ((void (*)(vs_inst *)) st->fn)(st->inst);
+      if (st_saving) st_no("the image's init never asks for the arguments");
+      th->host.t.exit_code = 0;
+    }
   } else if (th->host.trapped) {
     char *t = trap_text(th->host.trap);
     fprintf(stderr, "vs-embed-native: image trapped: %s\n", t);
@@ -2360,6 +2515,7 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[i], "--so") && i + 1 < argc) so = argv[++i];
     else if (!strcmp(argv[i], "--symtab") && i + 1 < argc) symtab = argv[++i];
     else if (!strcmp(argv[i], "--engine") && i + 1 < argc) snprintf(engine_path, sizeof engine_path, "%s", argv[++i]);
+    else if (!strcmp(argv[i], "--save-start")) st_saving = 1;
     else if (!strcmp(argv[i], "--exec-load") && i + 1 < argc) exec_load_abi = !strcmp(argv[++i], "abi");
     else if (!strcmp(argv[i], "--dir") && i + 1 < argc) { if (ndirs < 64) dirs[ndirs++] = argv[++i]; else ++i; }
     else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* wasmtime's engine flags: natively always on */
@@ -2392,6 +2548,8 @@ int main(int argc, char **argv) {
     symtab = st;
   }
   read_symtab(symtab);
+  snprintf(st_path, sizeof st_path, "%s.start", so);
+  if (st_saving) st_functions(image);
   fprintf(stderr, "vs-embed-native: %d leg rows, %d function rows from %s\n", nlegs, nfnrows, symtab);
   /* WASI: stdio, then every --dir preopened in order (vs-load's fd table); the first is the loader's */
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
