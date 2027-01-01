@@ -5,7 +5,8 @@
    itself. The stream directory's files and every verb's contract are served-stream's docstring; this file re-encodes
    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
    answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
-  (:require [vs.toolchain.bytes :as b]
+  (:require [vs.main.read :as rd]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]
             [vs.toolchain.wasm :as wasm]))
 
@@ -559,52 +560,30 @@
                 true
                 (recur (inc i)))))))))
 
-(defn- spec-opts
-  "every require spec `[ns …]` of ns in code: its options' text (served-stream's `\\[\\s*ns(?=[\\s\\]])`, to its
-   own closing bracket)"
-  [code ns]
-  (let [n (count code) k (count ns)]
-    (loop [from 0 out []]
-      (let [i (r/find-bytes code "[" from)]
-        (if (< i 0) out
-            (let [s (loop [s (inc i)] (if (and (< s n) (ws? (c-at code s))) (recur (inc s)) s))]
-              (if (and (<= (+ s k) n) (= (subs code s (+ s k)) ns) (< (+ s k) n) (let [c (c-at code (+ s k))] (or (ws? c) (= c 93))))
-                (let [m (+ s k)
-                      j (loop [j m depth 1] (if (and (< j n) (> depth 0)) (let [c (c-at code j)] (recur (inc j) (cond (= c 91) (inc depth) (= c 93) (dec depth) :else depth))) j))]
-                  (recur (inc i) (conj out (subs code m (max m (dec j))))))
-                (recur (inc i) out))))))))
+(defn- prefix-of "what stands before a library name's last dot, or nil" [ns]
+  (loop [i (dec (count ns))] (cond (< i 0) nil (= 46 (c-at ns i)) (subs ns 0 i) :else (recur (dec i)))))
 
-(defn- opt-after
-  "the text after `<key>\\s+` in opts matching a run of name bytes (`:as`), or nil"
-  [opts key]
-  (let [n (count opts)]
-    (loop [from 0]
-      (let [i (r/find-bytes opts key from)]
-        (if (< i 0) nil
-            (let [s (+ i (count key)) t (loop [t s] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
-                  e (loop [e t] (if (and (< e n) (name-char? (c-at opts e))) (recur (inc e)) e))]
-              (if (and (> t s) (> e t)) (subs opts t e) (recur (inc i)))))))))
+(defn- lib-specs
+  "every spec of the library ns in code, as its items [ns option …], a reader conditional in one read for each dialect: the
+   bracket before the library's name, or before its prefix (pre; nil: the prefix is not in code), read by the front's one
+   rule for a require (vs.main.read libspecs). MEASURED before (2026-12-28): a library named in a prefix list was not seen"
+  [code ns pre]
+  (let [n (count code)]
+    (reduce (fn [out x]
+              (loop [from 0 out out]
+                (let [i (find-word code x from true false)]
+                  (if (< i 0) out
+                      (let [j (loop [j (dec i)] (if (and (>= j 0) (ws? (c-at code j))) (recur (dec j)) j))
+                            at? (and (>= j 0) (or (= (c-at code j) 91) (= (c-at code j) 40)))]
+                        (recur (+ i (count x))
+                               (if-not at? out
+                                       (let [f (nth (rd/read-form code j n false) 0)]
+                                         (into out (filter (fn [s] (= ns (first s)))
+                                                           (mapcat (fn [d] (mapcat rd/libspecs (rd/select [f] d))) ["clj" "vs" "cljs"])))))))))))
+            [] (if pre [ns pre] [ns]))))
 
-(defn- refer-all? [opts]
-  (loop [from 0]
-    (let [i (r/find-bytes opts ":refer" from)]
-      (if (< i 0) false
-          (let [n (count opts) t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))]
-            (if (and (> t (+ i 6)) (r/starts? (subs opts t) ":all")) true (recur (inc i))))))))
-
-(defn- refer-names
-  "the names of every `:refer [ … ]` in opts (served-stream reads the first; a later one is what a re-search would
-   find only after it) — the first one's, split on whitespace, or nil"
-  [opts]
-  (let [n (count opts)]
-    (loop [from 0]
-      (let [i (r/find-bytes opts ":refer" from)]
-        (if (< i 0) nil
-            (let [t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
-                  close (when (and (> t (+ i 6)) (< t n) (= (c-at opts t) 91)) (r/find-bytes opts "]" (inc t)))]
-              (if (and (some? close) (>= close 0))
-                (set (filter (fn [x] (> (count x) 0)) (map r/strip (r/fields (b/join-bytes (map (fn [k] (let [c (c-at opts k)] (if (ws? c) " " (b/byte-str c)))) (range (inc t) close)))))))
-                (recur (inc i)))))))))
+(defn- option "the item after the key k in a spec's items, or nil" [spec k]
+  (loop [xs (rest spec)] (cond (empty? xs) nil (= k (first xs)) (second xs) :else (recur (rest xs)))))
 
 (defn calls-macro
   "served-stream calls-macro <stream dir> <file>…: the files ([path label] pairs) whose code calls a served macro
@@ -615,21 +594,22 @@
                                           (let [ns (subs line 0 i) nm (subs line (inc i))]
                                             (if (contains? (:m o) ns) (update-in o [:m ns] conj nm) {:k (conj (:k o) ns) :m (assoc (:m o) ns #{nm})})))))
                        {:k [] :m {}} (r/text-lines (or (r/read-bytes (r/join-path sdir "macros")) "")))
+        prefixes (distinct (keep prefix-of (:k macros)))
         hit (reduce (fn [hit [f label]]
                       (let [t (r/read-bytes f)]
                         (if (nil? t) hit
-                            (let [code (strip-noise t)]
+                            (let [code (strip-noise t)
+                                  here (set (filter (fn [p] (>= (find-word code p 0 true false) 0)) prefixes))]
                               (reduce (fn [hit ns]
-                                        (if (< (find-word code ns 0 true false) 0)
+                                        (if (and (< (find-word code ns 0 true false) 0) (not (contains? here (prefix-of ns))))
                                           hit
                                           (let [names (get (:m macros) ns)
-                                                heads (reduce (fn [heads opts]
-                                                                (let [a (opt-after opts ":as")
-                                                                      heads (if a (conj heads a) heads)
-                                                                      heads (if (refer-all? opts) (conj heads "") heads)
-                                                                      rf (refer-names opts)]
-                                                                  (if (and rf (some rf names)) (conj heads "") heads)))
-                                                              #{ns} (spec-opts code ns))]
+                                                heads (reduce (fn [heads spec]
+                                                                (let [a (option spec ":as") rf (option spec ":refer")
+                                                                      heads (if (string? a) (conj heads a) heads)]
+                                                                  (if (or (= rf ":all") (and (rd/coll-form? rf) (some (set (nth rf 2)) names)))
+                                                                    (conj heads "") heads)))
+                                                              #{ns} (lib-specs code ns (get here (prefix-of ns))))]
                                             (if (some (fn [h] (some (fn [nm] (calls-head? code (if (= h "") nm (cat* h "/" nm)))) names)) heads)
                                               (if (some (fn [x] (= x label)) hit) hit (conj hit label))
                                               hit))))

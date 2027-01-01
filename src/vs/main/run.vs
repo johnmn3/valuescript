@@ -1197,6 +1197,11 @@
               (from-parts {:ctx0 ctx0 :ctx ctx :abs abs :key key :rd rd :lay lay :rec rec :img img :core core :pl pl :edited edited :none none
                            :moved moved :sig-of sig-of :dir-of dir-of :seat? (fn [] true)} workers args capture))))))))
 
+(defn- ours?
+  "is the library of this path one of vs's own, whose requires are not looked up (build.vs missing-ns)"
+  [ctx]
+  (fn [p] (boolean (some (fn [d] (str/starts-with? p (str (:vsroot ctx) d))) ["/src/" "/vendor/"]))))
+
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
@@ -1234,12 +1239,13 @@
                       (fs/file? (b/path ctx img)) (fs/file? abs))
              (b/compose ctx abs false))
         _ (step! nil "composed")
-        ;; a required namespace nothing serves: the whole compile, which fetches one a git coordinate names, refuses the program
-        ;; with its name. MEASURED before (2027-01-01): `(:require [no.such.lib :as x])` started the program, which ended
-        ;; "Attempting to call unbound fn: #'no.such.lib/f"
-        cm (if (and cm (b/missing-ns ctx abs)) (ahead-end!) cm)
+        ;; a required namespace nothing serves ends the run with its name (located). MEASURED before (2026-12-28): (ns m (:require
+        ;; [k.c :as c])) (println (c/u 1)) with no k/c anywhere was compiled and ran, "Attempting to call unbound fn: #'k.c/u"
+        missing? (boolean (and cm (b/missing-ns ctx abs (ours? ctx))))
+        _ (when missing? (ahead-end!))
         _ (step! nil "requires looked up")
-        eve (stream-bundle ctx)]
+        eve (when-not missing? (stream-bundle ctx))]
+    (if missing? :missing
     ;; no prelude, or one of libraries alone (and the stream's shapes): :lib-pieces, empty when no library is left
     (when (and cm (or (nil? (:pre cm)) (some? (:lib-pieces cm))))
       (let [img (b/path ctx img)
@@ -1539,12 +1545,25 @@
            (cond out? (whole!)
                  ran (do (fs/unlink partial) (when dump (fs/rm-rf dump)) ran)
                  kept (do (launch! (link-of kept)) (run-exec ctx (link-of kept) workers args capture))
-                 :else (link! p dump))))))))
+                 :else (link! p dump)))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
   [ctx text]
   (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")))
+
+(defn- located
+  "the run `go` of a context; when it answers :missing (run-incremental: a namespace that nothing serves), the git libraries are
+   fetched and it runs once more, or the run ends as the whole compile ends it (build.vs missing-ns-row: the row, 75),
+   {:exit :out}"
+  [ctx file go]
+  (let [r (go ctx)]
+    (if-not (= :missing r)
+      r
+      (let [abs (fs/abs-file (:pwd ctx) file) ctx (b/table-ctx (b/git-prefetch ctx abs)) said (atom "")]
+        (if-let [x (b/missing-ns-row (assoc ctx :sink-err said) abs (ours? ctx))]
+          (not-compiled ctx ctx abs {:exit x :log @said})
+          (let [r (go ctx)] (when-not (= :missing r) r)))))))
 
 (defn run-program
   "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`, and the clj grammar's runs) — every program
@@ -1562,7 +1581,7 @@
         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
         workers (run-workers ctx)
         ir (when (= mode :run) (or (launch-run cctx file workers args capture) (planned-run cctx file workers args capture) (ahead-end!)
-                                    (run-incremental cctx file workers args capture)))]
+                                    (located cctx file (fn [ctx] (run-incremental ctx file workers args capture)))))]
     (cond
       ir ir
       (= mode :eval)

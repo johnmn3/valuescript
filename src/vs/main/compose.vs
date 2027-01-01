@@ -435,7 +435,7 @@
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
                 (let [src (or (own-text ctx file) "")
-                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v1-" dl) file (fn [] (rd/requires src dl)))))
+                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v2-" dl) file (fn [] (rd/requires src dl)))))
                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
@@ -443,7 +443,7 @@
                       ans [py
                            (rd/distinct-strings
                             (concat py
-                                    (own-lines ctx "toprequires-v3" file (fn [] (rd/top-level-requires src)))
+                                    (own-lines ctx "toprequires-v4" file (fn [] (rd/top-level-requires src)))
                                     (when (and (str/includes? src "(:require-wit")
                                                (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
                                       ["vs.wasm.cabi"])))]]

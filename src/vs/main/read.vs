@@ -199,28 +199,34 @@
   [x]
   (and (token? x) (not (str/starts-with? x ":")) (not (str/starts-with? x "\""))))
 
+(declare unmeta)
+
+(defn libspecs
+  "The libraries one :require / :use spec names, each as the items of a spec of its own, [name option …]. Clojure's rule
+   (core.clj load-libs, libspec?, load-lib): a symbol is a library, and so is a vector whose second item is absent, nil or
+   a keyword; every other vector, and a list, is a prefix list, (prefix lib [lib :as a] …), and what stands in one is a
+   library under its prefix. MEASURED before (2026-12-28): compojure.handler's (:use [ring.middleware params …]) read as
+   the library ring.middleware, which nobody has"
+  [spec]
+  (let [nm (fn [x] (let [x (unmeta x)] (when (name-token? x) x)))]
+    (if-not (coll-form? spec)
+      (if (nm spec) [[spec]] [])
+      (let [items (nth spec 2) o (nth items 1 nil) p (nm (first items))]
+        (cond
+          (and (coll-form? spec "[") (seq items)
+               (or (nil? o) (= o "nil") (rc-form? o) (and (token? o) (str/starts-with? o ":")))) [items]
+          (and p (or (coll-form? spec "[") (coll-form? spec "(")))
+          (vec (keep (fn [x] (let [x (unmeta x) s (if (coll-form? x) (nth x 2) [x]) n (nm (first s))]
+                               (when n (into [(str p "." n)] (rest s)))))
+                     (rest items)))
+          :else [])))))
+
 (defn spec-names
-  "The namespaces one :require / :use spec loads: a symbol, [ns …], or a prefix list, (prefix [a …] b) or, as Clojure's
-   libspec? tells it from [ns :as …], [prefix [a …] b]; none of [ns :as-alias a], which loads nothing without an :as.
-   MEASURED before (2027-01-01): [clojure [string :as s]] was read as the namespace `clojure`."
-  ([spec] (spec-names spec nil))
-  ([spec prefix]
-   (let [qual (fn [nm] (if prefix (str prefix "." nm) nm))]
-     (cond
-       (token? spec) (if (name-token? spec) [(qual spec)] [])
-       (coll-form? spec)
-       (let [kind (nth spec 1) items (nth spec 2)]
-         (cond
-           (empty? items) []
-           (and (= kind "[") (let [x (second items)] (not (or (name-token? x) (coll-form? x)))))
-           (if (and (name-token? (first items)) (or (not-any? (fn [x] (= x ":as-alias")) items) (some (fn [x] (= x ":as")) items)))
-             [(qual (first items))]
-             [])
-           (and (contains? #{"[" "("} kind) (token? (first items)))
-           (let [p (qual (first items))]
-             (reduce (fn [acc sub] (into acc (spec-names sub p))) [] (rest items)))
-           :else []))
-       :else []))))
+  "The namespaces one :require / :use spec loads (libspecs): none of [ns :as-alias a] without an :as, which only names one."
+  [spec]
+  (let [has? (fn [s k] (boolean (some (fn [x] (= x k)) s)))]
+    (vec (filter name-token? (map (fn [s] (unmeta (first s)))
+                                  (remove (fn [s] (and (has? s ":as-alias") (not (has? s ":as")))) (libspecs spec)))))))
 
 (defn distinct-strings
   "`xs` with every repeat dropped, first occurrences in order (awk '!seen[$0]++')."
@@ -340,7 +346,7 @@
 
 (defn- require-form-end
   "The end (exclusive) of grep's `\\((clojure\\.core/)?(require|use)[[:space:]]([^()]|\\([^()]*\\))*\\)` matched at `i`
-   (where `s` holds a `(`), or nil when no match starts there."
+   (where `s` holds a `(`), or nil when no match starts there. A quoted list in it, a prefix list, may hold lists itself."
   [s i n]
   (let [h (inc i)
         h (if (starts-at? s h "clojure.core/") (+ h 13) h)
@@ -351,6 +357,11 @@
           (let [c (.charCodeAt s j)]
             (cond
               (= c 41) (inc j)
+              (and (= c 40) (or (= 39 (.charCodeAt s (dec j))) (starts-at? s j "(quote")))
+              (let [k (loop [k (inc j) d 1]
+                        (cond (= d 0) k (>= k n) nil
+                              :else (recur (inc k) (let [b (.charCodeAt s k)] (cond (= b 40) (inc d) (= b 41) (dec d) :else d)))))]
+                (when k (recur k)))
               (= c 40) (let [k (loop [k (inc j)]
                                  (cond (>= k n) nil
                                        (= 41 (.charCodeAt s k)) (inc k)
@@ -360,8 +371,8 @@
               :else (recur (inc j)))))))))
 
 (defn- quoted-libs
-  "grep -oE \"('|\\(quote[[:space:]]+)\\[?[a-zA-Z][a-zA-Z0-9.*+!?_$-]*\" over `m`, each match with its prefix removed
-   (the sed after it)."
+  "The libraries quoted in `m`, a require or use form's text, in order: after a `'` or a `(quote ` a name
+   ([a-zA-Z][a-zA-Z0-9.*+!?_$-]*), or a spec in brackets that starts with one, read by libspecs."
   [m]
   (let [n (.-length m)]
     (loop [q 0 out []]
@@ -371,12 +382,14 @@
                       (and (starts-at? m q "(quote") (< (+ q 6) n) (contains? space-bytes (.charCodeAt m (+ q 6))))
                       (loop [r (+ q 7)] (if (and (< r n) (contains? space-bytes (.charCodeAt m r))) (recur (inc r)) r))
                       :else nil)
-              r (when r (if (and (< r n) (= 91 (.charCodeAt m r)) (< (inc r) n) (alpha? (.charCodeAt m (inc r))))
-                          (inc r) r))]
-          (if (and r (< r n) (alpha? (.charCodeAt m r)))
-            (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
-              (recur e (conj out (.slice m r e))))
-            (recur (inc q) out)))))))
+              at? (fn [i] (and (< i n) (alpha? (.charCodeAt m i))))]
+          (cond
+            (nil? r) (recur (inc q) out)
+            (at? r) (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
+                      (recur e (conj out (.slice m r e))))
+            (and (< r n) (or (= 91 (.charCodeAt m r)) (= 40 (.charCodeAt m r))) (at? (inc r)))
+            (let [[f j] (read-form m r n false)] (recur j (into out (spec-names f))))
+            :else (recur (inc q) out)))))))
 
 (defn quotes-requires?
   "Can `src` hold a form top-level-requires reads: `(require` or `(use`, clojure.core/ before it or not. The words are asked
@@ -411,7 +424,7 @@
    the file it calls; of three small files of that shape one's macro call was compiled as a function's — vs-wasm-leg
    ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
-   `(quote a.b)`, `(quote [a.b …])`."
+   `(quote a.b)`, `(quote [a.b …])`, a prefix list's (libspecs) among them."
   [src]
   (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src "\"\""))) "")
         n (.-length s)]
@@ -593,9 +606,9 @@
    head, ^:js) or naming no repo — cljs-ns git_deps."
   [src feature]
   (if-let [f (ns-form-of (strip-noise src true) true)]
-    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (rest (nth clause 2))) acc))
+    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (mapcat libspecs (rest (nth clause 2)))) acc))
                         [] (rest (select (nth f 2) feature)))]
-      (distinct-strings (keep spec-git-dep specs)))
+      (distinct-strings (keep (fn [s] (spec-git-dep [:coll "[" s])) specs)))
     []))
 
 ;; ── cljs-ns scan ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -954,8 +967,7 @@
         rc (some (fn [c] (when (and (coll-form? c "(") (= ":refer-clojure" (first (nth c 2)))) (rest (nth c 2)))) clauses)
         refers (mapcat (fn [c]
                          (when (require-clause? c)
-                           (mapcat (fn [spec] (when (coll-form? spec "[") (names-of (kv (rest (nth spec 2)) ":refer"))))
-                                   (rest (nth c 2)))))
+                           (mapcat (fn [s] (names-of (kv (rest s) ":refer"))) (mapcat libspecs (rest (nth c 2))))))
                        clauses)
         defs (mapcat (fn [f]
                        (let [items (when (coll-form? f "(") (nth f 2))]

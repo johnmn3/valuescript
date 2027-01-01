@@ -300,15 +300,27 @@
 
 ;; ── THE ABSENT NAMESPACE (missing_ns) ────────────────────────────────────────────────────────────────────────────────
 
+(defn- makes-ns?
+  "does the source `f` make the namespace `ns`: a top-level (ns …) or (in-ns …) form names it"
+  [ctx f ns]
+  (let [t (or (c/read-source ctx f) "")]
+    (and (str/includes? t ns)
+         (boolean (some (fn [x] (let [[h n] (when (rd/coll-form? x "(") (nth x 2))]
+                                  (and (contains? #{"ns" "in-ns" "clojure.core/in-ns"} h)
+                                       (= ns (if (rd/coll-form? n "(") (second (nth n 2)) n)))))
+                        (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))))))
+
 (defn missing-ns
   "missing_ns: the first namespace the file or a library it composes requires that nothing serves, as [ns requirer
    basename]; nil when every one is served (a source on the roots, the artifact, the core's members, clojure.test,
-   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM)."
-  [ctx file]
+   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM, a file read before it that makes the
+   namespace: makes-ns?). `ours?`: the libraries (paths) that are not read, vs's own."
+  ([ctx file] (missing-ns ctx file (fn [_] false)))
+  ([ctx file ours?]
   (let [walk (fn walk [f seen]
                (if-not (= "clj" (c/file-dialect ctx f))
                  [nil seen]
-                 (let [g (delay (set (rd/guarded (or (c/read-source ctx f) "") "clj")))]   ;; the whole text read: for a name nothing serves
+                 (let [g (delay (set (rd/guarded (or (c/read-source ctx f) "") "clj")))]
                    (loop [nss (c/requires-of ctx f) seen seen]
                      (if (empty? nss)
                        [nil seen]
@@ -318,29 +330,31 @@
                            (let [p (c/lib-path ctx ns nil f)]
                              (if (nil? p)
                                (cond
+                                 (contains? @g ns) (recur (rest nss) seen)
                                  (if (or (= ns "eve") (str/starts-with? ns "eve."))
                                    (and (c/eve-internal-requirer? ctx f) (c/art-has-ns? ctx ns))
                                    (c/art-has-ns? ctx ns)) (recur (rest nss) seen)
                                  (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
-                                 (contains? @g ns) (recur (rest nss) seen)
+                                 (some (fn [x] (makes-ns? ctx x ns)) (cons f seen)) (recur (rest nss) seen)
                                  :else (let [who (if (and (env ctx "VS_PROGRAM_COPY") (= f (env ctx "VS_PROGRAM_COPY")))
                                                    (or (env ctx "VS_PROGRAM_SOURCE") f) f)]
                                          [[ns (fs/basename who)] seen]))
                                (cond
                                  (c/art-has-ns? ctx ns) (recur (rest nss) seen)
                                  (c/eve-stream-has-ns? ctx ns) (recur (rest nss) seen)
-                                 (contains? seen p) (recur (rest nss) seen)
+                                 (or (contains? seen p) (ours? p)) (recur (rest nss) seen)
                                  :else (let [[m seen] (walk p (conj seen p))]
                                          (if m [m seen] (recur (rest nss) seen)))))))))))))]
-    (first (walk file #{}))))
+    (first (walk file #{})))))
 
 (defn missing-ns-row
   "missing_ns_row: the refusal row on stderr (`X 2 0 0 Could not locate …`) and 75, or nil when nothing is missing."
-  [ctx file]
-  (when-let [[ns who] (missing-ns ctx file)]
+  ([ctx file] (missing-ns-row ctx file (fn [_] false)))
+  ([ctx file ours?]
+  (when-let [[ns who] (missing-ns ctx file ours?)]
     (let [rel (c/ns-rel ns)]
       (errln! ctx (str "X 2 0 0 Could not locate " rel ".vs, " rel ".clj, " rel ".cljc or " rel ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
-      75)))
+      75))))
 
 ;; ── THE REPL MODE ────────────────────────────────────────────────────────────────────────────────────────────────────
 
