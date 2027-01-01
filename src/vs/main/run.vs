@@ -506,7 +506,8 @@
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
-   whole program's (a file stood as its records, or an X row of stages 0-3: the run session compiles it); false when the
+   whole program's (a file stood as its records, a part of the served stream was given, or an X row of stages 0-3: the run
+   session compiles it); false when the
    harvest session refused a form (the run session then compiles the file whole and reports it), the refusal written
    to <rec>/../harvest.refused (its E rows, unanswered requests, the session's exit and the tail of its stderr, or
    what threw). `steps` (inc-steps) are the bundles installed and the files loaded, in load order; before them the served
@@ -627,7 +628,10 @@
                  ;; kept as asked for, not as given: it grows with no edit
                  (when (and start (not whole?) (or (nil? more) (seq more) (seq besides) (not= (count given) (count start))))
                    (ahead-keep! (or keep-in (ahead-dir rd edited)) @base (plan/takes-text (fs/stat-sig eve) takes) start asked))
-                 (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
+                 ;; takes: the session was given a part of the served stream, and its dump lacks the rest. MEASURED before (2027-01-01, a
+                 ;; two-file program with no ready-made core): such a dump was linked, 23,816 functions of 126,197, and every launch of
+                 ;; the program ended at RUN-TRIP cohost.core/nary-inline
+                 (if (and whole? (nil? takes) (pos? (or (fs/size (str w "/p.rec")) 0))
                           (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
                           (fs/rename w dumped))
                    dumped
