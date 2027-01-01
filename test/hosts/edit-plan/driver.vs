@@ -11,6 +11,8 @@
      calls), no other; the program's own file edited: that file alone, and the files that stand are installed, one with a
      closure among them (MEASURED before, 2026-12-27: such a file ended the front with a NullPointerException);
    - a macro edited: its file and the file that used it, no other;
+   - a body edited to call functions of the core that the edit before did not, twice, and back: the compile session, started
+     before the plan with what the launch before gave it, is given the rest (run.vs ahead-start!, plan/takes-lacking);
    - a definition edited to throw at its load: the launch says so; the edit taken back: the right answer, that file alone;
    - a requirement added, and a file that now stands before another in the roots: decided as a first launch is, and right."
   (:require [clojure.string :as str]
@@ -69,9 +71,17 @@
 (check! "an edit that throws at its load" [:exit 1 true] (first (launch!)))
 (put! "lib/shop/tax.vs" (str/replace tax "quot x 10" "quot x 5"))
 (check! "taken back" "[tax 96]" (first (launch!)))
+(put! "lib/shop/tax.vs" (str/replace tax "(quot x 10)" "(first (sort-by - (map (fn [y] (quot y 4)) [x])))"))
+(check! "an edit that calls functions of the core the one before did not" ["[tax 100]" {"tax.vs" 1 "cart.vs" 0} #{"tax.vs" "cart.vs"}] (launch!))
+(put! "lib/shop/tax.vs" (str/replace tax "(quot x 10)" "(apply max (keep (fn [y] (when (pos? y) (quot y 8))) (interleave [x] [0])))"))
+(check! "and others again" ["[tax 90]" {"tax.vs" 1 "cart.vs" 0} #{"tax.vs" "cart.vs"}] (launch!))
+(put! "lib/shop/tax.vs" (str/replace tax "quot x 10" "quot x 5"))
+(check! "and none of them" "[tax 96]" (first (launch!)))
 (put! "lib/shop/more.vs" "(ns shop.more)\n(defn less [x] (- x 1))\n")
 (put! "lib/shop/tax.vs" "(ns shop.tax (:require [shop.more :as m]))\n(defn on [x] (m/less (quot x 5)))\n(defn label [] \"tax\")\n")
 (check! "a requirement added" "[tax 95]" (first (launch!)))
+(put! "lib/shop/none.vs" "(ns shop.none)\n")
+(check! "a file nothing requires, in a folder of the plan" "[tax 95]" (first (launch!)))
 (put! "over/shop/more.vs" "(ns shop.more)\n(defn less [x] (- x 6))\n")
 (check! "a file that stands before another" "[tax 90]" (first (launch!)))
 (check! "unchanged" ["[tax 90]" {} #{}] (launch!))

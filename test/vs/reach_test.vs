@@ -206,3 +206,12 @@
   (is (= "rhs" (flags-of "\\x02:super")))
   (is (= "rh" (flags-of ":macro")) "the text, not the keyword")
   (is (= "rh" (flags-of "\\x02:macros"))))
+
+(deftest what-a-session-started-ahead-is-still-given
+  (let [had (plan/takes-text "sig" [[5 9 true] [9 20 false]])]
+    (testing "the same entries, in any order: nothing" (is (= [] (plan/takes-lacking had "sig" [[9 20 false] [5 9 true]]))))
+    (testing "fewer, or one said now and run then: nothing" (is (= [] (plan/takes-lacking had "sig" [[5 9 false]]))))
+    (testing "more: those alone" (is (= [[20 31 true]] (plan/takes-lacking had "sig" [[5 9 true] [20 31 true]]))))
+    (testing "one said then is to run: it starts its own" (is (nil? (plan/takes-lacking had "sig" [[9 20 true]]))))
+    (testing "another stream's" (is (nil? (plan/takes-lacking had "other" [[5 9 true]]))))
+    (testing "none were given" (is (= [[5 9 true]] (plan/takes-lacking (plan/takes-text "sig" []) "sig" [[5 9 true]]))))))

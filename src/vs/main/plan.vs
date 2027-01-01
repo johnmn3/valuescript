@@ -991,22 +991,44 @@
       t
       (let [t (records/def-entry (str rd "/src") rec head nm)] (put! f t) t))))
 
+;; what a session is given of the served stream, said apart from its bytes: [from to run?] a definition, in the stream's order. A
+;; session started before the plan (run.vs ahead-start!) was given the takes of the launch before; takes-lacking says what is
+;; still to give it
+(defn stream-bundle-of "the takes of the served stream (its bytes) as one bundle" [stream takes]
+  (records/install-bundle (mapcat (fn [[a z run?]] (records/stream-entries stream a z run?)) takes)))
+
+(defn takes-text "the takes of the stream whose file has the signature sig, a line each after it" [sig takes]
+  (str sig "\n" (str/join (map (fn [[a z run?]] (str a "-" z (if run? " run\n" "\n"))) takes))))
+
+(defn takes-lacking
+  "what a session given the takes of text t lacks of takes, or nil when they are another stream's or it was given one of them as
+   a fact that is to run"
+  [t sig takes]
+  (let [[s & ls] (str/split-lines t)
+        had (reduce (fn [m l] (if (str/ends-with? l " run") (assoc m (subs l 0 (- (count l) 4)) true) (assoc m l false))) {} ls)]
+    (loop [i 0 out (when (= s sig) [])]
+      (if (or (nil? out) (>= i (count takes))) out
+        (let [[a z run? :as x] (nth takes i) h (get had (str a "-" z))]
+          (cond (nil? h) (recur (inc i) (conj out x))
+                (and run? (not h)) nil
+                :else (recur (inc i) out)))))))
+
 (defn install-parts
   "what a session installs of the files before those it loads: {part its bundle's bytes}, for the parts of ix that stand
    (stand?), in load order. r: reach's; stream: the served stream's bundle, part 0, or nil. A definition that is run does what its
-   own compile did, a fact runs nothing"
+   own compile did, a fact runs nothing. Of the stream it says besides, under :takes, which entries those are (stream-bundle-of)"
   [rd rec ix r stand? stream]
   (let [clos (reduce (fn [m c] (let [i (loop [i (:part (clo-of ix c))] (if (or (stand? i) (>= i (count (:parts ix)))) i (recur (inc i))))]
                                  (update m i (fn [v] (conj (or v []) c)))))
                      {} (sort (:clo r)))
         at (fn [d] (if (and stream (= 0 (:part d))) (parse-long (first (str/split (:sha d) "-"))) (:pos d)))   ;; the stream's own order is that of its entries
         by-part (reduce (fn [m n] (reduce (fn [m d] (if (stand? (:part d)) (update m (:part d) (fn [v] (conj (or v []) d))) m)) m (defs-of ix n))) {} (into (set (:run r)) (:fact r)))
-        by-part (into {} (map (fn [[i ds]] [i (sort-by at ds)]) by-part))]
-    (into {} (map (fn [i]
-                    [i (records/install-bundle
-                        (if (and stream (= i 0))
-                          (mapcat (fn [d] (let [[a z] (str/split (:sha d) #"-")] (records/stream-entries stream (parse-long a) (parse-long z) (contains? (:run r) (:name d)))))
-                                  (get by-part i))
+        by-part (into {} (map (fn [[i ds]] [i (sort-by at ds)]) by-part))
+        takes (when stream (mapv (fn [d] (let [[a z] (str/split (:sha d) #"-")] [(parse-long a) (parse-long z) (contains? (:run r) (:name d))])) (get by-part 0 [])))]
+    (into {:takes takes} (map (fn [i]
+                    [i (if (and stream (= i 0))
+                        (stream-bundle-of stream takes)
+                        (records/install-bundle
                           (let [cs (get clos i [])]
                             (concat (mapcat (fn [k c] (records/entry-parts (entry-text rd rec c "clo") k true)) (range) cs)
                                     (mapcat (fn [k d] (records/entry-parts (entry-text rd rec (:rec d) (:sha d)) (+ k (count cs)) (contains? (:run r) (:name d))))
