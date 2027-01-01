@@ -682,6 +682,11 @@
   (is (= ["e.f" "g.h" "p.q" "p.r" "m.n" "u.v"] (rd/requires t4 "cljs")))
   (is (= ["g.h" "p.q" "p.r" "m.n" "u.v"] (rd/requires t4 "vs")))
   (is (= [] (rd/requires "(def x 1)" "clj")))
+  ;; each answer is what Clojure 1.12.1 loads for the form
+  (is (= ["clojure.string" "clojure.set" "clojure.walk"] (rd/requires "(ns a (:require [clojure [string :as s] [set :as t] walk]))" "clj")))
+  (is (= ["clojure.string" "clojure.set"] (rd/requires "(ns a (:require (clojure [string :as s] set)))" "clj")))
+  (is (= ["clojure.set"] (rd/requires "(ns a (:require [no.such :as-alias n] [clojure.set :as-alias t :as u]))" "clj")))
+  (is (= ["b.c" "d"] (rd/requires "(ns a (:require [b.c] [d :refer [e]]))" "clj")))
   (is (= ["opt.lib"] (rd/guarded "(ns g (:require [a])) (try (require 'opt.lib) (catch Exception _ nil)) (try (require 'a) (catch Exception _ nil))" "clj")))
   (is (= ["(require (quote [x.y :as y]) 'z)" "(use 'w.v) " " (clojure.core/require 'k.l (f (g)))"] (rd/code-lines t1)))
   (is (= ["x.y" "z" "w.v"] (rd/top-level-requires t1)))

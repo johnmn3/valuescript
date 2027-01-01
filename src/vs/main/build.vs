@@ -308,7 +308,7 @@
   (let [walk (fn walk [f seen]
                (if-not (= "clj" (c/file-dialect ctx f))
                  [nil seen]
-                 (let [g (set (rd/guarded (or (c/read-source ctx f) "") "clj"))]
+                 (let [g (delay (set (rd/guarded (or (c/read-source ctx f) "") "clj")))]   ;; the whole text read: for a name nothing serves
                    (loop [nss (c/requires-of ctx f) seen seen]
                      (if (empty? nss)
                        [nil seen]
@@ -318,11 +318,11 @@
                            (let [p (c/lib-path ctx ns nil f)]
                              (if (nil? p)
                                (cond
-                                 (contains? g ns) (recur (rest nss) seen)
                                  (if (or (= ns "eve") (str/starts-with? ns "eve."))
                                    (and (c/eve-internal-requirer? ctx f) (c/art-has-ns? ctx ns))
                                    (c/art-has-ns? ctx ns)) (recur (rest nss) seen)
                                  (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
+                                 (contains? @g ns) (recur (rest nss) seen)
                                  :else (let [who (if (and (env ctx "VS_PROGRAM_COPY") (= f (env ctx "VS_PROGRAM_COPY")))
                                                    (or (env ctx "VS_PROGRAM_SOURCE") f) f)]
                                          [[ns (fs/basename who)] seen]))

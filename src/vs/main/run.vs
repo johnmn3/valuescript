@@ -1234,6 +1234,11 @@
                       (fs/file? (b/path ctx img)) (fs/file? abs))
              (b/compose ctx abs false))
         _ (step! nil "composed")
+        ;; a required namespace nothing serves: the whole compile, which fetches one a git coordinate names, refuses the program
+        ;; with its name. MEASURED before (2027-01-01): `(:require [no.such.lib :as x])` started the program, which ended
+        ;; "Attempting to call unbound fn: #'no.such.lib/f"
+        cm (if (and cm (b/missing-ns ctx abs)) (ahead-end!) cm)
+        _ (step! nil "requires looked up")
         eve (stream-bundle ctx)]
     ;; no prelude, or one of libraries alone (and the stream's shapes): :lib-pieces, empty when no library is left
     (when (and cm (or (nil? (:pre cm)) (some? (:lib-pieces cm))))

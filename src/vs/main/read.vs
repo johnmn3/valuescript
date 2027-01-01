@@ -200,8 +200,9 @@
   (and (token? x) (not (str/starts-with? x ":")) (not (str/starts-with? x "\""))))
 
 (defn spec-names
-  "The namespaces one :require / :use spec names: a symbol, [ns …], or a prefix list (prefix [a …] b) — cljs-ns
-   spec_names."
+  "The namespaces one :require / :use spec loads: a symbol, [ns …], or a prefix list, (prefix [a …] b) or, as Clojure's
+   libspec? tells it from [ns :as …], [prefix [a …] b]; none of [ns :as-alias a], which loads nothing without an :as.
+   MEASURED before (2027-01-01): [clojure [string :as s]] was read as the namespace `clojure`."
   ([spec] (spec-names spec nil))
   ([spec prefix]
    (let [qual (fn [nm] (if prefix (str prefix "." nm) nm))]
@@ -211,8 +212,11 @@
        (let [kind (nth spec 1) items (nth spec 2)]
          (cond
            (empty? items) []
-           (= kind "[") (if (name-token? (first items)) [(qual (first items))] [])
-           (and (= kind "(") (token? (first items)))
+           (and (= kind "[") (let [x (second items)] (not (or (name-token? x) (coll-form? x)))))
+           (if (and (name-token? (first items)) (or (not-any? (fn [x] (= x ":as-alias")) items) (some (fn [x] (= x ":as")) items)))
+             [(qual (first items))]
+             [])
+           (and (contains? #{"[" "("} kind) (token? (first items)))
            (let [p (qual (first items))]
              (reduce (fn [acc sub] (into acc (spec-names sub p))) [] (rest items)))
            :else []))
