@@ -3,7 +3,7 @@ name eve.net.bytes/of-ints
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:823aa45df9f76579d1c1bdc0554549bfa17d487173d0169f7383a1abb11005bf 270
 module meta meta.wasm sha256:c207b293cbe84dc18283938cf3122ff717a9aa7146666e7a5f8f9e67be54fe1f 850 kind=0
-module fn fn.wasm sha256:917cad6a931631242dd7e08e61e44c27c6c4742d74ba00c665b92b3d16061707 1718 kind=1 arity=65
+module fn fn.wasm sha256:2cc845985ca27e717642fca1042eca94910bb3040e03eb4ceb11abca2badb28a 1698 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/of-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "byte-array"
-leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/rt-nth-ix"
 leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "vs.core/num-ubyte"
 leaf fn 8 "vs.core/rt-store!"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/of-ints" ["xs"] [1 :let "xs'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "xs'1"]] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :var "n"]] [9 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

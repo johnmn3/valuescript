@@ -4,6 +4,7 @@ vs.core/-c2-get3
 vs.core/-volatile?
 vs.core/prog--conj
 vs.core/prog--into
+vs.core/prog--record?--1
 vs.core/prog-h-exc-super
 vs.core/prog-h-throwable?
 vs.core/rt-call1

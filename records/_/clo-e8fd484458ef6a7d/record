@@ -1,0 +1,42 @@
+vs-record 1
+name clo-e8fd484458ef6a7d
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+module clo-e8fd484458ef6a7d clo-e8fd484458ef6a7d.wasm sha256:334abe6bb0ad219b4c84f9663f78f0949e0385bc3ce283b67904977e20984464 19215 kind=1 cid=clo-e8fd484458ef6a7d capc=1 argc=2 arity=67
+leaf clo-e8fd484458ef6a7d 0 "eve.map/NIL_OFFSET"
+leaf clo-e8fd484458ef6a7d 1 "lookup-value"
+leaf clo-e8fd484458ef6a7d 2 "vs.core/rt-lng-bits"
+leaf clo-e8fd484458ef6a7d 3 "vs.core/num-not-equals"
+leaf clo-e8fd484458ef6a7d 4 "number?"
+leaf clo-e8fd484458ef6a7d 5 "mmap/u8"
+leaf clo-e8fd484458ef6a7d 6 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-e8fd484458ef6a7d 7 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-e8fd484458ef6a7d 8 "=="
+leaf clo-e8fd484458ef6a7d 9 "mmap/load-i32"
+leaf clo-e8fd484458ef6a7d 10 "mmap/i32"
+leaf clo-e8fd484458ef6a7d 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-e8fd484458ef6a7d 12 "vs.core/num-bnot"
+leaf clo-e8fd484458ef6a7d 13 "transient"
+leaf clo-e8fd484458ef6a7d 14 "persistent!"
+leaf clo-e8fd484458ef6a7d 15 "eve.map/NODE_HEADER_SIZE"
+leaf clo-e8fd484458ef6a7d 16 "vs.core/num-add"
+leaf clo-e8fd484458ef6a7d 17 "vs.core/num-long"
+leaf clo-e8fd484458ef6a7d 18 "vs.core/rt-vec-lit"
+leaf clo-e8fd484458ef6a7d 19 "conj!"
+leaf clo-e8fd484458ef6a7d 20 "identity"
+leaf clo-e8fd484458ef6a7d 21 "eve.slab-io/domains"
+leaf clo-e8fd484458ef6a7d 22 "deref"
+leaf clo-e8fd484458ef6a7d 23 "vs.core/rt-nth-ix"
+leaf clo-e8fd484458ef6a7d 24 "vs.core/prog--nth--2"
+leaf clo-e8fd484458ef6a7d 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-e8fd484458ef6a7d 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-e8fd484458ef6a7d 27 "vs.core/rt-kvec?"
+leaf clo-e8fd484458ef6a7d 28 "vs.core/rt-count-raw"
+leaf clo-e8fd484458ef6a7d 29 "vs.core/char-count"
+leaf clo-e8fd484458ef6a7d 30 "seq"
+leaf clo-e8fd484458ef6a7d 31 "first"
+leaf clo-e8fd484458ef6a7d 32 "nth"
+leaf clo-e8fd484458ef6a7d 33 "clo-e8fd484458ef6a7d"
+leaf clo-e8fd484458ef6a7d 34 "next"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

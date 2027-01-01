@@ -1,0 +1,14 @@
+vs-record 1
+name vavs.thread/=>>
+source src/vs/thread.vs
+span sha256:edf9165e2c6599a835be593dc28346300064ccf3b0c4f19cf0f39d0713ece600 84
+module fn fn.wasm sha256:dcef90c076ab08e599eb2be8f0f19757129b99cbab9c23bae6803914862871b3 555 kind=1 arity=67
+leaf fn 0 "\x01eve.thread\x00=>>"
+leaf fn 1 "list"
+leaf fn 2 "concat"
+leaf fn 3 "seq"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/=>>" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

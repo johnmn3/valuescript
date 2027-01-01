@@ -12,7 +12,7 @@ Commands are run from the repository root, and paths in the prose are relative t
 ## The records release
 
 The records tree also ships as a release: a frozen base jar (`0.9.4` first) plus delta jars, pinned by sha256 in
-`release/RELEASE.edn`. The blobs live on `r8-artifacts/records-image` behind `toolchain/release-store`.
+`release/RELEASE.edn`. The blobs live on `r8-artifacts/records-image` behind `src/vs/main/relstore.vs`.
 
 | verb | what it does |
 |---|---|
@@ -30,12 +30,12 @@ digest into `~/.cache/vs/release/tool/` and run on `vs-aot --host`. Its end-to-e
 | tool            | version                                                                | used for                                                                               |
 | --------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `wasmtime`      | 45.0.1                                                                 | running everything: the CLI, compiled programs, the build                              |
-| Node            | 22 or later                                                            | `npm install` (its postinstall runs `scripts/vendor.py`) and Veil's browser host; `bin/vs` itself is bash and starts no Node |
+| Node            | 22 or later                                                            | `npm install` and Veil's browser host; `bin/vs` starts no Node |
 | bash, coreutils | —                                                                      | the launcher, the build and the gates                                                  |
 | wabt            | 1.0.39 (`npm install wabt@1.0.39`, its `bin/` on `PATH` as `wat2wasm`) | the template cut assembles the kernel's WAT                                            |
-| python3         | 3.x                                                                    | the REPL and nREPL hosts (`src/repl/vs-repl`, `src/repl/vs-nrepl`: bare `vs` on the leg), `npm install`'s postinstall, the static gates and `scripts/the-link/` |
+| python3         | 3.x                                                                    | the REPL and nREPL hosts (`src/repl/vs-repl`, `src/repl/vs-nrepl`: bare `vs` on the leg), the static gates and `scripts/the-link/` |
 | a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `src/term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`) |
-| Java            | 21 (`javac`)                                                           | the native front's build only (its module compiler)                                    |
+| Java            | not needed (21 for the fallback)                                       | nothing above; booting VS on a JVM is a choice: `src/hosts/jvm`, `src/engine/build-runner.sh` |
 
 `npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `valuescript@ebbdac9e7:lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
 
@@ -81,6 +81,11 @@ The output is an ordinary WASI module:
 ```
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm
 ```
+
+`vs run` and `vs test` run it as native code or on the engine's interpreter. The translator behind both is part of the engine, needs no
+Java, and takes a module of any size that fits, with what its largest function needs, in the 4 GB a wasm memory has. A larger one ends with
+`this program is too large for VS`, its size and the limit. A function that uses a second memory, which no `.vs` program has unless it writes
+its own wasm, runs as native code only: the interpreter refuses it by name rather than read the wrong memory.
 
 A compile prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
 `L <bytes> <functions> <legs> <leaves>` row on stderr. A compile served from the compile cache prints the receipts of the compile that made
@@ -216,7 +221,7 @@ in `deps.edn` under `:cohost/vendor`, never `:deps`, and `vendor/eve/PIN` record
 file by file (git blob ids). An `eve.*` namespace resolves only for a requirer inside VS's own trees
 (`scripts/vs-wasm-leg`, THE INTERNAL EVE: on the source path, `lib_path`; on the artifact's, `missing_ns`). The tool is
 cohost's `tools/vendor.py` at `deps.edn` `:cohost/vendor-tool`; `python3 scripts/vendor.py <cmd>` fetches it with
-plain git and runs it (cohost.cljc `VENDORING.md`).
+plain git and runs it (cohost.cljc `VENDORING.md`). `npm install` does not run it: the vendored sources are in the tree.
 
 - **Fix eve:** edit the files under `vendor/eve/` directly. A fix that must hold only on VS goes in a reader
   conditional, `#?(:vs …)` (the VS reader reads `.cljc` with `:vs`; other hosts skip it). `python3 scripts/vendor.py
@@ -228,16 +233,18 @@ plain git and runs it (cohost.cljc `VENDORING.md`).
   conflict markers and named (exit 4). `python3 scripts/vendor.py check` must read OK. `VS_EVE_ROOT=<eve checkout>`
   runs a program against an unvendored eve first, for eve work.
 - **Any change under `vendor/eve/`** (edit or bump) re-mints eve's records in the same commit
-  (`toolchain/eve-mint toolchain/eve-closure.txt records`). THE SERVED STREAM (below) is built from them and refuses a
+  (`vs build eve-mint <tree> toolchain/eve-closure.txt records <work>`, on the dev image). THE SERVED STREAM (below) is built from them and refuses a
   stale one. Run the eve probes the change names (`bin/vs run valuescript@ebbdac9e7:specs/eve-surface/probes/{mxp,at}.vs`,
   `valuescript@ebbdac9e7:specs/macro/probes/flat1.vs`).
 
 **eve vendored as records: THE SERVED STREAM (valuescript@ebbdac9e7:specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4; `scripts/vs-wasm-leg`,
-THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 128 sources: eve's sources and adapters,
-`vs.interop`, the class files their Java spellings load — is vendored in `records/` beside the compiler's thirteen,
-minted once by `toolchain/eve-mint` (one source form a request through THE SESSION over the macro image, so each
-file's macros are live for the next; a top-level statement is a record named `<ns>/__form<j>`) and held by the
-provenance rule like every record (`records.py check`). It is PROGRAM code, not the builder's: a namespace the builder
+THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 155 sources: eve's sources and adapters, the public
+facades with macros over them, `vs.interop`, the class files their Java spellings load — is vendored in `records/` beside the compiler's thirteen,
+minted once by `vs build eve-mint` (one source form a request through THE SESSION over the macro image, so each
+file's macros are live for the next; a top-level statement is a record named `<ns>/__form<j>`, a later one of the same form `<ns>/__form<j>.<k>`) and held by the
+provenance rule like every record (`records.py check`). A source on the list that no record names is a stale line of that
+check under its own name: the list and the mint of its sources land together, for a tree with the one and not the other
+builds no stream, and every program over it stops. It is PROGRAM code, not the builder's: a namespace the builder
 carries runs as a compiler member on the builder's own core, so the builder link skips eve's sources (`records.py
 linkstream`). A program takes it as a **record stream**: `toolchain/served-stream records` (`records.py evestream`)
 writes eve's records as one run — closure order, each source's records in form order — in seconds, compiling nothing,
@@ -249,7 +256,8 @@ A program of VS's own trees whose require chain reaches a served `eve.*` namespa
 sources, takes the compile it would take without eve, and links the stream as run 0 with its own runs numbered after it
 — the stream is closed under requires, so nothing in it needs a source that stays. A program that defines a macro of
 its own, or calls a served macro, is not served (an expansion needs the macro's fn in the running compiler): it
-composes eve's sources and compiles through THE SESSION as before. `VS_EVE_STREAM=0` is the A/B switch;
+composes eve's sources and compiles through THE SESSION as before. `VS_EVE_STREAM=0` is the wasmtime leg's A/B switch;
+the native command refuses it (exit 2), since it would change nothing there;
 `scripts/vs-wasm-leg --eve-stream [<file>]` prints the stream's state and whether a file's compile is served. The
 stream is this box's, built from the records by the first compile that needs it; it is not one of the nine landed
 files.

@@ -1805,18 +1805,18 @@
 ;; the name a core fn's var takes its fn value from, where the namespace reads the fn under another: UP1 A2's tower and
 ;; A1's chars route clojure.core's `>` `count` … in a user namespace (num-full-name over text-full-name, as
 ;; vs-analyze-symbol routes the bare name), so the var derefs to the value the bare name reads as —
-;; (identical? > @#'clojure.core/>) — and keeps its own name (the A5+A2+source-map collation); nil when nothing routes it
+;; (identical? > @#'clojure.core/>) — and keeps its own name (the A5+A2+source-map collation); nil when nothing routes it.
+;; clojure.string's names too, by an alias, in full or referred, as vs-analyze-symbol routes them. MEASURED before (pair
+;; 12eacccabeb68a19, 2026-12-26): (#'clojure.string/upper-case "éa") answered "éA", the byte row's, the call "ÉA"
 (defn var-routed-name [var-sym ns]
   (let [v-ns (reader-symbol-ns var-sym)
-        nm (reader-symbol-name var-sym)]
-    (if (and ns (core-var? nm)
-             (if v-ns
-               (= (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns) "clojure.core")
-               (not (vs.analyzer-scope/nsc-defs-has? ns nm))))
-      (let [full (str "clojure.core/" nm)
-            r (num-full-name ns (text-full-name ns full))]
-        (if (= r full) nil r))
-      nil)))
+        nm (reader-symbol-name var-sym)
+        lib (if ns (if v-ns (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns) nil) nil)
+        full (cond (nil? ns) nil
+                   v-ns (if (or (= lib "clojure.string") (and (= lib "clojure.core") (core-var? nm))) (str lib "/" nm) nil)
+                   :else (or (vs.analyzer-scope/nsc-resolve ns nm) (if (core-var? nm) (str "clojure.core/" nm) nil)))
+        r (if full (num-full-name ns (text-full-name ns full)) nil)]
+    (if (= r full) nil r)))
 (defn vs-var-of [form scope ns opts]
   (let [var-sym (form-nth form 1)]
     (if (not (reader-symbol? var-sym))
@@ -4518,7 +4518,7 @@
               (if (nil? t) (recur (+ j 2)) t))
             nil))))
     nil))
-(defn vs-deftype [form scope ns opts]
+(defn vs-deftype-core [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
   ;; a map-building `T--vs-new`, `->T`, and an extend-type for inline
   ;; impls. Each field name is noted in the ns (`--vs-field/<name>`) for
@@ -4588,6 +4588,17 @@
                                                        (rvm-type-methods form (vs.analyzer-scope/nsc-name ns))
                                                        (make-list (reader-accum-new))))))
                 node))))))))
+
+;; a deftype / defrecord / reify form, its methods' recurs to their heads read as Clojure reads them (macros.vs)
+(defn method-recur-form [form start ns]
+  (let [f (vs.macros/method-recurs form start (cljs-lowering? ns))]
+    (if (string? f) (vs-compile-error! f) f)))
+;; a reify, of its dialect: one with a CLJS host block is vs.cljs's, else its methods are Java method blocks
+(defn reify-form [form ns]
+  (let [f (method-recur-form form 1 ns)]
+    (if (and (cljs-lowering? ns) (cljs-type-part f 1 ns 3)) (cljs-reify-form f ns) (java-reify-form f ns))))
+(defn vs-deftype [form scope ns opts]
+  (vs-deftype-core (method-recur-form form 3 ns) scope ns opts))
 
 ;; ── extend-type ─────────────────────────────────────────────────
 (defn leg-builtin-key [k] (if (or (= k "object") (= k "default")) "default" k))
@@ -5328,8 +5339,6 @@
         (vs-analyze f scope ns opts))
     (and (reader-symbol? head) (cljs-lowering? ns) (cljs-call-form head form scope ns))   ;; CLJS INTEROP (end of file)
       (vs-analyze (cljs-call-form head form scope ns) scope ns opts)
-    (and (cljs-lowering? ns) (java-reify-form? head scope ns) (cljs-type-part form 1 ns 3))  ;; a reify with a host block
-      (vs-analyze (cljs-reify-form form ns) scope ns opts)
     (java-import-form? head scope ns)                            ;; (import spec …): the Java lowering
       (do (vs.analyzer-scope/import-specs! ns form 1)
           (make-literal-node nil))
@@ -5340,8 +5349,8 @@
       (vs-analyze (kw-eq-form head form) scope ns opts)
     (java-io-call? head form scope ns)                           ;; (slurp f …) · (spit f c …) of any source
       (vs-analyze (java-io-form head form) scope ns opts)
-    (java-reify-form? head scope ns)                             ;; (reify B (m [this …] …) …): JAVA METHOD BLOCKS
-      (vs-analyze (java-reify-form form ns) scope ns opts)
+    (java-reify-form? head scope ns)                             ;; (reify B (m [this …] …) …): JAVA METHOD BLOCKS, CLJS HOST BLOCKS
+      (vs-analyze (reify-form form ns) scope ns opts)
     (java-sync-form? head form scope ns)                         ;; locking · monitor-enter · monitor-exit, one thread
       (vs-analyze (java-sync-form head form) scope ns opts)
     (java-dot-form? head form scope)                             ;; (. target member args…) · (. target (member args…))
@@ -5970,6 +5979,9 @@
       (vs-dispatch-special nm bf scope ns opts)
       (and (core-sync-name? nm) (> (form-count form) 1))
       (vs-analyze (java-sync-form (form-nth bf 0) bf) scope ns opts)
+      ;; (clojure.core/reify P (m [this] …)), as a macro's syntax quote writes it. MEASURED before (main 5febf4addbf, its
+      ;; session): analyzed as a call, "Unable to resolve symbol: this in this context"
+      (= nm "reify") (vs-analyze (reify-form bf ns) scope ns opts)
       :else (vs-analyze bf scope ns opts))))
 ;; ── THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2) ─────────────────────────────
 ;; A `(line-seq x)` written as the collection of a reduce (2 or 3 args), transduce (3 or 4), into (2 or 3), run! or a
@@ -7160,7 +7172,7 @@
        (mx-core-ns? (reader-symbol-ns head) ns)
        (let [nm (reader-symbol-name head)]
          (and (not (or (= nm "=") (= nm "not=") (= nm "<") (= nm "<=") (= nm ">") (= nm ">=")))
-              (or (special-form-name? nm) (not (nil? (lookup-macro nm))) (= nm "defmacro") (core-sync-name? nm))))))
+              (or (special-form-name? nm) (not (nil? (lookup-macro nm))) (= nm "defmacro") (= nm "reify") (core-sync-name? nm))))))
 
 ;; ══ THE WHOLE-PROGRAM HOOK (L11 C3) ═══════════════════════════════════════════════════════════════════════════════
 ;; VSv1 ran every top-level form of a program through `autoWalkForm` before it analyzed it (analyzer.js:3295-3303@1b37d45e,
@@ -11904,9 +11916,12 @@
                       (par-l3 (par-s "fn") (make-vector (accumulator-2 pwa pwx))
                               (par-l4 (par-s "if") (par-l3 (par-c "identical?") pwa pi) pwx (par-l3 fx pwa pwx))))
                     b)))
+        ;; the slice's fn, bound once: the sample (core.vs prog-h-split-pays?) and the engine call the same one
+        px (par-t "x" k)
+        slice (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
         engine0 (par-l6 (par-v "prog-h-fold-site")
                         (par-rf (if two pw fx) k)
-                        (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
+                        px
                         (par-slices ps k)
                         pi
                         pq)
@@ -11914,7 +11929,11 @@
                  (par-l3 (par-s "let") (make-vector (accumulator-2 pz engine0))
                          (par-l4 (par-s "if") (par-l3 (par-c "identical?") pz pi) (make-list (accumulator-1 fx)) pz))
                  engine0)
-        body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095)) engine (make-list (accumulator-1 pq)))
+        seq-call (make-list (accumulator-1 pq))
+        body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095))
+                     (par-l3 (par-s "let") (make-vector (accumulator-2 px slice))
+                             (par-l4 (par-s "if") (par-l3 (par-v "prog-h-split-pays?") px ps) engine seq-call))
+                     seq-call)
         out (par-l3 (par-s "let") binds (if (= mode "transduce") (par-l2 fx body) body))]
     (par-trace! (str "site " k " in " top ": " mode " over " (form-count kinds) " fused step(s), "
                      (if heavy "heavy (MIN 1)" "core-only (MIN 4095)")
@@ -14521,7 +14540,7 @@
         (reset! f1-helpers o-h)
         (if (nil? w) nil (if (nil? hs) w nil))))))
 (defn f6-c9-slice-form [code ch env rf ident]
-  (if (or (= code 1) (= code 2) (= code 8) (if (= code 0) (reader-symbol? rf) false))
+  (if (or (= code 1) (= code 2) (= code 8) (= code 9) (if (= code 0) (reader-symbol? rf) false))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           ev (vs.reader-host/sym "env--vs-c9s" nil)
           ne (form-count env)
@@ -14569,15 +14588,25 @@
       ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
       (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
                                 (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
-                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
-                                                                                    (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
-                                                                                    (f6-c9-rebuild (form-nth ch 1) s))))))))
+                                                          (if (= code 9)   ;; conj: the slice's own vector, (into [] <the stages over s>)
+                                                            (make-list (accumulator-3 (vs.reader-host/sym "into" "clojure.core") (make-vector (reader-accum-new))
+                                                                                      (f6-c9-rebuild (form-nth ch 1) s)))
+                                                            (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
+                                                                                      (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
+                                                                                      (f6-c9-rebuild (form-nth ch 1) s)))))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
 ;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
-(defn f6-c9-emit [code site rf init ch cx]
-  (let [i (vs.reader-host/sym "i--vs-c9" nil)
+;; is the site (reduce conj INIT SRC), clojure.core's conj named by its symbol and an INIT written
+(defn f6-c9-conj? [code rf init cx]
+  (if (= code 5) (if (nil? init) false (if (reader-symbol? rf) (f6-c9-core? rf "conj" cx) false)) false))
+;; (reduce conj INIT SRC) is code 9 and its REDO is (into i SRC): the same answer for any INIT and SRC, through one transient.
+;; MEASURED before (2026-12-31, pair 0e9a78b2b72c771d, one thread, 1,000 items, ns an item): (reduce conj [] v) 2,131 against
+;; into's 260; over (map inc v) 6,661 against 162
+(defn f6-c9-emit [code0 site rf init ch cx]
+  (let [code (if (f6-c9-conj? code0 rf init cx) 9 code0)
+        i (vs.reader-host/sym "i--vs-c9" nil)
         b (vs.reader-host/sym "b--vs-c9" nil)
         n (form-count site)
         head (form-nth site 0)
@@ -14588,6 +14617,10 @@
                (= code 7) (make-list (accumulator-3 head rf0 src))
                (= code 8) (make-list (accumulator-2 head src))
                (nil? init) (make-list (accumulator-3 head rf0 src))
+               ;; a written [] stays written: F1 fuses (into [] CHAIN) by its literal target alone (f1-into2). Through i, 1.37 us
+               ;; an item over (map inc v) against 0.28 (pair 59cd3145101d49f6, 2026-12-31)
+               (= code 9) (make-list (accumulator-3 (vs.reader-host/sym "into" "clojure.core")
+                                                    (if (if (form-vector? init) (= (form-count init) 0) false) init i) src))
                ;; THE LITERAL SEED IN THE RERUN (perf-B 2026-11-27): a number INIT is written into REDO itself, so F1's site
                ;; over the rerun seeds its accumulator in place (macros.vs THE LITERAL SEED IN PLACE) — through the let temp i
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
@@ -14792,7 +14825,9 @@
             (nil? ch) nil
             (if (= n 3) (= code 5) false) nil
             :else (let [init (if (= n 4) (form-nth x 2) nil)
-                        ed (f6-c9-eduction-form code x rf init ch)]
+                        ;; conj keeps this arm with stages too: the eduction's fold conj'd persistently an item (7.4 us
+                        ;; over (map inc v), pair c520b0b81cea5375, 2026-12-31)
+                        ed (if (f6-c9-conj? code rf init cx) nil (f6-c9-eduction-form code x rf init ch))]
                     (if (nil? ed)
                       (if (f6-c9-refused-stage? ch cx) nil (f6-c9-emit code x rf init ch cx))
                       (f6-c9-xsum-form code init ch ed cx)))))
@@ -15813,6 +15848,28 @@
         (let [g2 (zh-step g (if kv 3 2) locals ns)]
           (if (nil? g2) nil (zh-l (accumulator-4 (form-nth x 0) g2 t2 c))))))
     nil))
+;; a call of several updates — (conj T x y …), (dissoc T k j …), (disj T k j …), (assoc T k v j w …): the elements one
+;; update takes (1, assoc 2), 0 when x is no such call
+(defn zh-wide-step [x locals ns]
+  (let [n (form-count x)]
+    (cond (if (> n 5) (if (= 0 (bit-and n 1)) (zh-core? x "assoc" locals ns) false) false) 2
+          (if (> n 3) (or (zh-core? x "conj" locals ns) (zh-core? x "dissoc" locals ns) (zh-core? x "disj" locals ns)) false) 1
+          :else 0)))
+;; it is Clojure's own fold of the one-update call, so it is rewritten as that nest and each is made in place. Nested, an
+;; element runs after the updates before it, so none may mention the accumulator (it would read the updated value)
+(defn zh-lin-wide [x step a locals ns]
+  (if (zh-kids-mention? x 2 a)
+    nil
+    (let [n (form-count x)
+          h (form-nth x 0)]
+      (zh-lin (loop [i 2 t (form-nth x 1)]
+                (if (< i n)
+                  (recur (+ i step)
+                         (zh-l (if (= step 2)
+                                 (accumulator-4 h t (form-nth x i) (form-nth x (+ i 1)))
+                                 (accumulator-3 h t (form-nth x i)))))
+                  t))
+              a locals ns))))
 ;; x, an expression the accumulator a flows out of, with every update in place; nil when x is not linear in a
 (defn zh-lin [x a locals ns]
   (cond
@@ -15823,6 +15880,7 @@
       (let [m (zh-mut-of x locals ns)]
         (cond
           (not (nil? m)) (zh-lin-mut x m a locals ns)
+          (> (zh-wide-step x locals ns) 0) (zh-lin-wide x (zh-wide-step x locals ns) a locals ns)
           (if (> (form-count x) 3) (zh-core? x "update" locals ns) false) (zh-lin-update x a locals ns)
           (if (= (form-count x) 4) (zh-core? x "assoc-in" locals ns) false) (zh-lin-in x a false locals ns)
           (if (> (form-count x) 3) (zh-core? x "update-in" locals ns) false) (zh-lin-in x a true locals ns)
@@ -17270,10 +17328,28 @@
               (= nm "map-indexed") (= nm "mapcat")))
         false))
     false))
+;; a macro sees its arguments as written: a name inside a call of one is not the program's read yet. A macro of the
+;; program may quote or test any of them, and core's own that do are named here: the assertions print the form, and the
+;; threads of steps know a bare `cat` by its name. MEASURED (pair 7b174cfe60108016): (x>> d cat) in a doseq threw
+;; "Don't know how to create ISeq from: function" over cat__h8, twelve times in l06_c1_par_equals_serial_test.vs
+(defn h8-reads-forms? [x ns]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [nm (reader-symbol-name h)]
+            (or (= nm "assert") (= nm "is") (= nm "are") (= nm "auto-explain")
+                (= nm "x>") (= nm "x>>") (= nm "=>") (= nm "=>>") (= nm "+>") (= nm "+>>")
+                (= nm "auto>") (= nm "auto>>") (= nm "auto-walk")
+                (not (nil? (mx-macro-for-head h ns)))))
+          false))
+      false)
+    false))
 ;; the hoistable names x reads as values, onto acc (a vector form of strings, each once)
 (defn h8-collect [x acc locals ns]
   (cond
     (h8-no-enter? x) acc
+    (h8-reads-forms? x ns) acc
     (form-list? x) (let [n (form-count x)]
                      (loop [i 1 a acc]
                        (if (< i n)
@@ -17290,6 +17366,7 @@
 (defn h8-sub [x names locals ns]   ;; x with each value read of a hoisted name its local
   (cond
     (h8-no-enter? x) x
+    (h8-reads-forms? x ns) x
     (form-list? x) (let [n (form-count x)]
                      (if (= n 0)
                        x
@@ -18116,6 +18193,140 @@
       s
       (let [sp (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil)]
         (if (nil? sp) (if (= hn "reduce") (rm-site f locals ns) nil) sp)))))
+;; ── THE LOOP'S FIRST VALUE, TESTED (2026-12-31) ─────────────────────────────────────────────────────────────────────────
+;; A loop variable that starts from a local whose kind the frame does not know is carried boxed for the whole loop, however long
+;; its every step is: (let [x (nth v j)] (loop [i 0 a x] (if (< i 200) (recur (+ i 1) (rem (+ (* a 31) i) 1009)) a))). The
+;; emitter tests a parameter at the frame's entry and a local a loop compares against (THE PARAMETER EDGE, THE BOUND EDGE);
+;; a local a loop only starts from it does not test, and THE INLINER's copy of a callee turns the callee's parameter into one.
+;; MEASURED (pair 3d16cc8dca0cf592, one thread, ns a call): that let 32,081, with the test below 1,176, the same loop over a
+;; parameter 1,029; (work (nth v j)) with the loop in work 44,707 and, the test in work's body, 1,067; five rounds 1,409 and 40.
+;; So such a loop is written twice behind the test, as zl-guard does for the long buffer:
+;;   (if (int? x) (let [x (long x)] LOOP) LOOP)
+;; Both arms are the loop as written, so the answer is; where the frame knows x already the emitter folds the test.
+;; Taken: a user namespace of the Clojure dialect (zl-loop-site's rule); a target that is a plain name whose init is a local's
+;; bare name, which no binding of the loop hides before it; the variable an operand of core arithmetic in the loop; every recur
+;; feeding it an integer literal, a plain name or a call of core integer arithmetic. Left as written: a loop that holds another
+;; loop or a fn (each level would double the code), a try, or more than le-max forms.
+(defn le-max [] 160)
+(defn le-arith-name? [nm]
+  (or (= nm "+") (= nm "-") (= nm "*") (= nm "inc") (= nm "dec") (= nm "rem") (= nm "quot") (= nm "mod") (= nm "bit-and")
+      (= nm "bit-or") (= nm "bit-xor") (= nm "bit-shift-left") (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right")))
+(defn le-arith? [x locals ns]
+  (if (form-list? x)
+    (if (> (form-count x) 1)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (if (le-arith-name? (reader-symbol-name h)) (f1-core-head? h (reader-symbol-name h) locals ns) false)
+          false))
+      false)
+    false))
+(defn le-operand? [x a locals ns]   ;; a an operand of core integer arithmetic somewhere under x
+  (if (or (form-list? x) (form-vector? x))
+    (let [n (form-count x) ar (le-arith? x locals ns)]
+      (loop [i 0]
+        (if (< i n)
+          (if (if (if ar (> i 0) false) (zh-is? (form-nth x i) a) false)
+            true
+            (if (le-operand? (form-nth x i) a locals ns) true (recur (+ i 1))))
+          false)))
+    false))
+(defn le-refused-head? [nm]
+  (or (= nm "loop") (= nm "loop*") (= nm "fn") (= nm "fn*") (= nm "letfn") (= nm "try") (= nm "dotimes") (= nm "doseq") (= nm "for")
+      (= nm "while") (= nm "quote") (= nm "delay") (= nm "future") (= nm "lazy-seq") (= nm "binding")))
+(defn le-size [x from n0]   ;; n0 + the forms under x from its element `from` on; past le-max once a refused head is met
+  (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (let [n (form-count x)
+          h (if (if (form-list? x) (> n 0) false) (form-nth x 0) nil)]
+      (if (if (= from 0) (if (reader-symbol? h) (le-refused-head? (reader-symbol-name h)) false) false)
+        (+ (le-max) 1)
+        (loop [i from c (+ n0 1)]
+          (if (< i n) (if (> c (le-max)) c (recur (+ i 1) (le-size (form-nth x i) 0 c))) c))))
+    (+ n0 1)))
+(defn le-feed-ok? [y locals ns]
+  (if (zl-long-lit? y) true (if (zl-plain? y) true (le-arith? y locals ns))))
+(defn le-feeds-ok? [x from j locals ns]   ;; every recur under x feeds variable j so
+  (if (if (= from 0) (zl-recur? x) false)
+    (if (> (form-count x) (+ j 1)) (le-feed-ok? (form-nth x (+ j 1)) locals ns) false)
+    (if (or (form-list? x) (form-vector? x))
+      (let [n (form-count x)]
+        (loop [i from] (if (< i n) (if (le-feeds-ok? (form-nth x i) 0 j locals ns) (recur (+ i 1)) false) true)))
+      true)))
+;; the outer locals this loop's variables start from and the test is worth, a vector of names, each once
+(defn le-seeds [f bv locals ns]
+  (let [nv (form-count bv)
+        l2 (vs.macros/add-binding-locals bv locals)]
+    (loop [p 0 out (f1-locals0)]
+      (if (< p nv)
+        (let [b (form-nth bv p) x (form-nth bv (+ p 1))
+              ok (if (if (zl-plain? b) (zl-plain? x) false)
+                   (let [xn (reader-symbol-name x) a (reader-symbol-name b)]
+                     (if (if (f1-local? locals xn)
+                           (loop [q 0] (if (< q p) (if (zh-binds? (form-nth bv q) xn) false (recur (+ q 2))) true))
+                           false)
+                       (if (le-operand? f a l2 ns) (le-feeds-ok? f 2 (zh-half p) l2 ns) false)
+                       false))
+                   false)]
+          (recur (+ p 2) (if ok (zl-with out (reader-symbol-name x)) out)))
+        out))))
+;; THE SAME TEST FOR A DOUBLE (2026-12-31): the second arm of a loop with one seed, small enough to be written three times, whose
+;; variable is fed by + - * alone (rem, quot and the bit ops keep a long a long):
+;;   (if (int? x) (let [x (long x)] LOOP) (if (double? x) (let [x (double x)] LOOP) LOOP))
+;; The frame's entry tests no parameter for a double, so a parameter's loop gains as much as a local's. MEASURED (pair
+;; 3d16cc8dca0cf592, one thread, ns a call, 20 rounds of (+ (* a 0.5) k), the test by hand with (* 1.0 x) for (double x)): from a
+;; let 11,581 and 413, a direct call 11,480 and 452, the fn called as a value 11,377 and 675. (double x) of a value the frame
+;; does not know reads raw only with op 77's door (jit_wasm.vs, w5-rung-call-mt)
+(defn le-dbl-max [] 60)
+(defn le-dbl-name? [nm] (or (= nm "+") (= nm "-") (= nm "*") (= nm "inc") (= nm "dec")))
+(defn le-dbl-feeds? [x from j]   ;; over recurs le-feeds-ok? took: 1 some feed variable j a call of these, 0 none feeds it a call, -1 another call
+  (if (if (= from 0) (zl-recur? x) false)
+    (let [y (form-nth x (+ j 1))]
+      (if (form-list? y) (if (le-dbl-name? (reader-symbol-name (form-nth y 0))) 1 -1) 0))
+    (let [n (if (or (form-list? x) (form-vector? x)) (form-count x) 0)]
+      (loop [i from r 0]
+        (if (< i n)
+          (let [c (le-dbl-feeds? (form-nth x i) 0 j)]
+            (if (< c 0) c (recur (+ i 1) (if (> c 0) 1 r))))
+          r)))))
+(defn le-dbl? [f bv g]   ;; every variable that starts from the seed g is fed so, and one is
+  (let [nv (form-count bv)]
+    (if (> (le-size f 1 0) (le-dbl-max))
+      false
+      (loop [p 0 r 0]
+        (if (< p nv)
+          (let [c (if (zh-is? (form-nth bv (+ p 1)) g) (le-dbl-feeds? f 2 (zh-half p)) 0)]
+            (if (< c 0) false (recur (+ p 2) (if (> c 0) 1 r))))
+          (= r 1))))))
+(defn le-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    (if (if (if (text-chars-ns? ns) (not (cljs-lowering? ns)) false)
+          (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+          false)
+      (if (> (le-size f 1 0) (le-max))
+        nil
+        (let [gs (le-seeds f bv locals ns)
+              n (form-count gs)]
+          (if (= n 0)
+            nil
+            (let [kids (zh-walk-kids f (f1-form-locals f locals) ns)
+                  lp (if (nil? kids) f (make-list kids))
+                  tst (loop [i (- n 1) t true]
+                        (if (>= i 0)
+                          (let [q (zh-sp-l2 (zh-sym "int?") (zh-sp-u (form-nth gs i)))]
+                            (recur (- i 1) (if (= i (- n 1)) q (zh-sp-l4 (zh-sp-u "if") q t false))))
+                          t))
+                  bs (make-vector (loop [i 0 acc (reader-accum-new)]
+                                    (if (< i n)
+                                      (recur (+ i 1) (reader-accum-push (reader-accum-push acc (zh-sp-u (form-nth gs i)))
+                                                                        (zh-sp-l2 (zh-sym "long") (zh-sp-u (form-nth gs i)))))
+                                      acc)))]
+              (zh-sp-l4 (zh-sp-u "if") tst (zh-sp-l3 (zh-sym "let") bs lp)
+                        (if (if (= n 1) (le-dbl? f bv (form-nth gs 0)) false)
+                          (let [x (zh-sp-u (form-nth gs 0))]
+                            (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "double?") x)
+                                      (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 x (zh-sp-l2 (zh-sym "double") x))) lp)
+                                      lp))
+                          lp))))))
+      nil)))
 ;; f walked: the rewritten form, nil when nothing in it changed — not entered where F1 does not enter (f1-walk)
 (defn zh-walk [f locals ns]
   (cond
@@ -18127,7 +18338,7 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z0 (zl-loop-site f locals ns) z (if (nil? z0) (zh-loop-site f locals ns) z0) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2)] (if (nil? z3) (h8-loop-site f locals ns) z3)) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z0 (zl-loop-site f locals ns) z (if (nil? z0) (zh-loop-site f locals ns) z0) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2) z4 (if (nil? z3) (h8-loop-site f locals ns) z3)] (if (nil? z4) (le-loop-site f locals ns) z4)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
@@ -18177,13 +18388,17 @@
 
 (def ksr-mode (atom -1))
 
+;; Off in THE SESSION under `exec` (a REPL), as THE INLINER is: a later request may redefine the step, and a site that
+;; took its body would keep the old one.
 (defn ksr-on? []
-  (let [m (deref ksr-mode)]
-    (if (= m -1)
-      (let [on (if (= (System/getenv "VS_KSR") "0") 0 1)]
-        (reset! ksr-mode on)
-        (= on 1))
-      (= m 1))))
+  (if (true? (vs.wasm.backend/__vs-session-exec?))
+    false
+    (let [m (deref ksr-mode)]
+      (if (= m -1)
+        (let [on (if (= (System/getenv "VS_KSR") "0") 0 1)]
+          (reset! ksr-mode on)
+          (= on 1))
+        (= m 1)))))
 
 ;; the unit's noted defs for ksr recognition: [qname form flags] entries in note order —
 ;; flags a vector holding :twice-defined when a name is noted again with a different
@@ -18224,6 +18439,10 @@
             (recur (+ i 1)))
           nil)))))
 
+;; the record whose constructor cq names, or nil. Its fields' order is read here, so the form's record names the RECORD
+;; (THE STEP'S EDGE, ksr-template): the constructor the rewritten site still calls has no record of its own to stamp.
+;; MEASURED before (pair 7741c96927ecb319, 2026-12-30 ET, `vs run`, the step's edge alone): (:x (reduce step (->P 0.0 0)
+;; xs)), P's fields [x n] made [n x] between two runs, answered the count, 10, not 20.0
 (defn ksr-rec-by-ctor [cq]
   (let [cur (deref ksr-recs)]
     (if (nil? cur)
@@ -18231,7 +18450,7 @@
       (loop [i 0]
         (if (< i (form-count cur))
           (if (= (form-nth (form-nth cur i) 1) cq)
-            (form-nth cur i)
+            (do (rt-macro-edge (form-nth (form-nth cur i) 0)) (form-nth cur i))
             (recur (+ i 1)))
           nil)))))
 
@@ -18459,7 +18678,7 @@
 ;; other than two fixed params, a destructured element param, a first param that
 ;; is a map without :keys and :as or carrying any other key (:strs / :syms / :or
 ;; change what the locals read, so the shape is refused rather than misread)
-(defn ksr-template [entry]
+(defn ksr-template-of [entry]
   (if (nil? entry)
     nil
     (let [flags (form-nth entry 2)
@@ -18511,6 +18730,15 @@
                                                                              a)))
                                                             body)))))
                           :else nil)))))))))))))
+
+;; THE STEP'S EDGE: a site that reads a step's template becomes the step's own body and calls the step no more, so no
+;; var its IR reads names the step: the form's record says it here, as it says a macro it expanded (rt-macro-edge;
+;; nothing outside THE SESSION). MEASURED before (pair 7741c96927ecb319, 2026-12-30 ET, `vs run`): (loop [i 0 s {:x 0.0
+;; :n 0}] (if (< i k) (recur (inc i) (step s)) (:x s))) over 10 steps, step's 0.5 edited to 2.0 between two runs: the
+;; second printed 5.0 again, not 20.0 — `run`'s record had no `step` among its deps, so it was served as it stood
+(defn ksr-template [entry]
+  (do (if (nil? entry) nil (rt-macro-edge (form-nth entry 0)))
+      (ksr-template-of entry)))
 
 ;; the body's own refusal scan: a step body the rewrite cannot carry — it returns a
 ;; (reduced …) (reduce's early exit has no slot spelling), it recurs (its recur
@@ -20222,7 +20450,7 @@
         (or (= hn "quote") (= hn "syntax-quote") (= hn "comment")) form
         (or (= hn "defn") (= hn "defn-"))
         (let [nm (if (> n 1) (form-nth form 1) nil)]
-          (if (if (reader-symbol? nm) (not (nil? (ksr-template (ksr-def-entry (ksr-qname ns (reader-symbol-name nm)))))) false)
+          (if (if (reader-symbol? nm) (not (nil? (ksr-template-of (ksr-def-entry (ksr-qname ns (reader-symbol-name nm)))))) false)
             form
             (let [parts (ksr-defn-parts form)
                   plocals (if (nil? parts) locals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals)) (ksr-bound-syms (form-nth parts 0))))]
@@ -24770,6 +24998,13 @@
     (= nm "array-push") "(.push a x)"
     (= nm "frame-create") "the slab frame constructor"
     (= nm "object-assign") "js-obj"
+    ;; the image loader's rows (program_runtime.vs, "THE NAMING at load" and vr_row_record; fddf32f183c, 2026-12-07): bare
+    ;; `prog:` exports, so rows of this table by its rule; in two parts for the reason above
+    (= nm (str "vr-row-" "record")) "the image loader's row of a loaded def"
+    (= nm (str "ThreadUnsafeLoad" "Scratch")) "the image loader's scratch text"
+    (= nm (str "vs.load." "intern")) "the image loader's text intern"
+    (= nm (str "vs.load." "rowname")) "the image loader's naming of a record"
+    (= nm (str "vs.load." "rowarity")) "the image loader's arity of a record"
     ;; intern.vs's runtime leaves (ids 0x1F-0x3F, 0x65-0x7F): core names the emitter lowers in place
     (= nm "polymorphic-count") "a runtime leaf of the intern table"
     (= nm "scope-form-count") "a runtime leaf of the intern table"
@@ -25328,6 +25563,17 @@
                                       (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                              (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (vs-analyze-child (form-nth form 3) scope ns opts 3)))))
+          (and (= m "replace") (= (form-count form) 4) (not (vs.analyzer-scope/nsc-lang? ns)))
+          ;; a String's replace is the JDK's: every occurrence, literally (vs.core/prog-h-jreplace, which also names what it
+          ;; refuses). The host leg is JavaScript's, the first occurrence with `$&` patterns, and stays for the CLJS
+          ;; dialect and the language's own namespaces
+          (make-call-node (make-var-node (__vs-internId "vs.core/prog-h-jreplace") "vs.core/prog-h-jreplace")
+                          (form-vec (vs-analyze-children form scope ns opts 1 true)))
+          (and (= m "toLowerCase") (= (form-count form) 2) (not (vs.analyzer-scope/nsc-lang? ns)))
+          ;; a String's toLowerCase is Character.toLowerCase over its characters, the row clojure.string/lower-case is here
+          ;; (text-full-name). The host leg maps A to Z alone: (.toLowerCase "\u00c9") answered itself, on main 958fa00a9e2
+          (make-call-node (make-var-node (__vs-internId "vs.core/char-lower-case") "vs.core/char-lower-case")
+                          (form-vec (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))))
           (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
           ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE A USER NAMESPACE'S (A1's rule, by the marker:
           ;; L10): a language namespace keeps the host leg's bytes, which its subs / count read. MEASURED before
@@ -27207,6 +27453,14 @@
       nil)))
 (defn ses-top-forms [form scope ns]
   (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
+  ;; KSR NOTES THE READER'S FORM, HERE: ses-defn-store (below) hands on a qualified `(clojure.core/defn f …)`, a head
+  ;; ksr-note-def! does not take, so what it noted was the defn's expansion — after the arrow walk had made the body's
+  ;; `->` something no template reads. MEASURED before (pair 7741c96927ecb319, 2026-12-30 ET): the harvest of
+  ;; test/perf/museum/c17-keyed-state/map_loop_state.vs kept its state a map, 8 allocations a step where the whole
+  ;; compile has none. Asked of every form, a def answered from its installed record (never analyzed) is noted too: a
+  ;; caller compiled again reads its step whether or not the step compiled with it. The later notes of the name keep the
+  ;; entry (ksr-note-def!)
+  (if (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.") nil (ksr-note-def! form ns))
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)
@@ -27482,7 +27736,11 @@
       (= n "while") (= n "memfn") (= n "..") (= n "with-redefs") (= n "with-bindings") (= n "with-in-str")
       (= n "refer-clojure") (= n "import") (= n "gen-class") (= n "defstruct") (= n "definline") (= n "unquote")
       (= n "unquote-splicing")))
-(defn sq-core? [n] (or (core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
+;; … and a core value (core-value-fn: print-method, print-dup, default-data-readers, Inst): Clojure's reader writes
+;; clojure.core/print-method. MEASURED before (2026-12-26, main 5febf4addbf): `print-method was the macro's own namespace's,
+;; so eve's type macro (eve.deftype-proto.sio/print-method-form) wrote a defmethod on eve.deftype-proto.sio/print-method, and
+;; a program's first eve deftype stopped, "defmethod: not a multimethod"
+(defn sq-core? [n] (or (core-var? n) (not (nil? (core-value-fn n))) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
 (defn sq-split-qualified [q]                      ;; "a.b/c" -> the symbol a.b/c
   (let [i (str-last-slash q)]
     (if (> i 0) (vs.reader-host/sym (substring-from q (+ i 1)) (subs q 0 i)) (vs.reader-host/sym q nil))))

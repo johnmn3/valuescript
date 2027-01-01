@@ -8,8 +8,11 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+string-starts-with?
+vs.analyzer-scope/nsc-name
 vs.analyzer/accumulator-1
 vs.analyzer/auto-kw-normalize
+vs.analyzer/ksr-note-def!
 vs.analyzer/make-list
 vs.analyzer/mx-acc-from
 vs.analyzer/mx-expand

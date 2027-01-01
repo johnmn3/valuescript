@@ -1,8 +1,8 @@
 vs-record 1
 name java.util.AbstractList/-methods
 source src/java/util/AbstractList.vs
-span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module value value.wasm sha256:ca5de2bd4925415e32119508ede0f8826567836fcfe06c595363ffa5f8b7f38c 3162 kind=2
+span sha256:254dff8d427455a266f639d3b55512b141467eca41b0ce4892b8dbccea41b4ef 4093
+module value value.wasm sha256:41e3f55c2e0de3722666852cc66a798fbc9c87bf95c764a43d553b68e55fe8c0 3162 kind=2
 leaf value 0 "java.util.AbstractList/-methods"
 leaf value 1 "size"
 leaf value 2 "clo-e23f8261ecd25ce6"
@@ -65,7 +65,7 @@ leaf value 58 "clo-c33f80ef792467d1"
 leaf value 59 "addLast"
 leaf value 60 "clo-0d339de90feb392c"
 leaf value 61 "reversed"
-leaf value 62 "clo-05d9b37d4ed30a64"
+leaf value 62 "clo-b0ebadaeb0cfd6e5"
 leaf value 63 "ensureCapacity"
 leaf value 64 "clo-6baba6b882358aef"
 leaf value 65 "trimToSize"
@@ -77,7 +77,7 @@ leaf value 70 "clo-2f19aee2486a9c62"
 leaf value 71 "toString"
 leaf value 72 "clo-2bca5f3ec9700c68"
 leaf value 73 "clone"
-leaf value 74 "clo-b6053651137cc0b1"
+leaf value 74 "clo-82e21397f267ba7e"
 leaf value 75 "vs.core/rt-kvmap-own"
 leaf value 76 "vs.core/rt-def-set!"
 inline java.util.AbstractCollection/-contains?
@@ -102,4 +102,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractList/-methods" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

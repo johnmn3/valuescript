@@ -1,0 +1,26 @@
+vs-record 1
+name clo-87cde4b965592c31
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module clo-87cde4b965592c31 clo-87cde4b965592c31.wasm sha256:d4310bc3f49c6e5fd88e268b5b3fec22c6a7f0fbf1dcc599211eed8628ca4080 2582 kind=1 cid=clo-87cde4b965592c31 capc=1 argc=0 arity=65
+leaf clo-87cde4b965592c31 0 "seq"
+leaf clo-87cde4b965592c31 1 "chunked-seq?"
+leaf clo-87cde4b965592c31 2 "chunk-first"
+leaf clo-87cde4b965592c31 3 "count"
+leaf clo-87cde4b965592c31 4 "chunk-buffer"
+leaf clo-87cde4b965592c31 5 "nth"
+leaf clo-87cde4b965592c31 6 "mod"
+leaf clo-87cde4b965592c31 7 "values-equal"
+leaf clo-87cde4b965592c31 8 "quot"
+leaf clo-87cde4b965592c31 9 "java.util.zip.CRC32/-p32"
+leaf clo-87cde4b965592c31 10 "lookup-value"
+leaf clo-87cde4b965592c31 11 "chunk-append"
+leaf clo-87cde4b965592c31 12 "chunk"
+leaf clo-87cde4b965592c31 13 "chunk-rest"
+leaf clo-87cde4b965592c31 14 "clo-4409c52270ea16bc"
+leaf clo-87cde4b965592c31 15 "chunk-cons"
+leaf clo-87cde4b965592c31 16 "first"
+leaf clo-87cde4b965592c31 17 "rest"
+leaf clo-87cde4b965592c31 18 "cons"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

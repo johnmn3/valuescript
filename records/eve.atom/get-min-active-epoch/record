@@ -3,7 +3,7 @@ name eve.atom/get-min-active-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
 module meta meta.wasm sha256:bd05ecd12f617c5ac820b12058e0f5ddc5c5c7c82472682e6d53e4bb75239b84 736 kind=0
-module fn fn.wasm sha256:ca8bdeba69be89b22e756a529b672bacfb9bda16a7d73483ee4a0f37ae994802 2617 kind=1 arity=65
+module fn fn.wasm sha256:cfd2d973fe95a6fcb3716aebb8aaa020cafc90623620052f2e1627ab8c47500a 2615 kind=1 arity=65
 leaf meta 0 "eve.atom/get-min-active-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/get-min-active-epoch" ["env"] [1 :call "eve.atom/mmap-min-safe-epoch" [2 :let "r__gdf1363835541_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1363835541_0"]]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

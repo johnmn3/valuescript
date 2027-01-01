@@ -13,7 +13,7 @@
    Sessions are binding sets over ONE runtime (ruling 6): vars, loaded namespaces and namespace aliases are the
    instance's; *ns*, *1 *2 *3 *e are a session's. `require` loads a namespace from source on the classpath —
    VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)." {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [System :as System] [Thread :as Thread] [clojure.set] [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
@@ -30,6 +30,12 @@
 
 (def namespaces (atom {}))          ;; ns name -> the analyzer's NsContext
 (def loaded (atom #{}))             ;; namespaces loaded from source
+(def loading (atom []))             ;; the ones being loaded now, the outermost first
+;; the code the process ends with once a `vs -e` line has ended itself (vs.repl.line leave!), nil until then. An exit unwinds as a
+;; trip does, and eval-form takes a trip for a form's result: eval-text lets it go on
+(def leaving (atom nil))
+;; (fn [name]) -> what a require of a library that certainly does not exist throws, or nil: a `vs -e` line's (vs.repl.line)
+(def nowhere (atom nil))
 (def journal (atom []))             ;; completed inputs, in order: {:session id :ns … :text …}
 (def classpath (atom []))           ;; absolute source roots
 
@@ -41,7 +47,7 @@
         ;; the session vars resolve through the analyzer as this namespace's defs (a user program cannot build
         ;; the analyzer's allowUnresolved options object: vs/repl/REPL-DECISIONS.md, E10)
         (doseq [v (ev/all-own-names)] (vs.analyzer-scope/nsc-add-def! c v))
-        (swap! namespaces assoc nm c)
+        (swap! namespaces ev/put nm c)
         ;; the analyzer's registry of namespaces (UP1 C2): a later `:refer :all` / `use` of nm refers its defs
         (vs.analyzer-scope/nsc-register! c)
         ;; ONE REGISTRY (vs-cohost unit 1): the program's namespace table knows the session's namespace from its
@@ -85,7 +91,9 @@
   [lim]
   (str "… [output truncated at " lim " bytes]"))
 
-(defn- out-raw! [s] (let [f (:out @ev/ctx)] (if f (f s) (print s))))
+;; the session's writer, unless a stream is bound over the program's own: `(binding [*out* *err*] …)`, with-out-str's
+(defn- out-raw! [s]
+  (let [f (:out @ev/ctx)] (if (and f (identical? *out* (vs.core/rt-stream-std 1))) (f s) (print s))))
 
 (defn- ends-nl? [s] (and (> (.-length s) 0) (= 10 (.charCodeAt s (dec (.-length s))))))
 
@@ -185,6 +193,17 @@
 (defn- r-prn [& xs] (out-values! xs true "\n"))
 (defn- r-pr [& xs] (out-values! xs true ""))
 (defn- r-newline [] (out! "\n"))
+;; MEASURED before (2026-12-25): `(printf "%s\n" "x")` was no name of the evaluator's, and `vs -e` compiled it for minutes
+(defn- r-printf [fmt & xs] (r-print (apply format fmt xs)))
+
+;; what the runtime prints itself goes to its own *out*, past a session whose writer is not that (nREPL's): the time printed
+;; here, and a runtime printer's text caught and printed as the session prints
+(defn- r-time* [f]
+  (let [t0 (System/nanoTime) v (f)]
+    (r-prn (str "Elapsed time: " (/ (- (System/nanoTime) t0) 1000000.0) " msecs"))
+    v))
+(defn- caught-out [f]
+  (fn [& xs] (let [v (atom nil) s (with-out-str (reset! v (apply f xs)))] (out! s) @v)))
 
 ;; the string-answering printers honor *print-length* / *print-level*, as Clojure's do, and — a VS extension: Clojure's
 ;; have no byte cap — answer at most *output-limit* bytes, then the marker (OUTPUT-CONTROL.md §2), so `(pr-str (range))`
@@ -202,13 +221,13 @@
   (let [why (rd/check s)]
     (if why (throw (ex-info (str "read-string: " why) {:vs.repl/read-error why})) (read-string s))))
 
-(defn- builtin-ns? [nm]
+(defn builtin-ns? [nm]
   (or (= nm "clojure.core") (= nm "vs.core") (= nm "user")
       (some (fn [k] (str/starts-with? k (str nm "/"))) (keys @ev/vocab))))
 
 (defn- ns->path [nm] (str/replace (str/replace nm "." "/") "-" "_"))
 
-(defn- try-slurp [path]
+(defn try-slurp [path]
   (let [r (vs.core/rt-try-any (fn [] (slurp path)))]
     (if (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)) nil r)))
 
@@ -227,12 +246,16 @@
 
 (defn load-ns!
   "loads namespace nm from source into this instance (once); its errors are raised"
-  [nm]
+  ([nm] (load-ns! nm false))
+  ([nm alias-only?]                       ;; Clojure loads nothing for a spec with :as-alias alone
   (if (or (contains? @loaded nm) (builtin-ns? nm))
     nil
     (let [src (find-source nm)]
+      (when-let [gone (if (or (some? src) alias-only? (nil? @nowhere)) nil (@nowhere nm))] (throw gone))
       (if (nil? src)
-        (throw (ex-info (str "Could not locate " (ns->path nm) ".vs on the classpath " (pr-str @classpath)
+        ;; a `vs -e` line's classpath is the project's; the compiled route's front also composes the tree's own libraries
+        ((if @ev/lacking (fn [e] (ev/lack! (ex-message e) (ex-data e))) (fn [e] (throw e)))
+         (ex-info (str "Could not locate " (ns->path nm) ".vs on the classpath " (pr-str @classpath)
                              (if (seq @unfetched)
                                (str "; git deps not fetched (run the Clojure CLI once to fetch them): "
                                     (str/join ", " (map (fn [[l sha]] (str l "@" sha)) @unfetched)))
@@ -241,7 +264,9 @@
         (let [saved @ev/ctx]
           (swap! loaded conj nm)
           (reset! ev/ctx (assoc saved :ns "user"))
+          (swap! loading conj nm)
           (let [rs (eval-text (nth src 1) nil true)
+                _ (swap! loading pop)
                 stop (some (fn [r] (when (:abort r) r)) rs)
                 bad (some (fn [r] (when (:error r) r)) rs)]
             ;; back to the requiring namespace and its *1 …; the settings carry on (and the output budget, which is
@@ -252,7 +277,7 @@
               stop (do (swap! loaded disj nm) (reset! out-stop? true) (throw (:exception stop)))
               bad (do (swap! loaded disj nm)
                       (throw (ex-info (str "Error loading " nm " (" (nth src 0) "): " (:error bad)) {:vs.repl/ns nm})))
-              :else nil)))))))
+              :else nil))))))))
 
 (defn- spec-parts
   "a require spec -> [ns-name {:as … :refer …}]"
@@ -298,7 +323,7 @@
   (when (js-module-spec? spec) (refuse-js-module (str (nth spec 0))))
   (let [[nm opts] (spec-parts spec)
         nsc (nsc-for (ev/current-ns))]
-    (load-ns! nm)
+    (load-ns! nm (and (some? (:as-alias opts)) (nil? (:as opts))))
     (vs.core/prog-h-ns-create! nm)   ;; a required namespace exists at run time (find-ns, ns-name; c2331)
     (when-let [a (:as opts)]
       (vs.analyzer-scope/nsc-add-alias! nsc (str a) nm)
@@ -361,7 +386,7 @@
     nil))
 
 (defn- r-in-ns [sym]
-  (let [nm (str sym)] (nsc-for nm) (swap! ev/ctx assoc :ns nm) (symbol nm)))
+  (let [nm (str sym)] (nsc-for nm) (swap! ev/ctx ev/put :ns nm) (symbol nm)))
 
 (defn- r-resolve
   "Clojure's resolve in the session's namespace: nil when env binds sym; a session def its Var (the program's when the
@@ -426,6 +451,17 @@
   ([m k v] (assoc m k v))
   ([m k v & kvs] (loop [m (assoc m k v) kvs kvs] (if (next kvs) (recur (assoc m (first kvs) (second kvs)) (nnext kvs)) m))))
 
+;; clojure.set's three, their sets two by two. The vocabulary's take six and more through `apply` of the library's function, and
+;; compiled code calls such a function with six to eight arguments wrongly. MEASURED (2026-12-26): `(clojure.set/union #{1} #{2} #{3}
+;; #{4} #{5} #{6})` ended in "Don't know how to create ISeq from: object", where a compiled program answers the set
+(defn- r-union ([] #{}) ([a] a) ([a b] (clojure.set/union a b)) ([a b & more] (reduce (fn [x y] (clojure.set/union x y)) (clojure.set/union a b) more)))
+(defn- r-intersection
+  ([a] a) ([a b] (clojure.set/intersection a b))
+  ([a b & more] (reduce (fn [x y] (clojure.set/intersection x y)) (clojure.set/intersection a b) more)))
+(defn- r-difference
+  ([a] a) ([a b] (clojure.set/difference a b))
+  ([a b & more] (reduce (fn [x y] (clojure.set/difference x y)) (clojure.set/difference a b) more)))
+
 (declare -overrides runtime-compiler)
 
 (declare install-deltas!)
@@ -436,25 +472,51 @@
   [cp]
   (reset! classpath (vec cp))
   (reset! ev/vocab (merge vocab/fns (-overrides)))
+  (reset! ev/read-source try-slurp)
   ;; a call site compiles to a single-arity wrapper only for names the REPL does not override
   (reset! ev/vocab-arity (reduce (fn [m k] (dissoc m k)) vocab/by-arity (keys (-overrides))))
   (vs.core/rt-var-set! " vs-repl" runtime-compiler)
   (install-deltas!)
   nil)
 
+(defn- method-table
+  "the table of a protocol's method (macros.vs expand-defprotocol-leg: `(def P--vs-t-m (object-array 512))`), by the name the
+   method's body gives the kernel. The kernel reads that name in the program's registry, where a definition of the session's is
+   only when defs are mirrored there. MEASURED before (2026-12-25, `vs -e`'s evaluator): every call of a method whose protocol the
+   line itself defines threw java.lang.NullPointerException, `(do (defprotocol Q (q [x])) (extend-type String Q (q [x] 1)) (q \"a\"))`"
+  [nm]
+  (let [t (get @ev/globals nm)] (if (nil? t) (ev/program-value nm) t)))
+
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
    divergences above"
   []
   {"/" r-div "quot" r-quot "rem" r-rem "mod" r-mod "max" r-max "min" r-min "assoc" r-assoc
-   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
+   "clojure.set/union" r-union "clojure.set/intersection" r-intersection "clojure.set/difference" r-difference
+   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline "printf" r-printf
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
+   "time*" r-time* "with-in-str*" (fn [s f] (with-in-str* s f))
+   ;; dosync's own (macros.vs). MEASURED before (2026-12-26): a line with a dosync in it was handed to the compiler, for minutes
+   "sync*" (fn [f] (sync* f))
+   "clojure.pprint/pprint" (caught-out (fn ([x] (vs.core/prog--clojure-pprint--pprint--1 x))
+                                           ([x w] (vs.core/prog--clojure-pprint--pprint--2 x w))))
+   "clojure.pprint/print-table" (caught-out (fn ([rows] (vs.core/prog--clojure-pprint--print-table--1 rows))
+                                                ([ks rows] (vs.core/prog--clojure-pprint--print-table--2 ks rows))))
+   ;; a protocol method's call by its table's name: the kernel's own rows over the table itself (rt-ptab-fn: the type's
+   ;; implementation, else the miss that says there is none)
+   "rt-ptc-fn" (fn [nm x] (vs.core/rt-ptab-fn (method-table nm) x))
+   "rt-ptc-call1" (fn [nm x] ((vs.core/rt-ptab-fn (method-table nm) x) x))
+   "rt-ptc-call2" (fn [nm x a] ((vs.core/rt-ptab-fn (method-table nm) x) x a))
+   "rt-ptc-call3" (fn [nm x a b] ((vs.core/rt-ptab-fn (method-table nm) x) x a b))
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
    "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
    ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
    ;; string? ROW, vs.core/prog--string?--1, which src/repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
+   ;; the calls the analyzer writes for a method and a constructor: what an absent host class has is a lack (vs.repl.eval)
+   "vs.interop/invoke" (fn [x m & args] (ev/invoke-method x m (vec args)))
+   "vs.interop/construct" (fn [c & args] (ev/construct c (vec args)))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
@@ -478,34 +540,42 @@
    "var-get" (fn [x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (var-get x)))
    "var?" (fn [x] (if (ev/var-mark? x) true (var? x)))
    ;; `(set! v x)` of a var is (var-set (var v) x) (analyzer.vs, UP1 A5): a setting's set!, else the session's value
-   "var-set" (fn [v x] (if (ev/var-mark? v) (ev/set-var-mark! v x) (var-set v x)))
+   "var-set" (fn [v x] (let [v (ev/as-mark v)] (if (ev/var-mark? v) (ev/set-var-mark! v x) (var-set v x))))
    ;; a var's metadata, root and bindings (UP1 A5 — vs.repl.eval var-mark-meta …): the REPL's own over its vars, the
    ;; runtime's over anything else
-   "meta" (fn [x] (if (ev/var-mark? x) (ev/var-mark-meta x) (meta x)))
+   "meta" (fn [x] (cond (ev/var-mark? x) (ev/var-mark-meta x) (var? x) (ev/known-meta (meta x)) :else (meta x)))
    "reset-meta!" (fn [r m] (if (ev/var-mark? r) (ev/reset-var-mark-meta! r m) (reset-meta! r m)))
    "alter-meta!" (fn [r f & args]
                    (if (ev/var-mark? r)
                      (ev/reset-var-mark-meta! r (ev/invoke f (vec (cons (ev/var-mark-meta r) args))))
-                     (reset-meta! r (ev/invoke f (vec (cons (meta r) args))))))
+                     (reset-meta! r (ev/invoke f (vec (cons (if (var? r) (ev/known-meta (meta r)) (meta r)) args))))))
    "bound?" (fn [& vs] (loop [xs vs] (cond (empty? xs) true
                                            (if (ev/var-mark? (first xs)) (ev/var-mark-bound? (first xs)) (bound? (first xs)))
                                            (recur (rest xs))
                                            :else false)))
    "thread-bound?" (fn [& vs] (loop [xs vs]
                                 (cond (empty? xs) true
-                                      (if (ev/var-mark? (first xs)) (ev/var-mark-thread-bound? (first xs)) (thread-bound? (first xs)))
+                                      (let [x (ev/as-mark (first xs))] (if (ev/var-mark? x) (ev/var-mark-thread-bound? x) (thread-bound? x)))
                                       (recur (rest xs))
                                       :else false)))
    "alter-var-root" (fn [v f & args]
-                      (if (ev/var-mark? v)
-                        (ev/set-var-mark-root! v (ev/invoke f (vec (cons (ev/var-mark-root v) args))))
-                        (alter-var-root v (fn [r] (ev/invoke f (vec (cons r args)))))))
+                      (let [v (ev/as-mark v)]
+                        (if (ev/var-mark? v)
+                          (let [old (ev/var-mark-root v) x (ev/check-root! (ev/var-mark-name v) (ev/invoke f (vec (cons old args))))]
+                            (ev/set-var-mark-root! v x)
+                            (ev/tell-watches! (ev/var-mark-name v) old x)
+                            x)
+                          ;; the program's own, a definition of the line compiled beside the evaluator: told as the mark's is
+                          (let [old (atom nil) x (alter-var-root v (fn [r] (reset! old r) (ev/invoke f (vec (cons r args)))))]
+                            (when (var? v) (ev/tell-watches! (subs (str v) 2) @old x))
+                            x))))
    ;; a mark's root is the REPL's (with-redefs-var-marks); any other key — the program's own Var, which `(var x)` of a
    ;; def the program holds answers (vs.repl.eval var-row-value) — has its root replaced by the runtime's
    ;; with-redefs-fn. A key is never read as a mark by its printed name: that set globals["ns/x"] and put back nil,
    ;; shadowing the program's def (lookup-key reads globals first; docs/type-system/U4-capabilities.md §3.1)
    "with-redefs-fn" (fn [m f]
-                      (let [vm (reduce (fn [a e] (if (ev/var-mark? (key e)) a (assoc a (key e) (val e)))) {} m)
+                      (let [m (reduce (fn [a e] (assoc a (ev/as-mark (key e)) (val e))) {} m)
+                            vm (reduce (fn [a e] (if (ev/var-mark? (key e)) a (assoc a (key e) (val e)))) {} m)
                             mm (reduce (fn [a e] (if (ev/var-mark? (key e)) (assoc a (key e) (val e)) a)) {} m)]
                         (if (empty? vm)
                           (ev/with-redefs-var-marks mm f)
@@ -513,11 +583,13 @@
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
    "System/getProperty" (fn ([k] nil) ([k d] d))
+   ;; the runtime's own arms, which the generated vocabulary leaves out (System/exit is the line runner's: vs.repl.line)
+   "System/nanoTime" (fn [] (System/nanoTime)) "Thread/sleep" (fn [ms] (Thread/sleep ms) nil)
    "System/getenv" (fn ([] {}) ([k] (System/getenv k)))})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────
 
-(defn- head-name [v] (if (and (seq? v) (symbol? (first v))) (name (first v)) nil))
+(defn head-name [v] (if (and (seq? v) (symbol? (first v))) (name (first v)) nil))
 
 ;; ── loading a file: its top-level defs exist before its first form runs ─────────────────────────────────────
 ;; VS compiles a file whole, so a form may name a def that comes later in the file (vs/src/vs/term/lineedit.vs calls
@@ -527,7 +599,7 @@
 (def pending-defs (atom {}))   ;; ns name -> names a file being loaded defines
 (def -def-heads #{"def" "defn" "defn-" "defonce" "defmacro" "declare" "defmulti"})
 
-(defn- predeclare!
+(defn predeclare!
   "registers the top-level def names of a file's forms with their namespaces"
   [forms]
   (loop [i 0 nm (ev/current-ns)]
@@ -568,7 +640,7 @@
             arglists (if arglists
                        (mapv (fn [a] (if (and (> (count a) 1) (= '&form (first a))) (subvec a 2) a)) arglists)
                        arglists)]
-        (swap! ev/var-meta assoc qn {:doc doc :arglists arglists :ns (ev/current-ns) :name (name (second v))})))))
+        (swap! ev/var-meta ev/put qn {:doc doc :arglists arglists :ns (ev/current-ns) :name (name (second v))})))))
 
 (defn- unroot-declared!
   "a declare's vars have no root (Clojure's declare leaves a var unbound), so a later defonce defines them (UP1 D1,
@@ -619,7 +691,7 @@
                   :else nil)]
       (when (and (string? w) (seq w) (not (str/includes? w " "))) w))))
 
-(def ^:private special-heads #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"})
+(def special-heads #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"})
 
 (defn- refusal-text
   "a refusal of the form named `what`: a special form's own head is malformed input; any other head is a symbol the
@@ -633,8 +705,8 @@
   "whether a failure's ex-data is its own, printed with it and kept as a compile failure's cause: not the analyzer's
    compile error (its data {:type :reader-exception}, its message alone) nor the REPL's resolution, arity and output marks"
   [stage data]
-  (and (map? data) (seq data) (not (:vs.repl/unresolved data)) (not (:vs.repl/arity data))
-       (not (:vs.repl/output-limit data)) (not (and (= stage :analyze) (= data {:type :reader-exception})))))
+  (and (map? data) (seq data) (not (:vs.repl/unresolved data))
+       (not (:vs.repl/output-limit data)) (not (:vs.repl/lack data)) (not (and (= stage :analyze) (= data {:type :reader-exception})))))
 
 (defn- err-text
   "the printed form of a caught failure: a trip (a name) or a thrown value"
@@ -662,7 +734,7 @@
                "")
              tr))))))
 
-(defn- caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
+(defn caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
 
 ;; the analyzer's options: nil — the compile driver's `allowUnresolved` object (boot.wat `$dopts0`) cannot be built
 ;; from a user program (`(.-allowUnresolved (js-obj …))` reads nil, measured), so an unknown symbol is the
@@ -681,10 +753,10 @@
         p (str nm "/")
         had (keep (fn [k] (when (str/starts-with? k p) (subs k (count p)))) (keys @ev/globals))]
     (doseq [o (concat (ev/all-own-names) (get @pending-defs nm) had)] (vs.analyzer-scope/nsc-add-def! c o))
-    (swap! namespaces assoc nm c)
+    (swap! namespaces ev/put nm c)
     (vs.analyzer-scope/nsc-register! c)
     (vs.core/prog-h-ns-create! nm)          ;; ONE REGISTRY (vs-cohost unit 1): see nsc-for
-    (swap! ev/ctx assoc :ns nm)
+    (swap! ev/ctx ev/put :ns nm)
     ;; the namespace is loaded now — Clojure's `ns` adds it to *loaded-libs* — so a later `(require 'nm)` finds it
     ;; instead of searching the classpath (UP1 C2: `(load-string "(ns a) (def x 5) (ns b (:require [a])) a/x")`
     ;; answers 5, c2336)
@@ -711,9 +783,22 @@
   "the result of a caught failure; :abort when it is the output limit's (nREPL names it vs.repl/OutputLimit)"
   [stage r]
   (let [e (vs.core/rt-thrown-value r)
-        res {:error (err-text stage r) :exception e}]
-    (swap! ev/ctx assoc :*e e)
+        res {:error (err-text stage r) :exception e :stage stage :trip (vs.core/rt-trip? r)}]
+    (swap! ev/ctx ev/put :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
+
+(defn analyze
+  "one reader form in the current namespace -> the compiler's analyzer's node"
+  [f]
+  (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts))
+
+(defn fresh-context!
+  "a new session's context for one `vs -e` line (vs.repl.line), its output to out (nil: the program's own)"
+  [out]
+  (reset! ev/ctx (assoc (new-session) :output-limit nil :no-check true :out out))
+  (out-reset!)
+  (ev/unwind-bindings!)
+  (ev/reset-lacked!))
 
 (declare read-forms form-text)
 
@@ -721,6 +806,7 @@
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
+  (ev/enter-form!)
   ;; the conversion reads ::alias/k (ev/form-val): an alias the namespace does not have is Clojure's reader error,
   ;; this form's result. MEASURED before (cohost boot module, 2026-12-04): `::s/k` typed at the attached REPL with no s
   ;; alias tripped the whole program, `RUN-TRIP form 2 throw #error {:cause "Invalid token: ::s/k" …}`
@@ -748,8 +834,7 @@
                         (fn [] (out! (or (doc-text (str (second v))) (str "no doc for " (second v) "\n")))))]
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
               :else
-              (let [node (vs.core/rt-try-any
-                           (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+              (let [node (vs.core/rt-try-any (fn [] (analyze f)))]
                 (if (caught? node)
                   (failed :analyze node)
                   (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
@@ -763,7 +848,11 @@
                             (if (caught? p) (failed :eval p) {:value r :printed p}))))))))]
     ;; the form is done: its abort, if any, has unwound — a later form that prints is stopped anew
     (reset! out-stop? false)
-    res))
+    ;; what the evaluator lacked is the form's answer, whatever swallowed it on the way (vs.repl.eval lack!)
+    (let [l (ev/leave-form!)]
+      (if (or (nil? l) (and (:error res) (str/includes? (:error res) (ex-message l))))
+        res
+        (failed :eval (vs.core/rt-try-any (fn [] (throw l))))))))
 
 (defn eval-text
   "every form of text, in order, in the current context -> results; `on-result` sees each result as it is made;
@@ -785,7 +874,9 @@
              (when file? (predeclare! forms))
              (loop [i 0 out []]
                (if (< i (count forms))
-                 (recur (inc i) (conj out (emit (eval-form (nth forms i)))))
+                 (let [r (eval-form (nth forms i))]
+                   (when (some? @leaving) (System/exit @leaving))
+                   (recur (inc i) (conj out (emit r))))
                  out)))))))))
 
 (defn eval-input
@@ -798,6 +889,7 @@
    (reset! ev/ctx (assoc s :out out-fn))
    (out-reset!)
    (ev/unwind-bindings!)
+   (ev/reset-lacked!)
    (let [ns0 (ev/current-ns)
          rs (eval-text text on-result file?)
          ;; a binding the input left open (a hand-written push-thread-bindings) ends with the input
@@ -898,7 +990,7 @@
    REPL var bound to it — Clojure's compiler embeds such a value in the code it emits as a constant"
   [x]
   (let [k (str "vs.repl.const/k" (swap! -const-seq inc))]
-    (swap! ev/globals assoc k x)
+    (swap! ev/globals ev/put k x)
     k))
 
 (declare form-text)
@@ -997,14 +1089,13 @@
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
       :else
-      (let [node (vs.core/rt-try-any
-                   (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+      (let [node (vs.core/rt-try-any (fn [] (analyze f)))]
         (if (caught? node)
           (raise! :analyze node)
           (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
             (if (caught? r) (raise! :eval r) (do (capture-meta! v) r))))))))
 
-(defn- read-forms
+(defn read-forms
   "every form of text, read by the compiler's reader (the REPL's check first: the reader traps on some malformed
    input), a read failure raised as Clojure's reader raises one"
   [text]
@@ -1028,7 +1119,7 @@
         forms (read-forms text)
         r (vs.core/rt-try-any
             (fn [] (loop [i 0 v nil] (if (< i (count forms)) (recur (inc i) (eval1 (nth forms i))) v))))]
-    (swap! ev/ctx assoc :ns ns0)
+    (swap! ev/ctx ev/put :ns ns0)
     (if (caught? r) (vs.core/rt-rethrow (if (vs.core/rt-thrown? r) r (vs.core/rt-thrown-value r))) r)))
 
 (defn- load-path
@@ -1159,7 +1250,7 @@
         c (vs.analyzer-scope/parse-ns-form f)
         nm (str (second x))]
     (doseq [o (ev/all-own-names)] (vs.analyzer-scope/nsc-add-def! c o))
-    (swap! namespaces assoc nm c)
+    (swap! namespaces ev/put nm c)
     (vs.analyzer-scope/nsc-register! c)
     (swap! loaded conj nm)
     nm))
@@ -1167,6 +1258,7 @@
 (defn runtime-compiler
   "the \" vs-repl\" var's function: (op arg) -> what the op answers"
   [op x]
+  (when (and @ev/lacking (or (= op :eval) (= op :load-string) (= op :load-file))) (reset! ev/asked true))
   (cond
     (= op :eval) (eval-value x)
     (= op :load-string) (load-text x)

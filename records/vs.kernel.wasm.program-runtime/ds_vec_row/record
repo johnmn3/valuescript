@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ds_vec_row
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:84bae4a79d6be4b6be9a5b9c06f697ae53d8d651537d6c0dbfcf53b8da831566 229
-module kbody k1.body sha256:d491d121e724a59d68ff22b7f389b1530dad25b422a84abcfeaf811a57cfcc92 58 mode=k1
+module kbody k1.body sha256:eeea129bf4309c4ae81eb87d505d26fdbb03a1f053cee134a476880f0023d1e0 58 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-vec-ds"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

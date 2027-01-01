@@ -1,0 +1,13 @@
+vs-record 1
+name eve.compare/__form0
+source vendor/eve/src/eve/compare.cljc
+span sha256:80f791cd4998659863dc4293946b989f110691cbefe9e3277f302bd1b773f3de 267
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:51fd70f72365d874cdfcdb4091810b764ee076454894bd814f0b5c628f7833dc 509 kind=0
+leaf meta.1 0 "eve.compare"
+leaf meta.1 1 "t eve.type enc eve.encoding"
+leaf meta.1 2 "compare"
+leaf meta.1 3 ""
+leaf meta.1 4 "vs.core/prog-h-ns-load!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

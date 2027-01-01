@@ -26,6 +26,7 @@
             [clojure.string :as s]
             [java.nio.charset.UnsupportedCharsetException]
             [java.nio.charset.IllegalCharsetNameException]
+            [java.nio.charset.arraybytes :as ab]
             [java.nio.charset.cjk :as cjk]))
 
 ;; ── names ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -85,6 +86,7 @@
   [cs exc]
   (cond
     (nil? cs) "UTF-8"
+    (and (string? cs) (contains? -names cs)) cs   ;; a canonical name is legal and its own: no check a character, no alias
     (and (map? cs) (= "java.nio.charset.Charset" (get cs :vs-type))) (get cs :name)
     :else (let [c (try (-lookup cs)
                        (catch :default e
@@ -97,6 +99,7 @@
   [x]
   (cond (string? x) x
         (nil? x) (i/throw! "java.lang.NullPointerException" "byte array is null")
+        (bytes? x) (ab/-array-bytes x 0 (alength x))
         :else (apply bytes (map byte x))))
 
 (defn -byte-array
@@ -106,7 +109,18 @@
    signed byte values, -128..127, so `(vec bytes)` reads the JVM's numbers. The shims' byte[] arguments may be such an
    array, any seqable of numbers, or a byte string (-byte-string)."
   [bs]
-  (byte-array (mapv (fn [k] (let [b (.charCodeAt bs k)] (if (> b 127) (- b 256) b))) (range (count bs)))))
+  ;; one builder of the string's length, filled in order and marked a byte array: no vector and no seq of the bytes. Read
+  ;; 4,096 bytes a piece, since an index past that is a box
+  (let [n (count bs) a (vs.core/rt-acc-sized n)]
+    (loop [k 0]
+      (if (< k n)
+        (let [e (min n (+ k 4096)) p (if (= n (- e k)) bs (subs bs k e)) m (- e k)]
+          (loop [i 0]
+            (when (< i m)
+              (let [b (.charCodeAt p i)] (vs.core/rt-accpush a (if (> b 127) (- b 256) b)))
+              (recur (+ i 1))))
+          (recur e))
+        (vs.core/rt-arr-kind! a 1)))))
 
 (defn -code-points
   "the code points of the string `s`, a vector"
@@ -174,15 +188,20 @@
    copied and each malformed unit one U+FFFD; `next` the byte where decoding stopped: (count bs), or, unless `eof?`,
    the start of an incomplete character at the end that the next bytes may finish"
   [bs k eof?]
-  (let [n (count bs)]
-    (loop [j k run k out []]
-      (if (>= j n)
-        [(apply str (if (< run j) (conj out (subs bs run j)) out)) n]
-        (let [u (utf8-unit bs j n eof?)]
-          (cond
-            (> u 0) (recur (+ j u) run out)
-            (= u 0) [(apply str (if (< run j) (conj out (subs bs run j)) out)) j]
-            :else (recur (- j u) (- j u) (conj (if (< run j) (conj out (subs bs run j)) out) "�"))))))))
+  ;; the runtime's row finds where the text stops being valid (v = n: nowhere), so a valid text is itself, uncopied, and
+  ;; utf8-unit is asked only at a stop: how long the malformed unit is, or that the character is incomplete
+  (let [n (count bs) v (vs.core/rt-utf8-valid-end bs k)]
+    (if (= v n)
+      [(if (= k 0) bs (subs bs k n)) n]
+      (loop [j v run k out []]
+        (if (>= j n)
+          [(apply str (if (< run j) (conj out (subs bs run j)) out)) n]
+          (let [u (utf8-unit bs j n eof?)]
+            (cond
+              (> u 0) (recur (vs.core/rt-utf8-valid-end bs (+ j u)) run out)
+              (= u 0) [(apply str (if (< run j) (conj out (subs bs run j)) out)) j]
+              :else (recur (vs.core/rt-utf8-valid-end bs (- j u)) (- j u)
+                           (conj (if (< run j) (conj out (subs bs run j)) out) "�")))))))))
 
 ;; ── UTF-16 / UTF-32 ──────────────────────────────────────────────────────────────────────────────────────
 (defn- u16-bytes [u be?]

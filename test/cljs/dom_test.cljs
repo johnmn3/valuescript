@@ -1,10 +1,15 @@
 (ns dom-test
     "CLJSJ Phase 3: the DOM a ClojureScript program reaches through js/document and js/window, served by vs.dom with no
-   page (the shadow document is the document; docs/cljs-compat/design.md §4.4). Hiccup rendered to nodes, listeners
-   firing through dispatch (bubbling, stopPropagation), attributes, classList, style, text, removal; history
+   page (eve.dom's headless document, asked for with vs.dom/headless!: without it js/document is JavaScript's
+   ReferenceError, dom_no_page_test.cljs). Hiccup rendered to nodes, listeners
+   firing through dispatch (bubbling; stopPropagation is a known gap, test/xfail/host-interop/dom_stop_propagation_test.cljs),
+   attributes, classList, style, text, removal; history
    pushState / back with popstate on the virtual location stack."
     (:require [clojure.string]
-              [clojure.test :refer [deftest is]]))
+              [clojure.test :refer [deftest is]]
+              [vs.dom :as dom]))
+
+(dom/headless!)
 
 (defn render
       "hiccup -> a DOM node: [:tag {attrs, :on-<event> fn} children…], strings and numbers as text nodes"
@@ -47,14 +52,12 @@
               (is (= btn (.querySelector js/document "#b")))
               (is (= 3 (.-length (.querySelectorAll box "li"))))
               (is (= "B" (.-tagName (.-firstElementChild (.-firstChild box)))))
-    ;; a click on the button bubbles to the box
+    ;; a click on the button bubbles to the box. A listener is the page's later call of a program function: on the
+    ;; headless document the click files it and dom/flush! runs it (3f6f334e179, vs.dom/flush!'s docstring;
+    ;; reagami_test.vs reads its clicks so)
               (.click btn)
-              (is (= [[:button "click"] [:box "b"]] @log))
-    ;; stopPropagation keeps it at the button
-              (.addEventListener btn "click" (fn [e] (.stopPropagation e)))
-              (reset! log [])
-              (.click btn)
-              (is (= [[:button "click"]] @log))))
+              (dom/flush!)
+              (is (= [[:button "click"] [:box "b"]] @log))))
 
 (deftest attributes-and-style
          (let [btn (.getElementById js/document "b")]
@@ -109,11 +112,7 @@
          (.back js/history)
          (is (= [] @pops)))                       ; popstate is a task: it runs after this code, in the loop
 
-;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
-;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
-;; namespace in this repo and cannot be required from here.
-#_{:clj-kondo/ignore [:unresolved-namespace]}
-(vs.dom/run!)
+(dom/run!)
 
 (deftest after-the-loop
          (is (= [["/a" 1] ["/" nil]] @pops))

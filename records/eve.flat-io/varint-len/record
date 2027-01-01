@@ -3,7 +3,7 @@ name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:55931037195dd705859ec018c8292222b27ebe508a9e85c0ec70b86646e801ca 102
 module meta meta.wasm sha256:6992b6ed6cd7630bdc9a6644d1d9da0ec92506bdf3548d4d097b706f4415c04e 720 kind=0
-module fn fn.wasm sha256:a16827f76d675410c20a1470c79a4a2d33acf231852f752fba025fe2b9f84836 1111 kind=1 arity=65
+module fn fn.wasm sha256:c52c87ca8b69051120e6b0f65eefbfd8dc8a73cd48ae67515dcb0ed9f708c99e 1731 kind=1 arity=65
 leaf meta 0 "eve.flat-io/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +19,13 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-int?"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-bnot"
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat-io/varint-len" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["n" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "v'1"] [7 :const 128]] [8 :var "n"] [9 :recur [10 :any "no-axiom vs.core/num-ushr"] [11 :op "inc" ["raw"] [12 :var "n"]]]]]]
-cost none :any 10
+cost cir [0 :defn "eve.flat-io/varint-len" ["v"] [1 :if [2 :any "no-axiom vs.core/num-int?"] [3 :let "v'1" [4 :any "no-axiom vs.core/num-long"] [5 :loop [["v'2" [6 :var "v'1"]] ["n" [7 :const 1]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "v'2"] [11 :const 128]] [12 :var "n"] [13 :recur [14 :any "no-axiom vs.core/num-ushr"] [15 :op "inc" ["raw"] [16 :var "n"]]]]]] [17 :loop [["v'3" [18 :var "v"]] ["n'1" [19 :const 1]]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "v'3"] [23 :const 128]] [24 :var "n'1"] [25 :recur [26 :any "no-axiom vs.core/num-ushr"] [27 :op "inc" ["raw"] [28 :var "n'1"]]]]]]]
+cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

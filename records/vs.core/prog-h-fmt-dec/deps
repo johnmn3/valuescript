@@ -1,4 +1,9 @@
+-
 <
+=
 vs.core/prog-h-fmt-big-dec
 vs.core/prog-h-fmt-radix
+vs.core/rt-nkind
+vs.core/rt-ssub-r
+vs.core/rt-str1
 vs.macros/defn-core

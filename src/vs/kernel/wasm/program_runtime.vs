@@ -155,8 +155,8 @@
      (wasm/import kernel/eve_defer_seal_set [:i32])   ;; L14 C5 round 3: this thread's defer-seal flag (rt-defer-seal!)
      (wasm/import kernel/eve_seal_eq [:i32 :i32 :i32])   ;; MD-1: `=` of two collection roots by their seals, -1 walks ($eqv_m)
      (wasm/import kernel/eve_seal_count [])           ;; L09 C13: this thread's count of child-image computations (rt-kstat-seals)
-     (wasm/import kernel/eve_child_image [:i32 :i32] :- :none)   ;; L09 C13: one child's image computed into a scratch block (rt-child-image)
-     (wasm/import kernel/coll_seal_pending [:i32] :- :none)   ;; P5: a pending collection block sealed now (eve.vs THE PENDING COLLECTION SEAL; rk_slot)
+     (wasm/import kernel/eve_child_image [:i32 :i32])   ;; L09 C13: one child's image computed into a scratch block (rt-child-image); 1: its page is not here
+     (wasm/import kernel/eve_seal_now [:i32])   ;; a pending block sealed now, its miss served (eve.vs THE CROSSING'S SEAL; pg_seal_now, in coll_seal_pending's place; rk_slot)
      ;; the attestation rows' kernel (attest.vs, ExtCID v3 IMPL-PLAN §5 A2 R-A2.5): rt-attest! rt-root-stamp! rt-header-ext
      ;; rt-header-flags rt-seal-verify
      (wasm/import kernel/seal_block_attested [:i32 :i32 :i32])
@@ -438,7 +438,10 @@
      ;; run; pm_cid_at asks it before it loads a region's first word
      (wasm/import kernel/region_foreign_mark [:i32 :i32])
      (wasm/import kernel/region_in_foreign_run [:i32])
-     (wasm/import kernel/claim_regions [:i32])   ;; a run of consecutive regions in ONE claim ($alloc_sized, $mm_reserve)
+     (wasm/import kernel/region_window_p [:i32])   ;; a region of a foreign run: what the mmap atomics are held to ($mm_aa)
+     (wasm/import kernel/region_head [:i32])   ;; a region's first word, 0 for one that holds no page ($pm_cid_at)
+     (wasm/import kernel/claim_regions [:i32])   ;; a run of consecutive regions in ONE claim ($alloc_sized)
+     (wasm/import kernel/claim_low [:i32])   ;; the same for bookkeeping, from the regions below the data first ($mm_reserve)
      (wasm/import kernel/thw_pscr_head [])
      (wasm/import kernel/thw_pscr_head_set [:i32] :- :none)
      (wasm/import kernel/thw_pscr_run [])
@@ -779,7 +782,8 @@
          ;; string temp cost 1 MB, and the kernel rebuild's transpile windows died at the 2 GiB wall.
          ;; past one coalescing region's data (~996 KB; 960 KB is the cut) — ceil(size / 1 MB)
          ;; CONSECUTIVE regions in ONE claim (alloc.vs claim_regions: one atomic add of the count), boot.wat's
-         ;; source-buffer pattern (no page header is written, so no allocator hands a block out of them). MEASURED:
+         ;; source-buffer pattern (no page header is written, so no allocator hands a block out of them; the run is
+         ;; entered as holding no page, alloc.vs NO_PAGE_OFF, since the program's bytes lie at its region bases). MEASURED:
          ;; the transpile of eval.vs's eval_ir trapped in a callee of clojure.string/join (unnamed frame); the result
          ;; text past one region is the one callee failure a join of that size can hit. MEASURED (perf-1brc-stream,
          ;; 2026-10-25): the run was claim_region called ceil(size / 1 MB) times, and a region another thread claimed
@@ -1896,9 +1900,12 @@
      ;; stamp, its +0 is the page-CID and its count is at +257 (vec.vs)
      (wasm/defn- pak_new [n]
        (mkblk 543908208 n))
-     ;; the args of the call pack v from index k on, as a seq ($vfn_acc's rest: a builder, then seq_from), nil when none trail
+     ;; the args of the call pack v from index k on, as a seq ($vfn_acc's rest: a builder, then seq_from), nil when none trail;
+     ;; at k 2^31 - 1 (fnth's index -2^31) every arg, as the kernel vector a core name's any-count row takes
      (wasm/defn- pak_tail [v k]
-       (wasm/let [n 0 r 0 i 0]
+       (wasm/let [n 0 r 0 i 0 all 0]
+         (wasm/set! all (wasm/= k 2147483647))
+         (wasm/when all (wasm/set! k 0))
          (wasm/set! n (wasm/i32-load (wasm/+ v 16)))
          (wasm/when (wasm/>= k n) (wasm/return 0))
          (wasm/set! r (accnew))
@@ -1909,7 +1916,7 @@
              (wasm/drop (accpush r (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl i 2)))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (seq_from r 3 0)))
+         (wasm/if all (accvec r) (seq_from r 3 0))))
      (wasm/defn- pakp [x]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -1925,7 +1932,8 @@
        ;; a call pack ('pak ', $pak_new) is read as a form: the closure row's packed entry reads its args with fnth
        ;; K6: a NEGATIVE index -(k+1) of a call pack is its TAIL from k, as a seq — the rest arg of the packed arm
        ;; boot.vs $lk_pkarm emits for a pack past eight args (a rest arm whose p-1 fixed args it reads first); the
-       ;; builder and seq $vfn_acc makes a variadic value's rest with. No pack holds 2^31 args, so the index is free
+       ;; builder and seq $vfn_acc makes a variadic value's rest with. No pack holds 2^31 args, so the index is free;
+       ;; -2^31 is the whole pack as a vector ($lk_pkshape's and $lk_pkarm's argument of an any-count row)
        (wasm/when (wasm/bit-and (pakp v) (wasm/< j 0))
          (wasm/return (pak_tail v (wasm/- -1 j))))
        (wasm/when (wasm/bit-or (is_form v) (pakp v))
@@ -7981,7 +7989,8 @@
        (wasm/let [sym 0 m 0 z 0]
          (wasm/when (wasm/not= (wasm/i32-load arity) 1095126560) (wasm/unreachable))   ;; 'AFN '
          (wasm/when (wasm/< (wasm/i32-load (wasm/+ arity 16)) 10) (wasm/unreachable))
-         (wasm/i32-store (wasm/+ arity 52) nm)   ;; name    (slot 7)
+         (acst arity 52 nm)   ;; name (slot 7), held by the node as every other child is (acst, THE STORE RULE AT CONSTRUCTION): a
+                              ;; plain store left the text to its last other holder, and the node then named a freed block
          ;; slot 6 holds the RAW slot number (0 = none). An anonymous fn's self-slot is nil, which reaches this
          ;; leg as a NIL box — non-zero, and $uzp answers a NIL box as itself — so the `i32.eqz` guard let a slab
          ;; POINTER into the slot: $irfnmeta boxed it, $irfncreate unboxed it into IRFn.selfSlot, and
@@ -8000,7 +8009,7 @@
              (wasm/set! m (symm sym)))
            (wasm/when (wasm/not= m 0)
              (wasm/set! z (mg_lookup_bytes m (lit4 122 111 110 101)))))   ;; "zone"
-         (wasm/i32-store (wasm/+ arity 56) z)   ;; zone (slot 8)
+         (acst arity 56 z)   ;; zone (slot 8), held likewise: it is the form's metadata's value, and the node outlives the form
          arity))
      ;; ── the analyzer's OPTS record · the ANODE aux table · the core-name roster · the
      ;;    structPath vector ──────────────────────────────────────────────────────────
@@ -8310,9 +8319,10 @@
          (wasm/when (is_map_blk node)
            (wasm/when (wasm/zero? (map_set_existing node key val)) (wasm/unreachable))
            (wasm/return node))
-         ;; an 'AFN ' record + "name": slot 7 (the $afnfin store)
+         ;; an 'AFN ' record + "name": slot 7 (the $afnfin store, held; the name it replaces keeps its hold, as a node's
+         ;; first child does: a node is a raw frame, never freed)
          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load node) 1095126560) (str_content_eq key (lit_name4)))
-           (wasm/i32-store (wasm/+ node 52) val)
+           (acst node 52 val)
            (wasm/return node))
          ;; the aux keys: loc / structPath / defName -> the in-slab side table at 504
          (wasm/when (wasm/zero?
@@ -10160,6 +10170,11 @@
          (wasm/when (sst_p x)
            (wasm/when (wasm/zero? (wasm/bit-or (fmp x) (wasm/bit-or (lrp x) (lvp x))))
              (wasm/return (pg_tkr (sst_canon x)))))
+         ;; a SEQUENCE that is no kernel collection — a lazy one, a cons on one, a builder's seq (`rest`, `sort`, `seq`,
+         ;; `range`), the lines of a text — keys as the vector of its items ($key_seq), as a list does: `=` and `hash` read
+         ;; it so. It keyed by its address until 2026-12-26 (test/vs/sequence_keys_test.vs)
+         (wasm/set! tk (key_seq x))
+         (wasm/when tk (wasm/return (pg_tkr (kcanon tk 3))))
          ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
          ;; as Clojure's Object.hashCode / equals key it (UP1 finish unit 9; a trap before: c0093–c0095 c6157)
          (ident_key x)))
@@ -10179,7 +10194,7 @@
      ;; registers the first block of a SHA, so `keys` answers an equal collection). With the kernel halves landed the
      ;; copy decides the key only for a ROPE (the kernel images a rope by reference) and a LIST (a list node holds its
      ;; element inline, a leaf's 20..23 pad bytes included); elsewhere it is one redundant copy per key operation. A
-     ;; builder or a lazy seq is keyed as it is.
+     ;; sequence that is no kernel collection is keyed as the vector of its items ($key_seq); a builder is keyed as it is.
      (wasm/defn- kcanon_elt [e own]
        (wasm/let [r 0]
          (wasm/when (wasm/<= e 65535) (wasm/return e))   ;; nil sentinel, raw scalars
@@ -10208,6 +10223,8 @@
          ;; unrouted it imaged by where it sits, apart from the equal marked Long / BIGINT element (MD-1 Defect 1)
          (wasm/when (wasm/bit-or (xkind e) (wasm/bit-or (lngmp e) (wasm/bit-or (wasm/= (nkind e) 1) (wasm/= (nkind e) 0))))
            (wasm/return (ncanon e)))
+         (wasm/set! r (key_seq e))   ;; a lazy sequence or a view inside the key: the vector of its items, as $k7tokey keys one
+         (wasm/when r (wasm/return (kcanon r 3)))
          e))
      ;; A root that is not its OWN block — a kernel LIST node's inline copy of it (runtime_nth answers the node's inline
      ;; region, and a map's seq is such a list of its entries) or a block copied out of one ($lix's $lcopy) — carries the
@@ -10218,8 +10235,13 @@
      ;; (UP1 c3349). Such a root is copied as one holding a built string is, wherever the copy is keyed by content (own):
      ;; the key itself ($k7tokey, k.tkr), a vector's element, a map's value — never a list's element, which its new node
      ;; would hold inline again (the copy would buy nothing and re-key every lookup).
+     ;; own: 0 a copy that stays in x's own form, 1 x decides a key, 3 likewise and x is a vector $key_seq just made — it is
+     ;; copied at once, as a list and an inline root are. Else a first pass asks each item for its canonical block and stops at
+     ;; the first one that differs (or that reads as a fresh box each time: such a vector is copied, which also writes a raw
+     ;; nil as the NIL block). The copy takes that item's answer (c, at index at): asked again, a sequence inside n vectors or
+     ;; maps was copied 2^n times
      (wasm/defn- kcanon [x own]
-       (wasm/let [k 0 n 0 i 0 ch 0 r 0 ks 0 vs 0]
+       (wasm/let [k 0 n 0 i 0 ch 0 r 0 ks 0 vs 0 e 0 c 0 at -1]
          (wasm/set! k (seqkind x))
         ;; a view as a key promotes to the vector of its lines (census :9983: a map key is stored by its
         ;; canonical seal image; the view's image is its lines' vector)
@@ -10227,20 +10249,23 @@
         ;; a tuple as a key promotes to the vector of its fields (census :9983, the kcanon row of family seqkind)
         (wasm/when (wasm/= k 4) (wasm/return (tup_items x)))
          (wasm/when (wasm/bit-or (wasm/= k 1) (wasm/= k 2))
-           (wasm/set! ch (wasm/bit-and own (wasm/not= (wasm/i32-load x :offset 16) x)))
-           (wasm/set! n (seqn x k))
-           (wasm/block d
-             (wasm/loop l
-               (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/not= (kcanon_elt (seqat x k i) (wasm/= k 1)) (seqat x k i))
-                 (wasm/set! ch 1)
-                 (wasm/br d))
-               (wasm/set! i (wasm/+ i 1))
-               (wasm/br l)))
            ;; a LIST deciding a key (own) copies into VEC form: Clojure keys a list and a vector alike
            ;; (sequential equality), but a list's own image — its elements inline, pad bytes included —
            ;; never equals the equal vector's, so a list key kept or rebuilt as a list keyed apart (KE-2 §6.2)
-           (wasm/when (wasm/bit-and (wasm/= k 2) own) (wasm/set! ch 1))
+           (wasm/set! ch (wasm/bit-or (wasm/shr-u own 1)
+                           (wasm/bit-and own (wasm/bit-or (wasm/= k 2) (wasm/not= (wasm/i32-load x :offset 16) x)))))
+           (wasm/set! n (seqn x k))
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/bit-or ch (wasm/>= i n)))
+               (wasm/set! e (seqat x k i))
+               (wasm/set! c (kcanon_elt e (wasm/= k 1)))
+               (wasm/when (wasm/bit-or (wasm/not= c e) (wasm/not= (seqat x k i) e))
+                 (wasm/set! ch 1)
+                 (wasm/set! at i)
+                 (wasm/br d))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l)))
            (wasm/when (wasm/zero? ch) (wasm/return x))
            (wasm/when (wasm/bit-or (wasm/= k 1) (wasm/bit-and (wasm/= k 2) own))
              (wasm/set! r (vec_create))
@@ -10248,7 +10273,7 @@
              (wasm/block d
                (wasm/loop l
                  (wasm/br-if d (wasm/>= i n))
-                 (wasm/set! r (vec_conj r (kcanon_elt (seqat x k i) 1)))
+                 (wasm/set! r (vec_conj r (wasm/if (wasm/= i at) c (kcanon_elt (seqat x k i) 1))))
                  (wasm/when (wasm/< r 0) (wasm/unreachable))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))
@@ -10259,7 +10284,7 @@
              (wasm/loop l
                (wasm/br-if d (wasm/<= i 0))
                (wasm/set! i (wasm/- i 1))
-               (wasm/set! r (lconj r (kcanon_elt (seqat x 2 i) 0)))
+               (wasm/set! r (lconj r (wasm/if (wasm/= i at) c (kcanon_elt (seqat x 2 i) 0))))
                ;; a refused element (-1: a string past 8,192 B, a class-15 value) was fed to the next conj as the root and the
                ;; last answer returned as the key (L06-r2, port_direct_list_big.py S4): the list stays as it is, as $kcanon_elt keeps
                ;; the original when interning fails
@@ -10272,9 +10297,12 @@
            (wasm/set! vs (pg_hm_vals x))
            (wasm/block d
              (wasm/loop l
-               (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/not= (kcanon_elt (fnthr vs i) 1) (fnthr vs i))
+               (wasm/br-if d (wasm/bit-or ch (wasm/>= i n)))
+               (wasm/set! e (fnthr vs i))
+               (wasm/set! c (kcanon_elt e 1))
+               (wasm/when (wasm/bit-or (wasm/not= c e) (wasm/not= (fnthr vs i) e))
                  (wasm/set! ch 1)
+                 (wasm/set! at i)
                  (wasm/br d))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
@@ -10285,7 +10313,8 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! r (pg_hm_assoc_off r (fnthr ks i) (kcanon_elt (fnthr vs i) 1)))
+               (wasm/set! r (pg_hm_assoc_off r (fnthr ks i)
+                               (wasm/if (wasm/= i at) c (kcanon_elt (fnthr vs i) 1))))
                (wasm/when (wasm/< r 0) (wasm/unreachable))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
@@ -12130,7 +12159,47 @@
          (wasm/when (wasm/= tk 1313624096) (wasm/return (wasm/= i 2)))   ;; IRLoop budget
          (wasm/when (wasm/= tk 1313427028) (wasm/return (wasm/zero? i)))   ;; IRInterop kind
          0))
-     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32]
+     ;; A SELF SLOT is a number of the session: $ass counts every named fn analyzed, so what was compiled before stands in it. In the
+     ;; content of a private name ($lf_cid: root, the node hashed) it is which fn of that node it is: the count of the fns with a self
+     ;; slot before it, or, of a fn around the node, that alone; the form's own number tells two such apart ($form_nth). MEASURED before
+     ;; (2026-12-28, test/hosts/private-names): one `(defn inner [] :a2)` in a branch was …-ecf511edb541a925 with its file compiled whole and
+     ;; …-060d072802b76346 with the form above it kept, and the write was refused (RECORDS-LOST). A closure's name hashes the number (root 0)
+     (wasm/defn- cid_self [tk i w]
+       (wasm/bit-and (wasm/< w 0)
+         (wasm/bit-or (wasm/bit-and (wasm/= tk 1313623875) (wasm/zero? i))     ;; IRLocal slot
+                      (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 3)))))   ;; IRFn selfSlot
+     ;; the fns with a self slot in $x, c met before it: their count so far, or -1 - (the count before the one whose slot is $s)
+     (wasm/defn- cidn [x s dep c]
+       (wasm/let [n 0 i 0 tk 0 w 0 nd 0]
+         (wasm/when (wasm/> dep 400) (wasm/return c))
+         (wasm/set! nd (irnode_p x))
+         (wasm/when (wasm/zero? (wasm/bit-or nd (irlist_p x)))
+           (wasm/when (wasm/bit-or (wasm/bit-or (wasm/< x 0) (wasm/<u x 65536))
+                        (wasm/>u (wasm/+ x 32) (slab_bytes)))
+             (wasm/return c))
+           (wasm/when (wasm/= (wasm/i32-load x) -791621423)   ;; an INT32 box around a node or a list ($il_copy)
+             (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
+             (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
+               (wasm/return (cidn w s (wasm/+ dep 1) c))))
+           (wasm/return c))
+         (wasm/when nd (wasm/set! tk (wasm/i32-load x)))
+         (wasm/when (wasm/= tk 1313230368)   ;; IRFn [params body meta selfSlot variadic]
+           (wasm/set! w (wasm/i32-load (wasm/+ x 36)))
+           (wasm/when (wasm/< w 0)
+             (wasm/when (wasm/= w s) (wasm/return (wasm/- -1 c)))
+             (wasm/set! c (wasm/+ c 1))))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/zero? (wasm/bit-and nd (wasm/bit-or (cid_rawf tk i x)
+                                                       (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2)))))
+               (wasm/set! c (cidn (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) s (wasm/+ dep 1) c))
+               (wasm/when (wasm/< c 0) (wasm/return c)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         c))
+     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32 root :- :i32]
        (wasm/let [n 0 i 0 tk 0 w 0]
          (wasm/when (wasm/> dep 400) (wasm/return h))
          (wasm/when (irlist_p x)
@@ -12139,7 +12208,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12154,10 +12223,12 @@
                ;; every field by its shape's kind (see $cid_rawf); the IRFn meta handle hashes as present or absent
                ;; (its slot is the 'map ' FORM $irfncreate stored, as jit_wasm.vs -u37-hash-handle-field reads it)
                (wasm/if (cid_rawf tk i x)
-                 (wasm/set! h (cidh_w h w))
+                 (wasm/if (wasm/bit-and (wasm/not= root 0) (cid_self tk i w))
+                   (wasm/set! h (cidh_w (cidh_w h 543583347) (cidn root w 0 0)))   ;; 'slf '
+                   (wasm/set! h (cidh_w h w)))
                  (wasm/if (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2))
                    (wasm/set! h (cidh_w h (wasm/>u (irunboxn w) 65535)))
-                   (wasm/set! h (cidh h w (wasm/+ dep 1)))))
+                   (wasm/set! h (cidh h w (wasm/+ dep 1) root))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12182,7 +12253,7 @@
          (wasm/when (wasm/= tk -791621423)
            (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
-             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1))))
+             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1) root)))
            (wasm/return (cidh_w (cidh_w h tk) w)))
          (wasm/when (wasm/= tk -151587082)   ;; FLOAT64: its eight payload bytes
            (wasm/return
@@ -12207,7 +12278,7 @@
              (wasm/block d
                (wasm/loop l
                  (wasm/br-if d (wasm/>= i n))
-                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))
              (wasm/return h)))
@@ -12228,7 +12299,7 @@
          ;; every append is a fresh coalescing-region block (MEASURED: vs.wasm.parse form 112's closure trapped
          ;; in $st, then in $alloc_sized). The content hash below is what tells two closures apart.
          (wasm/set! s0 (mklit 7302243 0 3))   ;; "clo"
-         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0))
+         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0 0))
          (wasm/set! stg (alloc_sized 18))
          (wasm/i32-store8 stg 45)   ;; '-'
          (wasm/block d
@@ -13805,13 +13876,37 @@
          (free_sized buf (wasm/+ n 16))
          (wasm/when (wasm/not= fp (wasm/+ x 24)) (free_sized fp (wasm/+ (kernel/string_length x) 1)))
          out))
+     ;; THE FOLD'S SCRATCH: a fold over one 64-B block that is given back whether the fold ends or throws. which = 0
+     ;; $wide_seq · 1 $wide_map · 2 $wide_items_unord · 3 $wide_struct · 4 $wide_lr, each writing the wide hash at out and
+     ;; answering out; 5 $wide_of · 6 $wide_seq · 7 $wide_items_unord, answering the int32 their wide hash folds to.
+     ;; A child on a page that cannot be loaded throws out of the fold. MEASURED 2026-12-26, before: `(hash v)` over such
+     ;; a child kept one block a call and one more for every collection around it (1,000 calls, 1,000 blocks)
+     (wasm/defn- wide_in [which x k out]
+       (wasm/let [s 0 e 0]
+         (wasm/set! s (alloc_sized 64))
+         (wasm/set! e
+           (wasm/block caught :- :i32
+             (wasm/try-table [[:catch f1gap caught]]
+               (wasm/when (wasm/= which 0) (wasm/drop (wide_seq_in x k out s)))
+               (wasm/when (wasm/= which 1) (wasm/drop (wide_map_in x out s)))
+               (wasm/when (wasm/= which 2) (wasm/drop (wide_items_in x k out s)))
+               (wasm/when (wasm/= which 3) (wasm/drop (wide_struct_in x out s)))
+               (wasm/when (wasm/= which 4) (wasm/drop (wide_lr_in x out s)))
+               (wasm/when (wasm/= which 5) (wasm/drop (wide_of x s)))
+               (wasm/when (wasm/= which 6) (wasm/drop (wide_seq x k s)))
+               (wasm/when (wasm/= which 7) (wasm/drop (wide_items_unord x k s)))
+               (wasm/when (wasm/>= which 5) (wasm/set! out (fold_wide s))))
+             (free_sized s 64)
+             (wasm/return out)))
+         (free_sized s 64)
+         (wasm/throw f1gap e)))
      ;; a sequential's wide hash, at out: the ordered fold — xxh3-128(acc ‖ child-wide) stepped
      ;; from the ordered domain digest, finished by xxh3-128(acc ‖ the count in 8 little-endian
      ;; bytes). Equal sequentials hash equal across concrete kinds: the fold reads items only.
-     (wasm/defn- wide_seq [x k out]
-       (wasm/let [n 0 i 0 s 0]
+     (wasm/defn- wide_seq [x k out] (wide_in 0 x k out))
+     (wasm/defn- wide_seq_in [x k out s]
+       (wasm/let [n 0 i 0]
          (wasm/set! n (seqn x k))
-         (wasm/set! s (alloc_sized 48))
          (dom_digest 0 s)
          (wasm/block d
            (wasm/loop l
@@ -13824,17 +13919,16 @@
          (copy16 (wasm/+ s 16) s)
          (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
          (kernel/xxh3_128 (wasm/+ s 16) 24 out)
-         (free_sized s 48)
          out))
      ;; a map's or set's wide hash, at out: the commutative fold — the domain digest (byte 517 of
      ;; the root: the set's or the map's) XOR every entry's wide (a map entry's is
      ;; xxh3-128(wide(k) ‖ wide(v))), finished as the ordered fold is
-     (wasm/defn- wide_map [x out]
-       (wasm/let [n 0 i 0 s 0 ks 0 vs 0]
+     (wasm/defn- wide_map [x out] (wide_in 1 x 0 out))
+     (wasm/defn- wide_map_in [x out s]
+       (wasm/let [n 0 i 0 ks 0 vs 0]
          (wasm/set! n (kernel/cnt x))
          (wasm/set! ks (pg_hm_keys x))
          (wasm/set! vs (pg_hm_vals x))
-         (wasm/set! s (alloc_sized 64))
          (dom_digest (wasm/if (wasm/bit-and (wasm/i32-load8-u x :offset 325) 1) 2 1) s)
          (wasm/block d
            (wasm/loop l
@@ -13851,17 +13945,16 @@
          (copy16 (wasm/+ s 16) s)
          (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
          (kernel/xxh3_128 (wasm/+ s 16) 24 out)
-         (free_sized s 64)
          out))
      ;; the unordered fold over an items seq (rt-hash-unordered of a coll the kernel does not hold
      ;; as a map): an item that is a map entry contributes its pair wide, any other item its own
      ;; wide; the domain is the map's when the first item is an entry, else the set's. An empty
      ;; items seq folds as an empty sequential does.
-     (wasm/defn- wide_items_unord [it k out]
-       (wasm/let [n 0 i 0 s 0 e 0 ek 0]
+     (wasm/defn- wide_items_unord [it k out] (wide_in 2 it k out))
+     (wasm/defn- wide_items_in [it k out s]
+       (wasm/let [n 0 i 0 e 0 ek 0]
          (wasm/set! n (seqn it k))
          (wasm/when (wasm/zero? n) (wasm/return (wide_seq it k out)))
-         (wasm/set! s (alloc_sized 64))
          (dom_digest (wasm/if (mentp (seqat it k 0)) 1 2) s)
          (wasm/block d
            (wasm/loop l
@@ -13881,7 +13974,6 @@
          (copy16 (wasm/+ s 16) s)
          (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
          (kernel/xxh3_128 (wasm/+ s 16) 24 out)
-         (free_sized s 64)
          out))
      ;; a value's wide hash, at out (16 bytes). The dispatch is $hash_raw's old one, arm for arm;
      ;; the lazy arm realises first, as it did.
@@ -13954,20 +14046,9 @@
      ;; hash-ordered-coll of a sequential: the fold of its wide hash — a LineRange's over its lines, walked in place
      ;; ($wide_lr; c-speed U2.1 K4p: rt-hash-ordered hands it over unrealized)
      (wasm/defn- coll_hash [it k]
-       (wasm/let [s 0 r 0]
-         (wasm/set! s (alloc_sized 16))
-         (wasm/drop (wasm/if (wasm/bit-or (lrp it) (lvp it)) (wide_lr it s) (wide_seq it k s)))
-         (wasm/set! r (fold_wide s))
-         (free_sized s 16)
-         r))
+       (wide_in (wasm/if (wasm/bit-or (lrp it) (lvp it)) 5 6) it k 0))
      ;; the int32 fold of a value's wide hash — what `hash` answers
-     (wasm/defn- hash_fold [x]
-       (wasm/let [s 0 r 0]
-         (wasm/set! s (alloc_sized 16))
-         (wasm/drop (wide_of x s))
-         (wasm/set! r (fold_wide s))
-         (free_sized s 16)
-         r))
+     (wasm/defn- hash_fold [x] (wide_in 5 x 0 0))
      (wasm/defn- hash_raw [x]
        (wasm/let [s 0 r 0 ck 0]
          (wasm/when (nilp x) (wasm/return (hash_fold x)))
@@ -16315,16 +16396,16 @@
      ;; sub-walk from it, so a name passed to itself — `(h h)` — inlines once and stops).
      ;; THE INLINED CLOSURE (U3, P3, 2026-11-30): a callee that is a LOCAL whose binding is a fn literal of this root
      ;; ($il_lfn: a let-bound single fixed arity of the admitted kinds, never set!) is inlined the same way, its own
-     ;; bound slots renumbered and its captures left as they are (slots are unique per form). MEASURED before (hand shape,
+     ;; bound slots renumbered and its captures left as they are (in scope at the call, so their slots are theirs there). MEASURED before (hand shape,
      ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): closure-call `(let [g (fn [x] (+ x k))] … (g i) …)` 1,300–1,529
      ;; ns and 1.686 allocations an op (the arg boxed, apply-value, the answer boxed); its body inlined by hand 1.74–2.15 / 0
-     (wasm/defn- il_call [a sub]
+     (wasm/defn- il_call [a sub m]
        (wasm/let [c 0 f 0 nm 0 t 0]
          (wasm/set! c (wasm/i32-load a))
          (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
          (wasm/when (wasm/= (wasm/i32-load f) 1313623875)   ;; the callee: a local
-           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24)) m))
            (wasm/when (wasm/zero? t) (wasm/return 0))
            (wasm/return (il_splice a c t 0 (fv_walk t 1 (vec_create)) sub)))
          (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; the callee: a name
@@ -16403,7 +16484,7 @@
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
            (il_subwalk (wasm/+ x 28) as)
-           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1)))
+           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1 0)))
            (wasm/return))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
@@ -16427,26 +16508,39 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
-     ;; THE INLINED CLOSURE's map, for the root $il_root walks (01 "ilv"): [slot-box fn …] of every let binding in the root
-     ;; whose init is a fn literal $il_lfok admits; a slot some set! targets is listed with a box in place of the fn
-     (wasm/defn- il_lfkey []
-       (mklit 1986816257 0 4))
-     ;; the fn literal local slot $s is bound to, or 0 (none, a set! slot, or no map)
-     (wasm/defn- il_lfn [s]
-       (wasm/let [v 0 n 0 i 0 r 0 y 0]
-         (wasm/set! v (vars/vr-find-str (il_lfkey)))
-         (wasm/when (wasm/zero? v) (wasm/return 0))
-         (wasm/set! n (kernel/vec_count v))
+     ;; THE INLINED CLOSURE's map at a point of $il_root's walk: a chain of cells [slot fn-or-mark next] (IR leaves, $ppblk),
+     ;; innermost binding first, handed down by $il_walk and dropped where the binding's let ends. A slot is bound again by a
+     ;; later sibling let and by the lets inside a nested fn (both number from the slots in scope), so a map by slot over the
+     ;; whole root answered another binding's fn. MEASURED before: `(if c (let [g (fn [x] (+ x 1))] (g 1)) (let [h (fn [x]
+     ;; (* x 100))] (h 1)))` answered 100 for c true, Clojure 2 (test/vs/inlined_closure_scope_test.vs).
+     ;; mark 0: the slot is bound to no fn taken here. mark -1: some set! of the root targets it ($il_lfscan's cells, the
+     ;; chain's end), so it is never a fn's
+     (wasm/defn- il_lfcell [s y m]
+       (wasm/let [c 0]
+         (wasm/set! c (ppblk 1313621332 3))
+         (wasm/i32-store (wasm/+ c 24) s)
+         (wasm/i32-store (wasm/+ c 28) y)
+         (wasm/i32-store (wasm/+ c 32) m)
+         c))
+     ;; the fn literal local slot $s is bound to under chain $m, or 0
+     (wasm/defn- il_lfn [s m]
+       (wasm/let [r 0 y 0 seen 0]
          (wasm/block d
            (wasm/loop l
-             (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
-             (wasm/when (wasm/= (uzp1 (vnth v i)) s)
-               (wasm/set! y (vnth v (wasm/+ i 1)))
-               (wasm/when (wasm/zero? (irnode_p y)) (wasm/return 0))   ;; a set! slot
-               (wasm/set! r y))
-             (wasm/set! i (wasm/+ i 2))
+             (wasm/br-if d (wasm/zero? m))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ m 24)) s)
+               (wasm/set! y (wasm/i32-load (wasm/+ m 28)))
+               (wasm/when (wasm/= y -1) (wasm/return 0))
+               (wasm/when (wasm/zero? seen) (wasm/set! r y) (wasm/set! seen 1)))
+             (wasm/set! m (wasm/i32-load (wasm/+ m 32)))
              (wasm/br l)))
          r))
+     ;; chain $m with let binding $p = $y in front: its fn when $il_lfok admits it, mark 0 when the slot had one
+     (wasm/defn- il_lfbind [p y m]
+       (wasm/when (wasm/zero? (nlocp p)) (wasm/return m))
+       (wasm/when (il_lfok y) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) y m)))
+       (wasm/when (il_lfn (wasm/i32-load (wasm/+ p 24)) m) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) 0 m)))
+       m)
      ;; a fn literal THE INLINED CLOSURE takes: one fixed arity of at most 8 IRLocal params, a body $il_size admits as a
      ;; vs. template (64 nodes, no interop, no `js/` name, no self slot)
      (wasm/defn- il_lfok [f]
@@ -16468,9 +16562,9 @@
              (wasm/br l)))
          (wasm/when (wasm/< (il_size (wasm/i32-load (wasm/+ f 28)) (mklit 1 0 1) 64 0 0) 0) (wasm/return 0))
          1))
-     ;; the map's entries under $x, onto $acc: each IRLet binding whose init $il_lfok admits; each set! of a local poisons it
+     ;; a cell of mark -1 for each set! of a local under $x, nested fns' included, onto chain $acc
      (wasm/defn- il_lfscan [x acc]
-       (wasm/let [tk 0 n 0 i 0 b 0 p 0 y 0]
+       (wasm/let [tk 0 n 0 i 0 y 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return acc))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16483,25 +16577,10 @@
            (wasm/return acc))
          (wasm/when (wasm/zero? (irnode_p x)) (wasm/return acc))
          (wasm/set! tk (wasm/i32-load x))
-         (wasm/when (wasm/= tk 1313621332)   ;; IRLet: [local init …]
-           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
-           (wasm/when (irlist_p b)
-             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
-             (wasm/block d1
-               (wasm/loop l1
-                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
-                 (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
-                 (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
-                 (wasm/when (nlocp p)
-                   (wasm/when (il_lfok y)
-                     (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ p 24)))) y))))
-                 (wasm/set! i (wasm/+ i 2))
-                 (wasm/br l1))))
-           (wasm/set! i 0))
          (wasm/when (wasm/= tk 1314079265)   ;; IRSetBang: a local target is never a fn's
            (wasm/set! y (wasm/i32-load (wasm/+ x 24)))
            (wasm/when (nlocp y)
-             (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ y 24)))) (cbox_i32 0)))))
+             (wasm/set! acc (il_lfcell (wasm/i32-load (wasm/+ y 24)) -1 acc))))
          (wasm/when (wasm/= tk 1313230368)   ;; IRFn: its body (a set! there poisons a capture too)
            (wasm/return (il_lfscan (wasm/i32-load (wasm/+ x 28)) acc)))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16546,35 +16625,49 @@
          (wasm/return (wasm/zero? i)))
        0)
      ;; the calls under slot address $a inlined, depth first (args before their call), outside nested fns; $k sites
-     ;; inlined so far in this root -> the new count
-     (wasm/defn- il_walk [a k]
-       (wasm/let [x 0 tk 0 n 0 i 0]
+     ;; inlined so far in this root -> the new count; $m: THE INLINED CLOSURE's map here
+     (wasm/defn- il_walk [a k m]
+       (wasm/let [x 0 tk 0 n 0 i 0 b 0]
          (wasm/set! x (wasm/i32-load a))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k))
+               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k m))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return k))
          (wasm/when (wasm/zero? (irnode_p x)) (wasm/return k))
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
-           (wasm/set! k (il_walk (wasm/+ x 28) k))
+           (wasm/set! k (il_walk (wasm/+ x 28) k m))
            (wasm/when (wasm/not= (wasm/i32-load (wasm/i32-load (wasm/+ x 24))) 1314085197)
-             (wasm/set! k (il_walk (wasm/+ x 24) k)))
+             (wasm/set! k (il_walk (wasm/+ x 24) k m)))
            (wasm/when (wasm/< k 64)
-             (wasm/when (il_call a 0)
+             (wasm/when (il_call a 0 m)
                (wasm/set! k (wasm/+ k 1))))
            (wasm/return k))
+         ;; IRLet · IRLoop: each init under the bindings before it, the body under all of them
+         (wasm/when (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096))
+           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (irlist_p b)
+             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+             (wasm/block d1
+               (wasm/loop l1
+                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
+                 (wasm/set! k (il_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) k m))
+                 (wasm/set! m (il_lfbind (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))
+                                (wasm/select (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))) 0 (wasm/= tk 1313621332)) m))
+                 (wasm/set! i (wasm/+ i 2))
+                 (wasm/br l1)))
+             (wasm/return (il_walk (wasm/+ x 28) k m))))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
            (wasm/loop l2
              (wasm/br-if d2 (wasm/>= i n))
              (wasm/when (il_walkslot tk i)
-               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k)))
+               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k m)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
          k))
@@ -16595,17 +16688,12 @@
            (wasm/drop (vars/vr-set (intern_leaf key) 0)))
          (wasm/set! f (wasm/i32-load (wasm/+ d 28)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return))
-         ;; THE INLINED CLOSURE's map ($il_lfn) holds for this root's walk only: set from the root's own IR, cleared after
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368)   ;; not a fn: the init itself
-           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan f (vec_create))))
-           (wasm/drop (il_walk (wasm/+ d 28) 0))
-           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+           (wasm/drop (il_walk (wasm/+ d 28) 0 (il_lfscan f 0)))
            (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: masplit's
-         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))))
-         (wasm/drop (il_walk (wasm/+ f 28) 0))
-         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+         (wasm/drop (il_walk (wasm/+ f 28) 0 (il_lfscan (wasm/i32-load (wasm/+ f 28)) 0)))
          ;; D9-41: never a template of an OPTED def (^:dynamic / ^:redef, $defvarp on the def's meta, slot 2): its callers
          ;; must CALL it, so THE LINK routes the call through its Var (boot.vs, the per-var opt-out) — as Clojure never
          ;; inlines a dynamic or redef var. MEASURED before (probe build 15841a6009785ff9, PROBE rows of $lk_dres): a 1-arity
@@ -19737,26 +19825,85 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; LETFN HOISTING. `(letfn [(f …) (g …)] body)` whose fns capture nothing but the letfn's
-     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its node address
-     ;; in hex — no program can spell it), every reference to a binding becomes a reference to that name
+     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its number in the
+     ;; form, $form_nth — no program can spell it), every reference to a binding becomes a reference to that name
      ;; (the IRLocal re-tagged an IRSymRef in place: a call resolves by name at the link, a value through
      ;; h.V's clo0(name) — mutual recursion included), and the letfn node becomes an IRDo of its body. The
      ;; root answers IRDo [hoisted defs… root]. MEASURED: every letfn gapped at w5-emit-typed#6 (the value
      ;; emitter has no IRLetfn arm) — parse.vs's parse-sexpr (read-one / read-list, mutually recursive).
      ;; A letfn whose fns capture an outer local, or are multi-arity / variadic, is left as it is.
-     (wasm/defn- lf_name [f]
+     ;; THE FORM IN A PRIVATE NAME. A number tells the names of one form apart, and no more: a program run from its records
+     ;; holds definitions of many forms and several sessions, whose numbers repeat, and two private names that are one name are one
+     ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
+     ;; carries it. MEASURED before (2026-12-27, test/hosts/private-names): two files, each with a letfn, compiled by two
+     ;; sessions alike up to there: a program of both answered `:a1 :a2 :a1 :b2`, the second file's f with the first's body
+     (wasm/defn- form_digest []
+       (wasm/let [v 0]
+         (wasm/set! v (vars/vr-find-str (lx_intern 979658241 0 4)))   ;; 01 'f' 'd' ':'
+         (wasm/if v (runtime/runtime_unbox_i32 v) 0)))
+     ;; $formtext [ns src from to]: the form now compiled is the text src[from, to) read in namespace ns; from = to: a form with
+     ;; no text of its own (a macro's, a do's), one more of the last text's
+     (wasm/defn formtext [ns src from to]
+       (wasm/let [h 0 i 0 n 0]
+         (wasm/if (wasm/= from to)
+           (wasm/set! h (wasm/* (wasm/bit-xor (form_digest) 1) 16777619))
+           (wasm/do
+             (wasm/set! h -2128831035)
+             (wasm/when (kernel/string_is_string ns)
+               (wasm/set! n (wasm/i32-load ns :offset 16))
+               (wasm/block nd
+                 (wasm/loop nl
+                   (wasm/br-if nd (wasm/>=u i n))
+                   (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ ns i) :offset 24)) 16777619))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br nl))))
+             (wasm/set! h (wasm/* h 16777619))
+             (wasm/set! i from)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>=u i to))
+                 (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ src i) :offset 24)) 16777619))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))))
+         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))
+         0))
+     (wasm/defn- lf_hex [f]
        (wasm/let [b 0 i 0 nib 0]
          (wasm/set! b (alloc_sized 24))
-         (wasm/i32-store b 1852206081)   ;; 01 'l' 'f' 'n'
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i 8))
              (wasm/set! nib (wasm/bit-and (wasm/shr-u f (wasm/- 28 (wasm/shl i 2))) 15))
-             (wasm/i32-store8 (wasm/+ (wasm/+ b 4) i)
+             (wasm/i32-store8 (wasm/+ b i)
                (wasm/select (wasm/+ nib 87) (wasm/+ nib 48) (wasm/>=u nib 10)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (intern_leaf (kernel/string_create b 12))))
+         (kernel/string_create b 8)))
+     ;; THE NUMBER IN A PRIVATE NAME: 1, 2, … among the private names of the forms with this digest, so a form names its
+     ;; functions alike wherever it is compiled. It was the node's address, which moves with all that was compiled before and between two
+     ;; runs. MEASURED before (2026-12-28, one program launched twice from one source): one letfn's function was lfn4e7d1540
+     ;; in the first launch's records and lfn4edd23c0 in the second's
+     (wasm/defn- form_nth []
+       (wasm/let [k 0 v 0 n 0]
+         (wasm/set! k (intern_leaf (scat (mklit 1752460801 0 4) (lf_hex (form_digest)))))   ;; 01 'n' 't' 'h'
+         (wasm/set! v (vars/vr-find-str k))
+         (wasm/set! n (wasm/+ (wasm/if v (runtime/runtime_unbox_i32 v) 0) 1))
+         (wasm/drop (vars/vr-set k (cbox_i32 n)))
+         n))
+     ;; the private name s with the form's digest, where a session gave one, and with h, the content of what it names ($cidh,
+     ;; as a closure's name is). One text may stand twice in a file and a macro in it mean something else the second time; a
+     ;; session that compiles only the second (the first's records kept) counts from 1 again, and two texts may have one
+     ;; digest: so the number and the digest alone could give two functions one name. With the content in it, two private names
+     ;; are one name only when their code is one
+     (wasm/defn- lf_ofform [s :- :i32 h :- :i64]
+       (wasm/let [d 0 c 0]
+         (wasm/set! d (form_digest))
+         (wasm/set! c (scat (scat (mklit 45 0 1) (lf_hex (wasm/i32-wrap-i64 (wasm/shr-u h 32N)))) (lf_hex (wasm/i32-wrap-i64 h))))   ;; "-"
+         (intern_leaf (scat (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s) c))))
+     (wasm/defn- lf_cid {:return :i64} [x]
+       (cidh (wasm/i64-const "0xcbf29ce484222325") x 0 x))
+     (wasm/defn- lf_name [h :- :i64]
+       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth))) h))   ;; 01 'l' 'f' 'n'
      ;; re-tag every IRLocal whose slot is bound in $bs (a letfn bindings list [local fn …]) -> IRSymRef $nms[j]
      ;; and an IRFn among them sheds the bindings' slots from its closedOver ($meta_co_drop): their refs are names now, so a
      ;; capture of one would read a local the hoist took out of the frame. MEASURED on main's builder 9e1619396 (EM0): a
@@ -19902,7 +20049,7 @@
          1))
      ;; hoist every hoistable IRLetfn under $x; the lifted defs are appended to kernel vec $acc (returned)
      ;; L12 round 3 (the hoist divergence): a nested fn def below a branch or a fn body that CAN leave its frame (no arm
-     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's address (one
+     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's number (one
      ;; name per SITE: two same-named defs under different branches stay two defs), which no program can
      ;; spell — so the compiled path the hoist proved still serves the body, and the def at its site becomes `(def name
      ;; <private name>)`: a value def whose init is a value-position ref of the private name (a fn value by name; a
@@ -19916,11 +20063,12 @@
          (wasm/set! nm (uzp (wasm/i32-load (wasm/+ x 24))))
          (wasm/when (wasm/<=u nm 65535) (wasm/return acc))
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return acc))
-         ;; the private name: 0x01 "hb" + the public name + "#" + the decimal address of THIS site's IRDef (L12 round 5, M4: a name
+         ;; the private name: 0x01 "hb" + the public name + "#" + THIS site's number in its form (L12 round 5, M4: a name
          ;; of the public name alone was shared by every same-named def below a branch, so `(if false (defn pf [] 1) (defn pf [] 2))`
          ;; lifted two defs of ONE name and the link's first-wins resolution gave both sites the first body: the else arm that ran
-         ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile.
-         (wasm/set! p (intern_leaf (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
+         ;; answered 1 where Clojure answers 2). $form_nth numbers it, and the form's digest and its own content name it among a
+         ;; program's records ($lf_ofform).
+         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf (form_nth))) (lf_cid init)))   ;; 0x01 'h' 'b' little-endian
          (wasm/set! x2 (ppblk 1313097030 3))
          (wasm/i32-store (wasm/+ x2 24) p)
          (wasm/i32-store (wasm/+ x2 28) init)
@@ -19976,7 +20124,7 @@
      ;; capturing one stays whole — and its calls go through the var ($rd_mark). A straight-line one keeps the hoist and the
      ;; direct call. $lf_child_cd is the one place the rule lives.
      (wasm/defn- lf_walk [x acc cd]
-       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0]
+       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0 h :- :i64 0]
          (wasm/when (wasm/zero? (pw_ok x)) (wasm/return acc))
          (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load x) 1313623875) (wasm/= (wasm/i32-load x) 1314085197))
            (wasm/return acc))
@@ -20021,11 +20169,12 @@
            (wasm/set! bs (wasm/i32-load (wasm/+ x 24)))
            (wasm/set! m (wasm/shr-u (wasm/i32-load (wasm/+ bs 16)) 1))
            (wasm/set! nms (ppblk 1818850164 m))
+           (wasm/set! h (lf_cid x))   ;; the whole letfn's: its fns name one another
            (wasm/block d
              (wasm/loop lp
                (wasm/br-if d (wasm/>= j m))
                (wasm/i32-store (wasm/+ (wasm/+ nms 24) (wasm/shl j 2))
-                 (lf_name (wasm/i32-load (wasm/+ (wasm/+ bs 28) (wasm/shl j 3)))))
+                 (lf_name h))
                (wasm/set! j (wasm/+ j 1))
                (wasm/br lp)))
            (wasm/set! body (wasm/i32-load (wasm/+ x 28)))
@@ -20592,11 +20741,48 @@
          (wasm/set! s (uzp (wasm/i32-load (wasm/+ n 36))))
          (wasm/when (wasm/< s 0)
            (sc_walk (wasm/i32-load (wasm/+ b 28)) s (uzp cid) capc))
+         (wasm/when capc (rc_walk (wasm/i32-load (wasm/+ b 28)) capc))
          (wasm/set! d (ppblk 1313097030 3))   ;; 'NDEF' [nameId init meta]
          (wasm/i32-store (wasm/+ d 24) (uzp cid))
          (wasm/i32-store (wasm/+ d 28) b)
          (wasm/i32-store (wasm/+ d 32) 0)
          d))
+     ;; a RECUR TO THE LIFTED FN'S OWN HEAD (outside every loop and nested fn of its body) names all of its params, the
+     ;; captures first, as its self-calls do. MEASURED 2026-12-25: `(defn c3 [k] (fn [n] (if (= n 0) k (recur (dec n)))))`
+     ;; `((c3 7) 3)` never ended: the recur's one arg went to param 0, the capture. The args stand twice in a node $sv_fix
+     ;; re-framed ([args args], two copies here: $cl_cp), so every slot is rewritten; $sv_recurwrap holds a bare capture
+     ;; ahead of a call.
+     (wasm/defn- rc_walk {:return :none} [x capc]
+       (wasm/let [n 0 i 0 j 0 c 0 old 0 on 0 l 0 tk 0]
+         (wasm/when (wasm/zero? (pw_ok x)) (wasm/return))
+         (wasm/set! tk (wasm/i32-load x))
+         (wasm/when (wasm/bit-or (wasm/= tk 1313230368) (wasm/= tk 1313624096)) (wasm/return))   ;; IRFn · IRLoop: their recurs are theirs
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! c (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))))
+             (wasm/if (wasm/= tk 1314014531)   ;; IRRecur
+               (wasm/do
+                 (wasm/set! old (w8junbox (uzp c)))
+                 (wasm/set! on (wasm/if (irlist_p old) (wasm/i32-load (wasm/+ old 16)) 0))
+                 (wasm/set! l (ppblk 1818850164 (wasm/+ capc on)))
+                 (wasm/set! j 0)
+                 (wasm/block d2
+                   (wasm/loop l2
+                     (wasm/br-if d2 (wasm/>= j capc))
+                     (wasm/set! c (ppblk 1313623875 1))   ;; 'NLOC' [slot]
+                     (wasm/i32-store (wasm/+ c 24) j)
+                     (wasm/i32-store (wasm/+ (wasm/+ l 24) (wasm/shl j 2)) c)
+                     (wasm/set! j (wasm/+ j 1))
+                     (wasm/br l2)))
+                 (wasm/when on
+                   (wasm/memory-copy (wasm/+ (wasm/+ l 24) (wasm/shl capc 2)) (wasm/+ old 24) (wasm/shl on 2)))
+                 (sv_recurwrap l)
+                 (wasm/i32-store (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) l))
+               (rc_walk c capc))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br lp)))))
      ;; $clolift's self-call re-point: IRCall [IRLocal ss, args] -> IRCall [IRSymRef cid, (cap0 … args…)]
      (wasm/defn- sc_walk {:return :none} [x ss nm capc]
        (wasm/let [n 0 i 0 c 0 hit 0 old 0 on 0 l 0]
@@ -22260,7 +22446,7 @@
        (wasm/when (binp a) (wasm/return (bin_key a)))   ;; a BINARY, by its bytes, as $k7tokey ($bin_key)
        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
-       (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
+       (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (k7tokey a)))   ;; a sequence by its items, any other by identity
        (pg_tkr (kcanon a 1)))
      ;; ── three core names the program legs call by name and the pair has no body for
      ;; (MEASURED: of core_vars.vs's 380 names, 291 resolve to no GROUND row and no member at link time;
@@ -22410,11 +22596,15 @@
                (wasm/set! vi (wasm/+ vi 1)))
              ;; the key minted CANONICAL, as $zipmap mints it
              (wasm/set! x (dskey k))
-             (wasm/when (wasm/< x 0) (wasm/unreachable))
+             (wasm/when (wasm/< x 0) (oom_map))
              (wasm/set! r (pg_hm_assoc_off m x v))
-             (wasm/when (wasm/< r 0) (wasm/unreachable))
-             (wasm/set! m (aord_w m x r lim))
+             (wasm/when (wasm/< r 0) (oom_map))
+             (wasm/set! r (aord_w m x r lim))
              (dskey_free x)   ;; EM7: the mint is dead, as $zipmap_o's
+             ;; L21: the superseded intermediate, as $zipmap_o (only when a key was added)
+             (wasm/when (wasm/> (kernel/cnt r) (kernel/cnt m))
+               (wasm/drop (kernel/retire_tree_diff_free m r)))
+             (wasm/set! m r)
              (wasm/br l)))
          m))
      ;; __vs-eveListRawArr — core's `list` (vs-list: `(__vs-eveListRawArr items)`, the rest vec): a
@@ -22811,6 +23001,9 @@
        (wasm/let [k 0 n 0]
          (wasm/when (nilp c) (wasm/return 0))
          (wasm/when (lzfam_p c) (wasm/set! c (lzall c)))   ;; realized whole
+         ;; any other seqable (a map, a set, a java.util collection) through $pitems, as join reads one. MEASURED before
+         ;; (2026-12-26): (second (java.util.ArrayList. [1 2])) threw "Don't know how to create ISeq from: object"; Clojure 2
+         (wasm/when (wasm/zero? (seqkind c)) (wasm/set! c (lix (pitems c))))
          (wasm/set! k (seqkind c))
          (wasm/when (wasm/zero? k) (pthrow_iseq c))   ;; (UP1 A3) a trap before
          (wasm/set! n (seqn c k))
@@ -22821,6 +23014,9 @@
          (wasm/when (nilp c) (wasm/return 0))
          (wasm/when (lzfam_p c) (wasm/return (lznth c 1 0)))   ;; two steps
          (wasm/when (textp c) (wasm/set! c (items_vec c)))   ;; a string: its chars (UP1 A1)
+         ;; any other seqable (a map, a set, a java.util collection) through $pitems, as join reads one. MEASURED before
+         ;; (2026-12-26): (second (java.util.ArrayList. [1 2])) threw "Don't know how to create ISeq from: object"; Clojure 2
+         (wasm/when (wasm/zero? (seqkind c)) (wasm/set! c (lix (pitems c))))
          (wasm/set! k (seqkind c))
          (wasm/when (wasm/zero? k) (pthrow_iseq c))   ;; (UP1 A3) a trap before
          (wasm/when (wasm/< (seqn c k) 2) (wasm/return 0))
@@ -22913,6 +23109,10 @@
      ;; TEXT: a string that is not this host's symbol (a 0x01-led string, the symbol carrier — vs/docs/abi.md)
      (wasm/defn- textp [x]
        (wasm/when (wasm/<= x 65535) (wasm/return 0))
+       ;; a STRING_LEAF whose first payload byte is not 0x01 is text, whatever its length ($is_sym_marker's 1 needs that
+       ;; byte): two loads. An empty leaf's byte is stale, and a 1 there takes the tests below, which read the length
+       (wasm/when (wasm/= (wasm/i64-load x) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/when (wasm/not= (wasm/i32-load8-u x :offset 24) 1) (wasm/return 1)))
        (wasm/when (wasm/zero? (kernel/string_is_string x)) (wasm/return 0))
        (wasm/zero? (is_sym_marker x)))
      ;; a string's characters, in order, as a builder: each the slice of the bytes the character spans
@@ -25312,7 +25512,7 @@
      (wasm/defn- mm_v {:return :i64} [x]
        (lng_v (n_icast x 64)))
      ;; $mm_aa: the address of an ATOMIC arm (load / store / cas / add / wait / notify, i32 and i64) — held to a window
-     ;; (model-migration D9): a region of a foreign run, which (mmap/reserve! n) records (kernel region_in_foreign_run:
+     ;; (model-migration D9): a region of a foreign run, which (mmap/reserve! n) records (kernel region_window_p:
      ;; the run's record, no byte of the region read), or a page past the slab's last region (2146500608 = 65536 + 2047
      ;; MiB, alloc.vs LAST_SOUND_REGION_SLOT: the embedder's pages, the doorbell). Anywhere else is the slab itself — the
      ;; header band's locks and cells, a value block's words — and the arm throws IllegalArgumentException "mmap atomic
@@ -25329,11 +25529,11 @@
      (wasm/defn- mm_aa [x]
        (wasm/let [a 0]
          (wasm/set! a (mm_a x))
-         (wasm/when (wasm/bit-and (wasm/<u a 2146500608) (wasm/zero? (kernel/region_in_foreign_run a)))
+         (wasm/when (wasm/bit-and (wasm/<u a 2146500608) (wasm/zero? (kernel/region_window_p a)))
            (mm_refuse x))
          a))
      ;; `(mmap/reserve! n)`: a FOREIGN RUN of ceil((n + 64 KiB) / 1 MiB) CONSECUTIVE regions in ONE claim (alloc.vs
-     ;; claim_regions) — $alloc_sized's large-block pattern (no page header is written, so no allocator hands a block out
+     ;; claim_low) — $alloc_sized's large-block pattern (no page header is written, so no allocator hands a block out
      ;; of them, ever) — its first region marked (alloc.vs FOREIGN_MAGIC, published last, after the run's count at +4) so
      ;; the allocator's region walks step over the whole run without reading a byte the embedder maps; the window's
      ;; address, 64 KiB into the run. nil when the claim fails (the 2 GiB ceiling). MEASURED before (perf-1brc-revive,
@@ -25348,7 +25548,7 @@
        (wasm/let [k 0 first 0]
          (wasm/set! k (wasm/i32-wrap-i64 (wasm/shr-u (wasm/+ (mm_v n) 1114111N) 20N)))
          (wasm/when (wasm/< k 1) (wasm/set! k 1))
-         (wasm/set! first (kernel/claim_regions k))
+         (wasm/set! first (kernel/claim_low k))
          (wasm/when (wasm/< first 0) (wasm/return 0))
          (wasm/when (wasm/zero? (kernel/region_foreign_mark first k)) (wasm/return 0))
          (wasm/i32-store first k :offset 4)
@@ -25483,7 +25683,7 @@
      ;; does, so `get` / `=` read it back. MEASURED: `(= {:a 1} (assoc {} :a 1))` tripped inside the pair's
      ;; assoc (an unnamed trip). A vector operand walls here (unmeasured in the corpus).
      (wasm/defn- passoc [m k v]
-       (wasm/let [x 0 r 0]
+       (wasm/let [x 0 r 0 w 0]
          (wasm/when (nilp m) (wasm/set! m (khm0)))
          (wasm/when (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 18))
            (wasm/return (pvassoc m k v)))
@@ -25494,10 +25694,19 @@
          (wasm/when (wasm/< x 0) (oom_map))
          ;; the key held with a value identical to v: the map itself, as Clojure's assoc answers (UP1 finish; MEASURED
          ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
+         ;; A NUMBER IS THE SAME ONLY IN ITS OWN CLASS: $ident_raw compares numbers by value over the classes, so a Double
+         ;; written over the equal Long was taken for the value held and thrown away. MEASURED before (2026-12-25, pair
+         ;; 7e9b17a4afec7c58): (assoc {:a 1} :a 1.0) and (update {:a 1} :a double) answered {:a 1}. Two doubles are one value
+         ;; by their bits (0.0 is not -0.0), two exact numbers only as one block (1.5M is not 1.50M)
          (wasm/when (pg_kp m x)
-           (wasm/when (ident_raw (pg_rt_get m x) v)
-             (dskey_free x)
-             (wasm/return m)))
+           (wasm/set! w (pg_rt_get m x))
+           (wasm/when (ident_raw w v)
+             (wasm/when (wasm/= (nkind w) (nkind v))   ;; -1 both for a value that is no number
+               (wasm/when (wasm/if (wasm/= (nkind v) 1)
+                            (wasm/= (wasm/i64-load w :offset 16) (wasm/i64-load v :offset 16))
+                            (wasm/bit-or (wasm/< (nkind v) 1) (wasm/= w v)))
+                 (dskey_free x)
+                 (wasm/return m)))))
          (wasm/set! r (pg_hm_assoc_off m x v))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w m x (sorted_write m k r) 8))   ;; COLLSEQ: a sorted map stays sorted; an array map ordered (unit 11)
@@ -25511,7 +25720,19 @@
      ;; typed_array_sharing_test.vs `(assoc (:data @a) 3 77)` hit $passoc's map-only trap.
      (wasm/defn- pvassoc [m k v]
        (wasm/let [i 0 n 0 s 0 r 0]
-         (wasm/set! i (wasm/i32-wrap-i64 (pint64 k)))
+         ;; the key: an INT32 is read in place; else Util.isInteger's kinds, a long or a BIGINT, by their low 32 bits
+         ;; (intValue); any other key is the JVM's IllegalArgumentException. MEASURED before (b1e98b21a83): $pint64 here
+         ;; trapped for 1.5, which no try sees, and threw ClassCastException for 1N, 1/2, :k and "0"
+         (wasm/if (i32p k)
+           (wasm/set! i (wasm/i32-wrap-i64 (i32x k)))
+           (wasm/do
+             (wasm/set! s (nkind k))
+             (wasm/when (wasm/bit-and (wasm/not= s 0) (wasm/not= s 2))
+               ;; "Key must be integer"
+               (pthrow_cls (cls_iae)
+                 (scat (mklit (wasm/i64-const "0x7473756d2079654b") (wasm/i64-const "0x65746e6920656220") 16)
+                   (mklit 7497063 0 3))))
+             (wasm/set! i (wasm/i32-wrap-i64 (wasm/if s (bi_low64 k) (lng_v k))))))
          (wasm/set! n (kernel/vec_count m))
          (wasm/when (wasm/= i n) (wasm/return (vj! m v)))
          (wasm/when (wasm/bit-or (wasm/< i 0) (wasm/> i n))
@@ -25580,7 +25801,10 @@
      ;; `(get coll k nf)` and the total `nth` by member VALUE at arity 3: the name applied through clo-value-invoke3, with
      ;; no CLO block (their callers are hot: apply-value-2's keyword / collection heads, $nth2's fallback)
      (wasm/defn- vs1_get3 [c k nf]
-       (closures/clo-value-invoke3 (bake/vs.core/-c2-get3) c k nf))
+       (wasm/let [r 0]
+         (wasm/set! r c)
+         (wasm/when (mm_rcv c) (wasm/set! r (get_door_g c k nf)))   ;; a map or a set called: `get`'s own door
+         (wasm/if (wasm/not= r c) r (closures/clo-value-invoke3 (bake/vs.core/-c2-get3) c k nf))))
      (wasm/defn- vs1_nth_total [c i nf]
        (closures/clo-value-invoke3 (bake/vs.core/coll-nth-total) c i nf))
      ;; core.vs carrier-head, here: force a lazy head to its realized non-lazy value — nil, a CONS cell, or whatever
@@ -26513,10 +26737,9 @@
      ;; (its invoke.d1 entry: a lifted closure's or program fn's row entry, boot.wat $lk_rowfill — or, for a fn value
      ;; BY NAME (a clo0 whose cid is the name leaf: an unredefined defn's var value, $fnval's mint), the name's packed
      ;; arm in the same chain, boot.wat $lk_clofill's $lk_pkarm, which classifies the name from the link's own tables:
-     ;; a def of the call's count dispatches, else the arity error at the pack's own count — a core fn value past three
-     ;; args answers there, as it answered at this tail before; core.vs prog-h-hof-applyall serves the ones `apply`
-     ;; spreads by name first). `apply` past three args (prog-h-hof-applyn) and a four-plus-arg call through a
-     ;; value ($sv_callv's `(apply g [a b c d])`) run here.
+     ;; a def of the call's count dispatches, else the arity error at the pack's own count; core.vs prog-h-hof-applyall
+     ;; serves the core fns `apply` spreads by its own rules first). `apply` past three args (prog-h-hof-applyn) and a
+     ;; four-plus-arg call through a value ($sv_callv's `(apply g [a b c d])`) run here.
      (wasm/defn- calln [f o]
        (wasm/let [n 0 d 0 v 0 i 0]
          (wasm/set! n (acc_len o))
@@ -26530,13 +26753,13 @@
            (wasm/return (pcall2 f (acc_get o 0) (acc_get o 1))))
          (wasm/when (wasm/= n 3)
            (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) (acc_get o 2))))
-         ;; K6: past eight args, a PROGRAM fn value by name (a capture-free clo0 whose cid is a name qualified by a
-         ;; program namespace — `cohost.core/str` on THE DEFAULT CORE, so `(apply str xs)`) packs too: the chain's packed
-         ;; arm serves any count past eight through the name's rest arm ($lk_pkarm), else the arity error at the pack's
-         ;; count. A lifted closure past eight args, and a core fn value, answer at the tail as before
+         ;; K6: past eight args, a fn value by name (a capture-free clo0 whose cid is the name) packs too: the chain's
+         ;; packed arm serves any count past eight through the name's rest arm or its any-count row ($lk_pkarm), else the
+         ;; arity error at the pack's count. A lifted closure past eight args, and the loaded reader's value, answer at the
+         ;; tail
          (wasm/when (wasm/bit-and (closures/clo-is f)
-                      (wasm/bit-or (wasm/<= n 8) (clo_pname f)))
-           (wasm/when (wasm/zero? (clo_core f))
+                      (wasm/bit-or (wasm/<= n 8) (clo_named f)))
+           (wasm/when (wasm/zero? (clo_loaded f))
              ;; register #59: the pack carries 'pak ' in its typekey word, so the invoke.d1 row
              ;; entry (boot.vs $lk_rowfill) can tell a packed 4-8-arg call from a genuine call whose
              ;; one argument is a vector; only the runtime mints it, and nothing reads a pack but the
@@ -26551,7 +26774,7 @@
              ;; packed road trapped (vd/wc tables, collate-recompose build #2 §5.1) — restored to
              ;; the form pack at the producer (runtime-port-fix lane, 2026-10-26). A name-cid clo0
              ;; packs too: the chain's packed arm ($lk_pkarm) classifies its name from the link's
-             ;; own tables; a core fn value is gated out here and answers at the tail, as before.
+             ;; own tables.
              (wasm/set! v (pak_new n))
              (wasm/set! i 0)
              (wasm/block pd
@@ -26612,46 +26835,26 @@
              (wasm/br l)))
          (accvec v)))
      (wasm/defn f944 {:export "prog:vs.core/rt-calln"} [f o] (calln f o))
-     ;; a CORE fn value: a capture-free closure whose cid is the fn's name leaf (a program fn value's and a lifted closure's
-     ;; cid is its dispatcher row, below 65536) — its invoke.d1 entry is the fn's one-param arity, never a packed call
-     ;; … or THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself): a core fn value too
-     ;; K6 (THE DEFAULT CORE): a capture-free name cid is a core fn value only when the name is the core's — bare (`min`,
-     ;; `/`) or `vs.core/…` (`vs.core/num-inc`). A name qualified by any other namespace is a PROGRAM defn's value by
-     ;; name (`user/mv`, `cohost.core/min` — every bare core name of a source on the default core is cohost.core's, a
-     ;; program fn served from the family's records), whose packed arm the chain carries ($lk_pkarm: its defs at the
-     ;; count, its rest arm, else the arity error at the pack's count). MEASURED before (front gen1 over this tree,
-     ;; docs/cohost-in-vs/k6-probes/apply-arity.vs): `(apply min [5 4 3 1 2])` threw "Wrong number of args (5) passed to
-     ;; a fn" — $clo_core read cohost.core/min as a core fn value, so $calln never packed it and fell to the arity throw
-     (wasm/defn- clo_core [f]
-       (wasm/let [s 0 n 0 i 0]
-         (wasm/when (wasm/i32-load f :offset 16)
-           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
-                        (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
-             (wasm/return 0))
-           ;; THE LOADED READER'S fn value by name: a core fn value, as before
-           (wasm/return (kernel/string_is_string (wasm/i32-load f :offset 20))))
-         (wasm/set! s (wasm/i32-load f :offset 20))
-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
-         (wasm/set! n (wasm/i32-load s :offset 16))
-         ;; `vs.core/…`: the core's own qualified name ("vs.core/" little-endian)
-         (wasm/when (wasm/>u n 8)
-           (wasm/when (wasm/= (wasm/i64-load (wasm/+ s 24)) (wasm/i64-const "0x2f65726f632e7376"))
-             (wasm/return 1)))
-         ;; a `/` past the name's first byte: qualified by another namespace — a program's
-         (wasm/set! i 1)
-         (wasm/block d
-           (wasm/loop l
-             (wasm/br-if d (wasm/>=u i n))
-             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/+ s 24) i)) 47) (wasm/return 0))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br l)))
-         1))
-     ;; a PROGRAM fn value by name: capture-free, its cid a name leaf, not the core's ($clo_core)
-     (wasm/defn- clo_pname [f]
+     ;; THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself). clo-invoke1 hands it to the chain's
+     ;; service arm, the loaded record's own ONE-argument call of the name, so a pack would be taken for that argument: it
+     ;; is never packed, and answers past three args at $calln's tail
+     (wasm/defn- clo_loaded [f]
+       (wasm/when (wasm/not= (wasm/i32-load f :offset 16) 1) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)) (wasm/return 0))
+       (kernel/string_is_string (wasm/i32-load f :offset 20)))
+     ;; a fn value BY NAME: capture-free, its cid a name leaf — a program's defn or a core fn, whatever its namespace. Its
+     ;; packed arm in the chain (boot.vs $lk_pkarm) asks THE LINK for the name at the pack's count, as a direct call of
+     ;; that count does: the exact row, the any-count row `prog--<name>--&`, the rest arm, else the arity error. Until
+     ;; 2026-12-26 a CORE name was refused here ($clo_core: "its invoke.d1 entry is the fn's one-param arity, never a
+     ;; packed call"), which held before the packed arms stood in front of the genuine ones; core.vs's `apply` had to name
+     ;; every such fn itself (prog-h-hof-applyrest). MEASURED before (pair 12eacccabeb68a19, 2026-12-26): of the 107
+     ;; any-count rows a call of four or more args can reach, 24 threw "Wrong number of args (n) passed to a fn" as values
+     ;; (`(apply sorted-set-by > [1 2 3])`, `(let [f sequence] (f xf a b c))`), the direct call answering. A name with no
+     ;; packed arm gets that error from the chain itself ($lk_clofill, THE CHAIN'S OWN REFUSAL)
+     (wasm/defn- clo_named [f]
        (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
        (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
-       (wasm/when (wasm/zero? (kernel/string_is_string (wasm/i32-load f :offset 20))) (wasm/return 0))
-       (wasm/zero? (clo_core f)))
+       (kernel/string_is_string (wasm/i32-load f :offset 20)))
      (wasm/defn- afnp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ x 32) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -28008,13 +28211,13 @@
          (free_sized buf (wasm/+ n 8))))
      ;; a LineRange's wide hash, at out: $wide_seq's ordered fold over its lines — the hash of the seq (and of the vector)
      ;; of its lines; never memoised ($hc_kind answers 0 for it)
-     (wasm/defn- wide_lr [x out]
-       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 n 0 s 0]
+     (wasm/defn- wide_lr [x out] (wide_in 4 x 0 out))
+     (wasm/defn- wide_lr_in [x out s]
+       (wasm/let [lf 0 p 0 hi 0 lim 0 le 0 n 0]
          (wasm/set! lf (lr_leaf x))
          (wasm/set! p (pg_struct_get x 1))
          (wasm/set! hi (pg_struct_get x 2))
          (wasm/set! lim (pg_struct_get x 3))
-         (wasm/set! s (alloc_sized 48))
          (dom_digest 0 s)
          (wasm/block d
            (wasm/loop l
@@ -28029,7 +28232,6 @@
          (copy16 (wasm/+ s 16) s)
          (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
          (kernel/xxh3_128 (wasm/+ s 16) 24 out)
-         (free_sized s 48)
          out))
      ;; a LineRange's items ($pitems): its lines as a fresh kernel vector of fresh strings — $cs_split's parts, built as
      ;; $cs_split builds them ($vjl on a fresh root, $slice_str a part)
@@ -28146,10 +28348,16 @@
          ;; str_content_eq) and the TXT1 mark. That is the answer the ladder below gives in both strict modes: every test
          ;; on the way (pchp, lzfam_p, recp, arr_kind, seqkind, mapp; then $peq's nkind, $eq_raw's nilp / xkind / numk;
          ;; after it lrp / fmp / sst_p) is false of a string. Before, each `(= nm "bit-and")` of core's name chains and
-         ;; each `(= o "I32_EQZ")` of a program climbed all of them first (modi.vs profile, 2026-12-06: values-equal 11 %).
+         ;; each `(= o "I32_EQZ")` of a program climbed all of them first (profile of a wasm translator written in VS, 2026-12-06: values-equal 11 %).
          ;; A non-string on either side, a word past the slab included, still takes the ladder as before.
          (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 8))
          (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a top))
+           ;; two INT32 boxes: their numbers, as $eq_raw answers at the ladder's end. MEASURED before (2026-12-31, callgrind):
+           ;; 690 to 820 instructions for `=` of two small integers that differ
+           (wasm/when (wasm/= (wasm/i32-load a) -791621423)
+             (wasm/when (wasm/bit-and (wasm/>=u b 65536) (wasm/<u b top))
+               (wasm/when (wasm/= (wasm/i32-load b) -791621423)
+                 (wasm/return (wasm/= (wasm/i32-load a :offset 16) (wasm/i32-load b :offset 16))))))
            (wasm/when (kernel/string_is_string a)
              (wasm/when (wasm/<u b 65536) (wasm/return 0))
              (wasm/when (wasm/<u b top)
@@ -28512,11 +28720,12 @@
          (leaf_of_stg buf w (wasm/+ (wasm/+ n (wasm/* cnt rl)) 1))))
      ;; (join sep coll): each element rendered as `str` renders it ($str_of: nil -> "", a string itself,
      ;; numbers, keywords, bools), sep between; coll any sequential ($seqkind: vector / list / ACCB).
-     ;; ONE pass into one buffer (lengths first, then the bytes), not a `$scat` per
-     ;; element — MEASURED: the kernel rebuild's transpile joins thousands of pieces per function body, and
-     ;; the pairwise accumulation re-copied the growing string each step. Retires with the $cs_* family.
+     ;; each element rendered ONCE, into a table with the separator between, and the table joined as text ($pconcat_txt, as
+     ;; `str` joins: two halves of a character past the BMP that meet are the character) in one pass — not a `$scat` per
+     ;; element: the kernel rebuild's transpile joins thousands of pieces per function body. MEASURED before (main
+     ;; 958fa00a9e2): every element was rendered twice, once for its length, and (join "" (seq "a😀")) was not = to "a😀"
      (wasm/defn f1004 {:export "prog:clojure.string/join"} [sep c]
-       (wasm/let [k 0 n 0 i 0 sp 0 sl 0 tot 0 buf 0 w 0 e 0 el 0]
+       (wasm/let [k 0 n 0 i 0 sp 0 m 0 tab 0 r 0]
          (wasm/when (nilp c) (wasm/return (kernel/string_create 0 0)))
          (wasm/when (lzfam_p c) (wasm/set! c (lzall c)))   ;; realized whole
          ;; a kernel LIST walked once into a builder ($lix, as $phof does): its $seqat is runtime_nth from the
@@ -28534,29 +28743,21 @@
          (wasm/when (wasm/zero? k) (pthrow_iseq c))   ;; (UP1 A3) a trap before
          (wasm/set! n (seqn c k))
          (wasm/set! sp (pstr1 sep))
-         (wasm/set! sl (kernel/string_length sp))
+         (wasm/when (wasm/zero? n) (wasm/return (kernel/string_create 0 0)))
+         ;; no separator: $pstr_all, `(apply str coll)`'s own
+         (wasm/when (wasm/zero? (kernel/string_length sp)) (wasm/return (pstr_all c k n)))
+         (wasm/set! m (wasm/- (wasm/shl n 1) 1))
+         (wasm/set! tab (alloc_sized (wasm/shl m 2)))
          (wasm/block d
            (wasm/loop l
+             (wasm/i32-store (wasm/+ tab (wasm/shl i 3)) (pstr1 (seqat c k i)))
+             (wasm/set! i (wasm/+ i 1))
              (wasm/br-if d (wasm/>= i n))
-             (wasm/when i (wasm/set! tot (wasm/+ tot sl)))
-             (wasm/set! tot (wasm/+ tot (kernel/string_length (pstr1 (seqat c k i)))))
-             (wasm/set! i (wasm/+ i 1))
+             (wasm/i32-store (wasm/- (wasm/+ tab (wasm/shl i 3)) 4) sp)
              (wasm/br l)))
-         (wasm/set! buf (alloc_sized (wasm/+ tot 1)))
-         (wasm/set! i 0)
-         (wasm/block d2
-           (wasm/loop l2
-             (wasm/br-if d2 (wasm/>= i n))
-             (wasm/when i
-               (copy_str_bytes (wasm/+ buf w) sp 0 sl)
-               (wasm/set! w (wasm/+ w sl)))
-             (wasm/set! e (pstr1 (seqat c k i)))
-             (wasm/set! el (kernel/string_length e))
-             (copy_str_bytes (wasm/+ buf w) e 0 el)
-             (wasm/set! w (wasm/+ w el))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br l2)))
-         (leaf_of_stg buf w (wasm/+ tot 1))))
+         (wasm/set! r (pconcat_txt tab m))
+         (free_sized tab (wasm/shl m 2))
+         r))
      ;; $lconj — every f1 list prepend. ExtCID v3 (A3's R-A3.7 under A0's Q1 ruling, HEADER-RESTORE-STATUS "## A3 —
      ;; 2026-10-23 8:46 PM ET"): a kernel LIST node holds every element BY REFERENCE — its value region is one 64-B slot
      ;; (list.vs list_conj_ref, written by slot_store), the element's own block. `(first (list x))` IS x's block, so
@@ -29582,8 +29783,8 @@
      ;; BEFORE the def's form record (vs-embed.c: every fn definition's record first, then the forms), and the form's
      ;; `def_store(name, fnval(name))` ($f1019, `leg:def.set`) replaced the root with the BY-NAME fn value. MEASURED (dev
      ;; image 8521e148, Lane F's records): `(apply (var pf3) [1 2])` threw `user/pf3` (the d2 chain's name arm), not the row's
-     ;; `unreachable`; `(apply (var pf4) [1 2 3 4])` threw $calln's arity error (a by-name value is gated out of the packed
-     ;; road, $clo_core) — `text=P`, the rendering of `(apply inc [1 2 3 4])`. So the publication also leaves its value under
+     ;; `unreachable`; `(apply (var pf4) [1 2 3 4])` threw $calln's arity error (a by-name value was gated out of the packed
+     ;; road until 2026-12-26) — `text=P`, the rendering of `(apply inc [1 2 3 4])`. So the publication also leaves its value under
      ;; "\x01rp:"<name> in the registry (rule 26: the var registry, no side record), and $f1019 keeps it: the root is the
      ;; row's closure, as ABI §4.3 says. The value is this mint's own (r forwarded, the mint rule), held by the registry
      ;; THE ARMS (D9-48): a multi-arity defn's arities are records of ONE name, each loaded and published here; the Var
@@ -29824,6 +30025,17 @@
              (wasm/return 0))
            (wasm/when (wasm/= (wasm/i32-load w :offset 24) 2)
              (wasm/set! fd 2)))
+         ;; a value that is no stream of the runtime's (a java.io writer: $out_obj) takes the text through vs.interop's hook
+         ;; " vs-out-write" (true: written); with no hook it goes to fd 1, as before. MEASURED before (main 5febf4addbf,
+         ;; out_writer_test.vs): (binding [*out* (java.io.StringWriter.)] (print "x")) wrote stdout, the writer stayed empty
+         (wasm/when (wasm/zero? w)
+           (wasm/set! w (out_obj))
+           (wasm/when w
+             (wasm/set! w (jhook2 (mklit (wasm/i64-const "0x2d74756f2d737620") (wasm/i64-const "0x6574697277") 13) w   ;; " vs-out-write"
+                                  (leaf_of_buf (wasm/+ buf 16) (wasm/i32-load buf :offset 4))))
+             (wasm/when (wasm/zero? (nilp w))
+               (free_sized buf (wasm/+ tot 24))   ;; Unit C: the text is a copy
+               (wasm/return 0))))
          (wasm/drop (wasi_snapshot_preview1/fd_write fd buf 1 (wasm/+ buf 8)))
          (free_sized buf (wasm/+ tot 24))
          0))
@@ -31227,7 +31439,7 @@
          (wasm/when (wasm/<u off 65536) (wasm/return))
          (wasm/when (wasm/>=u off (wasm/shl (wasm/memory-size) 16)) (wasm/return))
          (wasm/set! base (wasm/+ 65536 (wasm/bit-and (wasm/- off 65536) -1048576)))
-         (wasm/when (wasm/not= (wasm/i32-load base) 1346455365) (wasm/return))   ;; PAGE_MAGIC 'PAGE'
+         (wasm/when (wasm/not= (kernel/region_head base) 1346455365) (wasm/return))   ;; PAGE_MAGIC 'PAGE'
          (wasm/i64-store dst (wasm/i64-load (wasm/+ base 4)))
          (wasm/i64-store (wasm/+ dst 8) (wasm/i64-load (wasm/+ base 12)))))
      (wasm/defn rk_page_cid {:export "prog:vs.core/rt-kstat-page-cid"} [p]
@@ -31248,17 +31460,18 @@
          ;; offset is not an INT32/FLOAT64 box and passes through). Without it the second read addressed
          ;; the box, and child-sha / child-ref-sha read zeros and junk for every trie child.
          (wasm/set! slot (wasm/+ (uzp c) (uzp o)))
+         (wasm/set! inner (wasm/i32-load (wasm/+ slot 16)))
+         ;; P5 (P5-seal.md §6, crossing #12): the child may be PENDING (its SHA zero until a crossing seals it) — seal it
+         ;; first, so child-sha reads the digest the eager build wrote; a no-op on anything else. Before the row takes a
+         ;; block: the seal can fault a page in (eve.vs THE SEAL MISS)
+         (wasm/when (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))
+           (wasm/drop (pg_seal_now inner)))
          (wasm/set! s (kernel/alloc_block (kernel/size_to_class 128)))
          (wasm/when (wasm/< s 0) (oom_blk))
          (wasm/memory-copy s slot 16)
-         (wasm/set! inner (wasm/i32-load (wasm/+ slot 16)))
          (wasm/i32-store (wasm/+ s 16) inner)
          (rk_region_cid_to inner (wasm/+ s 20))
          (wasm/memory-copy (wasm/+ s 36) (wasm/+ slot 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the slot's SHA
-         ;; P5 (P5-seal.md §6, crossing #12): the child may be PENDING (its SHA zero until a crossing seals it) — seal it
-         ;; first, so child-sha reads the digest the eager build wrote; coll_seal_pending is a no-op on anything else
-         (wasm/when (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))
-           (kernel/coll_seal_pending inner))
          (wasm/if (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE
            (wasm/memory-copy (wasm/+ s 68) (wasm/+ inner 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the child's own SHA
            (wasm/memory-fill (wasm/+ s 68) 0 32))
@@ -32788,9 +33001,15 @@
      ;; with rt-kstat-at (words 8..15), released with rt-kstat-free. Counted in rt-kstat-seals (L09 C13: core.vs child-sha)
      (wasm/defn pm_child_image {:export "prog:vs.core/rt-child-image"} [c]
        (wasm/let [s 0]
-         (wasm/set! s (kernel/alloc_block 4))   ;; class 4, 64 B: one slot
-         (wasm/when (wasm/< s 0) (oom_blk))
-         (kernel/eve_child_image s (uzp c))
+         (wasm/set! c (uzp c))
+         (wasm/block done
+           (wasm/loop again
+             (wasm/drop (pg_seal_now c))   ;; a pending block sealed first, its missing pages faulted in: the image is the true one, or the row threw
+             (wasm/set! s (kernel/alloc_block 4))   ;; class 4, 64 B: one slot
+             (wasm/when (wasm/< s 0) (oom_blk))
+             (wasm/br-if done (wasm/zero? (kernel/eve_child_image s c)))
+             (wasm/drop (kernel/free_block_off s))   ;; a page given back since: once more
+             (wasm/br again)))
          s))
      ;; ── THE ATTESTATION ROWS (ExtCID v3, aegis/docs/extcid-v3/IMPL-PLAN.md §5 A2 R-A2.5; asked of A5 in HEADER-RESTORE-STATUS
      ;; "## A2 — 2026-10-23 8:35 PM ET") — the VS surface vs.aegis.header reads and writes a block's extension through:
@@ -32838,7 +33057,7 @@
      ;; seal cannot size (attest.vs eve_seal_verify), boxed; nil when x is no block
      (wasm/defn pm_seal_verify {:export "prog:vs.core/rt-seal-verify"} [x]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
-       (cbox_i32 (kernel/eve_seal_verify x)))
+       (cbox_i32 (pg_seal_verify x)))
      ;; ── THE WORKING-SET POLICY IS AN ATOM (model-migration P1, census R16; scope §6 P1, §14.4; re-based
      ;; onto the kwrite fix, D6-13). Slab-header cell 164 (PR_TIER_POLICY_OFF) is a SET-ONCE handle
      ;; (scope §1 S3; 0 none) to a program atom of the runtime domain, published by ONE CAS from 0
@@ -33031,12 +33250,11 @@
      ;; nil for an offset outside the slab or a block the kernel cannot image.
      ;; P5 (P5-seal.md §6, crossing #11): the wire is a crossing — the block may be PENDING (its SHA zero until a
      ;; crossing seals it), and its readers (vs.base.net.walk walk-block!, vs.meter.input seal-hex) compare or name the
-     ;; SHA @80 beside this image, so it is sealed first; coll_seal_pending is a no-op on anything else, as at rk_slot
+     ;; SHA @80 beside this image; eve_block_image seals it before it cuts, both from walks that met no missing child
      (wasm/defn pm_block_image {:export "prog:vs.core/rt-block-image"} [off]
        (wasm/let [o 0 n 0 b 0 r 0]
          (wasm/set! o (uzp off))
          (wasm/when (wasm/<u o 65536) (wasm/return 0))
-         (kernel/coll_seal_pending o)   ;; bounds-checked inside (coll_pending_p)
          (wasm/set! n (pg_block_image o 0 0))   ;; THE SEAL MISS: through the paged guard
          (wasm/when (wasm/<= n 0) (wasm/return 0))
          (wasm/set! b (alloc_sized n))
@@ -33366,9 +33584,10 @@
      (wasm/defn pm_region_held {:export "prog:vs.core/rt-region-held?"} [b]
        (box_bool (wasm/> (kernel/eve_region_held (uzp b)) 0)))
      ;; (vs.core/rt-page-cid-at k) — the CID (32 hex digits) of this slab's region k when it carries a page header, else nil.
-     ;; A region of a foreign run (a (mmap/reserve! n) window's, a refused adoption's) is nil from the foreign-region record
-     ;; alone (kernel region_in_foreign_run; ExtCID v3 Phase B, B0's build, K1): its first word may be a mapped file's byte,
-     ;; and past the file's end that load is a SIGBUS — tier/page-ids asks every k.
+     ;; A region that holds no page — a foreign run's (a (mmap/reserve! n) window's, a refused adoption's), a large text's or
+     ;; a work buffer's — is nil from the record alone (kernel region_head; ExtCID v3 Phase B, B0's build, K1): its first
+     ;; word may be a mapped file's byte, and past the file's end that load is a SIGBUS, or its owner's bytes, which may
+     ;; read like a header (a page's own text decoded in memory does) — tier/page-ids asks every k.
      (wasm/defn pm_cid_at {:export "prog:vs.core/rt-page-cid-at"} [k]
        (wasm/let [b 0 m 0]
          (wasm/set! k (uzp k))
@@ -33376,8 +33595,7 @@
          (wasm/when (wasm/>=u k (wasm/i32-load 0)) (wasm/return 0))   ;; REGION_CTR_OFF
          (wasm/set! b (wasm/+ 65536 (wasm/shl k 20)))
          (wasm/when (wasm/>u (wasm/+ b 64) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
-         (wasm/when (kernel/region_in_foreign_run b) (wasm/return 0))
-         (wasm/when (wasm/not= (wasm/i32-load b) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
+         (wasm/when (wasm/not= (kernel/region_head b) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
          ;; the hex through the marker layout pm_cid_hex reads (+8..23), in a call-local block
          (wasm/set! m (kernel/alloc_block 3))
          (wasm/when (wasm/< m 0) (oom_blk))
@@ -33425,17 +33643,24 @@
      ;; base64 text: a value's address another slab can resolve through its own table (a root to hand to run 2)
      (wasm/defn pm_slot_text {:export "prog:vs.core/rt-slot-text"} [v]
        (wasm/let [s 0 d 0 k 0 r 0]
-         (wasm/set! s (k_extcid v))
-         (wasm/when (wasm/< s 0) (oom_blk))
-         ;; Landing C (W2c Arm 1, resolver 3): a slot that leaves the process is named RESOLVED — if its
-         ;; SHA band is the pending marker (all zero), the child's image is computed into it first
-         ;; (eve_child_image). k_extcid mints eagerly, so the test is the contract's guard for any future
-         ;; deferred minter, not a path today's minters reach.
-         (wasm/when (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 32))
-                                   (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 40))
-                                                 (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 48))
-                                                               (wasm/zero? (wasm/i64-load s :offset 56)))))
-           (kernel/eve_child_image s v))
+         ;; a pending v sealed first, the pages its seal needs faulted in (eve.vs THE SEAL MISS): a value is named by its
+         ;; content's digest, or the row threw
+         (wasm/block named
+           (wasm/loop again
+             (wasm/drop (pg_seal_now v))
+             (wasm/set! s (k_extcid v))
+             (wasm/when (wasm/< s 0) (oom_blk))
+             ;; Landing C (W2c Arm 1, resolver 3): a slot that leaves the process is named RESOLVED — if its
+             ;; SHA band is the pending marker (all zero), the child's image is computed into it first
+             ;; (eve_child_image). k_extcid mints eagerly, so the test is the contract's guard for any future
+             ;; deferred minter, not a path today's minters reach.
+             (wasm/br-if named (wasm/zero? (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 32))
+                                                         (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 40))
+                                                                       (wasm/bit-and (wasm/zero? (wasm/i64-load s :offset 48))
+                                                                                     (wasm/zero? (wasm/i64-load s :offset 56)))))))
+             (wasm/br-if named (wasm/zero? (kernel/eve_child_image s v)))
+             (wasm/drop (kernel/free_block_off s))   ;; a page given back since the seal: once more
+             (wasm/br again)))
          (wasm/set! d (alloc_sized 88))   ;; the base64 of 64 bytes: 4 * ceil(64 / 3)
          (wasm/set! k (kernel/eve_page_b64_chunk s 0 64 d))   ;; EXTCID_CORE: one slot
          (wasm/set! r (kernel/string_create d k))
@@ -34187,6 +34412,8 @@
          (wasm/when w
            (wasm/when (wasm/= (wasm/i32-load w :offset 24) 3) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
            (wasm/when (wasm/= (wasm/i32-load w :offset 24) 2) (wasm/set! fd 2)))
+         (wasm/when (wasm/zero? w)   ;; a java.io writer bound to *out*: $vsprintx hands it on
+           (wasm/when (out_obj) (wasm/return (vsprintx (vjl (vec_create) s) 1))))
          (wasm/set! io (alloc_sized 24))
          (wasm/i32-store io (wasm/+ s 24))                                   ;; iov 0: the leaf's bytes
          (wasm/i32-store io (kernel/string_length s) :offset 4)
@@ -92022,14 +92249,10 @@
          (wasm/set! it (wasm/if (lrp x) x (pitems x)))   ;; a LineRange is folded in place ($coll_hash), its lines unmade
          (cbox_i32 (coll_hash it (seqkind it)))))
      (wasm/defn f1301h {:export "prog:vs.core/rt-hash-unordered"} [x]
-       (wasm/let [it 0 s 0 r 0]
+       (wasm/let [it 0]
          (wasm/when (mapp x) (wasm/return (cbox_i32 (hash_raw x))))
          (wasm/set! it (pitems x))
-         (wasm/set! s (alloc_sized 16))
-         (wasm/drop (wide_items_unord it (seqkind it) s))
-         (wasm/set! r (fold_wide s))
-         (free_sized s 16)
-         (cbox_i32 r)))
+         (cbox_i32 (wide_in 7 it (seqkind it) 0))))
      (wasm/defn f1301i {:export "prog:vs.core/rt-mix-coll-hash"} [h n]
        (cbox_i32 (mix_coll (wasm/i32-wrap-i64 (lng_v h)) (wasm/i32-wrap-i64 (lng_v n)))))
      (wasm/defn f1301j {:export "prog:vs.core/rt-hash-combine"} [a b]
@@ -92261,6 +92484,12 @@
            (wasm/drop (wasm/atomic-rmw-cas :i32 588 0 k)))
          (wasm/set! w (vars/vr-find-str k))
          (wasm/if (strmp w) w 0)))
+     ;; the value in force under *out* when it is no stream ($out_cur 0): a java.io writer, bound; 0 when there is none.
+     ;; Asked after $out_cur, which interned the name
+     (wasm/defn- out_obj []
+       (wasm/let [w 0]
+         (wasm/set! w (vars/vr-find-str (wasm/atomic-load :i32 588)))
+         (wasm/if (wasm/bit-or (nilp w) (strmp w)) 0 w)))
      ;; a fresh stream of kind k, raw (a StringWriter's builder made, every other field nil)
      (wasm/defn- strm_mk [k]
        (wasm/let [b 0]
@@ -94224,11 +94453,11 @@
      ;; Double ($wide_f64), a boolean as the BOOL, a reference field as its value ($wide_of). So instances `=` by
      ;; $sst_eq hash alike (each leaf is the hash of the value $sst_eq compares), and two types of one field list
      ;; hash apart. Not memoized: the fold is the struct's own few fields, and a collection beneath one memoizes itself.
-     (wasm/defn- wide_struct [x out]
-       (wasm/let [sh 0 n 0 i 0 t 0 s 0]
+     (wasm/defn- wide_struct [x out] (wide_in 3 x 0 out))
+     (wasm/defn- wide_struct_in [x out s]
+       (wasm/let [sh 0 n 0 i 0 t 0]
          (wasm/set! sh (kernel/struct_shape x))
          (wasm/set! n (kernel/shape_count sh))
-         (wasm/set! s (alloc_sized 48))
          (copy16 s (wasm/+ sh 32))   ;; EXTCID_SHA_OFF: the shape record's digest, its first 16 bytes the fold's seed
          (wasm/block d
            (wasm/loop l
@@ -94251,7 +94480,6 @@
          (copy16 (wasm/+ s 16) s)
          (wasm/i64-store (wasm/+ s 32) (wasm/i64-extend-i32-u n))
          (kernel/xxh3_128 (wasm/+ s 16) 24 out)
-         (free_sized s 48)
          out))
      ;; a reference field's canonical value: the nil SENTINEL (0) is the NIL block ($box_nil's one — the sentinel and
      ;; a NIL block are both nil to `=`, and the kernel images them apart: 32 zero bytes, and the NIL type-CID; every
@@ -94326,7 +94554,7 @@
      ;;   then a name the image binds to a function at some arity ($img_fnp: fn-fi, 0 … 8) is THE FN VALUE BY NAME of a
      ;;   loaded reader — clo1(name, name), one capture that IS the cid — which closures.vs clo-invoke<k> hands to THE
      ;;   CHAIN'S SERVICE ARM (boot.vs $lk_clofill) and so to `DIRECT/redef-<k>(a…, name)`: the name called as the record
-     ;;   itself would call it. `rt-clo-name` and $clo_core read it as the core fn value it is, so `apply`'s by-name spread
+     ;;   itself would call it. `rt-clo-name` and $clo_loaded read it as the core fn value it is, so `apply`'s by-name spread
      ;;   and $calln's arity rule answer as they do in a linked program;
      ;;   anything else is `prog:lookup-value`'s answer.
      ;; A BARE name's registry row is not asked first: it is var_or_fnval's tail cache, the image's own meaning ($redef_var's
@@ -94401,7 +94629,8 @@
            (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
              (wasm/drop (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/- (wasm/bit-and a 65535) 64)))))))
        0)
-     ;; THE WIDE TABLE: boxes for -1024..-1 and 4096..65535, 62,464 slots of one box word (249,856 B), the table allocated
+     ;; THE WIDE TABLE: boxes for -1024..-1, 4096..65535 and the three type keys of $cbox_w, 62,467 slots of one box word
+     ;; (249,868 B), the table allocated
      ;; and zero-filled on first use and CAS-published at +32776 of the box table ($bc_build zero-fills that word; a lost
      ;; publish frees its table). A slot is filled once: the box is made quiet (no open log notes it, so no toss frees it)
      ;; and CAS-published, the winner's made permanent exactly as $bc_each's are, a loser's freed (no one saw it). Two
@@ -94419,15 +94648,17 @@
          (wasm/set! t (kernel/ks_atomic_load32 (wasm/+ tb 32776)))
          (wasm/when (wasm/zero? t)
            (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! t (alloc_sized 249856))
+           (wasm/set! t (alloc_sized 249868))
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/<= t 0) (oom_blk))
-           (wasm/memory-fill t 0 249856)
+           (wasm/memory-fill t 0 249868)
            (wasm/set! w (kernel/ks_atomic_cas32 (wasm/+ tb 32776) 0 t))
            (wasm/when (wasm/not= w 0)
-             (free_sized t 249856)
+             (free_sized t 249868)
              (wasm/set! t w)))
          (wasm/set! i (wasm/if (wasm/< v 0) (wasm/+ v 1024) (wasm/- v 3072)))
+         (wasm/when (wasm/>= v 65536)
+           (wasm/set! i (wasm/+ 62464 (wasm/+ (wasm/= v 1414748748) (wasm/shl (wasm/= v 1397641027) 1)))))
          (wasm/set! o (wasm/+ t (wasm/shl i 2)))
          (wasm/set! b (kernel/ks_atomic_load32 o))
          (wasm/when (wasm/not= b 0) (wasm/return b))
@@ -95721,8 +95952,8 @@
              (wasm/br-if slow (wasm/not= (wasm/i32-load e) k))
              (wasm/br-if slow (wasm/not= (wasm/i32-load e :offset 4) s))
              (wasm/set! s (wasm/+ c (wasm/i32-load e :offset 8)))
-             (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
-               (wasm/set! r (kw_slot s lim 2))
+             (wasm/when (wasm/atomic-load :i32 8704)   ;; NO_PAGE_ANY_OFF: a run that holds no page, so a record to ask
+               (wasm/set! r (kw_slot s lim 1))
                (wasm/br-if slow (wasm/< r 0))
                (wasm/return r))
              (wasm/set! lo (wasm/i64-load s))
@@ -95745,7 +95976,7 @@
              (wasm/br-if slow (wasm/not= (wasm/i32-load k) -791621423))   ;; INT32
              (wasm/return (get_long c (wasm/i64-extend-i32-s (wasm/i32-load k :offset 16)) nf)))
            (wasm/block deep
-             (wasm/br-if deep (wasm/bit-or (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/atomic-load :i32 180)))   ;; REGION_FL_OFF, SHA_TABLE_ROOT_OFF
+             (wasm/br-if deep (wasm/bit-or (wasm/atomic-load :i32 8704) (wasm/atomic-load :i32 180)))   ;; NO_PAGE_ANY_OFF, SHA_TABLE_ROOT_OFF
              (wasm/br-if slow (wasm/not= (wasm/i32-load c) -1717986919))    ;; MAP_ROOT_CID's low word
              (wasm/br-if slow (wasm/bit-and (wasm/i32-load8-u c :offset 325) 3))   ;; a set, a sorted map
              (wasm/br-if deep (wasm/i32-load c :offset 332))
@@ -95813,14 +96044,33 @@
                (wasm/br-if slow (wasm/zero? nd))
                (wasm/return nd))
              (wasm/return (wasm/if nf nf (box_nil 0))))
-           ;; deep: a longer keyword, one this thread has not looked for, a region list, a type block
+           ;; deep: a longer keyword, one this thread has not looked for, a run that holds no page, a type block
            (wasm/set! r (get_open c k nf))
            (wasm/br-if slow (wasm/< r 0))
            (wasm/return (wasm/if r r (box_nil 0))))
          (get_door_k c k nf)))
      ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
      ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
-     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b] (box_bool (wasm/= a b)))
+     ;; A NUMBER HAS NO WORD OF ITS OWN: a number a site holds unboxed (a double, an integer the emitter keeps in a local, a
+     ;; literal) is boxed anew for each call it goes to, so the door's answer and the receiver are two boxes of one number,
+     ;; and by the words alone "no door" read as an answer. MEASURED before (2026-12-25, pair 7e9b17a4afec7c58, compiled):
+     ;; (get 1.5 0 :nf) answered 1.5, Clojure :nf (get_door_test.vs, a-number-has-nothing-to-look-up). No door answers a
+     ;; number for a number but the receiver itself, so two boxes of one representation and one payload are the same here:
+     ;; an INT32's word at +16, a FLOAT64's bits at +16 (NaN included; a LONG box's exact digits past them say nothing more).
+     ;; The emitter compares two boxed locals inline (jit_wasm.vs w5-same-test?), whose words are their own
+     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b]
+       (wasm/let [m 0 top 0]
+         (wasm/when (wasm/= a b) (wasm/return (box_bool 1)))
+         (wasm/when (wasm/bit-or (wasm/<u a 65536) (wasm/<u b 65536)) (wasm/return (box_bool 0)))
+         (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 32))
+         (wasm/when (wasm/bit-or (wasm/>=u a top) (wasm/>=u b top)) (wasm/return (box_bool 0)))
+         (wasm/set! m (wasm/i32-load a))
+         (wasm/when (wasm/not= m (wasm/i32-load b)) (wasm/return (box_bool 0)))
+         (wasm/when (wasm/= m -791621423)   ;; INT32
+           (wasm/return (box_bool (wasm/= (wasm/i32-load a :offset 16) (wasm/i32-load b :offset 16)))))
+         (wasm/when (wasm/= m -151587082)   ;; FLOAT64
+           (wasm/return (box_bool (wasm/= (wasm/i64-load a :offset 16) (wasm/i64-load b :offset 16)))))
+         (box_bool 0)))
      ;; ── THE GET DOOR, ONE CROSSING ── end
      ;; ── THE READER KEYWORD (P, 2026-12-08) ── appended, so no function index moves.
      ;; A multimethod's dispatch is nearly always ONE keyword read off its one argument: `(defmulti area :shape)` or
@@ -96106,7 +96356,10 @@
                    (wasm/set! n (acc_len t))
                    (wasm/when (wasm/<u j n)
                      (store_bump)
-                     (wasm/drop (f1131 t k v))
+                     ;; the index and its bound are this row's already: the store alone. A SEQ view keeps the row it had
+                     (wasm/if (wasm/i32-load t :offset 20)
+                       (wasm/drop (f1131 t k v))
+                       (tv_set t j n v))
                      (wasm/return t))
                    (wasm/when (wasm/= j n)
                      (store_bump)
@@ -96190,7 +96443,7 @@
      ;; THE PAGE'S OWN CID (P, 2026-12-10): a slot that carries a page CID is read here too — eve_slot_resolve's second
      ;; arm written out: the region at INNER_OFFSET (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
      ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the region is no foreign run's (the record is
-     ;; asked, kernel region_in_foreign_run, only once a list region exists: REGION_FL_OFF 176's word >u 1. Until
+     ;; asked, kernel region_in_foreign_run, only once a run that holds no page exists: NO_PAGE_ANY_OFF 8704's word. Until
      ;; 2026-12-22 any list region answered 0 here and in $slot_fast, so one region freed or marked anywhere closed both
      ;; reads for the process: vec-nth 27.9 → 78.8 ns, kw-lookup 47.1 → 115 ns). alloc.vs page_init stamps EVERY page region with its magic
      ;; and a fresh page CID (next_page_cid, alloc.vs:1397), and eve.vs _eve_page_cid_to copies it into every slot that
@@ -96212,7 +96465,7 @@
          (wasm/set! n (wasm/i32-load c :offset 257))
          (wasm/when (wasm/>=u ix n) (wasm/return 0))
          (wasm/set! m (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
-         (wasm/set! fl (wasm/atomic-load :i32 176))
+         (wasm/set! fl (wasm/atomic-load :i32 8704))   ;; NO_PAGE_ANY_OFF
          (wasm/set! n (wasm/- n (wasm/i32-load c :offset 265)))
          (wasm/if (wasm/>= ix n)
            (wasm/set! s (wasm/+ c 8))
@@ -96224,7 +96477,7 @@
              (wasm/return 0))
            (wasm/set! q (wasm/- nd 65536))
            (wasm/when (wasm/>u q m) (wasm/return 0))
-           (wasm/when (wasm/>u fl 1) (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
+           (wasm/when fl (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
            (wasm/set! q (wasm/bit-and q -1048576))
            (wasm/when (wasm/not= (wasm/i32-load q :offset 65536) 1346455365) (wasm/return 0))
            (wasm/when (wasm/not= (wasm/i64-load q :offset 65540) (wasm/i64-load s :offset 265)) (wasm/return 0))
@@ -96448,7 +96701,7 @@
      ;;     _pt_in_adopted answers 0 (vnth_fast's entry tests). 0 (an empty slot, a by-SHA one) is the kernel's.
      ;;   a page CID: INNER_OFFSET when the region at it (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
      ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the region is no foreign
-     ;;     run's (asked only when the slab has a list region: $vnth_fast) — the arm reads no table.
+     ;;     run's (asked only once NO_PAGE_ANY_OFF is set: $vnth_fast) — the arm reads no table.
      ;; Anything else (a CID of a page gone or elsewhere, a block page, a fault) is 0 and the kernel decides it as before,
      ;; and so is every slot of a keyed slab (KS_ENABLED_OFF 480 set: its words are read through the kernel's keystream).
      ;; alloc.vs page_init stamps every page region with PAGE_MAGIC and a page CID, so the second arm is the common one.
@@ -96467,7 +96720,7 @@
            (wasm/return nd))
          (wasm/when (wasm/<u nd 65536) (wasm/return 0))
          (wasm/when (wasm/>u nd (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
-         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
+         (wasm/when (wasm/atomic-load :i32 8704)   ;; NO_PAGE_ANY_OFF: a run that holds no page, so a record to ask
            (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
          (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
          (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
@@ -97196,7 +97449,7 @@
      ;; bytes out (the HAMT writes them inline in the node it builds: the copy on escape) or only reads them (a probe);
      ;; never for one that keeps the leaf ($sidx_own's decode, THE KEYWORD'S KEY MEMO). dskey_free(x) ends it, whichever
      ;; it is. Taken for an integer ($ksw_iv: [0][f64], kernel tkn), a program keyword ([1][text], $kw_key) and a string
-     ;; leaf of 1 to 1,949 bytes whose first byte $str_key does not escape ([1][text]); any other key, or no room, is
+     ;; leaf of 1 to 1,949 bytes whose first byte $str_key does not escape ([1][text]), a char ($ch_key); any other, or no room, is
      ;; $k7tokey's leaf, freed as before. Rule 12's clauses are the run's (thread_word.vs THE DATA STACK'S RUNS). A probe
      ;; or a build that waits on a serve finds the leaf unchanged on its retry: rows run meanwhile take runs above it.
      (wasm/defn- dskey_text [p n]
@@ -97228,10 +97481,12 @@
                (wasm/when (wasm/<u (wasm/- n 1) 1949)
                  (wasm/if (wasm/= (wasm/i32-load k) 1802988646)   ;; a program KEYWORD
                    (wasm/set! b (dskey_text (wasm/+ k 24) n))
-                   (wasm/when (wasm/= (wasm/i64-load k) (wasm/i64-const "-7523094288207667918"))
-                     (wasm/when (wasm/= (wasm/i64-load k :offset 8) (wasm/i64-const "-6148914691236517206"))
-                       (wasm/when (wasm/bit-and (wasm/>=u (wasm/i32-load8-u k :offset 24) 32) (wasm/not= (wasm/i32-load8-u k :offset 24) 58))
-                         (wasm/set! b (dskey_text (wasm/+ k 24) n))))))))))
+                   (wasm/if (wasm/= (wasm/i32-load k) 1667787878)   ;; a CHAR: $ch_key's [1][0x04][its bytes]
+                     (wasm/set! b (dskey_char k n))
+                     (wasm/when (wasm/= (wasm/i64-load k) (wasm/i64-const "-7523094288207667918"))
+                       (wasm/when (wasm/= (wasm/i64-load k :offset 8) (wasm/i64-const "-6148914691236517206"))
+                         (wasm/when (wasm/bit-and (wasm/>=u (wasm/i32-load8-u k :offset 24) 32) (wasm/not= (wasm/i32-load8-u k :offset 24) 58))
+                           (wasm/set! b (dskey_text (wasm/+ k 24) n)))))))))))
          (wasm/if b b (k7tokey k))))
      (wasm/defn- dskey_free {:return :none} [x]
        (wasm/if (kernel/tally_ds_in x)
@@ -97243,9 +97498,11 @@
      ;; the wasm operand stack, then (rt-ds-lit n) takes a run for them — [n, the next slot, n words] — and n calls of
      ;; (rt-ds-put x run) store them from the last back (jit_wasm.vs w5-emit-dslit, both emitters); rt-kvmap-ds /
      ;; rt-setof-ds / rt-vec-ds builds the collection from the run and gives the run back. The item vector those literals
-     ;; were made from — a temporary no program ever saw — is gone: its vec_create, its n pushes and its drop. No program
-     ;; code runs between rt-ds-lit and the build, so nothing can throw past the run or hold an item only the run names
-     ;; (each item is as held as an argument is). With no room the run is a block ($alloc_sized), counted a miss.
+     ;; were made from — a temporary no program ever saw — is gone: its vec_create, its n pushes and its drop. Between
+     ;; rt-ds-lit and the build the program's code runs only where a key or a set's item is a lazy sequence ($key_seq realizes
+     ;; it): its own literals take runs above this one, and a run that a throw leaves behind is given back with the next one
+     ;; below it. No item is held by the run alone (each is as held as an argument is). With no room the run is a block
+     ;; ($alloc_sized), counted a miss.
      (wasm/defn ds_lit_row {:export "prog:vs.core/rt-ds-lit"} [n]
        (wasm/let [b 0]
          (wasm/set! b (kernel/tally_ds_run (wasm/+ (wasm/shl n 2) 8)))
@@ -97314,7 +97571,7 @@
      ;; ── ONE READ, EACH CHECK ONCE (P, 2026-12-25) ── appended, so no function index moves.
      ;; A keyword or integer get of a plain map and an nth of a vector asked the same few questions again in every
      ;; function on the way down: the slab's header words (KS_ENABLED_OFF 480, PAGE_TABLE_ROOT_OFF 148, SHA_TABLE_ROOT_OFF
-     ;; 180, PR_TIER_POLICY_OFF 164, REGION_FL_OFF 176) and the memory's size once a test and once a slot, the receiver's
+     ;; 180, PR_TIER_POLICY_OFF 164, NO_PAGE_ANY_OFF 8704) and the memory's size once a test and once a slot, the receiver's
      ;; root tests in the door and again below it, the keyword's magic twice. $get_open and $pm_nth_door ask each once
      ;; and walk to the answer in one body, one slot read for the root's child, a node's child and the value. They answer
      ;; only the plain case and hand every other to the bodies the doors had, whole and unchanged ($get_door_g,
@@ -97373,17 +97630,19 @@
          ;; the integer arm first: an integer key ($ksw_iv: a raw scalar, or a block of the INT32 magic) is no keyword, so
          ;; $rt_rec_kw_get's own keyword test answers it 0 — nil — and the door went on to this arm; the record's read is
          ;; skipped for it. The receiver's tests are $mm_rcv's one pass, as the keyword arm's (above): a MAP root of typed
-         ;; kind below 2, then $k7_tag_flags' set bit (a set admits no door) and the sorted bit ($mm_rcv's 2)
+         ;; kind below 2, then the sorted bit ($mm_rcv's 2). A set is such a root, each member the value under its own key
+         ;; ($setof), so its member is that key's value: the keyword's arm reads a set so, and core's own (__vs-setGetArm)
          (wasm/when (ksw_iv k)
            (wasm/set! r (mm_rcv c))
            (wasm/when r
-             (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
-               (wasm/when (wasm/= r 1)
-                 (wasm/set! d (wasm/f64-convert-i32-u k))
-                 (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
-                 (wasm/return (pg_hm_get_num c d nf)))
-               (wasm/return (pm_hm_get3 c k nf))))
+             (wasm/when (wasm/= r 1)
+               (wasm/set! d (wasm/f64-convert-i32-u k))
+               (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+               (wasm/return (pg_hm_get_num c d nf)))
+             (wasm/return (pm_hm_get3 c k nf)))
            (wasm/return c))
+         (wasm/set! rv (txt_door c k nf))   ;; a string, a symbol or a char: THE TEXT KEY'S DOOR (the module's end)
+         (wasm/when (wasm/not= rv c) (wasm/return rv))
          (wasm/set! rv (rt_rec_kw_get c k))
          (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
          c))
@@ -97477,7 +97736,7 @@
            (wasm/br-if l (wasm/<u i 16384)))))
 
      ;; the block the slot at s names, checked against its page as $slot_fast checks it (lim: the memory's size less 67,840,
-     ;; so one compare says "a slab block, 2,304 B before the end"; fl: REGION_FL_OFF): the block; a raw scalar as it is; -1:
+     ;; so one compare says "a slab block, 2,304 B before the end"; fl: NO_PAGE_ANY_OFF): the block; a raw scalar as it is; -1:
      ;; ask the guarded path
      (wasm/defn- kw_slot {:raw-memory true} [s lim fl]
        (wasm/let [nd 0 p 0 lo :- :i64 0 hi :- :i64 0]
@@ -97486,7 +97745,7 @@
          (wasm/set! nd (wasm/i32-load s :offset 16))
          (wasm/when (wasm/= (wasm/bit-or lo hi) 0N) (wasm/return (wasm/if nd nd -1)))
          (wasm/when (wasm/>u (wasm/- nd 65536) lim) (wasm/return -1))
-         (wasm/when (wasm/>u fl 1) (wasm/when (kernel/region_in_foreign_run nd) (wasm/return -1)))
+         (wasm/when fl (wasm/when (kernel/region_in_foreign_run nd) (wasm/return -1)))
          (wasm/set! p (wasm/bit-and (wasm/- nd 65536) -1048576))
          (wasm/when (wasm/not= (wasm/i32-load p :offset 65536) 1346455365) (wasm/return -1))   ;; PAGE_MAGIC
          (wasm/when (wasm/not= (wasm/i64-load p :offset 65540) lo) (wasm/return -1))
@@ -97498,7 +97757,7 @@
      (wasm/defn- kw_walk {:raw-memory true} [s :- :i32 h :- :i64 sh :- :i32 e :- :i32 nf :- :i32]
        (wasm/let [lim 0 n 0 fl 0 nd 0 dbm 0 nbm 0 bit 0 di 0 kv 0 i 0 x :- :i64 0]
          (wasm/set! lim (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
-         (wasm/set! fl (wasm/atomic-load :i32 176))   ;; REGION_FL_OFF
+         (wasm/set! fl (wasm/atomic-load :i32 8704))   ;; NO_PAGE_ANY_OFF
          (wasm/set! n (wasm/i32-load e :offset 24))
          (wasm/block found
            (wasm/loop step
@@ -97572,7 +97831,7 @@
            (mk_lng v))
          (wasm/if nf nf (box_nil 0))))
      ;; get_long(c, v, nf): (get c v nf) for the integer key v, raw; total. nf 0: the not-found is nil, its block made on a
-     ;; miss alone. The walk: one compare a slot for "in the slab, before its last 2,304 B, no list region"; an entry whose
+     ;; miss alone. The walk: one compare a slot for "in the slab, before its last 2,304 B, no run that holds no page"; an entry whose
      ;; two lengths are 9 and 64 is 81 B, so the next one's address does not wait for two loads; twelve levels, then ask
      (wasm/defn- get_long {:raw-memory true} [c :- :i32 v :- :i64 nf :- :i32]
        (wasm/let [top 0 lim 0 r 0 b 0 nd 0 p 0 bit 0 nbm 0 dbm 0 di 0
@@ -97588,7 +97847,7 @@
            (wasm/br-if ask (wasm/not= (wasm/i32-load c) -1717986919))         ;; MAP_ROOT_CID's low word
            (wasm/br-if ask (wasm/bit-and (wasm/i32-load8-u c :offset 325) 3))   ;; a set, a sorted map
            (wasm/br-if ask (wasm/atomic-load :i32 180))      ;; SHA_TABLE_ROOT_OFF
-           (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/set! lim 0))   ;; REGION_FL_OFF, a list region: every slot asks the foreign record
+           (wasm/when (wasm/atomic-load :i32 8704) (wasm/set! lim 0))   ;; NO_PAGE_ANY_OFF: every slot asks whether its region holds a page
            (wasm/set! r (wasm/i32-load c :offset 332))
            (wasm/when r (wasm/br-if ask (rtypp r)))
            (wasm/set! b (kernel/thw_memo 4))                 ;; only for its read-Bloom word
@@ -97605,8 +97864,7 @@
                (wasm/set! r (wasm/- nd 65536))
                (wasm/when (wasm/>u r lim)
                  (wasm/br-if ask (wasm/>u r (wasm/- top 67840)))
-                 (wasm/when (wasm/not= (wasm/bit-or lo hi) 0N)
-                   (wasm/br-if ask (kernel/region_in_foreign_run nd))))
+                 (wasm/br-if ask (kernel/region_in_foreign_run nd)))   ;; a zero page CID too: the region's base is read next
                (wasm/set! r (wasm/bit-and r -1048576))
                (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load r :offset 65536) 1346455365)   ;; PAGE_MAGIC
                                        (wasm/not= (wasm/bit-or (wasm/bit-xor (wasm/i64-load r :offset 65540) lo)
@@ -97676,11 +97934,11 @@
      ;; the root's tail (273) and trie (337) are c + 8 and c + 72; the tail starts at a multiple of 32, so ix's low five
      ;; bits index it too
      (wasm/defn pm_nth_ix {:export "prog:vs.core/rt-nth-ix" :raw-memory true} [c ix]
-       (wasm/let [m 0 n 0 sh 0 s 0 nd 0 q 0]
+       (wasm/let [m 0 top 0 n 0 sh 0 s 0 nd 0 q 0]
          (wasm/block slow
            (wasm/block raw
              (wasm/br-if slow (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148)))   ;; KS_ENABLED_OFF, PAGE_TABLE_ROOT_OFF
-             (wasm/br-if slow (wasm/bit-or (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/atomic-load :i32 180)))   ;; REGION_FL_OFF, SHA_TABLE_ROOT_OFF
+             (wasm/br-if slow (wasm/atomic-load :i32 180))                    ;; SHA_TABLE_ROOT_OFF
              (wasm/br-if slow (wasm/>u (wasm/atomic-load :i32 164) 65535))    ;; PR_TIER_POLICY_OFF
              (wasm/set! m (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
              (wasm/br-if slow (wasm/>u (wasm/- c 65536) m))
@@ -97692,10 +97950,14 @@
              (wasm/if (wasm/>= ix n)
                (wasm/set! s (wasm/+ c 8))
                (wasm/do (wasm/set! s (wasm/+ c 72)) (wasm/set! sh (wasm/i32-load c :offset 261))))
+             (wasm/set! top m)
+             (wasm/when (wasm/atomic-load :i32 8704) (wasm/set! m 0))         ;; NO_PAGE_ANY_OFF: every slot asks whether its region holds a page
              (wasm/loop step
                (wasm/set! nd (wasm/i32-load s :offset 281))
                (wasm/set! q (wasm/- nd 65536))
-               (wasm/br-if raw (wasm/>u q m))
+               (wasm/when (wasm/>u q m)
+                 (wasm/br-if raw (wasm/>u q top))
+                 (wasm/br-if raw (kernel/region_in_foreign_run nd)))
                (wasm/set! q (wasm/bit-and q -1048576))
                (wasm/br-if raw (wasm/not= (wasm/i32-load q :offset 65536) 1346455365))   ;; PAGE_MAGIC
                (wasm/br-if raw (wasm/not= (wasm/i64-load q :offset 65540) (wasm/i64-load s :offset 265)))
@@ -97832,6 +98094,12 @@
          ;; for the same loop over small values
          (wasm/when (wasm/bit-and (wasm/>= v -1024) (wasm/< v 65536))
            (wasm/when (wasm/>=u v 4096) (wasm/return (bc_wide v))))
+         ;; THE LAZY SEQ'S TYPE KEYS, 'CONS' 'LZSQ' 'LZST': the wide table's last three slots. core compares and passes them
+         ;; as numbers for every lazy item, always inside a scope, where the memo below is not filled. MEASURED before
+         ;; (2026-12-31, callgrind, `(cons n (mine (dec n)))` under a lazy-seq): ten boxes made and freed an item
+         (wasm/when (wasm/= v 1364417100) (wasm/return (bc_wide v)))
+         (wasm/when (wasm/= v 1414748748) (wasm/return (bc_wide v)))
+         (wasm/when (wasm/= v 1397641027) (wasm/return (bc_wide v)))
          (wasm/when (wasm/>=u v 4096)
            (wasm/set! e (wasm/+ (bdm) (wasm/shl (wasm/shr-u (wasm/* v -1640531535) 16) 3)))
            ;; a hit is checked against the box itself (INT32 typekey, payload v): two threads filling one
@@ -97863,17 +98131,153 @@
          (wasm/i32-load (wasm/+ (bcache) (wasm/shl v 2)))))
      ;; $leg_W1 before its tag was read once, whole
      (wasm/defn- leg_W1_g [f a]
-       (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
-       (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
-       ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
-       (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
-       ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
-       ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
-       ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
-       ;; (test/vs/vector_invoke_test.vs)
-       (wasm/when (kvecp f) (wasm/return (k7nthv f a)))
-       (leg_W2 f a 0))
+      (wasm/let [k 0 d :- :f64 0]
+        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
+        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
+        ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
+        (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
+        ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
+        ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
+        ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
+        ;; (test/vs/vector_invoke_test.vs)
+        ;; THE KEY IS A WHOLE NUMBER, as APersistentVector.invoke asks (Util.isInteger): any other key is Clojure's
+        ;; IllegalArgumentException "Key must be integer". MEASURED before (2026-12-25, pair 7e9b17a4afec7c58): ([10 20 30]
+        ;; 1.5) answered 20; nil, :a and 1/2 threw nth's own refusal; (v 1N) was refused too, where Clojure answers. An
+        ;; integral double still reads its element, as in ClojureScript, whose 1.0 is 1 (Clojure refuses it): the key
+        ;; carries no dialect here (docs/semantics.md, Calling a vector)
+        (wasm/when (kvecp f)
+          (wasm/when (ksw_iv a) (wasm/return (k7nthv f a)))   ;; an int: the call as it was
+          (wasm/set! k (nkind a))
+          (wasm/when (wasm/= k 2)   ;; a BigInt: its long
+            (wasm/when (wasm/zero? (xb_fits a)) (wasm/return (nthv_oob a)))
+            (wasm/set! a (mk_lng (xb_i64 a)))
+            (wasm/set! k 0))
+          (wasm/when (wasm/= k 1)
+            (wasm/set! d (wasm/f64-load a :offset 16))
+            (wasm/when (wasm/bit-and (wasm/= (wasm/f64-trunc d) d) (wasm/< (wasm/f64-abs d) (wasm/f64-const "9223372036854775808")))
+              (wasm/set! k 0)))
+          (wasm/when k   ;; "Key must be integer"
+            (pthrow_cls (cls_iae) (scat (mklit (wasm/i64-const "0x7473756d2079654b") (wasm/i64-const "0x65746e6920656220") 16) (mklit 7497063 0 3))))
+          (wasm/return (k7nthv f a)))
+        (leg_W2 f a 0)))
      ;; ── THE READ, ONE DOOR ── end
+     ;; ── THE SEAL MISS AT ITS CROSSINGS (eve.vs) ── THE PAGE FAULT'S CATCH SITE once more, for the two rows that seal a
+     ;; pending block before they read its digest: the child whose page is not here is faulted in, or the row throws and
+     ;; the block stays pending. Last in the module, so no earlier function's index moves
+     (wasm/defn- pg_seal_now [a0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_seal_now a0))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     (wasm/defn- pg_seal_verify [a0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_seal_verify a0))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; ── THE SEAL MISS AT ITS CROSSINGS ── end
+     ;; ── A SEQUENCE AS A KEY (2026-12-26) ── appended, so no function index moves.
+     ;; key_seq(x) → the vector of x's items when x is a sequence no kernel root holds: a lazy one or a cons on one
+     ;; ($lzfam_p), a builder's SEQ or LIST view ($seqp), a line range or a line view ($lrp, $lvp); else 0. A Java array and a
+     ;; plain builder are no SEQ view: they keep the key they had, their address. MEASURED before (pair 12eacccabeb68a19):
+     ;; (count (frequencies (partition 2 1 [1 2 1 2 1]))) 4, Clojure 2; (count (set [(range 3) (range 3) [0 1 2]])) 3, Clojure 1;
+     ;; and pr-str of a map with a lazy key ended the program (unreachable).
+     ;; The items are realized here, so the program's own code may run, throw, or build maps: no caller holds a pin or a root
+     ;; it has begun to write when it asks for a key, and a literal's side block is already used under a program that a serve
+     ;; runs ($kvl_side's IN-USE WORD, the data stack's nested runs). Code that throws inside a map literal leaves that
+     ;; literal's side block, the in-use word and the keys minted before it behind: later literals take their own block; no
+     ;; answer changes. The vector is a block of the open scope, as $kcanon's copies are; the kernel's `tkr` keeps the first of
+     ;; each content. An unbounded sequence never ends here, also as a key of a small literal, which Clojure does not read.
+     (wasm/defn- key_seq [x]
+       (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-or (lzfam_p x) (seqp x)) (wasm/bit-or (lrp x) (lvp x))))
+         (wasm/return 0))
+       (items_vec x))
+     ;; ── A SEQUENCE AS A KEY ── end
+     ;; ── THE TRANSIENT VECTOR'S STORE ── (append after the module's last wasm/defn: no landed index moves)
+     ;; element j (< n, the caller's bound; n = $acc_len b) of the transient vector b (kind 0, no SEQ view) set to x:
+     ;; $f1131's store of value slots, without its second reading of the index, the bound and the class
+     (wasm/defn- tv_set {:return :none} [b j n x]
+       (wasm/let [d 0 a 0]
+         (wasm/set! d (acc_data b))
+         (wasm/set! a (wasm/+ (wasm/+ d 24) (wasm/shl j 2)))
+         (pstore d a (wasm/i32-load a) x)))
+     ;; ── UTF-8 VALID END ── appended after every function the module had, so no function index moves
+     ;; the first byte index >= k at which the string bs stops being UTF-8 a JDK decoder accepts, or its byte length when it
+     ;; is valid to the end. The rules are $utf8_width's (the one walker of this module), with one difference: a lone
+     ;; surrogate (ED A0-BF xx) is a character there and malformed here. A character cut off by the end stops at its first
+     ;; byte, so a caller can keep it for the next bytes. A leaf whose index word says ASCII answers without a read
+     (wasm/defn rt_utf8_valid_end {:export "prog:vs.core/rt-utf8-valid-end"} [bs k]
+       (wasm/let [n 0 i 0 p 0 w 0]
+         (cs_str bs)
+         (wasm/set! n (kernel/string_length bs))
+         (wasm/set! i (uzp k))
+         (wasm/when (wasm/>=u i n) (wasm/return (cbox_i32 n)))
+         (wasm/when (six_leafp bs)
+           (wasm/when (wasm/= (kernel/ks_atomic_load32 (wasm/+ bs 20)) 1) (wasm/return (cbox_i32 n))))
+         (wasm/set! p (str_flat bs))
+         (wasm/block done
+           (wasm/loop l
+             (wasm/block ascii
+               (wasm/loop a
+                 (wasm/br-if ascii (wasm/>u (wasm/+ i 8) n))
+                 (wasm/when (wasm/zero? (wasm/bit-and (wasm/i64-load (wasm/+ p i)) (wasm/i64-const "-9187201950435737472")))
+                   (wasm/set! i (wasm/+ i 8))
+                   (wasm/br a))))
+             (wasm/br-if done (wasm/>=u i n))
+             (wasm/set! w 1)
+             (wasm/when (wasm/>=u (wasm/i32-load8-u (wasm/+ p i)) 128)
+               (wasm/set! w (utf8_width p n i))
+               (wasm/br-if done (wasm/= w 1))
+               (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ p i)) 237)
+                 (wasm/br-if done (wasm/>=u (wasm/i32-load8-u (wasm/+ p (wasm/+ i 1))) 160))))
+             (wasm/set! i (wasm/+ i w))
+             (wasm/br l)))
+         (wasm/when (wasm/not= p (wasm/+ bs 24)) (free_sized p (wasm/+ n 1)))   ;; a rope's copy ($str_flat)
+         (cbox_i32 i)))
+     ;; ── UTF-8 VALID END ── end
+     ;; ── THE TEXT KEY'S DOOR ── appended, so no function index moves.
+     ;; $txt_door [c k nf]: the read of a string, a symbol or a char k in the plain map c, by $pm_hm_get3 — the probe core's long
+     ;; path ends at for such a key; c itself is "no door", as rt-get-door's. The receiver's tests are the integer arm's of
+     ;; $get_door_g: a MAP root of typed kind below 2, a set's too; a sorted one goes the long way. A string leaf or a char is
+     ;; no fn, atom, volatile, struct or array, which the long path asks of every key. MEASURED before (2026-12-31, callgrind,
+     ;; `get` in a map of two): 5,068 instructions a string key, 986 of them this probe; 8,089 a char's, 3,463
+     (wasm/defn- txt_door [c k nf]
+       (wasm/when (wasm/<=u k 65535) (wasm/return c))
+       (wasm/when (wasm/>=u k (wasm/- (wasm/shl (wasm/memory-size) 16) 28)) (wasm/return c))
+       (wasm/when (wasm/not= (wasm/i64-load k) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/when (wasm/not= (wasm/i32-load k) 1667787878) (wasm/return c)))             ;; 'chlf'
+       (wasm/when (wasm/not= (mm_rcv c) 1) (wasm/return c))
+       (pm_hm_get3 c k nf))
+     ;; $dskey's leaf of the char k, n bytes (1 to 4): $ch_key's [1][0x04][its bytes], in a run of the data stack; 0 for no room
+     (wasm/defn- dskey_char [k n]
+       (wasm/let [b 0]
+         (wasm/when (wasm/>u n 4) (wasm/return 0))
+         (wasm/set! b (kernel/tally_ds_run (wasm/+ n 26)))
+         (wasm/when (wasm/zero? b) (wasm/return 0))
+         (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))
+         (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)
+         (wasm/i32-store b (wasm/+ n 2) :offset 16)
+         (wasm/i32-store b 0 :offset 20)
+         (wasm/i32-store8 b 1 :offset 24)
+         (wasm/i32-store8 b 4 :offset 25)
+         (wasm/memory-copy (wasm/+ b 26) (wasm/+ k 24) n)
+         b))
+     ;; ── THE TEXT KEY'S DOOR ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

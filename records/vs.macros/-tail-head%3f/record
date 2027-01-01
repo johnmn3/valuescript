@@ -1,0 +1,30 @@
+vs-record 1
+name vs.macros/-tail-head?
+source src/vs/macros.vs
+span sha256:2c0bff8bd801f16726dbdf695faf445caf7071a35456fd7b7d4a29a29778e537 402
+module fn fn.wasm sha256:23f43f031a32c71db69b7fe1f353cc868e19c66188f1cf8c4daf8af1afeb8696 7058 kind=1
+leaf fn 0 "if"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "if-not"
+leaf fn 3 "if-let"
+leaf fn 4 "if-some"
+leaf fn 5 "do"
+leaf fn 6 "let"
+leaf fn 7 "let*"
+leaf fn 8 "when"
+leaf fn 9 "when-not"
+leaf fn 10 "when-let"
+leaf fn 11 "when-some"
+leaf fn 12 "when-first"
+leaf fn 13 "cond"
+leaf fn 14 "condp"
+leaf fn 15 "case"
+leaf fn 16 "and"
+leaf fn 17 "or"
+inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-tail-head?" ["nm"] [1 :let "or__0" [2 :call "vs.macros/-val-eq" [3 :var "nm"] [4 :const :other]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "vs.macros/-val-eq" [10 :var "nm"] [11 :const :other]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :call "vs.macros/-val-eq" [17 :var "nm"] [18 :const :other]] [19 :if [20 :var "or__2"] [21 :var "or__2"] [22 :let "or__3" [23 :call "vs.macros/-val-eq" [24 :var "nm"] [25 :const :other]] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :let "or__4" [30 :call "vs.macros/-val-eq" [31 :var "nm"] [32 :const :other]] [33 :if [34 :var "or__4"] [35 :var "or__4"] [36 :let "or__5" [37 :call "vs.macros/-val-eq" [38 :var "nm"] [39 :const :other]] [40 :if [41 :var "or__5"] [42 :var "or__5"] [43 :let "or__6" [44 :call "vs.macros/-val-eq" [45 :var "nm"] [46 :const :other]] [47 :if [48 :var "or__6"] [49 :var "or__6"] [50 :let "or__7" [51 :call "vs.macros/-val-eq" [52 :var "nm"] [53 :const :other]] [54 :if [55 :var "or__7"] [56 :var "or__7"] [57 :let "or__8" [58 :call "vs.macros/-val-eq" [59 :var "nm"] [60 :const :other]] [61 :if [62 :var "or__8"] [63 :var "or__8"] [64 :let "or__9" [65 :call "vs.macros/-val-eq" [66 :var "nm"] [67 :const :other]] [68 :if [69 :var "or__9"] [70 :var "or__9"] [71 :let "or__10" [72 :call "vs.macros/-val-eq" [73 :var "nm"] [74 :const :other]] [75 :if [76 :var "or__10"] [77 :var "or__10"] [78 :let "or__11" [79 :call "vs.macros/-val-eq" [80 :var "nm"] [81 :const :other]] [82 :if [83 :var "or__11"] [84 :var "or__11"] [85 :let "or__12" [86 :call "vs.macros/-val-eq" [87 :var "nm"] [88 :const :other]] [89 :if [90 :var "or__12"] [91 :var "or__12"] [92 :let "or__13" [93 :call "vs.macros/-val-eq" [94 :var "nm"] [95 :const :other]] [96 :if [97 :var "or__13"] [98 :var "or__13"] [99 :let "or__14" [100 :call "vs.macros/-val-eq" [101 :var "nm"] [102 :const :other]] [103 :if [104 :var "or__14"] [105 :var "or__14"] [106 :let "or__15" [107 :call "vs.macros/-val-eq" [108 :var "nm"] [109 :const :other]] [110 :if [111 :var "or__15"] [112 :var "or__15"] [113 :call "vs.macros/-val-eq" [114 :var "nm"] [115 :const :other]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

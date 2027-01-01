@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/method-recurs
+source src/vs/macros.vs
+span sha256:a31fff4f5e5241292477a37440596126f430a0a002a174792e21cf6ae3273d63 172
+module fn fn.wasm sha256:c1f8c5d99756c2c8ee77188440301ea6635b7d574b1d5f80bb47060b48594bf0 648 kind=1
+module clo-ceaec839b3c70e93 clo-ceaec839b3c70e93.wasm sha256:4d48089e0ee3f560c3e6bfec7e6f5ef0e5b054e721063c55ed5adb9b6b9ee8e1 382 kind=1 cid=clo-ceaec839b3c70e93 capc=0 argc=1
+leaf fn 0 "clo-ceaec839b3c70e93"
+leaf fn 1 "vs.macros/-method-recur"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "vs.macros/-method-recur-items"
+leaf clo-ceaec839b3c70e93 0 "vs.form-runtime/formCount"
+leaf clo-ceaec839b3c70e93 1 "greater-than"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/method-recurs" ["form" "start" "cljs"] [1 :let "r" [2 :call "vs.macros/-method-recur-items" [3 :var "form"] [4 :var "start"] [5 :var "cljs"] [6 :fn []] [7 :any "op var"]] [8 :if [9 :any "no-axiom nil?"] [10 :var "form"] [11 :var "r"]]]]
+cost none :any 7
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

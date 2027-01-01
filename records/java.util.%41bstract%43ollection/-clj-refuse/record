@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.AbstractCollection/-clj-refuse
+source src/java/util/AbstractCollection.vs
+span sha256:366d59a9d8cb3cf46a2abfcd5436276cb2f82df0ac1be746b1ed6a11d8a5f3bb 189
+module fn fn.wasm sha256:6caf3b8162be6e9424e45dd800f90abe3e5bac0a92a42345bef544d3e27259ac 779 kind=1 arity=66
+leaf fn 0 " not supported on this type: "
+leaf fn 1 "vs.interop/class-name-of"
+leaf fn 2 "[.$]"
+leaf fn 3 "vs--regex"
+leaf fn 4 "clojure.string/split"
+leaf fn 5 "last"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.UnsupportedOperationException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.AbstractCollection/-clj-refuse" ["what" "this"] [1 :call "vs.interop/throw!" [2 :const :other] [3 :any "no-axiom str"]]]
+cost none :any 3
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

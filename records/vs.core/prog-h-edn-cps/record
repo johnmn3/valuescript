@@ -2,18 +2,21 @@ vs-record 1
 name vs.core/prog-h-edn-cps
 source src/vs/core.vs
 span sha256:3028d14ac53397927c4923db9a29384061c7d38ccf3b623fcb3894c15a7194ea 255
-module fn fn.wasm sha256:12a92881cd634c7b0befbf2fe9cb54dc8b7fb3ba93aacada5b079f57327440ec 801 kind=1
+module fn fn.wasm sha256:5d910ef7e87fb6928a73ccf44487480ad92a526bd1013b1050f3d745f74c212c 1129 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "vs.core/rt-ssub"
-leaf fn 3 "vs.core/rt-first-char"
-leaf fn 4 "vs.core/rt-char-code"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-accvec"
+leaf fn 2 "vs.core/rt-str-byte-at"
+leaf fn 3 "vs.core/rt-char-of-code"
+leaf fn 4 "vs.core/rt-ssub"
+leaf fn 5 "vs.core/rt-first-char"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-char-code"
+leaf fn 8 "vs.core/rt-accpush"
+leaf fn 9 "vs.core/rt-accvec"
 inline vs.core/prog-h-cs-char-at
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-edn-cps" ["s"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "c" [10 :any "no-axiom vs.core/prog-h-cs-char-at"] [11 :any "op do"]] [12 :any "no-axiom vs.core/rt-accvec"]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

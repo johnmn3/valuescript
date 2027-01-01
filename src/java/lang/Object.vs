@@ -9,14 +9,9 @@
 (defn string-hash
   "String.hashCode of s: s[0]*31^(n-1) + … + s[n-1] in int arithmetic, over UTF-16 code units"
   [s]
-  (reduce (fn [h cp]
-            (if (> cp 65535)
-              (let [v (- cp 65536)
-                    h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
-                (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
-              (bit-or (+ (* 31 h) cp) 0)))
-          0
-          (map int s)))
+  ;; the kernel's own ($str_hashcode), through the one door it has: hash-combine is seed ^ (h + 0x9e3779b9 + (seed << 6) +
+  ;; (seed >> 2)), h a string's hashCode; of seed 0, h + 0x9e3779b9
+  (bit-or (+ (hash-combine 0 s) 1640531527) 0))
 
 (def counter (atom 0))
 

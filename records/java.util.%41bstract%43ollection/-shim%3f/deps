@@ -1,5 +1,2 @@
-get
-map?
-string?
-vs.macros/and-core
+vs.interop/java-object?
 vs.macros/defn-core

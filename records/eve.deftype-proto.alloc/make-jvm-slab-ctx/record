@@ -7,7 +7,7 @@ module fn fn.wasm sha256:dc1f6488be3b660f40dba8ba210d206d13aaf237ad52d75766e5842
 module fn.1 fn.1.wasm sha256:28400ee2c057bfeda00c783764a2446635b025229141355b80270cef4d3529c9 657 kind=1 arity=69
 module fn.2 fn.2.wasm sha256:421516bfdf5a2fd6977c31f7a96c3f933899d771c43ab9d9e27da7c477f62a5f 709 kind=1 arity=70
 module fn.3 fn.3.wasm sha256:1218315f114b1e0961b633c4342dd04821939352ac7e37c8929c84f40c9fa048 736 kind=1 arity=71
-module fn.4 fn.4.wasm sha256:7c94815d24602a9a14bc6e698996109ca7f354040437d2cb9498651a98585fac 12755 kind=1 arity=72
+module fn.4 fn.4.wasm sha256:eebcd0b852a5fef59f8bbf22136f6f695ba42c6437074aa25f43786ce661380c 12721 kind=1 arity=72
 leaf meta 0 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,7 +45,7 @@ leaf fn.4 2 "vs.core/rt-lng-bits"
 leaf fn.4 3 "int-array"
 leaf fn.4 4 "object-array"
 leaf fn.4 5 "vs.core/rt-scope-open-mark"
-leaf fn.4 6 "vs.core/rt-nth-door"
+leaf fn.4 6 "vs.core/rt-nth-ix"
 leaf fn.4 7 "vs.core/prog--nth--2"
 leaf fn.4 8 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
 leaf fn.4 9 "lookup-value"
@@ -110,4 +110,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/make-jvm-slab-ctx" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

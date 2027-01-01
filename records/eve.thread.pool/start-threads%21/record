@@ -6,7 +6,7 @@ module meta meta.wasm sha256:bf06ec4ebfda6a6a58b701a5bf7d48e361550093186353f43ab
 module value value.wasm sha256:fcb31fd71ea5f0be56a5716aa5fa790ba970eb8f17a73d49765269bd3cb1952f 525 kind=2
 module meta.1 meta.1.wasm sha256:6fcc757b0083ca4705931c764b7a6eedffc6163f4ab98075442a10cd537a89a5 702 kind=0
 module fn fn.wasm sha256:19f8e43446f4c0ad069ea368b8259a0646908179492a9b72ac4adf31e97f3159 506 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:d48655a050f7447f3cdade60f88ade026dfa665280d571ebbb43e7348a880976 6610 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:fa6a1e574dcebaa29401837cf7e1d1c5617b9fdb755265bd3b2cee2b9418a765 6512 kind=1 arity=67
 leaf meta 0 "eve.thread.pool/start-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,8 +87,8 @@ leaf fn.1 39 "vs.core/rt-count-raw"
 leaf fn.1 40 "vs.core/char-count"
 leaf fn.1 41 "seq"
 leaf fn.1 42 "first"
-leaf fn.1 43 "vs.core/rt-lng-bits"
-leaf fn.1 44 "vs.core/rt-nth-door"
+leaf fn.1 43 "vs.core/rt-nth-ix"
+leaf fn.1 44 "vs.core/rt-lng-bits"
 leaf fn.1 45 "vs.core/prog--nth--2"
 leaf fn.1 46 "\x02:eve.thread/op"
 leaf fn.1 47 "\x02:desc"
@@ -115,4 +115,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/start-threads!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

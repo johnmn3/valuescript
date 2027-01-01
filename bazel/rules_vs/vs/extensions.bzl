@@ -37,8 +37,6 @@ exports_files(glob([
     "tree/src/engine/aot/vs-interp.sigs",
     "tree/src/engine/aot/test/*.c",
     "tree/src/engine/aot/test/embed/*.c",
-    "tree/src/engine/emit-c/spike/modc/*.java",
-    "tree/src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
     "tree/src/term/hosts/c/*.c",
     # lane R8's cc-wasm and cc-wasm-boot (//engine:cc-wasm, //engine:cc-wasm-boot)
     "tree/toolchain/cc-wasm/*.c",

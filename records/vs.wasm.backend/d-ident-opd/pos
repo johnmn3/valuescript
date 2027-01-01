@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 50 2 70 vs.jit-wasm/call-arg
-b0+120 2 2 33 2 75 vs.wasm.backend/d-emit-typed
-b0+159 2 2 19 2 76
-b0+163 0 0 0 0 0
+b0+11 2 2 50 2 70
+b0+111 2 2 33 2 75 vs.wasm.backend/d-emit-typed
+b0+150 2 2 19 2 76
+b0+154 0 0 0 0 0

@@ -372,8 +372,29 @@
               (recur e (conj out (.slice m r e))))
             (recur (inc q) out)))))))
 
+(defn- never-read?
+  "is the form at `i` one that is not evaluated: a `(comment …)`, or one behind `#_`"
+  [s i n]
+  (let [h (inc i)
+        h (if (starts-at? s h "clojure.core/") (+ h 13) h)
+        e (+ h 7)]
+    (or (and (starts-at? s h "comment") (or (>= e n) (= 41 (.charCodeAt s e)) (contains? space-bytes (.charCodeAt s e))))
+        (loop [b (dec i)]
+          (cond (< b 1) false
+                (contains? space-bytes (.charCodeAt s b)) (recur (dec b))
+                :else (and (= 95 (.charCodeAt s b)) (= 35 (.charCodeAt s (dec b)))))))))
+
+(defn- form-end "past the bracket that closes the one at `i`; n when none does" [s i n]
+  (loop [j (inc i) depth 1]
+    (cond (= depth 0) j
+          (>= j n) n
+          :else (let [c (.charCodeAt s j)] (recur (inc j) (cond (= c 40) (inc depth) (= c 41) (dec depth) :else depth))))))
+
 (defn top-level-requires
-  "The libraries the require and use forms of `src` quote, outside strings and comments — vs-wasm-leg
+  "The libraries the require and use forms of `src` quote, outside strings and comments, a `(comment …)` and a form behind
+   `#_` among them: Clojure evaluates neither. MEASURED before (2026-12-31, usermanager): next.jdbc.connection's rich comment
+   requires next.jdbc.sql, which requires next.jdbc, which requires next.jdbc.connection, so next.jdbc.sql was compiled before
+   the file it calls; of three small files of that shape one's macro call was compiled as a function's — vs-wasm-leg
    ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
    `(quote a.b)`, `(quote [a.b …])`."
@@ -383,11 +404,11 @@
     (loop [i 0 out []]
       (if (>= i n)
         out
-        (if (= 40 (.charCodeAt s i))
-          (if-let [e (require-form-end s i n)]
-            (recur e (into out (quoted-libs (.slice s i e))))
-            (recur (inc i) out))
-          (recur (inc i) out))))))
+        (cond (not= 40 (.charCodeAt s i)) (recur (inc i) out)
+              (never-read? s i n) (recur (form-end s i n) out)
+              :else (if-let [e (require-form-end s i n)]
+                      (recur e (into out (quoted-libs (.slice s i e))))
+                      (recur (inc i) out)))))))
 
 ;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
 

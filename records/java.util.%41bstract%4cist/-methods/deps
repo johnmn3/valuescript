@@ -18,7 +18,6 @@ count
 empty?
 every?
 filter
-get
 java.util.AbstractCollection/-contains?
 java.util.AbstractCollection/-fn1
 java.util.AbstractCollection/-index-of
@@ -54,6 +53,7 @@ vs.core/num-integer?
 vs.core/rt-drop-own
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
+vs.interop/class-name-of
 vs.interop/throw!
 vs.macros/cond-core
 vs.macros/doseq-core

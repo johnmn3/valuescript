@@ -1,0 +1,33 @@
+vs-record 1
+name eve.compare/named-compare
+source vendor/eve/src/eve/compare.cljc
+span sha256:03b5b0e21365815794320dcefda37581b9519a16cbae571c162bb6e2040c88d4 152
+module meta meta.wasm sha256:339e99919379d6d97206b304c12fdae32e3a0dafa490bf0930513ae5e35bafc4 798 kind=0
+module fn fn.wasm sha256:fe06d6594d2ae90e6fc02582d26d3a51316dade556c9935608b9483b296572f0 665 kind=1 arity=66
+leaf meta 0 "eve.compare/named-compare"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.compare"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01named-compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "namespace"
+leaf fn 1 "compare"
+leaf fn 2 "vs.core/num-zero?"
+leaf fn 3 "name"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.compare/named-compare" ["a" "b"] [1 :let "n" [2 :any "no-axiom clojure.core/compare"] [3 :if [4 :any "no-axiom vs.core/num-zero?"] [5 :any "no-axiom clojure.core/compare"] [6 :var "n"]]]]
+cost none :any 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

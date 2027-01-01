@@ -3,7 +3,7 @@ name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
 module meta meta.wasm sha256:4654a6ebebe2081c109f0750670037fec07d9d49632416cf42fbdfa6509172e6 1014 kind=0
-module fn fn.wasm sha256:7f940a72673253a62909888364f3f55064d337368f41bacd3099e9731412fb5f 4232 kind=1 arity=65
+module fn fn.wasm sha256:15f6c12821e695868fe9d1046dee35dd93ade84ebe93095162e0015f1a0408bc 1497 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,33 +39,18 @@ leaf fn 10 "\x02:p"
 leaf fn 11 "\x02:width"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "alength"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "vs.core/rt-get-door"
-leaf fn 17 "vs.core/prog--get--2"
-leaf fn 18 "deref"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "vs.core/num-gt"
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vs.core/num-max"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-double"
-leaf fn 25 "aget"
-leaf fn 26 "aset"
-leaf fn 27 "vs.core/num-lt"
-leaf fn 28 "vs.core/rt-drop-own"
-leaf fn 29 "vs.core/rt-reset-door"
-leaf fn 30 "vs.core/prog--reset!--2"
-leaf fn 31 "binary?"
-leaf fn 32 "binary-ubyte"
-leaf fn 33 "vs.core/num-bnot"
-leaf fn 34 "vs.core/num-ubyte"
+leaf fn 14 "[B"
+leaf fn 15 "vs.interop/for-name"
+leaf fn 16 "vs.interop/instance-of?"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "vs.core/num-ulong"
+leaf fn 20 "eve.flat-io/buf-bytes"
 inline eve.flat-io/buf
-inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/grown-buf" ["ctx"] [1 :let "old" [2 :any "no-axiom vs.core/rt-field2"] [3 :let "w" [4 :call "eve.flat-io/buf" [5 :if [6 :any "no-axiom vs.core/rt-field"] [7 :const 4] [8 :const 2]]] [9 :any "op do"]]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

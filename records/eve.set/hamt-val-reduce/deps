@@ -1,4 +1,5 @@
 ==
+clojure.core/double
 clojure.core/merge
 eve.deftype-proto.alloc/NIL_OFFSET
 eve.hamt-util/popcount32
@@ -13,9 +14,12 @@ list
 reduced?
 vs.core/num-add
 vs.core/num-equals
+vs.core/num-float?
 vs.core/num-ge
 vs.core/num-inc
 vs.core/num-int
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-mul
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

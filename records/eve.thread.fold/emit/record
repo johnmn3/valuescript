@@ -3,7 +3,7 @@ name eve.thread.fold/emit
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3e6e0be75f6378de024318dd463acfd8c2d86687568c727a27bc5bbc2a9b5add 233
 module meta meta.wasm sha256:ed43453e9ace01ca83fc095c142de0fa456b5727541f826708ae8bb6460bb6dd 955 kind=0
-module fn fn.wasm sha256:8ca45ef29bbf44b518e1e1c5c215714b634c41cb0edd63c015d32662ca3b7e46 1189 kind=1 arity=67
+module fn fn.wasm sha256:de066ae981cf1874d6160eefbe32c5b0fbf1a9b4af11b61de67d07911d705f9a 1227 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/emit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,15 +26,16 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/rt-nth-ix"
 leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "clo-6fc871fdb28811de"
 leaf fn 5 "lazy-seq*"
 leaf fn 6 "cons"
 leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-nth-door"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:seq [:any [:no-summary "vs.core/prog--nth--2"]]] t2 t3] [:Num t1]] [:fn [[t0 t1 [:fn [[] t2]]] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/emit" ["v" "i" "more"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "i"] [4 :any "count-receiver"]] [5 :any "no-axiom cons"] [6 :any "op call"]]]
 cost none :any 4
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/le-feed-ok?
+source src/vs/analyzer.vs
+span sha256:493cc51b237b705a018b2d09a5e6af353f56c30a9140b2fb975ff3e6d9a0fd22 109
+module fn fn.wasm sha256:efa5a9af1507e0f5dc93ee82fbdb3dd24ffaf9b2eeaac8b86e7058b9f2c3bba5 1672 kind=1
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-int32?"
+leaf fn 2 "vs.core/rt-litkind"
+leaf fn 3 "values-equal"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/le-arith-name?"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+inline vs.analyzer/le-arith?
+inline vs.analyzer/zl-long-lit?
+inline vs.analyzer/zl-plain?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-feed-ok?" ["y" "locals" "ns"] [1 :if [2 :call "vs.analyzer/zl-long-lit?" [3 :var "y"]] [4 :const :other] [5 :if [6 :call "vs.analyzer/zl-plain?" [7 :var "y"]] [8 :const :other] [9 :call "vs.analyzer/le-arith?" [10 :var "y"] [11 :var "locals"] [12 :var "ns"]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

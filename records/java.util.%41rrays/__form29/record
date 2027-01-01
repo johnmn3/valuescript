@@ -1,8 +1,8 @@
 vs-record 1
 name java.util.Arrays/__form29
 source src/java/util/Arrays.vs
-span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
-module meta meta.wasm sha256:2407b74a4771d12ca5f71ec055f98dd7efdf97339dd04a5ecbc8ec388716f834 2166 kind=0
+span sha256:c4e42c10010821b80d7e0b839eb764555ab4b0ec9eff58b403c123a1d8f39666 1586
+module meta meta.wasm sha256:c84c439cc758b4bf8d6fa613a878992c11d1537669e3382d36f3a14346e18aef 2166 kind=0
 leaf meta 0 "java.util.Arrays$ArrayList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -15,13 +15,13 @@ leaf meta 8 "java.lang.Iterable"
 leaf meta 9 "java.io.Serializable"
 leaf meta 10 "vs.core/rt-vec-lit"
 leaf meta 11 "size"
-leaf meta 12 "clo-97ce7304949c93d2"
+leaf meta 12 "clo-dfb7cb69f7c8c6ea"
 leaf meta 13 "isEmpty"
-leaf meta 14 "clo-75142ed5b1f9b62f"
+leaf meta 14 "clo-6680a0e324c503a9"
 leaf meta 15 "get"
 leaf meta 16 "clo-6d144c9120a94535"
 leaf meta 17 "set"
-leaf meta 18 "clo-681f1a647c939940"
+leaf meta 18 "clo-072b00bc9fc49ad6"
 leaf meta 19 "contains"
 leaf meta 20 "clo-3a1545fd90bd52f5"
 leaf meta 21 "indexOf"
@@ -36,7 +36,7 @@ leaf meta 29 "clo-636800ed95001c3b"
 leaf meta 30 "forEach"
 leaf meta 31 "clo-4b58711138ebc10f"
 leaf meta 32 "sort"
-leaf meta 33 "clo-fb211dae72091a4a"
+leaf meta 33 "clo-d3d5db7642cfed1e"
 leaf meta 34 "equals"
 leaf meta 35 "clo-7839c96a9bb441b4"
 leaf meta 36 "hashCode"
@@ -64,6 +64,7 @@ inline java.util.Arrays/-list-v
 inline java.util.Arrays/-sort-array
 inline java.util.Arrays/-writable!
 inline java.util.Iterator/-over
+inline vs.interop/field
 inline vs.interop/throw!
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

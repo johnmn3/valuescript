@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-print-text?
 source src/vs/core.vs
-span sha256:8e2a4a1d90d33a5bf67cec27feaec2cb637c4eb813b50c45f9d71acf7dc86be3 365
-module fn fn.wasm sha256:4ae38634c1f5942ea09f586e428d9f54a881a1c89fb0c92d927abee3694c7a12 2140 kind=1
+span sha256:bf763477133e07d348fd3520acdb8f0d0b6c002dbe1f76c3efdb8cd07f1c0e9d 397
+module fn fn.wasm sha256:06d85139d7c05ca9471523934c74bf7f036a120ccf149031da830bb469142ae1 2565 kind=1
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-char?"
 leaf fn 2 "vs.core/prog-h-cpr-coll?"
@@ -15,10 +15,17 @@ leaf fn 8 "vs.core/prog--first"
 leaf fn 9 "vs.core/prog-h-print-text?"
 leaf fn 10 "vs.core/prog--next"
 leaf fn 11 "vs.core/rt-map-vals"
+leaf fn 12 "vs.core/rt-typed-kind"
+leaf fn 13 "values-equal"
+leaf fn 14 " vs-print-bare"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "vs.core/rt-call1"
+inline vs.core/prog-h-print-bare
 inline vs.core/prog-h-print-text-seq?
 type 1 [:fn [[[:any :recursive-type]] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-print-text?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-char?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/prog-h-cpr-coll?"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-map?"] [12 :any "no-axiom not"] [13 :const :other]] [14 :if [15 :any "no-axiom vs.core/prog-h-print-text-seq?"] [16 :const :other] [17 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [18 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [19 :const :other]]]]]
+cost cir [0 :defn "vs.core/prog-h-print-text?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-char?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/prog-h-cpr-coll?"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-map?"] [12 :any "no-axiom not"] [13 :const :other]] [14 :if [15 :any "no-axiom vs.core/prog-h-print-text-seq?"] [16 :const :other] [17 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [18 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [19 :any "no-axiom not"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

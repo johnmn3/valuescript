@@ -4,7 +4,10 @@
  * only (out/prepared), never the REPL; the REPL's own first launch the REPL (out/prepared-repl). It FAILS if `vs -e`
  * prepares the REPL again (MEASURED 2026-12-13 on a fresh clone at 3298335813a: 31.5 s of the first -e's 70.0 s were the
  * REPL's two bake-image runs). Also the fresh-install notice: with release/RELEASE.edn and nothing installed, the hint
- * is `vs hydrate`, not "`vs upgrade` moves up".
+ * is `vs hydrate`, not "`vs upgrade` moves up". And A NEW ENGINE IS TRIED BEFORE IT IS USED (vs.c engine_tried): this <aot>'s
+ * own engine passes; one whose translator dies, whose answer is wrong or whose compiled program dies ends the launch with 69,
+ * names the commit to go back to, prepares nothing, and is tried again by the next launch. Until 2026-12-26 each of them was
+ * "done".
  *
  * A scratch tree holds a copy of every ENGINE_SOURCES file, this <aot>'s out/vs and a manifest written for the copy,
  * so the engine is current; its launcher is a stub vs-aot (/bin/true), so nothing runs or compiles.
@@ -72,6 +75,41 @@ static void expect(int ok, const char *what) {
   if (!ok) { FAILS++; printf("     stderr: %s\n", ERR); }
 }
 static int said(const char *s) { return strstr(ERR, s) != 0; }
+
+/* a pack unpacked `later` seconds from now, its vs-aot and vs-interp these scripts */
+static void unpacked(int later, const char *vsaot, const char *interp) {
+  char p[PATH_MAX * 2];
+  struct timeval tv[2];
+  const char *t[2] = {vsaot, interp}, *n[2] = {"vs-aot", "vs-interp"};
+  for (int i = 0; i < 2; i++) if (t[i]) {
+    snprintf(p, sizeof p, "%s/%s", OUTT, n[i]);
+    unlink(p);
+    put(p, t[i]);
+    chmod(p, 0755);
+  }
+  gettimeofday(&tv[0], 0);
+  tv[0].tv_sec += later;
+  tv[1] = tv[0];
+  snprintf(p, sizeof p, "%s/pin.unpacked", OUTT);
+  utimes(p, tv);
+}
+/* `prepared` and `worked` as of now + `later`: the pack before was prepared and right */
+static void stamps_now(int later) {
+  char p[PATH_MAX * 2];
+  const char *n[2] = {"prepared", "worked"};
+  struct timeval tv[2];
+  gettimeofday(&tv[0], 0);
+  tv[0].tv_sec += later;
+  tv[1] = tv[0];
+  for (int i = 0; i < 2; i++) { snprintf(p, sizeof p, "%s/%s", OUTT, n[i]); utimes(p, tv); }
+}
+/* a pack unpacked ten seconds ago into a clone that has prepared none */
+static void fresh(const char *vsaot, const char *interp) {
+  char p[PATH_MAX * 2];
+  const char *n[2] = {"prepared", "worked"};
+  unpacked(-10, vsaot, interp);
+  for (int i = 0; i < 2; i++) { snprintf(p, sizeof p, "%s/%s", OUTT, n[i]); unlink(p); }
+}
 
 int main(int argc, char **argv) {
   (void) argc;
@@ -144,7 +182,81 @@ int main(int argc, char **argv) {
   vs("-e '(+ 1 2)'");
   expect(said("`vs -e` evaluator") && !said("REPL start"), "a newer pack: -e prepares the evaluator again, not the REPL");
 
-  char cmd[PATH_MAX + 16];
+  /* a new engine is tried: this <aot>'s own, then three that do not work */
+  static const char HEAD[] = "0123456789abcdef0123456789abcdef01234567";
+  snprintf(p, sizeof p, "%s/tree/.git", T); mkdirs(p);
+  snprintf(p, sizeof p, "%s/tree/.git/HEAD", T); put(p, HEAD);
+  const char *own[] = {"vs-aot", "vs-interp", "vs-load"};
+  for (int i = 0; i < 3; i++) {
+    snprintf(p, sizeof p, "%s/%s", self, own[i]);
+    snprintf(q, sizeof q, "%s/%s", OUTT, own[i]);
+    copy(p, q, 0755);
+  }
+  unpacked(60, 0, 0);
+  vs("-e '(+ 1 2)'");
+  expect(!said("does not work") && said("preparing this install"), "this engine: tried, and prepared");
+  char worked[64] = "";
+  snprintf(p, sizeof p, "%s/worked", OUTT);
+  FILE *f = fopen(p, "r");
+  if (f) { size_t k = fread(worked, 1, sizeof worked - 1, f); worked[k] = 0; fclose(f); }
+  expect(!strcmp(worked, HEAD), "this engine: out/worked names the commit");
+  stamps_now(70);
+  int rc;
+  static const char *const dead = "#!/bin/sh\nif [ \"$1\" = --ir ]; then cp \"$2\" \"${0%/*}/seen.wasm\"; kill -SEGV $$; fi\nexit 1\n",
+                    *const says = "#!/bin/sh\necho 6765020295\n", *const lies = "#!/bin/sh\necho 6765020294\n",
+                    *const fine = "#!/bin/sh\ncase $1 in --ir) echo x.vsi ;; --cc-ready) ;; *) echo 6765020295 ;; esac\n",
+                    *const half = "#!/bin/sh\ncase $1 in --ir) echo x.vsi ;; --cc-ready) ;; *) kill -SEGV $$ ;; esac\n";
+  unpacked(80, dead, says);
+  rc = vs("-e '(+ 1 2)'");
+  expect(rc == 69 && said("does not work on this machine: its translator died of signal 11"), "a translator that dies: exit 69, said");
+  expect(said("`git checkout 0123456789ab`"), "a translator that dies: the version that worked is named");
+  expect(!said("preparing"), "a translator that dies: nothing is prepared");
+  rc = vs("-e '(+ 1 2)'");
+  expect(rc == 69 && said("does not work"), "a translator that dies: the next launch tries again");
+  unpacked(80, fine, lies);
+  rc = vs("");
+  expect(rc == 69 && said("a program it interpreted gave a wrong answer") && !said("preparing"), "a wrong answer, at the REPL: exit 69, said, nothing prepared");
+  unpacked(80, half, says);
+  rc = vs("--version");
+  expect(rc == 69 && said("a program it compiled died of signal 11"), "a compiled program that dies: the install, exit 69, said");
+  setenv("VS_ENGINE_CHECK", "0", 1);
+  vs("-e '(+ 1 2)'");
+  unsetenv("VS_ENGINE_CHECK");
+  expect(!said("does not work") && said("preparing this install"), "VS_ENGINE_CHECK=0: goes on without it");
+  unpacked(90, fine, says);
+  vs("-e '(+ 1 2)'");
+  expect(!said("does not work") && said("preparing this install"), "a pack that works after one that did not: tried, and prepared");
+  /* the user's own line straight after an unpack: the interpreted half alone, in the launch that prepares; after an install, none */
+  static const char *const notes = "#!/bin/sh\necho x >> \"${0%/*}/starts\"\ncase $1 in --ir) echo x.vsi ;; --cc-ready) ;; *) echo 6765020295 ;; esac\n";
+  fresh(half, says);
+  vs("-e '(+ 1 2)'");
+  expect(!said("does not work") && said("preparing this install") && stamp("prepared") && stamp("worked"),
+         "the first -e straight after an unpack: the compiled half is not tried, out/worked written");
+  fresh(half, says);
+  vs("--version");
+  rc = vs("--version");
+  expect(rc == 69 && said("a program it compiled died of signal 11"), "a compiled program that dies at the install: the next launch tries again");
+  fresh(notes, says);
+  vs("--version");
+  snprintf(q, sizeof q, "%s/starts", OUTT);
+  int n = 0, c;
+  if ((f = fopen(q, "r"))) { while ((c = getc(f)) != EOF) n += c == '\n'; fclose(f); }
+  expect(n >= 3 && said("preparing this install") && stamp("prepared") && stamp("worked"),
+         "the install, vs --version: both halves tried, out/prepared and out/worked written");
+  snprintf(q, sizeof q, "%s/starts", OUTT); unlink(q);
+  vs("-e '(+ 1 2)'");
+  expect(!said("preparing") && !stamp("starts"), "the first -e after the install: prepares nothing, starts nothing of the pack");
+  vs("upgrade");   /* this tree has no bin/vs: nothing brings an engine */
+  expect(stamp("vs"), "an upgrade that brings no engine leaves the one that stands");
+  /* the program tried is test/tried.wat's */
+  char cmd[PATH_MAX * 4];
+  snprintf(cmd, sizeof cmd, "wat2wasm %s/test/tried.wat -o %s/tried.wasm 2>/dev/null", aot, T);
+  if (system("command -v wat2wasm >/dev/null") == 0) {
+    int same = system(cmd) == 0;
+    snprintf(cmd, sizeof cmd, "cmp %s/tried.wasm %s/seen.wasm", T, OUTT);
+    expect(same && system(cmd) == 0, "the program tried is test/tried.wat");
+  } else printf("SKIP the program tried is test/tried.wat (no wat2wasm)\n");
+
   snprintf(cmd, sizeof cmd, "rm -rf %s", T);
   if (!FAILS && system(cmd) != 0) fprintf(stderr, "prepare-lazy-test: %s left behind\n", T);
   printf("prepare-lazy-test: %d failed\n", FAILS);

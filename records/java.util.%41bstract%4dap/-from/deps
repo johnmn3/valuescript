@@ -7,7 +7,7 @@ nil?
 reduce
 second
 vs.core/rt-kvmap-own
-vs.interop/new-object
+vs.interop/new-opaque
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/when-core

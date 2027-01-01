@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
 span sha256:f2457c5a211248652840315f936463c2bdc51c595f20ce62fe6421578527a719 473
-module fn fn.wasm sha256:de7ccf1e8e130cbf3ea9e64cabc4ca67abd3d57d811a333442e83bd943ed16d7 2367 kind=1
+module fn fn.wasm sha256:4280226daf330ed51e72a5e6985091ef4d9c10582258082a45592db49a8f75c0 1933 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
@@ -17,29 +17,22 @@ leaf fn 10 "vs.core/rt-nil"
 leaf fn 11 "vs.core/prog--assoc--3"
 leaf fn 12 "vs.core/prog--nth--3"
 leaf fn 13 "vs.core/prog-h-cs-text"
-leaf fn 14 "vs.core/rt-strlen"
-leaf fn 15 "vs.core/rt-accnew"
-leaf fn 16 "vs.core/rt-ssub"
-leaf fn 17 "vs.core/rt-first-char"
-leaf fn 18 "vs.core/rt-char-code"
-leaf fn 19 "vs.core/rt-accpush"
-leaf fn 20 "vs.core/rt-accvec"
-leaf fn 21 "vs.core/prog--contains?--2"
-leaf fn 22 "vs.core/rt-get-door"
-leaf fn 23 "vs.core/rt-text?"
-leaf fn 24 "vs.core/rt-str-char-at"
-leaf fn 25 "clojure.lang.ILookup"
-leaf fn 26 "valAt"
-leaf fn 27 "vs.core/prog-h-iface-method"
-leaf fn 28 "vs.core/-c2-get3"
-leaf fn 29 "vs.core/rt-call3"
-leaf fn 30 "vs.core/prog-h-edn-read"
+leaf fn 14 "vs.core/prog-h-edn-cps"
+leaf fn 15 "vs.core/prog--contains?--2"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/rt-text?"
+leaf fn 18 "vs.core/rt-str-char-at"
+leaf fn 19 "clojure.lang.ILookup"
+leaf fn 20 "valAt"
+leaf fn 21 "vs.core/prog-h-iface-method"
+leaf fn 22 "vs.core/-c2-get3"
+leaf fn 23 "vs.core/rt-call3"
+leaf fn 24 "vs.core/prog-h-edn-read"
 inline vs.core/prog--get--3
 inline vs.core/prog-h-cset-count
-inline vs.core/prog-h-edn-cps
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--clojure-edn--read-string--&" ["a"] [1 :let "n" [2 :any "no-axiom vs.core/prog-h-cset-count"] [3 :let "opts" [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom vs.core/prog--assoc--3"] [7 :any "no-axiom vs.core/prog--nth--3"]] [8 :let "s" [9 :any "no-axiom vs.core/prog--nth--3"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-nil"] [13 :let "r" [14 :any "no-axiom vs.core/prog-h-edn-read"] [15 :any "no-axiom vs.core/prog--nth--3"]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2lngbits
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f5b53d7b5baea8de543b5a3c2a1c1b283e10d9fff8c678bfe1300ebb5aee0bb9 98
-module kbody k1.body sha256:27a97f2baf1510599cdd77c98211977e6d70a73e5186a2176476efc7096d7475 12 mode=k1
+module kbody k1.body sha256:e1b673e5a4dadf8b0d1c4fcde1dbeadf6985a908a526e3cbbbc972b26481f24d 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-lng-bits"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

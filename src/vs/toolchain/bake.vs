@@ -2680,7 +2680,7 @@
 
 (defn data-segments
   "the data the cut carries, in section order: the region seed, every interned string's leaf (the kernel values' own
-   last, value-interns), the core-name roster with its table rooted at cell 508, the leaves of the leg and trap names
+   last, value-interns), the core-name roster with its table rooted at cell 508, the low regions' top at cell 188, the leaves of the leg and trap names
    the pair does not intern, the symbol table rooted at cell 65508 -> :segments (a vector of [off bytes])
    :frontier-end :region-seed :sym-segment; the nameless trap stubs now throw their leg name's canonical leaf"
   [c]
@@ -2695,7 +2695,11 @@
         _ (loop [i 0] (when (< i (count names)) (put-leaf-image rbuf (- (nth offs i) roster-at) cid (nth names i)) (recur (inc i))))
         _ (let [p (put-i32 rbuf (put-i32 rbuf (- table-at roster-at) (count names)) nband)]
             (loop [i 0 p p] (when (< i (count names)) (recur (inc i) (put-i32 rbuf p (nth offs i))))))
-        segs (conj (conj segs [roster-at rbuf]) [508 (i32-bytes table-at)])
+        ;; the roster's root, and the first region that holds data: regions 1 up to it are the kernel's for its bookkeeping
+        ;; (alloc.vs LOW_TOP_OFF, claim_low), whose bound LOW_END, and boot.vs lk_leafp's, is region 16's base
+        low-top (quot (- interned-base 65536) 1048576)
+        _ (when (not= low-top 16) (fail (str "the interned region starts in region " low-top ", not 16: alloc.vs LOW_END and boot.vs lk_leafp name 16")))
+        segs (conj (conj (conj segs [roster-at rbuf]) [508 (i32-bytes table-at)]) [188 (i32-bytes low-top)])
         frontier (+ table-at 8 (* 4 (count names)))
         ;; the leg and trap names every trap needs a leaf of
         texts (vec (set (concat (vals (:legs c)) ["vs.jit/emit-top-level"])))

@@ -13,6 +13,7 @@
   (:require [vs.interop :as i]
             [java.lang.Object :as o]
             [java.lang.Character :as c]
+            [java.nio.charset.arraybytes :as ab]
             [java.nio.charset.Charset :as cs]))
 
 ;; ── UTF-16 units ─────────────────────────────────────────────────────────────────────────────────────
@@ -44,10 +45,13 @@
   [us]
   (apply str (map char (code-points us))))
 
-(defn ascii?
-  "is every char of s ASCII (its UTF-8 byte count is its unit count)"
-  [s us]
-  (= (count s) (count us)))
+;; THE ASCII ARMS. A method below that reads `units` builds a vector of the whole text at each call. Of a text that is all
+;; ASCII a byte is a unit, so those arms read the text itself, by byte: `count`, `subs` and clojure.string's searches are the
+;; byte rows in a {:vs/lang true} namespace. vs.core/char-count is the count of units of any text, kept with the text.
+(defn all-ascii?
+  "is every char of the string s ASCII, without reading them"
+  [s]
+  (= (count s) (vs.core/char-count s)))
 
 ;; ── arguments and exceptions ─────────────────────────────────────────────────────────────────────────
 (defn npe! [msg] (i/throw! "java.lang.NullPointerException" msg))
@@ -65,7 +69,7 @@
   [x param]
   (cond (string? x) x
         (nil? x) (npe! (str "Cannot invoke \"java.lang.CharSequence.toString()\" because \"" param "\" is null"))
-        (and (map? x) (some? (get x :vs-type)) (i/instance-of? "java.lang.CharSequence" x)) (i/invoke x "toString")
+        (and (i/java-object? x) (i/instance-of? "java.lang.CharSequence" x)) (i/invoke x "toString")
         :else (cast-string! x)))
 
 (defn needle-units
@@ -108,42 +112,75 @@
             (match-at? hay needle k) k
             :else (recur (- k 1))))))
 
+(defn needle-text
+  "needle-units as a string, for a search of an ASCII text; nil for a number that is no ASCII character: it is not there"
+  [x param]
+  (cond (number? x) (if (and (>= x 0) (< x 128)) (str (char x)) nil)
+        (char? x) (str x)
+        :else (cs-arg! x param)))
+
+(defn index-of-ascii
+  "index-of-units of the ASCII text s"
+  [s x from]
+  (let [t (needle-text x "str") n (count s) from (if (< from 0) 0 from)]
+    (cond (nil? t) -1
+          (= t "") (if (> from n) n from)
+          (>= from n) -1
+          :else (let [k (clojure.string/index-of s t from)] (if (nil? k) -1 k)))))
+
+(defn last-index-of-ascii
+  "last-index-of-units of the ASCII text s"
+  [s x from]
+  (let [t (needle-text x "str") n (count s)]
+    (cond (nil? t) -1
+          (< from 0) -1
+          (= t "") (if (> from n) n from)
+          :else (let [k (clojure.string/last-index-of s t from)] (if (nil? k) -1 k)))))
+
 (defn indexOf*
-  ([s x] (index-of-units (units s) (needle-units x "str") 0))
-  ([s x from] (index-of-units (units s) (needle-units x "str") from)))
+  ([s x] (indexOf* s x 0))
+  ([s x from] (if (all-ascii? s) (index-of-ascii s x from) (index-of-units (units s) (needle-units x "str") from))))
 
 (defn lastIndexOf*
-  ([s x] (let [us (units s)] (last-index-of-units us (needle-units x "str") (count us))))
-  ([s x from] (last-index-of-units (units s) (needle-units x "str") from)))
+  ([s x] (lastIndexOf* s x (vs.core/char-count s)))
+  ([s x from] (if (all-ascii? s) (last-index-of-ascii s x from) (last-index-of-units (units s) (needle-units x "str") from))))
 
 (defn starts-with?*
   ([s prefix] (starts-with?* s prefix 0))
   ([s prefix off]
-   (let [us (units s) ps (units (cs-arg! prefix "prefix"))]
-     (and (>= off 0) (<= (+ off (count ps)) (count us)) (match-at? us ps off)))))
+   (let [p (cs-arg! prefix "prefix")]
+     (if (all-ascii? s)
+       (if (= off 0)
+         (clojure.string/starts-with? s p)
+         (and (>= off 0) (<= (+ off (count p)) (count s)) (= p (subs s off (+ off (count p))))))
+       (let [us (units s) ps (units p)]
+         (and (>= off 0) (<= (+ off (count ps)) (count us)) (match-at? us ps off)))))))
 
 (defn ends-with?*
   [s suffix]
-  (let [us (units s) ps (units (cs-arg! suffix "suffix"))]
-    (and (<= (count ps) (count us)) (match-at? us ps (- (count us) (count ps))))))
+  (let [p (cs-arg! suffix "suffix")]
+    (if (all-ascii? s)
+      (clojure.string/ends-with? s p)
+      (let [us (units s) ps (units p)]
+        (and (<= (count ps) (count us)) (match-at? us ps (- (count us) (count ps))))))))
 
 ;; ── slicing ──────────────────────────────────────────────────────────────────────────────────────────
 (defn char-at
   "String.charAt: StringIndexOutOfBoundsException \"Index k out of bounds for length n\" (JDK 21)"
   [s k]
-  (let [us (units s) n (count us)]
-    (if (or (< k 0) (>= k n))
-      (sioobe! (str "Index " k " out of bounds for length " n))
-      (char (nth us k)))))
+  (let [n (vs.core/char-count s)]
+    (cond (or (< k 0) (>= k n)) (sioobe! (str "Index " k " out of bounds for length " n))
+          (= n (count s)) (char (.charCodeAt s k))
+          :else (char (nth (units s) k)))))
 
 (defn substring*
   "String.substring(begin) / (begin, end): StringIndexOutOfBoundsException \"begin b, end e, length n\""
-  ([s b] (substring* s b (count (units s))))
+  ([s b] (substring* s b (vs.core/char-count s)))
   ([s b e]
-   (let [us (units s) n (count us)]
+   (let [n (vs.core/char-count s)]
      (cond (or (< b 0) (> b e) (> e n)) (sioobe! (str "begin " b ", end " e ", length " n))
-           (ascii? s us) (subs s b e)
-           :else (from-units (subvec us b e))))))
+           (= n (count s)) (subs s b e)
+           :else (from-units (subvec (units s) b e))))))
 
 (defn code-point-at
   [s k]
@@ -159,31 +196,42 @@
 (defn upper-case*
   "String.toUpperCase: each code point's Character.toUpperCase, ß as SS"
   [s]
-  (let [us (units s)]
-    (if (ascii? s us)
-      (clojure.string/upper-case s)
-      (apply str (map (fn [p] (if (= p 223) "SS" (str (char (c/upper-cp p))))) (code-points us))))))
+  (if (all-ascii? s)
+    (clojure.string/upper-case s)
+    (apply str (map (fn [p] (if (= p 223) "SS" (str (char (c/upper-cp p))))) (code-points (units s))))))
 
 (defn lower-case*
   "String.toLowerCase: each code point's Character.toLowerCase"
   [s]
-  (let [us (units s)]
-    (if (ascii? s us)
-      (clojure.string/lower-case s)
-      (apply str (map (fn [p] (str (char (c/lower-cp p)))) (code-points us))))))
+  (if (all-ascii? s)
+    (clojure.string/lower-case s)
+    (apply str (map (fn [p] (str (char (c/lower-cp p)))) (code-points (units s))))))
 
 (defn trim-by
   "s without the units at either end (or just the start / end) that `drop?` accepts"
   [s drop? at-start at-end]
-  (let [us (units s)
-        n (count us)
-        a (if at-start (loop [a 0] (if (and (< a n) (drop? (nth us a))) (recur (+ a 1)) a)) 0)
-        b (if at-end (loop [b n] (if (and (> b a) (drop? (nth us (- b 1)))) (recur (- b 1)) b)) n)]
+  (let [ascii (all-ascii? s)
+        us (if ascii nil (units s))
+        n (if ascii (count s) (count us))
+        at (if ascii (fn [k] (.charCodeAt s k)) (fn [k] (nth us k)))
+        a (if at-start (loop [a 0] (if (and (< a n) (drop? (at a))) (recur (+ a 1)) a)) 0)
+        b (if at-end (loop [b n] (if (and (> b a) (drop? (at (- b 1)))) (recur (- b 1)) b)) n)]
     (cond (and (= a 0) (= b n)) s
-          (ascii? s us) (subs s a b)
+          ascii (subs s a b)
           :else (from-units (subvec us a b)))))
 
 (defn control-or-space? [u] (<= u 32))
+
+(defn blank?*
+  "String.isBlank: no character but Character.isWhitespace's"
+  [s]
+  (if (all-ascii? s)
+    (let [n (count s)]
+      (loop [i 0]
+        (cond (= i n) true
+              (c/whitespace-cp? (.charCodeAt s i)) (recur (+ i 1))
+              :else false)))
+    (every? c/whitespace-cp? (code-points (units s)))))
 
 ;; ── comparison ───────────────────────────────────────────────────────────────────────────────────────
 (defn string-arg!
@@ -195,12 +243,16 @@
 (defn compare-units
   "String.compareTo over units, each pair through `fold` first: the first difference, else the length's"
   [a b fold]
-  (let [x (units a) y (units b) n (count x) m (count y) k (if (< n m) n m)]
+  (let [ascii (and (all-ascii? a) (all-ascii? b))
+        x (if ascii a (units a)) y (if ascii b (units b)) n (count x) m (count y) k (if (< n m) n m)]
     (loop [j 0]
       (if (= j k)
         (- n m)
-        (let [p (fold (nth x j)) q (fold (nth y j))]
-          (if (= p q) (recur (+ j 1)) (- p q)))))))
+        (let [p (if ascii (.charCodeAt a j) (nth x j)) q (if ascii (.charCodeAt b j) (nth y j))]
+          (if (= p q)
+            (recur (+ j 1))
+            (let [p (fold p) q (fold q)]
+              (if (= p q) (recur (+ j 1)) (- p q)))))))))
 
 (defn fold-case
   "the JDK's case-insensitive fold of a unit: Character.toLowerCase(Character.toUpperCase(u))"
@@ -211,7 +263,7 @@
 (defn compareToIgnoreCase* [s o] (compare-units s (string-arg! o) fold-case))
 (defn equalsIgnoreCase*
   [s o]
-  (and (string? o) (= (count (units s)) (count (units o))) (= 0 (compare-units s o fold-case))))
+  (and (string? o) (= (vs.core/char-count s) (vs.core/char-count o)) (= 0 (compare-units s o fold-case))))
 
 ;; ── replacing and splitting (thin adapters over ValueScript's regex) ─────────────────────────────────
 (defn replace*
@@ -240,11 +292,18 @@
      (cs/-byte-array (cs/-encode (cs/-canonical charset "java.io.UnsupportedEncodingException") s)))))
 
 (defn decode-bytes
-  "the string the bytes `bs` (a byte[]) encode in `charset` (a name or a Charset), malformed input replaced"
-  [bs charset]
-  (if (nil? charset)
-    (npe! "charsetName")
-    (cs/-decode (cs/-canonical charset "java.io.UnsupportedEncodingException") bs)))
+  "the string the bytes `bs` (a byte[]) encode in `charset` (a name or a Charset), malformed input replaced; of a
+   byte[], the `len` bytes from `offset` alone, a range outside it String's StringIndexOutOfBoundsException, the JVM's words"
+  ([bs charset]
+   (if (nil? charset)
+     (npe! "charsetName")
+     (cs/-decode (cs/-canonical charset "java.io.UnsupportedEncodingException") bs)))
+  ([bs offset len charset]
+   (if (nil? charset)
+     (npe! "charsetName")
+     (cs/-decode (cs/-canonical charset "java.io.UnsupportedEncodingException")
+                 (or (ab/-array-bytes bs offset len)
+                     (sioobe! (str "Range [" offset ", " offset " + " len ") out of bounds for length " (alength bs))))))))
 
 ;; ── statics ──────────────────────────────────────────────────────────────────────────────────────────
 (defn char-array?
@@ -259,7 +318,7 @@
   [x]
   (cond (nil? x) "null"
         (string? x) x
-        (or (number? x) (and (map? x) (some? (get x :vs-type)))) (str (i/invoke x "toString"))
+        (or (number? x) (i/java-object? x)) (str (i/invoke x "toString"))
         :else (str x)))
 
 (defn valueOf
@@ -296,23 +355,23 @@
              (string? x) x
              (char-array? x) (from-units (mapv int x))   ;; a surrogate pair one code point (Character/toChars 128512)
              (vector? x) (decode-bytes x "UTF-8")
-             (bytes? x) (decode-bytes (vec x) "UTF-8")   ;; a byte[] (UP1 finish unit 7: (String. (.getBytes s)) threw a CCE)
-             (and (map? x) (some? (get x :vs-type))) (str (i/invoke x "toString"))
+             (bytes? x) (decode-bytes x "UTF-8")   ;; a byte[] (UP1 finish unit 7: (String. (.getBytes s)) threw a CCE)
+             (i/java-object? x) (str (i/invoke x "toString"))
              (sequential? x) (new-string (vec x))
              :else (cast-string! x)))
-  ([bs cs] (decode-bytes (vec bs) cs))
-  ([data offset cnt] (if (char-array? (vec data))
-                       (valueOf data offset cnt)
-                       (decode-bytes (subvec (vec data) offset (+ offset cnt)) "UTF-8")))
-  ([bs offset len cs] (decode-bytes (subvec (vec bs) offset (+ offset len)) cs)))
+  ([bs cs] (decode-bytes (if (bytes? bs) bs (vec bs)) cs))
+  ([data offset cnt] (cond (bytes? data) (decode-bytes data offset cnt "UTF-8")
+                           (char-array? (vec data)) (valueOf data offset cnt)
+                           :else (decode-bytes (subvec (vec data) offset (+ offset cnt)) "UTF-8")))
+  ([bs offset len cs] (if (bytes? bs) (decode-bytes bs offset len cs) (decode-bytes (subvec (vec bs) offset (+ offset len)) cs))))
 
 (i/register-class! "java.lang.String"
   {:super "java.lang.Object"
    :interfaces ["java.io.Serializable" "java.lang.Comparable" "java.lang.CharSequence"]
    :ctor new-string
-   :methods {"length"              (fn [this] (count (units this)))
+   :methods {"length"              (fn [this] (vs.core/char-count this))
              "isEmpty"             (fn [this] (= this ""))
-             "isBlank"             (fn [this] (every? c/whitespace-cp? (code-points (units this))))
+             "isBlank"             blank?*
              "charAt"              (fn [this k] (char-at this k))
              "codePointAt"         (fn [this k] (code-point-at this k))
              "codePointCount"      (fn [this b e] (count (code-points (subvec (units this) b e))))
@@ -320,7 +379,7 @@
              "subSequence"         (fn [this b e] (substring* this b e))
              "indexOf"             (fn ([this x] (indexOf* this x)) ([this x from] (indexOf* this x from)))
              "lastIndexOf"         (fn ([this x] (lastIndexOf* this x)) ([this x from] (lastIndexOf* this x from)))
-             "contains"            (fn [this x] (>= (index-of-units (units this) (units (cs-arg! x "s")) 0) 0))
+             "contains"            (fn [this x] (>= (indexOf* this (cs-arg! x "s")) 0))
              "startsWith"          (fn ([this p] (starts-with?* this p)) ([this p off] (starts-with?* this p off)))
              "endsWith"            (fn [this x] (ends-with?* this x))
              "equals"              (fn [this o] (and (string? o) (= this o)))
@@ -369,3 +428,18 @@
              "intern"              (fn [this] this)
              "hashCode"            (fn [this] (o/string-hash this))
              "toString"            (fn [this] this)}})
+
+;; Clojure's view of a CharSequence (vs.interop -clojure-view, clojure.lang.RT): count its length, nth its charAt (or the
+;; not-found), seq its chars, nothing to get. Here and not in StringBuilder.vs: a file that registers a class every program
+;; with a string has is compiled in front of each of them (vs.main.java java-libs rule 4). MEASURED before (main
+;; 5febf4addbf, host_collections_test.vs): (count sb) 3, the number of its fields, and nth a throw
+(i/register-class! "java.lang.CharSequence"
+  {:clj {"count"       (fn [this] (i/invoke this "length"))
+         "seq"         (fn [this] (seq (i/invoke this "toString")))
+         "nth"         (fn
+                         ([this k] (i/invoke this "charAt" k))
+                         ([this k d] (if (and (>= k 0) (< k (i/invoke this "length"))) (i/invoke this "charAt" k) d)))
+         "valAt"       (fn ([this k] (i/class-key this k nil)) ([this k d] (i/class-key this k d)))
+         "containsKey" (fn [this k]
+                         (i/throw! "java.lang.IllegalArgumentException"
+                                   (str "contains? not supported on type: " (i/class-name-of this))))}})

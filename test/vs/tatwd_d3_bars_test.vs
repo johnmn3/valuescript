@@ -91,8 +91,12 @@
   (testing "a sequence whose step is impure keeps the view's chunk order (the purity gate refuses the fold)"
     (is (= [[:m 1] [:m 2] [:m 3] [:f 1] [:f 2] [:f 3]] (g-seq-order)))))
 
+;; each number past 4,095 is boxed ONCE, into the wide table (docs/maintenance.md), and the first of the three folds paid for
+;; all three: MEASURED (2026-12-25, pair 7e9b17a4afec7c58) into-xf 1,419,664 B when it runs first, spelled out 1,058,784 B
+;; after it. So the numbers are boxed before the first is measured
 (deftest into-a-vector-is-the-fused-fold
   (let [n 20000
+        _ (r-filterv-mapv n)
         [v va] (alloc-bytes (fn [] (r-into-xf n)))
         [w wa] (alloc-bytes (fn [] (r-filterv-mapv n)))
         [u ua] (alloc-bytes (fn [] (r-into-spelled n)))]

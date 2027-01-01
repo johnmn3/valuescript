@@ -6,7 +6,7 @@ module meta meta.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd
 module meta.1 meta.1.wasm sha256:ebb3c85ddcd7b27416f7a7ffe36e618e511b9dae595cc915967363d0f589a9aa 2654 kind=0
 module meta.2 meta.2.wasm sha256:2b9a2e41009e7a50de7d0bc78b044b7eda2410b78ca9a7276dd9d2023e6481a6 471 kind=0
 module meta.3 meta.3.wasm sha256:ccf6844e1ffd7718ca4013e506afc31d1588cace2244a3e416d2f11cf197ad2e 478 kind=0
-module fn fn.wasm sha256:31dcefc793b6557c46939b1f072171a45048b9087c1448a44153df8afba2b4dd 3772 kind=1 arity=67
+module fn fn.wasm sha256:9f45bd633745d50d1d41be1ebc6e94de9e379440a4728c6cca233c52e7fd920b 3746 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.macros/register-eve-type!"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.deftype-proto.macros/register-eve-type!"
@@ -85,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.macros/register-eve-type!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

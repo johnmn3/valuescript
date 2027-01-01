@@ -1,5 +1,5 @@
 atom
 vec
 vs.core/rt-kvmap-own
-vs.interop/new-object
+vs.interop/new-opaque
 vs.macros/defn-core

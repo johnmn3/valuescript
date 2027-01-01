@@ -2,7 +2,7 @@ vs-record 1
 name clo-278ef5357706f7e2
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
-module clo-278ef5357706f7e2 clo-278ef5357706f7e2.wasm sha256:cc6e49874cda7e6f632a02a5f3f6e413395ec606c86f2338205fd651cba17731 2262 kind=1 cid=clo-278ef5357706f7e2 capc=0 argc=1 arity=65
+module clo-278ef5357706f7e2 clo-278ef5357706f7e2.wasm sha256:815a3e680ad8815cc2c7e1d3206a4dff21b2987b5559f7b1be88f7c27e068a7d 2248 kind=1 cid=clo-278ef5357706f7e2 capc=0 argc=1 arity=65
 leaf clo-278ef5357706f7e2 0 "\x02:name"
 leaf clo-278ef5357706f7e2 1 "vs.core/rt-get-door"
 leaf clo-278ef5357706f7e2 2 "vs.core/prog--get--2"
@@ -36,4 +36,4 @@ leaf clo-278ef5357706f7e2 29 "vs.core/prog--str--2"
 leaf clo-278ef5357706f7e2 30 "vs.core/prog-h-throwable"
 leaf clo-278ef5357706f7e2 31 "throw-error"
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068 cutoff=779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

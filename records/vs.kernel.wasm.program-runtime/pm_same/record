@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/pm_same
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:1165337b6fc1342354c2d86328cf4e74568977a2abc9b2fc9309e74f4a72cf7a 83
-module kbody k1.body sha256:040c313c17a5f60ac87ca6f740a795f777de85bbbba4435d060d7d01b6214c24 10 mode=k1
+span sha256:eb4354bad52c99dbe7e705915d1ec510b8bb8cf279be6fda4eb8b54e0b3bb6db 873
+module kbody k1.body sha256:7f3bde92227c3dcd1d176cfca0fca7360c9023ec8e97701e569e256756bbf45c 293 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-same?"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

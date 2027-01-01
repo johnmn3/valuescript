@@ -18,6 +18,7 @@ vs.core/num-equals
 vs.core/num-ge
 vs.core/num-inc
 vs.core/num-int
+vs.core/num-int?
 vs.core/num-long
 vs.core/num-mul
 vs.core/prog-h-def-meta!

@@ -31,6 +31,8 @@
 ;;         (Clojure's) to the original g (no-fuse's). Unchanged: a with-redefs from another namespace, and a with-redefs
 ;;         vector binder in the site's own form (that site is not lowered). The splice also removes today's mixed answer
 ;;         in that class once a row deopts (the review's probe m.vs: redefined rows before the deopt, original after).
+;;         SINCE THE REDEF SCAN (af332ff1729) a name a with-redefs or with-redefs-fn of the unit binds is read through its var,
+;;         in call and in value position: fused and no-fuse answer Clojure's there.
 ;;   - THE PRIMITIVE HINTS (the review's findings, 2026-11-10): a stage whose call converts — a fixed param's own ^long /
 ;;     ^double, a ^long / ^double return hint on the params vector, the defn's name or a named fn literal's own name — is
 ;;     flagged :prim-hint by analyzer.vs agg-prim-hint? and keeps the call (the splice's let converts nothing): the walk
@@ -495,6 +497,10 @@
 ;; landing/speed/impl/dfix/cur.log, 5:41 AM ET): every row answered as no-fuse (the call); the review's compiled probes,
 ;; re-run there (review-probes.log, 5:51 AM ET): the with-redefs shape spliced by hand answered {"R" [1 2 1 2]} where
 ;; no-fuse answers {"a" [1 1 1 1], "b" [1 1 1 1]}, and one body read (count "abc") as 3 before a (declare count), 42 after.
+;; THE REDEFINED CALLEE (JVM Clojure 1.12.0, 2026-12-25: {"R" [1 3 1 3]} for both shapes below): h is redefined around the
+;; fold, so g's call of it reads the var and every row's name is "R" — THE REDEF SCAN (af332ff1729, docs/semantics.md, "A name
+;; the unit REDEFINES WITHOUT A SECOND DEF"). Until that landing g's call of h was linked directly and the two rows read the
+;; original's answer, {"h:a" [1 2 1 2], "h:b" [1 1 1 1]}. The declare and the refer rows change no root and read as before.
 (defn h-mk [s] (str "h:" s))
 (defn g-mk [line] [(h-mk line) 1])
 (declare fold-mk oracle-mk)
@@ -524,12 +530,12 @@
   (testing "a with-redefs of a fn the stage calls, written between the stage and the site"
     (let [[fused unfused] (under-mk ["a" "b" "a"])]
       (is (= unfused fused))
-      (is (= {"h:a" [1 2 1 2], "h:b" [1 1 1 1]} fused)))
+      (is (= {"R" [1 3 1 3]} fused)))
     (is (= (oracle-mk ["a" "b"]) (fold-mk ["a" "b"])) "after it"))
   (testing "a with-redefs-fn map binder around a fn that holds the site, in the site's own form"
     (let [[fused unfused] (under-wf ["a" "b" "a"])]
       (is (= unfused fused))
-      (is (= {"h:a" [1 2 1 2], "h:b" [1 1 1 1]} fused))))
+      (is (= {"R" [1 3 1 3]} fused))))
   (testing "a declare of a core name the stage calls, between the stage and its site"
     (is (= (oracle-dc ["a" "bcd" "a"]) (fold-dc ["a" "bcd" "a"])))
     (is (= {"a" [5 10 5 2], "bcd" [3 3 3 1]} (fold-dc ["a" "bcd" "a"]))))

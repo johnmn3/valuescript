@@ -30,11 +30,11 @@
   "methods passing each call to the view's backing collection (fixed arities: never (apply i/invoke …))"
   [names]
   (into {} (map (fn [m] [m (fn
-                             ([this] (i/invoke (get this :backing) m))
-                             ([this a] (i/invoke (get this :backing) m a))
-                             ([this a b] (i/invoke (get this :backing) m a b))
-                             ([this a b c] (i/invoke (get this :backing) m a b c))
-                             ([this a b c d] (i/invoke (get this :backing) m a b c d)))])
+                             ([this] (i/invoke (i/field this :backing) m))
+                             ([this a] (i/invoke (i/field this :backing) m a))
+                             ([this a b] (i/invoke (i/field this :backing) m a b))
+                             ([this a b c] (i/invoke (i/field this :backing) m a b c))
+                             ([this a b c d] (i/invoke (i/field this :backing) m a b c d)))])
                 names)))
 
 (defn -refuse [names]
@@ -49,8 +49,8 @@
    :methods (merge (-through (concat -reads ["get" "indexOf" "lastIndexOf" "subList" "getFirst" "getLast"]))
                    (-refuse ["add" "addAll" "remove" "removeAll" "retainAll" "removeIf" "replaceAll" "set" "sort"
                              "clear" "addFirst" "addLast" "removeFirst" "removeLast"])
-                   {"iterator" (fn [this] (it/-over (ac/-items (get this :backing)) nil))
-                    "listIterator" (fn [this] (it/-over (ac/-items (get this :backing)) nil))})})
+                   {"iterator" (fn [this] (it/-over (ac/-items (i/field this :backing)) nil))
+                    "listIterator" (fn [this] (it/-over (ac/-items (i/field this :backing)) nil))})})
 
 (i/register-class! "java.util.Collections$UnmodifiableSet"
   {:super "java.lang.Object"
@@ -58,7 +58,7 @@
    :methods (merge (-through (concat -reads ["first" "last" "floor" "ceiling" "higher" "lower" "comparator"
                                              "headSet" "tailSet" "subSet" "descendingSet"]))
                    (-refuse ["add" "addAll" "remove" "removeAll" "retainAll" "removeIf" "clear" "pollFirst" "pollLast"])
-                   {"iterator" (fn [this] (it/-over (ac/-items (get this :backing)) nil))})})
+                   {"iterator" (fn [this] (it/-over (ac/-items (i/field this :backing)) nil))})})
 
 (i/register-class! "java.util.Collections$UnmodifiableMap"
   {:super "java.lang.Object"
@@ -73,7 +73,7 @@
 
 (defn -view [fqcn c]
   (cond (nil? c) (i/throw! "java.lang.NullPointerException" nil)
-        (ac/-shim? c) (i/new-object fqcn {:backing c})
+        (ac/-shim? c) (i/new-opaque fqcn {:backing c})
         :else c))
 
 (defn unmodifiableList [l] (-view "java.util.Collections$UnmodifiableList" l))

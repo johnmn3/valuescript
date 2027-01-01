@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-group-done
+source src/vs/core.vs
+span sha256:3793f380b6fa09ca3f721c54e1c86071abca4476bbaa31252b2f5857c7d4fa9d 248
+module fn fn.wasm sha256:300bb3e04754486453a4ea21cbe45ebbaea7164100979524835148e7df4d9294 617 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-hof-at"
+leaf fn 2 "vs.core/rt-accvec"
+leaf fn 3 "vs.core/prog-h-assoc!"
+leaf fn 4 "vs.core/prog--persistent!--1"
+inline vs.core/prog-h-group-at
+type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-group-done" ["t" "ks" "gs"] [1 :let "m" [2 :any "no-axiom vs.core/rt-hof-len"] [3 :loop [["j" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :any "op do"] [8 :any "no-axiom vs.core/prog--persistent!--1"]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

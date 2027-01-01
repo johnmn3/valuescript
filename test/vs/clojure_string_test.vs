@@ -1,5 +1,6 @@
 (ns clojure-string-test
   (:require [clojure.test :refer [deftest is testing]]
+            [clojure.edn :as edn]
             [clojure.string :as str]))
 
 ;; Pins clojure.string on the compiled path: the linked program resolves the
@@ -90,3 +91,30 @@
     (is (= 3 (str/index-of "aaaXYaaa" "XY")))
     (is (= -1 (or (str/index-of "aaaXYaaa" "XZ") -1)))
     (is (= ["a" "b" "c"] (str/split "a,b,c" ",")))))
+
+;; a char past U+FFFF, two chars to Clojure and four bytes here, is walked over whole. Every answer is Clojure
+;; 1.12.0's, measured 2026-12-26; before, the rows marked x threw "not a character" and the ones marked b answered
+;; broken bytes (core.vs prog-h-cs-char-at)
+(deftest a-char-past-u-ffff
+  (testing "trim and case"
+    (is (= "a \ud83d\ude00" (str/trim "a \ud83d\ude00 ")))                ; x
+    (is (= "\ud83d\ude00" (str/trim "\n\ud83d\ude00")))                   ; x
+    (is (= " \ud83d\ude00" (str/trimr " \ud83d\ude00 ")))                 ; x
+    (is (= "\ud83d\ude00 " (str/triml " \ud83d\ude00 ")))
+    (is (= false (str/blank? " \ud83d\ude00")))
+    (is (= "\u00c9A\u6f22\ud83d\ude00BSS" (str/upper-case "\u00e9a\u6f22\ud83d\ude00b\u00df")))  ; x
+    (is (= "A\ud83d\ude00" (str/upper-case "a\ud83d\ude00")))              ; x: the walk ends on it
+    (is (= "a\ud83d\ude00b" (str/lower-case "A\ud83d\ude00B")))            ; x
+    (is (= "\ud83d\ude00ab" (str/capitalize "\ud83d\ude00aB"))))           ; x
+  (testing "a person, a skin tone, a joiner and a thing: every char kept"
+    (is (= "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb" (str/trim " \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb\t"))))  ; x
+  (testing "reverse and escape"
+    (is (= "b\ud83d\ude00a" (str/reverse "a\ud83d\ude00b")))               ; b
+    (is (= "\ud83d\ude00a" (str/reverse "a\ud83d\ude00")))                 ; b: the walk ends on it
+    (is (= "a\ud83d\ude00B" (str/escape "a\ud83d\ude00b" {\b "B"})))        ; b
+    (is (= "u233;u55357;u56832;b"                                          ; b: escape asks for each half
+           (str/escape "\u00e9\ud83d\ude00b" (fn [c] (when (> (int c) 126) (str "u" (int c) ";")))))))
+  (testing "clojure.edn"
+    (is (= "a\ud83d\ude00b" (edn/read-string "\"a\ud83d\ude00b\"")))         ; x
+    (is (= {:a "\ud83d\ude00" :b [1 "\u6f22"]} (edn/read-string "{:a \"\ud83d\ude00\" :b [1 \"\u6f22\"]}")))  ; x
+    (is (= (keyword "\ud83d\ude00") (edn/read-string ":\ud83d\ude00")))))  ; x

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.interop/register-class!
 source src/vs/interop.vs
-span sha256:ebe790efa37f85d342f2096fa3d699cdcdfa646c1221f08dbc2172b9b31d4cc1 879
-module fn fn.wasm sha256:9df3744097c7663f947badfe2cb9f11347c9e25098e51f09b7b004459fb237b1 871 kind=1 arity=66
+span sha256:34caab1824610d3435bb6eb0b5a67f9215b4fbe05973812f1ec9579552c8710f 900
+module fn fn.wasm sha256:0c54b940b7827336d3fe07707a47107c5ca56f499af6e79cb3635be58e9e5a4d 914 kind=1 arity=66
 leaf fn 0 "vs.interop/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-e5ce8de6f62b11f5"
@@ -11,13 +11,14 @@ leaf fn 4 "vs.interop/-chains"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "reset!"
 leaf fn 7 "vs.interop/-methods"
-leaf fn 8 "vs.interop/-calls"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "java.lang.Class"
-leaf fn 11 "\x02:name"
+leaf fn 8 "vs.interop/-views"
+leaf fn 9 "vs.interop/-calls"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.Class"
+leaf fn 12 "\x02:name"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:map t1 [:map t2 t3]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/register-class!" ["fqcn" "info"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

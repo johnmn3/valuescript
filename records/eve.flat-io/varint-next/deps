@@ -1,7 +1,11 @@
+clojure.core/double
 clojure.core/merge
 eve.flat-io/u8
 list
+vs.core/num-float?
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-lt
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2ce26becc703731d
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
+module clo-2ce26becc703731d clo-2ce26becc703731d.wasm sha256:af1232cbf12b46f9d6086a942279e17760b63bd825e2a0bd546674723c04ace0 541 kind=1 cid=clo-2ce26becc703731d capc=0 argc=1 arity=65
+leaf clo-2ce26becc703731d 0 "clo-4d27bd661e9c9c38"
+leaf clo-2ce26becc703731d 1 "lazy-seq*"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

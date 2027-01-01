@@ -1,58 +1,17 @@
 vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
-span sha256:826be171ffdf9a193b67b38fd50556d2ca5e85bf75221b2e04d7d509d46cdc6e 5056
-module fn fn.wasm sha256:34f00ef102017ad6a28144a94ef7e4b20646a288bab52da562ba27df582dfe0d 6581 kind=1
-leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "--vs-field/"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 5 "--vs-new-arity/"
-leaf fn 6 "/"
-leaf fn 7 "--vs-record/"
-leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.analyzer/native-mutable-fields"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "--vs-nativemut/"
-leaf fn 14 "vs.analyzer-scope/nsc-name"
-leaf fn 15 "vs.analyzer/ty-struct-impls"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "vs.analyzer/mx-acc-from"
-leaf fn 19 "vs.analyzer/ty-impl-triples"
-leaf fn 20 "vs.analyzer/accumulator-2"
-leaf fn 21 "vs.analyzer/make-list"
-leaf fn 22 "vs.analyzer/reader-accum-push"
-leaf fn 23 "reset!"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "vs.analyzer/view-type-ok?"
-leaf fn 26 "identity"
-leaf fn 27 "vs.analyzer/view-types"
-leaf fn 28 "vs.analyzer/accumulator-3"
-leaf fn 29 "vs.analyzer/cljs-lowering?"
-leaf fn 30 "vs.analyzer/cljs-type-form?"
-leaf fn 31 "vs.analyzer/cljs-mutable-fields"
-leaf fn 32 "vs.analyzer/cljs-deftype-form"
-leaf fn 33 "vs.analyzer/vs-analyze"
-leaf fn 34 "vs.analyzer/java-type-part"
-leaf fn 35 "--vs-java"
-leaf fn 36 "vs.analyzer/leg-fields-add!"
-leaf fn 37 "vs.analyzer/java-deftype-form"
-leaf fn 38 "vs.analyzer/native-field-hints"
-leaf fn 39 "vs.macros/expand-deftype-leg-kh"
-leaf fn 40 "vs.analyzer/view-methods"
-leaf fn 41 "vs.analyzer/rvm-type-methods"
-inline vs.analyzer/deftype-kind
-inline vs.analyzer/leg-field-names
-inline vs.analyzer/rvm-note!
-inline vs.analyzer/ty-struct-impls-note!
-inline vs.analyzer/view-type-add!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+span sha256:25f3c4da8a49610a6d4e051545c5e2fec900a5ce5a8566450ee2670b8ca71cca 102
+module fn fn.wasm sha256:30f9ada65b3daec6e76f4bde617e149dd02f040864d1cfdc0f1cb4a7c713b46b 591 kind=1
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "vs.macros/method-recurs"
+leaf fn 2 "string?"
+leaf fn 3 "vs.analyzer/vs-compile-error!"
+leaf fn 4 "vs.analyzer/vs-deftype-core"
+inline vs.analyzer/method-recur-form
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-deftype" ["form" "scope" "ns" "opts"] [1 :let "name-sym" [2 :any "no-axiom js-nth"] [3 :if [4 :any "no-axiom not"] [5 :const nil] [6 :let "type-name" [7 :any "no-axiom reader-symbol-name"] [8 :let "field-vec" [9 :any "no-axiom js-nth"] [10 :if [11 :any "no-axiom not"] [12 :const nil] [13 :let "n" [14 :any "no-axiom form-count"] [15 :any "op do"]]]]]]]]
-cost none :any 2
+cost cir [0 :defn "vs.analyzer/vs-deftype" ["form" "scope" "ns" "opts"] [1 :call "vs.analyzer/vs-deftype-core" [2 :call "vs.analyzer/method-recur-form" [3 :var "form"] [4 :const 3] [5 :var "ns"]] [6 :var "scope"] [7 :var "ns"] [8 :var "opts"]]]
+cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

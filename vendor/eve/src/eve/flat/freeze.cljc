@@ -2123,6 +2123,13 @@
 (chunk/register-rep-converter!
   (fn [v] (when (frozen-value? v)
             (chunk/-rep (-handle v (.-sio v) (.-hdr v))))))
+;; and a stored value compares as its handle, and has its content's bytes
+(defn- handle-of-stored [v]
+  (when (frozen-value? v) (-handle v (.-sio v) (.-hdr v))))
+(ser/register-stored-flat!
+  handle-of-stored
+  (fn [v] (let [h (or (handle-of-stored v) v)]
+            (when (chunk/positioned? h) (chunk/content-bytes h)))))
 ;; the codec's nested-value reader resolves SAB pointer tags
 ;; through the TYPE-constructor registry (its fallback arm):
 ;; registering there is what lets a frozen subtree sit inside

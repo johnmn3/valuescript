@@ -15,7 +15,7 @@
   [x]
   (cond (nil? x) "null"
         (string? x) x
-        (and (map? x) (string? (get x :vs-type))) (str (i/invoke x "toString"))
+        (i/java-object? x) (str (i/invoke x "toString"))
         :else (str x)))
 
 (defn -chars-of

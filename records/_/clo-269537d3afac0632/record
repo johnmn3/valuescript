@@ -1,0 +1,38 @@
+vs-record 1
+name clo-269537d3afac0632
+source src/java/util/AbstractCollection.vs
+span sha256:b6ade674ac7adc4455f0dc1be15c5d6512c8d3d79ba18f58d54db5f1d7225a77 991
+module clo-269537d3afac0632 clo-269537d3afac0632.wasm sha256:22e606cf46bcfba51bde29237e675ef9013df5e1cd2185c7493521da6ef511bd 3154 kind=1 cid=clo-269537d3afac0632 capc=0 argc=2 arity=66
+leaf clo-269537d3afac0632 0 "map?"
+leaf clo-269537d3afac0632 1 "\x02:vs-type"
+leaf clo-269537d3afac0632 2 "get"
+leaf clo-269537d3afac0632 3 "string?"
+leaf clo-269537d3afac0632 4 "vs.core/rt-typed-kind"
+leaf clo-269537d3afac0632 5 "less-than"
+leaf clo-269537d3afac0632 6 "vs.core/-c2-get3"
+leaf clo-269537d3afac0632 7 "equals"
+leaf clo-269537d3afac0632 8 "vs.interop/invoke"
+leaf clo-269537d3afac0632 9 "true?"
+leaf clo-269537d3afac0632 10 "vs.core/rt-kvmap-own"
+leaf clo-269537d3afac0632 11 "vs.interop/class-name-of"
+leaf clo-269537d3afac0632 12 "#"
+leaf clo-269537d3afac0632 13 "toArray"
+leaf clo-269537d3afac0632 14 "str"
+leaf clo-269537d3afac0632 15 "vs.interop/-methods"
+leaf clo-269537d3afac0632 16 "lookup-value"
+leaf clo-269537d3afac0632 17 "deref"
+leaf clo-269537d3afac0632 18 "contains?"
+leaf clo-269537d3afac0632 19 "vs.interop/find-method*"
+leaf clo-269537d3afac0632 20 "vs.core/rt-win-open"
+leaf clo-269537d3afac0632 21 "vs.core/rt-win-q1"
+leaf clo-269537d3afac0632 22 "vs.core/rt-win-q2"
+leaf clo-269537d3afac0632 23 "assoc"
+leaf clo-269537d3afac0632 24 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-269537d3afac0632 25 "vec"
+leaf clo-269537d3afac0632 26 "entrySet"
+leaf clo-269537d3afac0632 27 "vector?"
+leaf clo-269537d3afac0632 28 "seq"
+leaf clo-269537d3afac0632 29 "into"
+leaf clo-269537d3afac0632 30 "values-equal"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

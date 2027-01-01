@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-group-open
+source src/vs/core.vs
+span sha256:10769964b67a8b530d93134c13252881ab085ccfa31adcd0a8729171b0f37b95 137
+module fn fn.wasm sha256:1d4c097b9ce54664971734e99447b56e42a0dda520f8b80976dace323ed7de22 435 kind=1
+leaf fn 0 "vs.core/rt-accpush"
+leaf fn 1 "vs.core/rt-hof-len"
+leaf fn 2 "vs.core/prog-h-assoc!"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any :call-any] t0 t1 [:any [:no-summary "vs.core/rt-seqat"]] t2 t3] [:any [:no-summary "vs.core/rt-accpush"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-group-open" ["t" "ks" "gs" "k" "b" "x"] [1 :any "op do"]]
+cost none :any 1
+layout none
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

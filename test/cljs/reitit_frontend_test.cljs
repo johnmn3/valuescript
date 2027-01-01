@@ -3,11 +3,14 @@
    parameters and fragment read through goog.Uri and goog.Uri.QueryData (vs/src/goog/Uri.vs, Uri/QueryData.vs), and
    its HTML5 history: start! (on-navigate for the current location), push-state (pushState, then on-navigate), and the
    back button — history.back(), whose popstate reaches reitit's goog.events listener on js/window as a task of the
-   event loop — on vs.dom's virtual location stack (no page)."
+   event loop — on eve.dom's headless document (vs.dom/headless!: no page)."
     (:require [clojure.test :refer [deftest is]]
+              [vs.dom :as dom]
               [reitit.core :as r]
               [reitit.frontend :as rf]
               [reitit.frontend.history :as rfh]))
+
+(dom/headless!)
 
 (def router
      (r/router [["/" ::home]
@@ -41,11 +44,7 @@
          (is (= "/users/9" (rfh/href history ::user {:id 9})))
          (.back js/history))                                 ; the popstate is a task: it runs after this code, in the loop
 
-;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
-;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
-;; namespace in this repo and cannot be required from here.
-#_{:clj-kondo/ignore [:unresolved-namespace]}
-(vs.dom/run!)
+(dom/run!)
 
 (deftest after-back
          (is (= 4 (count @seen)))

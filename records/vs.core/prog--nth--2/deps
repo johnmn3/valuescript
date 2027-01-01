@@ -18,6 +18,8 @@ vs.core/prog-h-iterate-nth?
 vs.core/prog-h-nth-method
 vs.core/prog-h-sioobe
 vs.core/prog-h-tuple?
+vs.core/prog-h-tv-nth
+vs.core/prog-h-tv?
 vs.core/rt-bigint?
 vs.core/rt-bin?
 vs.core/rt-call2

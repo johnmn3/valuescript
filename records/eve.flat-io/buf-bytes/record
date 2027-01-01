@@ -3,7 +3,7 @@ name eve.flat-io/buf-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:06c2dbb1135f438c66280e6a261bc1bc4adc14c5c710c1c73a5a7fd548fddbf9 273
 module meta meta.wasm sha256:d77fce01f4b5e64c692dfa601b627d28c234b6c29045f6f4e3621f126cd4735b 877 kind=0
-module fn fn.wasm sha256:46bb3b16f81e572043ad8b02c5b0348df021eefac1a1865f96f2afe53e414a04 7134 kind=1 arity=68
+module fn fn.wasm sha256:82598a2a6ad937c2e1c237ef4a3ae2ae65804570995bee7e7f17a92077b2c9ee 8829 kind=1 arity=68
 leaf meta 0 "eve.flat-io/buf-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,20 +35,22 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
-leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 11 "binary?"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
+leaf fn 13 "vs.core/rt-nth-ix"
+leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.core/rt-reset-door"
-leaf fn 19 "vs.core/prog--reset!--2"
-leaf fn 20 "binary?"
-leaf fn 21 "binary-ubyte"
-leaf fn 22 "vs.core/rt-long-of"
-leaf fn 23 "vs.core/num-ubyte"
-leaf fn 24 "vs.core/num-bnot"
+leaf fn 17 "vs.core/rt-scope-open-mark"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+leaf fn 23 "binary-ubyte"
+leaf fn 24 "vs.core/rt-long-of"
+leaf fn 25 "vs.core/num-ubyte"
+leaf fn 26 "vs.core/num-bnot"
 inline eve.flat-io/grow!
 inline eve.flat-io/hb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 :long :long] [:Arith :add t4 :long :long] [:Arith :add t4 t3 t5] [:Arith :max t5 :long t6] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :p] [:atom t4]]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
@@ -56,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-bytes" ["w" "src" "off" "n"] [1 :let "p" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

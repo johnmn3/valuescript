@@ -2,8 +2,8 @@ vs-record 1
 name clo-87c4fd3366288439
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module clo-87c4fd3366288439 clo-87c4fd3366288439.wasm sha256:0faa72cece7935a9c099615169933918df5b9efcfdd03d897c637a7f17f6e531 4697 kind=1 cid=clo-87c4fd3366288439 capc=0 argc=2 arity=66
-leaf clo-87c4fd3366288439 0 "vs.core/rt-nth-door"
+module clo-87c4fd3366288439 clo-87c4fd3366288439.wasm sha256:a6d98770895c4644c7d4afdee76d46be8c187dd2ff64faf3f59aaa01b574796b 4684 kind=1 cid=clo-87c4fd3366288439 capc=0 argc=2 arity=66
+leaf clo-87c4fd3366288439 0 "vs.core/rt-nth-ix"
 leaf clo-87c4fd3366288439 1 "vs.core/rt-same?"
 leaf clo-87c4fd3366288439 2 "vs.core/prog--nth--2"
 leaf clo-87c4fd3366288439 3 "vector?"
@@ -26,9 +26,10 @@ leaf clo-87c4fd3366288439 19 "vs.core/rt-vec-lit"
 leaf clo-87c4fd3366288439 20 "identity"
 leaf clo-87c4fd3366288439 21 "assoc"
 leaf clo-87c4fd3366288439 22 "nth"
-leaf clo-87c4fd3366288439 23 "vs.core/prog-h-ac-open"
-leaf clo-87c4fd3366288439 24 "vs.core/prog-h-ac-last"
-leaf clo-87c4fd3366288439 25 "vs.core/num-lt"
-leaf clo-87c4fd3366288439 26 "vs.core/num-inc"
+leaf clo-87c4fd3366288439 23 "vs.core/rt-nth-door"
+leaf clo-87c4fd3366288439 24 "vs.core/prog-h-ac-open"
+leaf clo-87c4fd3366288439 25 "vs.core/prog-h-ac-last"
+leaf clo-87c4fd3366288439 26 "vs.core/num-lt"
+leaf clo-87c4fd3366288439 27 "vs.core/num-inc"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

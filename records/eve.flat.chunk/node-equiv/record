@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/node-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:24cc6de0d603ca55ae7b7e54e0c34baf68ca631fcb6d145660e3af2d0a9bb3ed 488
+span sha256:3350d425c44017e228768ff6cd5ba0b5c941aab9a6bd6930a1de002a172be5ac 521
 module meta meta.wasm sha256:bdb2ee10402888883b3cc378e33d88b7137fdad10dd0f671caabbeff1303e569 1182 kind=0
 module value value.wasm sha256:5fd9eee153d73fa96a7a67169dcffcbaba303dbc0043ba529dba72957b2c022d 520 kind=2
 module meta.1 meta.1.wasm sha256:0c3cc9f36b8a63b7bcacbacaccc62940224df04f0a09e8ca10c8c01e93a2e420 692 kind=0
-module fn fn.wasm sha256:ac6418508e9b75830681e8f8e57551b18e11185796e2ac0e6d620176c13a80c9 2476 kind=1 arity=67
+module fn fn.wasm sha256:dab1d17d8696e845ac1ecfbab885b56e0db4736c8ae0b1f8c7d208d9bee5adb6 3122 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/node-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,18 +46,24 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.flat.chunk/handle-digest"
+leaf fn 0 "eve.deftype-proto.serialize/stored-flat"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "eve.flat.chunk/flat-handle?"
-leaf fn 4 "eve.flat.chunk/digest-of"
-leaf fn 5 "eve.flat.chunk/eve-digest"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "eve.flat.chunk/node-equiv-walk"
-leaf fn 8 "vs.core/num-long"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-nth-ix"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "some?"
+leaf fn 7 "eve.flat.chunk/handle-digest"
+leaf fn 8 "eve.flat.chunk/flat-handle?"
+leaf fn 9 "eve.flat.chunk/digest-of"
+leaf fn 10 "eve.flat.chunk/eve-digest"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "eve.flat.chunk/node-equiv-walk"
+leaf fn 13 "vs.core/num-long"
+inline eve.flat.chunk/compared
 type 1 [:fn [[[:any [:open-protocol "eve.flat.chunk/IHandlePos"]] [:any [:no-summary "vs.core/num-ulong"]] [:or :nil :ratio]] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/node-equiv" ["ctx" "off" "other"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]] ["other'1" [4 :var "other"]]] [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :let "da" [9 :call "eve.flat.chunk/handle-digest" [10 :var "ctx'1"] [11 :var "off'1"]] [12 :let "db" [13 :if [14 :call "eve.flat.chunk/flat-handle?" [15 :var "other'1"]] [16 :call "eve.flat.chunk/digest-of" [17 :var "other'1"]] [18 :call "eve.flat.chunk/eve-digest" [19 :var "other'1"]]] [20 :if [21 :let "and__0" [22 :var "da"] [23 :if [24 :var "and__0"] [25 :var "db"] [26 :var "and__0"]]] [27 :any "no-axiom vs.core/num-equals"] [28 :call "eve.flat.chunk/node-equiv-walk" [29 :var "ctx'1"] [30 :var "off'1"] [31 :var "other'1"]]]]]]]]
+cost cir [0 :defn "eve.flat.chunk/node-equiv" ["ctx" "off" "other"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]] ["other'1" [4 :var "other"]]] [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :let "other'2" [9 :call "eve.flat.chunk/compared" [10 :var "other'1"]] [11 :let "da" [12 :call "eve.flat.chunk/handle-digest" [13 :var "ctx'1"] [14 :var "off'1"]] [15 :let "db" [16 :if [17 :call "eve.flat.chunk/flat-handle?" [18 :var "other'2"]] [19 :call "eve.flat.chunk/digest-of" [20 :var "other'2"]] [21 :call "eve.flat.chunk/eve-digest" [22 :var "other'2"]]] [23 :if [24 :let "and__0" [25 :var "da"] [26 :if [27 :var "and__0"] [28 :var "db"] [29 :var "and__0"]]] [30 :any "no-axiom vs.core/num-equals"] [31 :call "eve.flat.chunk/node-equiv-walk" [32 :var "ctx'1"] [33 :var "off'1"] [34 :var "other'2"]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

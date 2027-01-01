@@ -1,27 +1,32 @@
 vs-record 1
 name vs.core/prog-h-cs-case
 source src/vs/core.vs
-span sha256:fc893bc1efe8abf1a126bff4bcc7b4ca2e6fe1898f322169a2563c61b7411c50 392
-module fn fn.wasm sha256:03fa5e900d915188b68804d82aa91d571d974ae95b4e1cdac2a6829bfbf90d18 1356 kind=1
-leaf fn 0 "vs.core/rt-strlen"
-leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "vs.core/rt-ssub"
-leaf fn 3 "vs.core/rt-first-char"
-leaf fn 4 "vs.core/rt-char-code"
-leaf fn 5 "vs.core/prog-h-cs-case-cp"
-leaf fn 6 "values-equal"
-leaf fn 7 "SS"
-leaf fn 8 "vs.core/rt-char-of-code"
-leaf fn 9 "vs.core/rt-accpush"
-leaf fn 10 "vs.core/rt-seqkind"
-leaf fn 11 ""
-leaf fn 12 "vs.core/rt-seqn"
-leaf fn 13 "vs.core/rt-str-all"
+span sha256:54325a16007c4037c5c416a5ebc7f4a3f9fa0d33664efa536cfcef75b3108daa 566
+module fn fn.wasm sha256:077cec0e30a42df6930bc36ac00e2bb943a857228d35487e9d6572b10bbb0965 2058 kind=1
+leaf fn 0 "vs.core/rt-text-count"
+leaf fn 1 "vs.core/rt-strlen"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-text-ascii-base"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-str-byte-at"
+leaf fn 6 "vs.core/rt-char-of-code"
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.core/rt-first-char"
+leaf fn 9 "vs.core/rt-char-code"
+leaf fn 10 "vs.core/prog-h-cs-case-cp"
+leaf fn 11 "SS"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-seqkind"
+leaf fn 14 ""
+leaf fn 15 "vs.core/rt-seqn"
+leaf fn 16 "vs.core/rt-str-all"
+leaf fn 17 "clojure.string/upper-case"
+leaf fn 18 "clojure.string/lower-case"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 type 1 [:all [t0] [] [:fn [[t0 [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-str-all"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-cs-case" ["s" "up"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "c" [10 :any "no-axiom vs.core/prog-h-cs-char-at"] [11 :let "p" [12 :any "no-axiom vs.core/rt-char-code"] [13 :let "q" [14 :any "no-axiom vs.core/prog-h-cs-case-cp"] [15 :any "op do"]]]] [16 :any "no-axiom vs.core/prog-h-cs-acc-str"]]]]]]
-cost none :any 2
+cost cir [0 :defn "vs.core/prog-h-cs-case" ["s" "up"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "n" [7 :any "no-axiom vs.core/rt-strlen"] [8 :let "o" [9 :any "no-axiom vs.core/rt-accnew"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "c" [15 :any "no-axiom vs.core/prog-h-cs-char-at"] [16 :let "p" [17 :any "no-axiom vs.core/rt-char-code"] [18 :let "q" [19 :any "no-axiom vs.core/prog-h-cs-case-cp"] [20 :any "op do"]]]] [21 :any "no-axiom vs.core/prog-h-cs-acc-str"]]]]] [22 :if [23 :var "up"] [24 :call "clojure.string/upper-case" [25 :var "s"]] [26 :call "clojure.string/lower-case" [27 :var "s"]]]]]
+cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

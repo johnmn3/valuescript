@@ -3,7 +3,7 @@ name eve.net.xxh3/s32
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ce1c72b3e49f7ab8d53bb05d258f1ee9cbd2824aa3fa3d45ee86990258ce2639 37
 module meta meta.wasm sha256:f321c82aebb27845162a31aa2256011dad75f7aa40f763d98425c7763f4f27c2 767 kind=0
-module fn fn.wasm sha256:c446a3ec6ec59ed3d3239f0b7ee467cfe185b4b2f245d467d73d3dd95c518d07 1379 kind=1 arity=65
+module fn fn.wasm sha256:2962c1bbd8db2fb414f0dbd8eb3ebfa2e2597038f1d606502750e5156e189c3a 1369 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/s32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,18 +22,19 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.xxh3/SECRET"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/rt-nth-ix"
 leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "identity"
 leaf fn 8 "vs.core/rt-vec-lit"
-leaf fn 9 "vs.core/num-inc"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/num-inc"
 inline eve.net.xxh3/u32-le
 type 1 [:all [t0 t1] [[:Arith :add t0 :long t1] [:Num t0]] [:fn [[t0] [:tuple :long [:any [:arity "vs.core/num-add" 4]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.xxh3/s32" ["o"] [1 :any "vector-items"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

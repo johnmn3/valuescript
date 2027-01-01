@@ -1,0 +1,19 @@
+;; release/caps/vs/thread.caps.edn — library vs/thread's capability budget (docs/release-model-PLAN.md §11.3).
+;; :caps is the reach the record proof (release check --caps) finds over the records of 2026-12-26, each capability with
+;; its shortest call path. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always
+;; allowed.
+{:library "vs/thread"
+ :by "seal (release B, 2026-12-26)"
+ :why "a new library: src/vs/thread.vs has had records only since the mint of 2026-12-26 and had no caps file; the capabilities are those its records reach through what they call"
+ :namespaces #{"vavs.thread" "vs.thread"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
+ :review {"wasi:cli/stderr" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+          "wasi:cli/stdin" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+          "wasi:cli/stdout" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+          "wasi:clocks/monotonic-clock" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
+          "wasi:clocks/wall-clock" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+          "wasi:filesystem/preopens" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+          "wasi:filesystem/types" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+          "wasi:io/poll" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
+          "wasi:io/streams" "vs.thread/join-slot -> vs.base.thread/join-slot -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"}
+ :dynamic false}

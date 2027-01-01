@@ -1,2 +1,7 @@
+vs.core/prog-h-out
+vs.core/rt-call1
 vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-stream?
+vs.core/rt-var-find
 vs.macros/defn-core

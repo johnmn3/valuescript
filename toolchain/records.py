@@ -629,7 +629,14 @@ def units_of(sdir, out, reqsrc, every=False):
         for u in units:
             u['inline'] = js.get(u['r0'], [])
             first = (u.get('idxs') or [u['r0']])[0]
-            key = ('own', recs[first]['form']) if lo <= first < hi else ('late',)
+            # A `--forms` REQUEST IS ONE SOURCE FORM, whatever its records' form numbers say: the session unrolls a top-level
+            # `do` and a macro's expansion into forms of their own (boot.vs, ses-top-unroll) and numbers each apart, so
+            # ranked by that number every one of them was first in its form and the load ran them by name. The rank there
+            # is the place among the units that RUN something (a value, a statement); a unit of functions alone runs
+            # nothing and reads 0, so where the session framed a function moves no statement's rank
+            if not lo <= first < hi: key = ('late',)
+            elif not every: key = ('own', recs[first]['form'])
+            else: key = ('own',) if any(recs[i]['kind'] in (0, 2) for i in (u.get('idxs') or range(u['r0'], u['r0'] + u['nr']))) else ('fn',)
             groups.setdefault(key, []).append((first, u))
         # A LATE BODY'S ORDER IS ONE VALUE, 1000000 (2026-11-23): its rank among the request's late units counted the
         # bodies THIS session framed there, and a sliced emit's session frames a subset — MEASURED (eve's first 75 files,
@@ -640,7 +647,7 @@ def units_of(sdir, out, reqsrc, every=False):
         for key, us in groups.items():
             us.sort(key=(lambda fu: fu[0]) if key[0] == 'own' else (lambda fu: fu[1]['name'] or ''))
             for rank, (_, u) in enumerate(us):
-                u['seq'] = rank if key[0] == 'own' else 1000000
+                u['seq'] = {'own': rank, 'fn': 0, 'late': 1000000}[key[0]]
         result.setdefault(src, []).extend(units)
     if every:
         # A DEFINITION FRAMED BY REACH GOES HOME (`write --forms`): a pending root THE DEFERRED EMIT framed in another
@@ -1174,13 +1181,24 @@ COMPILER_CORPUS = ('src/vs/reader.vs', 'src/vs/ir.vs', 'src/vs/analyzer_scope.vs
                    'src/vs/jit/wasm_builder.vs', 'src/vs/jit_wasm.vs', 'src/vs/jit/runtime_abi.vs',
                    'src/vs/compiler_utils.vs', 'src/vs/wasm/backend.vs', 'src/vs/wasm/encode.vs')
 
+def statement_name(ns, j, k):
+    """the record of the k-th statement (from 0) of a source's j-th top-level form: `<ns>/__form<j>`, then `<ns>/__form<j>.<k>`"""
+    return f'{ns}/__form{j}' + (f'.{k}' if k else '')
+
 def stmt_form_spans(src, us, reqsrc, reqbytes):
     """`write --forms` (one request a source form, its text the request's file): a unit with no K-row span — a statement,
     or a definition the session gave no K row — takes its request's whole text, which IS its source form (linkstream
     matches it by digest); a statement is named `<ns>/__form<j>`, j the source form index the request file's name
     carries (`…_f<j>_…`, toolchain/eve-mint). Exact, with no form-number calibration (stmt_named's, for whole-file
-    requests, cannot be: the session unrolls a top-level `do` and reads a reader conditional away)."""
+    requests, cannot be: the session unrolls a top-level `do` and reads a reader conditional away).
+    ONE FORM, SEVERAL STATEMENTS: a macro's `(do (defn …) (register-…! …) (defn …) (register-…! …))` is unrolled, so each
+    statement between two definitions is its own unit. The first is `__form<j>`, those after it `__form<j>.1`, `.2` … in
+    the order they ran (statement_name). MEASURED before (2026-12-25, the tree of pair 7e9b17a4afec7c58): all took one
+    name, each write replaced the last, and only a form's last statement had a record: eve.map/__form98 held
+    register-coll-writer! alone, so eve's map, vector, set and list had no reader, disposer or builder in any program
+    (`mmap-atom: unknown root value type-id 237` at the first deref of an atom holding a map)"""
     if src in COMPILER_CORPUS: return
+    nth = {}   # request -> the statements named so far
     mine = [rid for rid, (s_, _) in reqsrc.items() if s_ == src and rid in reqbytes]
     whole = {sha(reqbytes[rid]): rid for rid in mine}
     for u in us:
@@ -1208,7 +1226,8 @@ def stmt_form_spans(src, us, reqsrc, reqbytes):
         m = re.search(r'_f(\d+)_', sf)
         if u['name'] is None:
             if not m: continue
-            u['name'] = f'{STMT_NS.get(src, os.path.splitext(os.path.basename(src))[0])}/__form{int(m.group(1))}'
+            k = nth.get(u['req'], 0); nth[u['req']] = k + 1
+            u['name'] = statement_name(STMT_NS.get(src, os.path.splitext(os.path.basename(src))[0]), int(m.group(1)), k)
         u['s'] = 0; u['e'] = len(rb)
 
 STMT_NS = {}

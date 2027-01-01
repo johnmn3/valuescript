@@ -3,7 +3,7 @@ name eve.atom/mark-stale-workers!
 source vendor/eve/src/eve/atom.cljc
 span sha256:a4ac1c7ef83a4d460cc0a441f266af59b65988e51df6a1602a9310def844a417 401
 module meta meta.wasm sha256:7ea99fc2aa28c1b6cb8033c6094d82cfbb6d86e5a1ae3deab348b77c4cec01ea 734 kind=0
-module fn fn.wasm sha256:d140710ab96f770f594ca6b30687b282571fe956532088b96ce8def0a6c6cb30 2011 kind=1 arity=65
+module fn fn.wasm sha256:1baf10e27832f4669bdbe19e6f6c429375744570f5458a1fe36211f9f4246704 2009 kind=1 arity=65
 leaf meta 0 "eve.atom/mark-stale-workers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/mark-stale-workers!" ["env"] [1 :let "root-r" [2 :let "r__gdf631660549_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf631660549_0"]]] [8 :loop [["i" [9 :const 0]] ["count" [10 :const 0]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :var "count"] [14 :let "status" [15 :call "eve.mem/-load-i32" [16 :var "root-r"] [17 :call "eve.atom/worker-slot-offset" [18 :var "i"] [19 :any "op var"]]] [20 :if [21 :let "and__0" [22 :any "no-axiom =="] [23 :if [24 :var "and__0"] [25 :call "eve.atom/heartbeat-stale?" [26 :var "root-r"] [27 :var "i"]] [28 :var "and__0"]]] [29 :recur [30 :op "inc" ["raw"] [31 :var "i"]] [32 :op "inc" ["raw"] [33 :var "count"]]] [34 :recur [35 :op "inc" ["raw"] [36 :var "i"]] [37 :var "count"]]]]]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

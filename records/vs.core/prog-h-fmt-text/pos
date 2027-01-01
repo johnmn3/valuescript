@@ -13,5 +13,5 @@ b0+165 2 3 29 3 52 vs.core/prog-h-fmt-has?
 b0+356 2 3 25 3 76
 b0+358 2 3 53 3 73 vs.core/prog-h-fmt-upper
 b0+364 2 3 25 3 76
-b0+368 2 3 5 3 81
-b0+376 0 0 0 0 0
+b0+368 2 3 5 3 81 vs.core/prog-h-fmt-justify
+b0+767 0 0 0 0 0

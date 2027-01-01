@@ -1,4 +1,4 @@
-;; flag — THE OPEN VERSIONS (emit-c ModC.java): with names files (VS_TEST_NAMED=1) an unnamed function that tests the
+;; flag — THE OPEN VERSIONS (emit-c modc-vs/names.vs): with names files (VS_TEST_NAMED=1) an unnamed function that tests the
 ;; keystream flag (memory word 480, or the global $mirror that $sync copies it into) and can run nothing that writes the
 ;; flag gets a second version with the tests folded to "off", chosen at its entry. Each reader here prints what every one
 ;; of its tests saw, before and after the flag changes: from outside a function ($read, $long), by its own direct call

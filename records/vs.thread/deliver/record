@@ -1,0 +1,19 @@
+vs-record 1
+name vs.thread/deliver
+source src/vs/thread.vs
+span sha256:59038f359e7a997e324361e05dbcd110986c0a92211173b8aee59ae4cd46f534 23
+module value value.wasm sha256:ea6b9e1766c59d056becbd65806989598206a37decc1f51da35342357e853c61 499 kind=2
+module meta meta.wasm sha256:3e6de06567a4ae9cbf38ea016d0d02fbff06c1d346e570e46c063689784f6276 482 kind=0
+leaf value 0 "vs.thread/deliver"
+leaf value 1 "eve.thread/deliver"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.thread/deliver"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/deliver" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

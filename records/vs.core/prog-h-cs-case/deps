@@ -1,6 +1,8 @@
 +
 <
 =
+clojure.string/lower-case
+clojure.string/upper-case
 vs.core/prog-h-cs-acc-str
 vs.core/prog-h-cs-case-cp
 vs.core/prog-h-cs-char-at
@@ -9,4 +11,6 @@ vs.core/rt-accpush
 vs.core/rt-char-code
 vs.core/rt-char-of-code
 vs.core/rt-strlen
+vs.core/rt-text-ascii-base
+vs.core/rt-text-count
 vs.macros/defn-core

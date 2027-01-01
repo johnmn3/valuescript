@@ -2,6 +2,7 @@ vs-record 1
 name eve.flat.chunk/FlatSet
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 16
 module value value.wasm sha256:c65b9412582f95359f1be2858d6321b3abdbe65a08be65835a8e91e640a2cdf2 492 kind=2
 module meta meta.wasm sha256:330d4eb340d3b8bd3dcc77805655358aa31055e71cb3b3d7b816a251dd4fb884 487 kind=0
 module meta.1 meta.1.wasm sha256:2acd694d131ad7b3f2f9b2e49ab62f13ad3a8f615c311d0a781cc4fd81a6ecff 791 kind=0
@@ -143,10 +144,9 @@ inline eve.flat.chunk/FlatSet--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/node-equiv
 inline eve.flat.chunk/node-hasheq
-inline eve.flat.chunk/set-parts
 type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/FlatSet" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

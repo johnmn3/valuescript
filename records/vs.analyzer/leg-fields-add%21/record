@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/leg-fields-add!" ["nsn" "qname" "names" "hints"] [1 :let "lay" [2 :call "vs.macros/-leg-layout" [3 :var "qname"] [4 :var "names"] [5 :var "hints"]] [6 :let "lid" [7 :any "no-axiom form-nth"] [8 :let "aks" [9 :any "no-axiom form-nth"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :let "cur" [13 :any "no-axiom deref"] [14 :let "a0" [15 :if [16 :any "no-axiom nil?"] [17 :call "vs.analyzer/reader-accum-new"] [18 :call "vs.analyzer/mx-acc-from" [19 :var "cur"] [20 :const 0] [21 :any "no-axiom form-count"]]] [22 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

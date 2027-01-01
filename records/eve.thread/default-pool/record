@@ -2,6 +2,7 @@ vs-record 1
 name eve.thread/default-pool
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 20
 module value value.wasm sha256:ca55143ba257d1fd2a25d591423878ae90d5c210cfcab1ca1811dd71c9415c57 516 kind=2
 module meta meta.wasm sha256:d527da250dc281c6a66015282d095892e1737311a79b6963e9971b77b4928d41 488 kind=0
 leaf value 0 "eve.thread/default-pool"
@@ -16,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/default-pool" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

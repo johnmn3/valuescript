@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/-head-recur-in?
+source src/vs/macros.vs
+span sha256:f6d907c7d9b400b5c6b5785f63532143b47062d027d711e3413d1a1184c2c1f1 184
+module fn fn.wasm sha256:360c1e3215196bfadf61f1659a28d44fc17495a6dc8748909423e51403d1d569 719 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-head-recur?"
+type 1 [:all [t0 t1 t2 t3] [[:Join t0 :boolean t2] [:Join t2 :boolean t3]] [:fn [[[:any [:interop "undefined"]] :long [:fn [[[:any [:no-summary "vs.form-runtime/formCount"]]] t0]] [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-head-recur-in?" ["x" "k" "of?" "sure"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "x"]] [4 :loop [["i" [5 :var "k"]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.macros/-head-recur?" [10 :call "vs.macros/-fnth" [11 :var "x"] [12 :var "i"]] [13 :var "of?"] [14 :var "sure"]] [15 :const :other] [16 :recur [17 :any "no-axiom +"]]] [18 :const :other]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

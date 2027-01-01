@@ -21,6 +21,7 @@
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.read :as rd]
+            [vs.main.relstore :as relstore]
             [vs.main.test :as t]
             [vs.toolchain.records :as records]
             [vs.toolchain.session :as ses]))
@@ -70,11 +71,46 @@
   [p]
   (vec (remove (fn [n] (str/includes? n "/__form")) (:fresh p))))
 
+(defn- form-words
+  "the names a form's text mentions, as a set: every run of characters no delimiter ends, without the quote or `#'` before
+   it, and of a qualified one its last part; `R` too for `R.`, `->R` and `map->R`. Strings and comments are read as text,
+   so a name in one counts: that can only compile more"
+  [form]
+  (into #{}
+        (mapcat (fn [w]
+                  (let [w (str/replace w #"^[#']+" "")
+                        i (.lastIndexOf w "/")
+                        w (if (pos? i) (.slice w (inc i)) w)]
+                    [w (str/replace w #"^(map)?->|\.$" "")])))
+        (str/split form #"[\s,()\[\]{}\"`~@^;]+")))
+
+(defn- with-callers
+  "the plan p with every fresh definition that names a changed one, itself or through others of the file, made stale too.
+   A caller can hold a copy of the called function's body — a loop's or a reduce's step function (analyzer.vs, the
+   keyed-state pass) — and its record keeps no stamp of it: MEASURED 2026-12-30, a file whose `step` was edited twice
+   printed the first answer three times, exit 0 (docs/maintenance.md, STALE-STEP-1). Changed: the stale records, a form's
+   name when no fresh record was made from it, and `cut`, the names a run that was ended while it wrote had left"
+  [p forms cut]
+  (let [short (fn [n] (.slice n (inc (.lastIndexOf n "/"))))
+        made (reduce (fn [m n] (if-let [s (:span (:record (get (:infos p) n)))]
+                                 (update m (.slice s (inc (.indexOf s ":"))) (fn [v] (conj (or v []) n)))
+                                 m))
+                     {} (:fresh p))
+        units (mapv (fn [f] [(form-words f) (get made (ses/sha f)) (ses/def-head f)]) forms)
+        seeds (into (into (set cut) (map short) (:stale p)) (keep (fn [[_ ns d]] (when-not ns d))) units)
+        hit (loop [changed seeds hit #{} todo (filterv second units)]
+              (let [names? (fn [[ws ns _]] (or (some changed ws) (some (fn [n] (contains? changed (short n))) ns)))
+                    more (into [] (comp (filter names?) (mapcat second)) todo)]
+                (if (empty? more) hit (recur (into changed (map short) more) (into hit more) (vec (remove names? todo))))))]
+    (assoc p :fresh (vec (remove hit (:fresh p))) :stale (into (vec (:stale p)) (filter hit) (:fresh p)))))
+
 (defn- inc-session!
   "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
   [ctx img work words stream]
   (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
               {:in :text :in-text stream :out :capture :err :capture}))
+
+(defn- inc-cut "the file that names the definitions a harvest is writing; it is there while it writes" [rec] (str (fs/dirname rec) "/writing"))
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
@@ -95,10 +131,13 @@
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
+              ;; a run ended between two of these writes would leave a caller's old record beside its new callee's
+              (fs/write-file (inc-cut rec) (str/join "\n" (map (fn [n] (.slice n (inc (.lastIndexOf n "/")))) (:stale p))))
               (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                            (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
                                            nil))
               (with-out-str (records/stamps lay rec))
+              (fs/unlink (inc-cut rec))
               true)))
       (catch :default _ false)
       (finally (fs/rm-rf w)))))
@@ -142,7 +181,9 @@
             p0 (part)
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
-            need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
+            cut (when-let [t (fs/read-text (inc-cut rec))] (vec (remove str/blank? (str/split-lines t))))
+            need? (or (seq cut) (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
+            p0 (if need? (with-callers p0 forms cut) p0)
             p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
             defs (inc-defs p)
             bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img)
@@ -1008,7 +1049,7 @@
 ;; ── THE RECORDS RELEASE's verbs (docs/release/RELEASE-MODEL.md; John 2026-12-06 2:00 / 2:11 / 2:51 PM ET) — bin/vs's
 ;; bash until John 2026-12-08 (bin/vs is a stub: the launcher takes less, the front and the records more) ──────────────
 ;; release/RELEASE.edn pins a frozen base jar (a.b.c) + an ordered delta chain (a.b.c.d) by sha256; toolchain/release.vs
-;; does the work; its blob store is a file store mirrored from r8-artifacts/records-image by toolchain/release-store.
+;; does the work; its blob store is a file store mirrored from r8-artifacts/records-image by vs.main.relstore.
 ;;   vs hydrate                 fetch + verify + lay out the pinned release (refused: nothing moves)
 ;;   vs release cut <library>   the delta this tree implies (records/** that differ from the pinned release); --each
 ;;   vs release <verb> …        refreeze / base <a.b.c> / check / status / delta … / any other release.vs verb
@@ -1045,12 +1086,14 @@
         (str/split-lines text)))
 
 (defn- release-store-run
-  "toolchain/release-store <verb> <tree> <store>: its output on stderr when `quiet` (a step of another verb)"
+  "vs.main.relstore's `verb` for this tree and its store: its output on stderr when `quiet` (a step of another verb). A CI
+   runner's token is read here, where git needs it, and never put in the context, whose environment is handed on"
   [ctx verb quiet]
-  (let [r (h/proc-run [(str (:vsroot ctx) "/toolchain/release-store") verb (:vsroot ctx) (release-store ctx)]
-                      {:in :inherit :out (if quiet :capture :inherit) :err :inherit})]
-    (when quiet (b/err! ctx (:out r)))
-    (:exit r)))
+  (let [token (or (not-empty (System/getenv "GH_TOKEN")) (System/getenv "GITHUB_TOKEN"))
+        [rc out err] (relstore/run verb (:vsroot ctx) (release-store ctx) (env ctx "VS_RELEASE_REMOTE") token)]
+    (if quiet (b/err! ctx out) (b/out! ctx out))
+    (b/err! ctx err)
+    rc))
 
 (defn- release-tool
   "The PINNED, precompiled toolchain/release.vs (toolchain/release.pin), run with `words`: never compiled here (John's

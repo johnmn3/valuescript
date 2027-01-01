@@ -2,38 +2,41 @@ vs-record 1
 name java.util.Collections/enumeration
 source src/java/util/Collections.vs
 span sha256:939a182f8a2680965225cac145b238cfd4d1e5ff5d348aa5cf87cc718f925ef6 47
-module fn fn.wasm sha256:0c507b92d1fca90eb541ec23b5663d8ded41d435703eb258bf3c8561910d64ab 2447 kind=1 arity=65
+module fn fn.wasm sha256:398c608ee4f5f3b24fad9260fa09415c1a1167742b7d83e6903f962e6ae089a2 2739 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "string?"
-leaf fn 4 "vs.interop/class-name-of"
-leaf fn 5 "#"
-leaf fn 6 "toArray"
-leaf fn 7 "str"
-leaf fn 8 "vs.interop/-methods"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "vs.interop/invoke"
-leaf fn 19 "vec"
-leaf fn 20 "entrySet"
-leaf fn 21 "vector?"
-leaf fn 22 "seq"
-leaf fn 23 "\x02:items"
-leaf fn 24 "\x02:pos"
-leaf fn 25 "atom"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "java.util.Enumeration"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "vs.interop/class-name-of"
+leaf fn 8 "#"
+leaf fn 9 "toArray"
+leaf fn 10 "str"
+leaf fn 11 "vs.interop/-methods"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "contains?"
+leaf fn 15 "vs.interop/find-method*"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "vec"
+leaf fn 23 "entrySet"
+leaf fn 24 "vector?"
+leaf fn 25 "seq"
+leaf fn 26 "\x02:items"
+leaf fn 27 "\x02:pos"
+leaf fn 28 "atom"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "java.util.Enumeration"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join [:or :nil t0] [:vec t2] t3] [:Join [:tuple] t4 t5] [:Join [:vec [:any :apply-unknown]] t3 t6] [:Join [:vec [:any :apply-unknown]] t6 t4] [:Seqable [:or :nil t0] t2] [:Seqable t5 t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/enumeration" ["c"] [1 :call "java.util.Enumeration/-over" [2 :call "java.util.AbstractCollection/-items" [3 :var "c"]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

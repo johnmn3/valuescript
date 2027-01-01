@@ -2,7 +2,7 @@ vs-record 1
 name clo-f672bee94763f541
 source src/java/util/concurrent/ConcurrentHashMap.vs
 span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module clo-f672bee94763f541 clo-f672bee94763f541.wasm sha256:4bd2315310d536604e49be5279688d0dbdd1ba89c518439147f7366e73d0f47a 778 kind=1 cid=clo-f672bee94763f541 capc=0 argc=0 arity=64
+module clo-f672bee94763f541 clo-f672bee94763f541.wasm sha256:427777a9de5ecb5635cfd0c2931c78f45d731f58deb16e65efbeddd31281310a 808 kind=1 cid=clo-f672bee94763f541 capc=0 argc=0 arity=64
 leaf clo-f672bee94763f541 0 "\x02:state"
 leaf clo-f672bee94763f541 1 "\x02:sorted"
 leaf clo-f672bee94763f541 2 "\x02:cmp"
@@ -16,5 +16,6 @@ leaf clo-f672bee94763f541 9 "atom"
 leaf clo-f672bee94763f541 10 "\x02:vs-type"
 leaf clo-f672bee94763f541 11 "java.util.concurrent.ConcurrentHashMap"
 leaf clo-f672bee94763f541 12 "assoc"
+leaf clo-f672bee94763f541 13 "vs.core/rt-typed"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

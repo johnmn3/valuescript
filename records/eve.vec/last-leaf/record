@@ -3,7 +3,7 @@ name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
 module meta meta.wasm sha256:dcde413ff524b73f4411a5b180b1b55e930aec09faa0aa067cdf41845cf08941 999 kind=0
-module fn fn.wasm sha256:93e1ad772a75646023556a07ea5c6c587f5d2afa9d661728922e3b56fc8176fb 2671 kind=1 arity=68
+module fn fn.wasm sha256:2cfdfc5a97fcf199b39ac41d34167c6a3a9a91b4d03433f3be6880e71ae627bb 6601 kind=1 arity=68
 leaf meta 0 "eve.vec/last-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,21 +25,26 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-zero?"
-leaf fn 1 "vs.core/num-bnot"
-leaf fn 2 "eve.vec/MASK"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "eve.vec/MASK"
+leaf fn 4 "lookup-value"
 leaf fn 5 "eve.deftype-proto.alloc/node-i32"
 leaf fn 6 "eve.vec/SHIFT_STEP"
 leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 9 "vs.core/num-pos?"
-leaf fn 10 "vs.core/num-dec"
+leaf fn 8 "vs.core/num-float?"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-ushr"
+leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 12 "vs.core/num-pos?"
+leaf fn 13 "vs.core/num-int?"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.core/num-dec"
 inline eve.vec/node-get
-type 1 [:all [t0 t1 t2] [[:Join t2 :long :long]] [:fn [[t0 t1 t2 :long] [:any [:no-summary "vs.core/num-ulong"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Join t2 :long :long]] [:fn [[t0 t1 t2 :long] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.vec/last-leaf" ["sio" "root" "shift" "toff"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :loop [["node" [4 :var "root"]] ["sh" [5 :var "shift"]]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :var "node"] [9 :recur [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node"] [13 :op "bit-and" ["box" "box"] [14 :any "no-axiom vs.core/num-ushr"] [15 :any "op var"]]] [16 :op "-" ["raw" "raw"] [17 :var "sh"] [18 :any "op var"]]]]] [19 :any "op var"]]]
+cost cir [0 :defn "eve.vec/last-leaf" ["sio" "root" "shift" "toff"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :if [4 :any "no-axiom vs.core/num-int?"] [5 :let "shift'1" [6 :any "no-axiom vs.core/num-long"] [7 :loop [["node" [8 :var "root"]] ["sh" [9 :var "shift'1"]]] [10 :if [11 :any "no-axiom vs.core/num-zero?"] [12 :var "node"] [13 :recur [14 :call "eve.vec/node-get" [15 :var "sio"] [16 :var "node"] [17 :op "bit-and" ["box" "box"] [18 :any "no-axiom vs.core/num-ushr"] [19 :any "op var"]]] [20 :op "-" ["raw" "raw"] [21 :var "sh"] [22 :any "op var"]]]]]] [23 :if [24 :any "no-axiom vs.core/num-float?"] [25 :let "shift'2" [26 :any "no-axiom clojure.core/double"] [27 :loop [["node'1" [28 :var "root"]] ["sh'1" [29 :var "shift'2"]]] [30 :if [31 :any "no-axiom vs.core/num-zero?"] [32 :var "node'1"] [33 :recur [34 :call "eve.vec/node-get" [35 :var "sio"] [36 :var "node'1"] [37 :op "bit-and" ["box" "box"] [38 :any "no-axiom vs.core/num-ushr"] [39 :any "op var"]]] [40 :op "-" ["raw" "raw"] [41 :var "sh'1"] [42 :any "op var"]]]]]] [43 :loop [["node'2" [44 :var "root"]] ["sh'2" [45 :var "shift"]]] [46 :if [47 :any "no-axiom vs.core/num-zero?"] [48 :var "node'2"] [49 :recur [50 :call "eve.vec/node-get" [51 :var "sio"] [52 :var "node'2"] [53 :op "bit-and" ["box" "box"] [54 :any "no-axiom vs.core/num-ushr"] [55 :any "op var"]]] [56 :op "-" ["raw" "raw"] [57 :var "sh'2"] [58 :any "op var"]]]]]]] [59 :any "op var"]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

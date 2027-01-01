@@ -3,7 +3,7 @@ name eve.deftype-proto.serialize/get-header-constructor
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:557d7b9caadc37b27cc08f63608dd48ab8f81588e9a9a58556a2ac4c85c996a3 306
 module meta meta.wasm sha256:00dc50219b33c872b3a12e8f2e80fd14712d61973d732bbe421c6474b1015b6c 887 kind=0
-module fn fn.wasm sha256:ac9716462bc5b34d98392dae8e1c2c8e3a4469cb19e2d444c5d439b741d60097 885 kind=1 arity=65
+module fn fn.wasm sha256:e784226159ce17ce73f00c58c8d358e640818a2e0108c458bb4b242e817d124b 886 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/get-header-constructor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,13 +24,14 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/header-constructors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/rt-get-long"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "vs.core/num-int"
+leaf fn 7 "vs.core/rt-get-door"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/get-header-constructor" ["type-id-byte"] [1 :let "c__gdf339742734_0" [2 :any "no-axiom deref"] [3 :let "k__gdf339742734_0" [4 :any "no-axiom vs.core/num-int"] [5 :let "r__gdf339742734_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf339742734_0"]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

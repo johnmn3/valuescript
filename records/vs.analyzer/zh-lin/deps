@@ -20,7 +20,9 @@ vs.analyzer/zh-lin-mut
 vs.analyzer/zh-lin-reduce
 vs.analyzer/zh-lin-update
 vs.analyzer/zh-lin-user
+vs.analyzer/zh-lin-wide
 vs.analyzer/zh-mut-of
+vs.analyzer/zh-wide-step
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

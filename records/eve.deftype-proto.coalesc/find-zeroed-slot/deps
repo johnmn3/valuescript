@@ -7,6 +7,8 @@ list
 not
 vs.core/num-ge
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

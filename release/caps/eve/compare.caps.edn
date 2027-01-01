@@ -1,0 +1,19 @@
+;; release/caps/eve/compare.caps.edn — library eve/compare's capability budget (docs/release-model-PLAN.md §11.3).
+;; :caps is the reach the record proof (release check --caps) finds over the records of 2026-12-26, each capability with
+;; its shortest call path. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always
+;; allowed.
+{:library "eve/compare"
+ :by "seal (release B, 2026-12-26)"
+ :why "a new library: vendor/eve/src/eve/compare.cljc has had records only since the mint of 2026-12-26 and had no caps file; the capabilities are those its records reach through what they call"
+ :namespaces #{"eve.compare"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
+ :review {"wasi:cli/stderr" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+          "wasi:cli/stdin" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+          "wasi:cli/stdout" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+          "wasi:clocks/monotonic-clock" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-loop! -> Thread/sleep (7 hops)"
+          "wasi:clocks/wall-clock" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-loop! -> System/currentTimeMillis (7 hops)"
+          "wasi:filesystem/preopens" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+          "wasi:filesystem/types" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+          "wasi:io/poll" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-loop! -> Thread/sleep (7 hops)"
+          "wasi:io/streams" "eve.compare/compare -> eve.type/type-token -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"}
+ :dynamic false}

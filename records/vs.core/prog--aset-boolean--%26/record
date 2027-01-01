@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog--aset-boolean--&
+source src/vs/core.vs
+span sha256:eaac17892b79e14cd6fbe5c2aebb11b4c44e88d94e2d2313a373297fb89bd02d 124
+module fn fn.wasm sha256:f7ff026e03e8236a5618fb00d5c48e20dbc54b798cd5c40c48e489cf123aaab6 673 kind=1
+leaf fn 0 "vs.core/prog-h-aset-inner"
+leaf fn 1 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-truthy?"
+leaf fn 4 "vs.core/prog--aset--3"
+inline vs.core/prog--aset-boolean--3
+inline vs.core/prog-h-aset-last
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog--aset-boolean--&" ["v"] [1 :any "no-axiom vs.core/prog--aset-boolean--3"]]
+cost none :any 1
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

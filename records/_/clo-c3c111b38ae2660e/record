@@ -2,24 +2,12 @@ vs-record 1
 name clo-c3c111b38ae2660e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:94231a0d9248d5fca953e82a124dd95c1245d4b89ff119297a5307e5b06b9d81 3896 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
+module clo-c3c111b38ae2660e clo-c3c111b38ae2660e.wasm sha256:c2b6dbbe52f5448568b8eff6ec7804698e86f39619fc2c27ea432815fbf34b88 583 kind=1 cid=clo-c3c111b38ae2660e capc=0 argc=1 arity=65
 leaf clo-c3c111b38ae2660e 0 "\x02:ctx"
 leaf clo-c3c111b38ae2660e 1 "vs.core/prog-h-raw-get"
 leaf clo-c3c111b38ae2660e 2 "\x02:off"
-leaf clo-c3c111b38ae2660e 3 "vs.core/num-long"
-leaf clo-c3c111b38ae2660e 4 "\x02:vs-lay--1363630886"
-leaf clo-c3c111b38ae2660e 5 "vs.core/rt-slot-ref"
-leaf clo-c3c111b38ae2660e 6 "\x02:b"
-leaf clo-c3c111b38ae2660e 7 "vs.core/rt-field"
-leaf clo-c3c111b38ae2660e 8 "vs.core/rt-lng-bits"
-leaf clo-c3c111b38ae2660e 9 "binary-ubyte"
-leaf clo-c3c111b38ae2660e 10 "vs.core/num-lt"
-leaf clo-c3c111b38ae2660e 11 "vs.core/num-bnot"
-leaf clo-c3c111b38ae2660e 12 "vs.core/rt-vec-lit"
-leaf clo-c3c111b38ae2660e 13 "nth"
-leaf clo-c3c111b38ae2660e 14 "\x02:wide?"
-leaf clo-c3c111b38ae2660e 15 "identity"
-leaf clo-c3c111b38ae2660e 16 "first"
-leaf clo-c3c111b38ae2660e 17 "vs.core/num-int"
-layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+leaf clo-c3c111b38ae2660e 3 "eve.flat.chunk/set-parts"
+leaf clo-c3c111b38ae2660e 4 "first"
+leaf clo-c3c111b38ae2660e 5 "vs.core/num-int"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

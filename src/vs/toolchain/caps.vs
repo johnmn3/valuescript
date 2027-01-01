@@ -518,7 +518,8 @@
     (subs "vs.core/rt-ptc-call1 " 0 20)
     (subs "vs.core/rt-ptc-call2 " 0 20)
     (subs "vs.core/rt-ptc-call3 " 0 20)
-    (subs "vs.core/rt-ptc-fn " 0 17)})
+    (subs "vs.core/rt-ptc-fn " 0 17)
+    (subs "vs.core/rt-vcall1 " 0 17)})
 ;; END KERNEL-TABLE
 
 (defn- label-text [l] (pr-str l))
@@ -852,13 +853,17 @@
   "a dependency jar's leaf fact, taken only after check-jar! has recomputed its reach (unit 4 step 10): the entry the
    consumer side uses in place of build-model/jar-leaf alone. build-model cannot require this namespace (caps requires
    build-jar, which requires build-model), so the check sits here, in front of jar-leaf, and a jar the check refuses
-   never becomes a leaf. The leaf is jar-leaf's own result, so its :caps is the manifest's sets (each already shown to
-   cover the recomputed reach, and inside the budget); the recomputed reach comes back beside it as :reach.
-   Only the :vs leg is recomputed: another leg's set is the manifest's, as before.
-   [jar-bytes budget] -> {:label :caps {sister #{...}} :sha256 :reach #{...}}"
-  [jar-bytes budget]
+   never becomes a leaf. The leaf is jar-leaf's own result, and jar-leaf takes a jar's PROOF, never its caps.edn (release
+   gate G8): proof is vs.toolchain.release/prove-jar's over the same bytes, handed in by the caller, since release
+   requires this namespace. A proof of other bytes is refused (:caps/other-jar). The recomputed reach comes back beside
+   the leaf as :reach; only the :vs leg is recomputed.
+   [jar-bytes budget proof] -> {:label :caps {sister #{...}} :sha256 :cap-verdict {...} :reach #{...}}"
+  [jar-bytes budget proof]
   (let [checked (check-jar! jar-bytes budget)
-        leaf (model/jar-leaf (jar/jar-caps jar-bytes) (jar/jar-digest jar-bytes))]
+        leaf (model/jar-leaf proof)]
+    (when-not (= (:sha256 leaf) (jar/jar-digest jar-bytes))
+      (fail :caps/other-jar (str "CAP REFUSED: the proof of " (:label leaf) " is of another jar (" (:sha256 leaf) ")")
+            {:label (:label leaf) :sha256 (:sha256 leaf)}))
     (assoc leaf :reach (:caps checked))))
 
 

@@ -8,7 +8,7 @@ not
 second
 str
 string?
-vs.interop/class-info
+vs.interop/class-info-of
 vs.interop/class-name-of
 vs.interop/subclass?
 vs.interop/throw!

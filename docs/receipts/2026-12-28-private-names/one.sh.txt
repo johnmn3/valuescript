@@ -1,0 +1,16 @@
+#!/bin/bash
+# one.sh <tree> <label>: one .vs file, functions of one shape but for a letter, added and edited between launches; `vs run` as a user has it
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$1; W=/dev/shm/one-$2; O=$S/one/$2; mkdir -p $O; rm -rf "/dev/shm/one-${2:?}"; mkdir -p $W; cp -a ${HOMESRC:-$S/bench/home-installed} $W/home; cd $W
+f() { echo "(defn $1 [n] (letfn [(g [x] (if (pos? x) (h (dec x)) :$2)) (h [x] (g x))] (g n)))"; }
+b() { echo "(defn $1 [n] (if (pos? n) (do (defn inner$1 [] :$2) (inner$1)) :no))"; }
+n=0
+go() { n=$((n+1)); s=$(date +%s%N); timeout 900 env -i HOME=$W/home $EX PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt $T/bin/vs run m.vs > $O/out$n 2> $O/err$n < /dev/null; r=$?; g=$(cat $O/out$n); [ "$g" = "$2" ] && [ $r = 0 ] && v=ok || v=FAIL; echo "$v $1: printed '$g', wanted '$2', exit $r, $(( ($(date +%s%N)-s)/1000000 )) ms"; ls $W/home/.cache/vs/run-records/*/*/records/_ 2>/dev/null | tr '\n' ' ' | cut -c1-300; echo; }
+{ echo "one file on $(git -C $T log -1 --format=%h), $(TZ=America/New_York date '+%-I:%M:%S %p ET')"
+{ echo '(ns m)'; f a a1; echo '(println (a 3))'; } > m.vs; go "a alone" ":a1"
+{ echo '(ns m)'; f a a1; f c c1; echo '(println (a 3) (c 3))'; } > m.vs; go "c added below" ":a1 :c1"
+{ echo '(ns m)'; f d d1; f a a1; f c c1; echo '(println (d 3) (a 3) (c 3))'; } > m.vs; go "d added above" ":d1 :a1 :c1"
+{ echo '(ns m)'; f d d1; f a a9; f c c1; echo '(println (d 3) (a 3) (c 3))'; } > m.vs; go "a edited" ":d1 :a9 :c1"
+{ echo '(ns m)'; f d d1; f a a9; f c c8; b e e1; b k k1; echo '(println (d 3) (a 3) (c 3) (e 1) (k 1))'; } > m.vs; go "c edited, two in branches" ":d1 :a9 :c8 :e1 :k1"
+{ echo '(ns m)'; f d d1; f a a9; f c c8; b e e1; b k k7; echo '(println (d 3) (a 3) (c 3) (e 1) (k 1))'; } > m.vs; go "k edited" ":d1 :a9 :c8 :e1 :k7"
+echo END; } 2>&1 | tee $O/log
+rm -rf "/dev/shm/one-${2:?}"

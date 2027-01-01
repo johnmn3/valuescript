@@ -2,15 +2,14 @@ vs-record 1
 name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 1
-module fn fn.wasm sha256:e258c49738c3ea127b2e8ab3e1f6ee6ba2c234449deffc8de793eb9abba2e4ee 2129 kind=1 arity=68
+module fn fn.wasm sha256:cfe4d93e6f1a4abc01039cd44f5551cea15622e0bd6499b8a5f7a62bbcb96d63 2111 kind=1 arity=68
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "seq"
 leaf fn 4 "first"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/rt-nth-ix"
+leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/prog--nth--2"
 leaf fn 8 "nth"
 leaf fn 9 "eve.flat.chunk/scan!"
@@ -28,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/scan-map!" ["m" "counts" "shapes" "types"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

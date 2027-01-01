@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-two-product" ["a" "b"] [1 :let "p" [2 :any "no-axiom *"] [3 :let "sa" [4 :call "java.lang.StrictMath/-split" [5 :var "a"]] [6 :let "sb" [7 :call "java.lang.StrictMath/-split" [8 :var "b"]] [9 :let "ah" [10 :any "no-axiom nth"] [11 :let "al" [12 :any "no-axiom nth"] [13 :let "bh" [14 :any "no-axiom nth"] [15 :let "bl" [16 :any "no-axiom nth"] [17 :let "lu__retf681490421_0" [18 :any "vector-items"] [19 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -9,6 +9,8 @@ eve.vec/node-get
 list
 vs.core/num-band
 vs.core/num-ge
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-not-equals
 vs.core/num-pos?
 vs.core/num-sub

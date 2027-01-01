@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.charset.arraybytes/__form3
+source src/java/nio/charset/arraybytes.vs
+span sha256:088f7db62e33da79ee38cf419083df57b0bd0a1c0a85a44aa90dda6a0a5ad5d7 561
+order 1
+module meta meta.wasm sha256:da0dec652ad63ecb21c0986fbe972c396ca60a35d045214be2ef9dd46bdb0c20 499 kind=0
+leaf meta 0 "java.nio.charset.arraybytes/-array-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

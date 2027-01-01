@@ -1,0 +1,9 @@
+vs-record 1
+name clo-4409c52270ea16bc
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module clo-4409c52270ea16bc clo-4409c52270ea16bc.wasm sha256:18ea64ca00c5001fc864e5f50e716a642f66ebf2700b161080bc2c76169d4dd8 541 kind=1 cid=clo-4409c52270ea16bc capc=0 argc=1 arity=65
+leaf clo-4409c52270ea16bc 0 "clo-87cde4b965592c31"
+leaf clo-4409c52270ea16bc 1 "lazy-seq*"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -65,6 +65,8 @@ ALLOW = {
     'vs/src/vs/toolchain/caps.vs':                          'not a read of a module: the host-name table derives its rows from the kernel ports\' '
                                                             'SOURCE text (program_runtime.vs\'s declared {:export "prog:…"} names and the '
                                                             'wasm/defn bodies under them); `export-name` and `:exports` are its names for those',
+    'vs/src/vs/toolchain/modc_surface.vs':                  'not a read of a module: it expands the module translator\'s own sources, whose '
+                                                            '`(export …)` form names what the program offers; `:exports` is its name for that list',
 }
 
 def git(*a):

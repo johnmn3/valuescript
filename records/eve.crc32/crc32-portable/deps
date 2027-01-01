@@ -1,4 +1,5 @@
 clojure.core/aget
+clojure.core/double
 clojure.core/list
 clojure.core/merge
 clojure.core/with-meta
@@ -9,7 +10,10 @@ eve.int32/i32
 vs.core/num-add
 vs.core/num-band
 vs.core/num-bxor
+vs.core/num-float?
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-lt
 vs.core/num-ushr
 vs.core/prog--nth--2

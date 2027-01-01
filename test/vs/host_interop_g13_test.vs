@@ -29,7 +29,7 @@
     (is (= "😀" (subs "a😀b" 1 3)))))   ;; UTF-16 units, as Clojure (B1): U+1F600 is two
 
 (deftest hi-g13-03-ascii-parity
-  (testing "on pure-ASCII receivers the methods agree with JS UTF-16 results"
+  (testing "on pure-ASCII receivers the methods agree with UTF-16 results"
     (is (= 97 (.charCodeAt "abc" 0)))
     (is (= 1 (.indexOf "abc" "b")))
     (is (true? (.includes "abc" "b")))
@@ -37,7 +37,7 @@
     (is (= "abc" (.toLowerCase "ABC")))
     (is (= 2 (.lastIndexOf "aba" "a")))
     (is (true? (.endsWith "ab" "b")))
-    (is (= "baa" (.replace "aaa" "a" "b")))
+    (is (= "bbb" (.replace "aaa" "a" "b")))   ;; Java's: every occurrence (host_interop_g3_test.vs)
     (is (= "ab" (.slice "abc" 0 2)))))
 
 (deftest hi-g13-04-indexof-char-index

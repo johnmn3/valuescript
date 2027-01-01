@@ -3,7 +3,7 @@ name eve.set/collect-hamt-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
 module meta meta.wasm sha256:b083fc3539595b9dd65ea9894915c1b09176a55d33535cf261bda5ec2464eb31 950 kind=0
-module fn fn.wasm sha256:c76345e61d438262d684d105c9796467f927c49ace0826c49ae3010a34d34846 1001 kind=1 arity=68
+module fn fn.wasm sha256:c712efdcb61a4c887a4394f857b4f2dca6c082c6ae8ee180b48c838d984c7b75 1001 kind=1 arity=68
 leaf meta 0 "eve.set/collect-hamt-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,10 +28,10 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "clo-0ac503dd487fda1c"
+leaf fn 3 "clo-b06ad3d11f093b18"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long :long [:atom :long]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/collect-hamt-diff-offsets" ["sio" "old-root" "new-root" "result"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :let "walk" [9 :fn []] [10 :any "op call"]] [11 :const nil]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

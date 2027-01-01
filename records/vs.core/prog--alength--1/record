@@ -1,20 +1,32 @@
 vs-record 1
 name vs.core/prog--alength--1
 source src/vs/core.vs
-span sha256:9d9bb5f84e163844e677efbb9adabfbbff22868c9035a161520eeb34bf713f8d 81
-module fn fn.wasm sha256:991fee2f1759bc9b2d5bfc9a96ca9811d79f58a8d3814ee7b8b41d23ad070007 650 kind=1
-leaf fn 0 "vs.core/-atom?"
-leaf fn 1 "kind"
-leaf fn 2 "vs.core/rt-atom-meta-get"
-leaf fn 3 "array"
-leaf fn 4 "values-equal"
-leaf fn 5 "n"
-leaf fn 6 "alength"
+span sha256:1941e32e64824df93ea88f7e7a390e30893141920a150b08f2febcfefdf696fa 202
+module fn fn.wasm sha256:c1566b3eafdf5508bf7d0933dda43325e7c20fb333b6786a60c9d9914c0e48e4 1211 kind=1
+leaf fn 0 "vs.core/rt-acc?"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/-atom?"
+leaf fn 3 "kind"
+leaf fn 4 "vs.core/rt-atom-meta-get"
+leaf fn 5 "array"
+leaf fn 6 "values-equal"
+leaf fn 7 "n"
+leaf fn 8 "vs.core/rt-bin?"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 ": not an array: "
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "a binary ("
+leaf fn 13 "count is its length"
+leaf fn 14 ")"
+leaf fn 15 "vs.core/rt-jstype"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
 inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
+inline vs.core/prog-h-not-array
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-atom-meta-get"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--alength--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-ea?"] [3 :any "no-axiom vs.core/prog-h-ea-alength"] [4 :any "no-axiom alength"]]]
+cost cir [0 :defn "vs.core/prog--alength--1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-acc?"] [3 :any "no-axiom alength"] [4 :if [5 :any "no-axiom vs.core/prog-h-ea?"] [6 :any "no-axiom vs.core/prog-h-ea-alength"] [7 :if [8 :any "no-axiom vs.core/rt-bin?"] [9 :any "no-axiom vs.core/prog-h-not-array"] [10 :any "no-axiom alength"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

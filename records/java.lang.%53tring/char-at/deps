@@ -1,10 +1,16 @@
 <
+=
 >=
 char
+clojure.core/get
 count
 java.lang.String/sioobe!
 java.lang.String/units
 nth
 str
+vs.core/char-count
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

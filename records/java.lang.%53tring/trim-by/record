@@ -1,30 +1,33 @@
 vs-record 1
 name java.lang.String/trim-by
 source src/java/lang/String.vs
-span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
-module fn fn.wasm sha256:5d17ddc27e4d0fba54996b569fd1173297ade523e5842e91a606b08f975f670d 3298 kind=1 arity=68
-leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "less-than"
-leaf fn 3 "nth"
+span sha256:d7c29cbe98da6a01dc013b9f1b15825c4aaa6929aab9ec708bd66297a27b0963 600
+module fn fn.wasm sha256:a060a657a6ef160a23a381f425beb93a688abcc3f69754daf4fb53f70bf91996 3737 kind=1 arity=68
+leaf fn 0 "count"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "java.lang.String/units"
 leaf fn 4 "identity"
-leaf fn 5 "greater-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "subs"
-leaf fn 8 "subvec"
-leaf fn 9 "str"
-leaf fn 10 "lookup-value"
-leaf fn 11 "char"
-leaf fn 12 "transient"
-leaf fn 13 "persistent!"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "less-or-equal"
-leaf fn 16 "conj!"
-leaf fn 17 "map"
-leaf fn 18 "apply"
-type 1 [:all [t0 t1 t2 t3] [[:Join t0 :boolean t3]] [:fn [[:string [:fn [[[:any [:arity "+" 3]]] t0]] [:or :nil t1] [:or :nil t2]] [:any :apply-unknown]]]]
+leaf fn 5 "clo-204490fb593c5d81"
+leaf fn 6 "clo-e95f79a79e3c178b"
+leaf fn 7 "less-than"
+leaf fn 8 "greater-than"
+leaf fn 9 "subs"
+leaf fn 10 "subvec"
+leaf fn 11 "str"
+leaf fn 12 "lookup-value"
+leaf fn 13 "char"
+leaf fn 14 "transient"
+leaf fn 15 "persistent!"
+leaf fn 16 "nth"
+leaf fn 17 "greater-or-equal"
+leaf fn 18 "less-or-equal"
+leaf fn 19 "conj!"
+leaf fn 20 "map"
+leaf fn 21 "apply"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 :boolean t4]] [:fn [[:string [:fn [[t0] t1]] [:or :nil t2] [:or :nil t3]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.lang.String/trim-by" ["s" "drop?" "at-start" "at-end"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :let "a" [7 :if [8 :var "at-start"] [9 :loop [["a'1" [10 :const 0]]] [11 :if [12 :let "and__0" [13 :any "no-axiom <"] [14 :if [15 :var "and__0"] [16 :any "op call"] [17 :var "and__0"]]] [18 :recur [19 :any "no-axiom +"]] [20 :var "a'1"]]] [21 :const 0]] [22 :let "b" [23 :if [24 :var "at-end"] [25 :loop [["b'1" [26 :var "n"]]] [27 :if [28 :let "and__0'1" [29 :any "no-axiom >"] [30 :if [31 :var "and__0'1"] [32 :any "op call"] [33 :var "and__0'1"]]] [34 :recur [35 :any "no-axiom -"]] [36 :var "b'1"]]] [37 :var "n"]] [38 :if [39 :let "and__0'2" [40 :any "no-axiom ="] [41 :if [42 :var "and__0'2"] [43 :any "no-axiom ="] [44 :var "and__0'2"]]] [45 :var "s"] [46 :if [47 :call "java.lang.String/ascii?" [48 :var "s"] [49 :var "us"]] [50 :any "no-axiom subs"] [51 :call "java.lang.String/from-units" [52 :any "no-axiom subvec"]]]]]]]]]
+cost cir [0 :defn "java.lang.String/trim-by" ["s" "drop?" "at-start" "at-end"] [1 :let "ascii" [2 :call "java.lang.String/all-ascii?" [3 :var "s"]] [4 :let "us" [5 :if [6 :var "ascii"] [7 :const nil] [8 :call "java.lang.String/units" [9 :var "s"]]] [10 :let "n" [11 :if [12 :var "ascii"] [13 :any "no-axiom count"] [14 :any "no-axiom count"]] [15 :let "at" [16 :if [17 :var "ascii"] [18 :fn []] [19 :fn []]] [20 :let "a" [21 :if [22 :var "at-start"] [23 :loop [["a'1" [24 :const 0]]] [25 :if [26 :let "and__0" [27 :any "no-axiom <"] [28 :if [29 :var "and__0"] [30 :any "op call"] [31 :var "and__0"]]] [32 :recur [33 :any "no-axiom +"]] [34 :var "a'1"]]] [35 :const 0]] [36 :let "b" [37 :if [38 :var "at-end"] [39 :loop [["b'1" [40 :var "n"]]] [41 :if [42 :let "and__0'1" [43 :any "no-axiom >"] [44 :if [45 :var "and__0'1"] [46 :any "op call"] [47 :var "and__0'1"]]] [48 :recur [49 :any "no-axiom -"]] [50 :var "b'1"]]] [51 :var "n"]] [52 :if [53 :let "and__0'2" [54 :any "no-axiom ="] [55 :if [56 :var "and__0'2"] [57 :any "no-axiom ="] [58 :var "and__0'2"]]] [59 :var "s"] [60 :if [61 :var "ascii"] [62 :any "no-axiom subs"] [63 :call "java.lang.String/from-units" [64 :any "no-axiom subvec"]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

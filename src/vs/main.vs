@@ -72,7 +72,12 @@
    "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
    ;; lever T1's switch (jit_wasm.vs w5-f3-read-mask bit 2048), forwarded by build.vs guest-env-args: unread here, the
    ;; front never saw it and the compile ran without T1 (MEASURED 2026-12-03, pair 08eb915035051988: byte-equal modules)
-   "VS_T1"
+   "VS_T1" "VS_F3i" "VS_PAR" "VS_PAR_TRACE" "VS_ZH" "VS_SBV" "VS_KSR" "VS_ESC_TRACE" "VS_ZL" "VS_OWN" "VS_OWN_TRACE" "VS_PASS_TRACE" "VS_F6_ROUTE_U" "VS_TYPES" "VS_TYPES_TRACE" "VS_TYPES_EXACT"
+   "VS_TYPES_STAT" "VS_TYPES_LIVE"   ; build.vs late-switches
+   ;; read by hydrate-run and never received (2026-12-25): an upgrade, whose launcher prepares the evaluator after this front, had
+   ;; it prepared here too
+   "VS_E_SNAP" "VS_UPGRADE_HYDRATE"
+   "VS_EVE_STREAM"   ; refused at 0 (build.vs refuse-unread!); the wasmtime launcher honoured it
    ;; the cap on the run's threads (vs.main.run/run-workers) and VS_WORKERS, read only to be refused (it is gone,
    ;; 2026-11-30); THE MESH LINK's switch (the cache key)
    "VS_MAX_THREADS" "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM" "VS_LIB_STREAM_MIN"
@@ -101,6 +106,7 @@
    ;; bash honoured until the verbs moved here (2026-12-08). Read from the context, so unread until listed: MEASURED absent
    ;; (2026-12-08, read from front.vs:25) — VS_RELEASE_STORE and VS_RELEASE_PULL=0 were silently ignored
    "VS_RELEASE_STORE" "VS_RELEASE_PULL"
+   "VS_RELEASE_REMOTE"   ; read by the bash the store was (toolchain/release-store) until 2026-12-26, from its own environment
    ;; the heavy-job lock a release cut takes around each of its processes (vs.main.compose/heavy-lock). MEASURED absent
    ;; before (2026-12-13, 3:27 PM ET): VS_HEAVY_LOCK=<a held file> bin/vs release cut --each ran cut-plan at once —
    ;; the variable was read from the context and never reached it

@@ -3,7 +3,7 @@ name eve.thread.cell/running-entries
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:02bbee45b1eb0da122bcc965fdcc917e668b6ca49fc49d5440874a2ed7afff8d 156
 module meta meta.wasm sha256:3c94d9baf44efb4fcaf5045772bce3a724af5741cbfad2855c4a0d48237098ee 888 kind=0
-module fn fn.wasm sha256:c73fa258066bcf0b136b4fb2a4fe04123a313e1542ed7b0c9d32f0d7e07f6459 593 kind=1 arity=65
+module fn fn.wasm sha256:135e261902ddf73ddc13c2da257eabff16650c40e7c5362b5218f1af9e624408 589 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/running-entries"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/running-entries" ["ls"] [1 :let "c__gdf306511347_0" [2 :any "no-axiom deref"] [3 :let "r__gdf306511347_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf306511347_0"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

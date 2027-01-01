@@ -134,7 +134,7 @@
       bnd/body
       ;; aes.vs — AES-256-CTR keystream (slab encryption stays: K1/K2 ruling
       ;; 2026-09-03). Every symbol is `aes_`/`AES_` prefixed; depends only on
-      ;; alloc.vs (`claim_region` for the S-box region, header slot 476).
+      ;; alloc.vs (`claim_low` for the S-box region, header slot 476).
       aes/body
       ;; gcm.vs — AES-256-GCM (NIST SP 800-38D), GHASH + the mode over aes.vs's block function and CTR keystream
       ;; (L16 C7, TL-03: the AEAD `vs.crypto/aead-seal` / `aead-open` rows of program_runtime.vs call it). Stateless: the

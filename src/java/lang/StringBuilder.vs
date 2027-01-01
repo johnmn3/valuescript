@@ -11,7 +11,7 @@
 
 (defn new-builder
   [fqcn init]
-  (i/new-object fqcn {:buf (atom init) :id (swap! ids inc)}))
+  (i/new-opaque fqcn {:buf (atom init) :id (swap! ids inc)}))
 
 (defn ctor
   "the constructors of a builder class: () · (capacity) · (String / CharSequence); nil is NullPointerException"
@@ -24,8 +24,8 @@
                                (new-builder fqcn ""))
                  :else (new-builder fqcn (s/cs-arg! x "seq"))))))
 
-(defn content [sb] (deref (get sb :buf)))
-(defn set-content! [sb v] (reset! (get sb :buf) v) sb)
+(defn content [sb] (deref (i/field sb :buf)))
+(defn set-content! [sb v] (reset! (i/field sb :buf) v) sb)
 (defn sioobe! [msg] (i/throw! "java.lang.StringIndexOutOfBoundsException" msg))
 
 (defn append!
@@ -119,8 +119,8 @@
              "chars"           (fn [this] (seq (s/units (content this))))
              "compareTo"       (fn [this o] (s/compareTo* (content this) (content o)))
              "toString"        (fn [this] (content this))
-             "hashCode"        (fn [this] (get this :id))
-             "equals"          (fn [this o] (= this o))}})
+             "hashCode"        (fn [this] (i/field this :id))
+             "equals"          (fn [this o] (identical? this o))}})
 
 (i/register-class! "java.lang.StringBuilder"
   {:super "java.lang.AbstractStringBuilder"

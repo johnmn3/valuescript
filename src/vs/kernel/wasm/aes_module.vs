@@ -1,5 +1,5 @@
 ;; aes_module.vs — standalone module wrapper for an aes.wasm: alloc.vs (for
-;; `claim_region`, the S-box region) + aes.vs, over one env/memory import.
+;; `claim_low`, the S-box region) + aes.vs, over one env/memory import.
 ;; Same shape as set_module.vs / enc_probe_module.vs: vs-to-wat.vs requires a
 ;; ns that defines `module-form` as a quoted (wasm/module …) form.
 ;;

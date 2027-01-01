@@ -3,7 +3,7 @@ name eve.thread.cell/finish-loop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
 module meta meta.wasm sha256:3e773e95076b2dd817128a5bb800910b7a21a2ec4b9d0d44a12a7c68e4d611a6 1243 kind=0
-module fn fn.wasm sha256:56da5aaf69b028a5948030f146165d926924114153f38269b06492633c2a4fa3 3934 kind=1 arity=64
+module fn fn.wasm sha256:678b3e9169b53986ee80f1745a50bfbde91f70366a6d439c7928ffa2a4289b4c 3900 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/finish-loop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,8 +43,8 @@ leaf fn 18 "vs.core/rt-kvec?"
 leaf fn 19 "vs.core/rt-count-raw"
 leaf fn 20 "vs.core/char-count"
 leaf fn 21 "first"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/rt-nth-ix"
+leaf fn 23 "vs.core/rt-lng-bits"
 leaf fn 24 "vs.core/prog--nth--2"
 leaf fn 25 "eve.thread-host/*self*"
 leaf fn 26 "vs.base.thread/worker-id*"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/finish-loop!" [] [1 :if [2 :any "no-axiom seq"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

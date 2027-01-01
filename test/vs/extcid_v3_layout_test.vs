@@ -159,8 +159,19 @@
     (is (and (number? off) (>= off SLAB-BASE)) (str what ": a block in the slab"))
     (is (= MAP-TAG (tag-of off)) (str what ": a map root's tag"))
     (own-ok what off)
-    (is (false? (:sha-zero (core-of (+ off MAP-SLOT)))) (str what ": the root's slot carries its node's SHA (no defer flag)"))
-    (hamt-walk (str what " node") (slot-ok (str what " root") (+ off MAP-SLOT)))))
+    (let [n (hamt-walk (str what " node") (slot-ok (str what " root") (+ off MAP-SLOT)))
+          node (:inner (core-of (+ off MAP-SLOT)))]
+      ;; A collection's digest is computed on first need, not where the collection is built (P5, seal at the crossing: eve.vs
+      ;; THE PENDING COLLECTION SEAL; attestation_test.vs reads its digests the same way since 58a0fb467f8, 2026-12-08). Until
+      ;; then the digest and the slot naming the block read zero, and the slot stays so: a seal computes a deferred slot's
+      ;; image and writes nothing into it. rt-seal-verify asks for the root's digest and recomputes it.
+      (is (= 1 (vs.core/rt-seal-verify m)) (str what ": the root's digest is the one its bytes give"))
+      (is (false? (:sha-zero (core-of off))) (str what ": the root carries its SHA once it is asked for"))
+      (is (false? (:sha-zero (core-of node))) (str what ": so does its node, whose digest the root's folds in"))
+      (let [slot (core-of (+ off MAP-SLOT))]
+        (is (or (:sha-zero slot) (= (:sha slot) (:sha (core-of node))))
+            (str what ": the root's slot carries its node's SHA, or none while deferred")))
+      n)))
 
 (deftest a-map
   (is (= 3 (map-walk "{:a 1 :b \"two\" :c 3.5}" {:a 1 :b "two" :c 3.5}))))

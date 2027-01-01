@@ -1,26 +1,30 @@
 vs-record 1
 name java.nio.charset.Charset/-canonical
 source src/java/nio/charset/Charset.vs
-span sha256:3cca773798cd37da563ae3f7d4c123ca38f1695b4315de0b728bc5553d82564c 691
-module fn fn.wasm sha256:820bd488451cb4af8e3bdde29944ca63f532a349bbd5c1b347d0e1578c6b8d39 1333 kind=1 arity=66
+span sha256:199c7885de2b60ad67b41ba5302ee488b49c5d0fd2fb25af4886f9ba458b123d 814
+module fn fn.wasm sha256:1aa69a49af36a5e7cf29573318ec02765b857d709a54f1e6e76ca9009844e9dc 1610 kind=1 arity=66
 leaf fn 0 "UTF-8"
-leaf fn 1 "map?"
-leaf fn 2 "java.nio.charset.Charset"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x02:name"
-leaf fn 7 "clo-06a6a878789b93e9"
-leaf fn 8 "clo-3b7178b59b01a80c"
-leaf fn 9 "try-runtime"
-leaf fn 10 "str"
-leaf fn 11 "\x02:message"
-leaf fn 12 "\x02:cause"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "throw-error"
+leaf fn 1 "string?"
+leaf fn 2 "java.nio.charset.Charset/-names"
+leaf fn 3 "lookup-value"
+leaf fn 4 "contains?"
+leaf fn 5 "map?"
+leaf fn 6 "java.nio.charset.Charset"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x02:name"
+leaf fn 11 "clo-06a6a878789b93e9"
+leaf fn 12 "clo-6456d87e13bf0222"
+leaf fn 13 "try-runtime"
+leaf fn 14 "str"
+leaf fn 15 "\x02:message"
+leaf fn 16 "\x02:cause"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :name] t2] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join t3 :boolean t4]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.nio.charset.Charset/-canonical" ["cs" "exc"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :let "and__0" [6 :any "no-axiom map?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom ="] [10 :var "and__0"]]] [11 :any "no-axiom get"] [12 :let "c" [13 :any "op try"] [14 :if [15 :any "no-axiom nil?"] [16 :call "vs.interop/throw!" [17 :var "exc"] [18 :any "no-axiom str"]] [19 :var "c"]]]]]]
+cost cir [0 :defn "java.nio.charset.Charset/-canonical" ["cs" "exc"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :let "and__0" [6 :any "no-axiom string?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom contains?"] [10 :var "and__0"]]] [11 :var "cs"] [12 :if [13 :let "and__0'1" [14 :any "no-axiom map?"] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom ="] [18 :var "and__0'1"]]] [19 :any "no-axiom get"] [20 :let "c" [21 :any "op try"] [22 :if [23 :any "no-axiom nil?"] [24 :call "vs.interop/throw!" [25 :var "exc"] [26 :any "no-axiom str"]] [27 :var "c"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

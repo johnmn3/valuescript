@@ -3,7 +3,7 @@ name eve.set/retire-tree-diff!
 source vendor/eve/src/eve/set.cljc
 span sha256:5af8c4ea1c277154a6731156d6b76f6b60c1b7f5a0ba8ffffc921e7fb72cd14d 1785
 module meta meta.wasm sha256:dbc895e03a3f45cfc2b10f4594e230b1d0905b273faf4d7bd1a3b443ecea10ab 928 kind=0
-module fn fn.wasm sha256:a5e8e26983c4c5ac693eaeae1efff1a06d9a9db6f0e733da3c94ab6af00c89f8 925 kind=1 arity=67
+module fn fn.wasm sha256:8fcef6e58670df336bea0a38054472961c28aa72392e24a49d19c655a52f25c7 925 kind=1 arity=67
 leaf meta 0 "eve.set/retire-tree-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,10 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "clo-be8a1e3e82bcbc5b"
+leaf fn 3 "clo-7b464cd12ad59ed3"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long :long] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/retire-tree-diff!" ["sio" "old-root" "new-root"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :let "walk" [9 :fn []] [10 :any "op call"]] [11 :const nil]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

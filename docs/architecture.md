@@ -57,7 +57,7 @@ chain is retired, and `toolchain/chain` is a closed stub). `toolchain/byform-lan
 
 ## Memory: the slab
 
-All values live in linear memory — one shared memory, defined in the module (never imported), at least 268 pages and at
+All values live in linear memory — one shared memory, defined in the module (never imported), at least 263 pages and at
 most 32,768 (2 GiB; slab offsets are signed i32, so the ceiling cannot rise). The slab is paged and every block is
 content-addressed: maps and sets are HAMTs, vectors are RRB tries, lists and lazy sequences are slab blocks, strings
 are `STRING_LEAF` blocks interned by content. A symbol is a string leaf led by `0x01`. Nothing a program computes lives
@@ -148,8 +148,8 @@ the Worker and DO hosts … That's part of the port."):
 | wasmtime                           | Python over the stock CLI (the published `wasmtime` package where more is needed)                     | `src/term/hosts/wasmtime/vs-term` (`--bridge`); `src/repl/vs-nrepl` serves the REPL, no vs.host op            | `net`, `fetch`, `timer`, `random`                            |
 | Node                               | JavaScript                                                                                            | `src/term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `toolchain/wasm-threads/mesh.mjs` | `http`, `fetch`, `timer`, `random`, `ws`                     |
 | browser                            | JavaScript                                                                                            | `src/term/hosts/browser/` (`dom.js` the page bridge)                                                  | the `vs.dom` ops, `opfs`, `idb`, `timer`, `fetch`, `worker`, `random`, `evedom`, and each family a page names a module for (`window.vsHostModules`: `prove`) |
-| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `src/hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http` (with `forward` to an object), `fetch`, `timer`, `kv`, `do`, `binding`, `analytics`, `random`; in an object also `sql`, `idb`, `ws` and `timer alarm` |
-| native                             | C (`vs-aot --host`, the host `vs run` gives a program)                                                | `src/engine/aot/vs-bridge*.h`                                                                         | `proc`, `net`, `fetch`, `timer`, `sql`                       |
+| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `src/hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http` (with `forward` to an object, `forward-socket`: a WebSocket upgrade answered with another service's socket, one way, and `forward-url`: a request answered with what a URL answers, streamed), `fetch`, `timer`, `kv`, `do`, `binding`, `analytics`, `random`; in an object also `sql`, `idb`, `ws` and `timer alarm` |
+| native                             | C (`vs-aot --host`; `vs run` gives a program none, `vs test` a file with `;; vs-test-host: native`)   | `src/engine/aot/vs-bridge*.h`                                                                         | `proc`, `net`, `fetch`, `timer`, `sql`                       |
 
 No host is written in Rust. A wrapper decides nothing a program means: it supplies the imports, moves bytes and makes
 the platform call an op names; what a request means, how a handler answers it and what a response is are `.vs`

@@ -41,7 +41,7 @@ use_repo(llvm, "llvm_toolchain")
 # The engine's pinned downloads (Endive jar, wasmtime c-api per platform, llvm-mingw) live in //engine:extensions.bzl,
 # so this file's 64-hex pins stay the five sister.runtime pins (test/vs/rules_vs_w4c_static_test.vs module-pins).
 engine = use_extension("//engine:extensions.bzl", "engine")
-use_repo(engine, "endive_wasm_jar", "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
+use_repo(engine, "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
 
 register_toolchains(
     "@llvm_toolchain//:all",

@@ -245,6 +245,21 @@ until the pair that carries them lands, then `test/vs/`).
 
 A language namespace (marked `{:vs/lang true}`, above) keeps its own number model until the marker is removed.
 
+### Open faults with numbers
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`, compiled programs beside Clojure 1.12.0; the first row is so in `vs -e` too:
+
+| form | ValueScript | Clojure |
+| --- | --- | --- |
+| `(get 1/2 0 :nf)` · `(:a 1/2 :nf)` · `(:a 1.5M :nf)`, a lookup with a not-found value on a ratio or a decimal | `nil` | `:nf` |
+| `(nth 3000000000 0)`: `nth` of a number past 2^31 | the program stops: a wasm trap, "integer overflow", which no `catch` sees | UnsupportedOperationException, which a `catch` takes |
+| `{1 :a 1.0 :b}`, a literal with a Long and the equal Double as keys | refused: "Duplicate key: 1" | two entries; `(hash-map 1 :a 1.0 :b)` is right in both (2026-12-25, pair `7e9b17a4afec7c58`) |
+| `(identical? 1 1.0)` | `true`: numbers are compared by value over the classes, as JavaScript's `===` does | `false` |
+
+The lookup ends in `core.vs` `coll-get-rest`, whose last arm reads the value as a plain object and answers what it read, nil,
+without asking whether the key was there. A long, a double and a BigInt are right (`get_door_test.vs`). `nth` of a number past
+2^31 reaches `coll-node?`, which reads the number as an array (`aget1`, `uzp`).
+
 ## Bit operations
 
 In a user namespace the bit operations are Clojure's (UP1 A2): over 64-bit longs, as the JVM's are, the same in every
@@ -455,6 +470,149 @@ ClojureScript answers nil for the message of a thrown value that is not an Error
 `nth: index out of bounds: <i>`, `nth: index must be a number, got <type>`, `nth: can't apply to <type>`, `nth:
 unsupported collection type 0x<byte>` — in every call shape, and with a not-found it answers the not-found instead:
 `test/vs/nth_errors_test.vs` holds them; `test/vs/error_representation_test.vs` holds the representation.
+
+An error nobody catches ends the program with `RUN-TRIP form <k> throw …` on stderr and exit code 1. `vs -e` prints it as Clojure
+prints an exception, whatever the line did before: `vs -e '(/ 1 0)'` says `throw #error {  :cause "Divide by zero"  :via
+[{:type java.lang.ArithmeticException …`. A compiled program says so only once it has caught or made an exception; before
+that it prints the map itself, `throw {:vs-type "java.lang.ArithmeticException", :message "Divide by zero", :cause nil}`, as
+`vs -e` did until 2026-12-26.
+
+`eval`, `load-string` and `load-file` in a `vs -e` line are the ready evaluator's: a compiled program has none and throws "eval
+needs the REPL". So a name the evaluator lacks (`pmap`, `future`, a rare host class) is, inside such a text and after it, an
+error of the line's own: `vs -e '(eval (quote (pmap inc [1 2])))'` says "Unable to resolve symbol: thread-pmap in this context" at
+once, exit 1; until 2026-12-26 it was compiled for minutes and then ended in the error above. In the line's own text `pmap` is
+compiled, and answers.
+
+## Calling a vector: two differences kept
+
+A vector called on one argument is its bounds-checked `nth` (`program_runtime.vs` `leg_W1`), so a key past the end throws
+as Clojure's does, and its key is a whole number: any other key is Clojure's IllegalArgumentException "Key must be integer",
+for a vector, a subvector and a map entry alike (`vector_invoke_test.vs`). Until 2026-12-25 (pair
+`7e9b17a4afec7c58`) `([10 20 30] 1.5)` answered 20.
+
+| call, `v` = `[1 2 3]` | ValueScript | Clojure 1.12.0 | ClojureScript (its source, r1.12.134) |
+| --- | --- | --- | --- |
+| `(v 1.5)` · `(v nil)` · `(v :a)` · `(v 1/2)`, also through `apply`, `mapv`, `comp` | IllegalArgumentException "Key must be integer" | the same | any number is an index; nil and `:a` are Error "Key must be integer" |
+| `(v 1.0)` | `2` | IllegalArgumentException "Key must be integer" | `2`: `1.0` is `1` |
+| `(v 0 1)`, a second argument | `1`: the second argument is the not-found value | ArityException, 2 args | since 1.11.4 a vector takes one argument; up to 1.10.879 the second was the not-found value, and it still is for a subvector and a map entry |
+
+- **Kept:** an integral double as a key. The call is one row of the runtime for both dialects and a key carries no dialect, so
+  the row takes ClojureScript's answer: no element is read that the number does not name.
+- **Kept:** the two-argument call, as older ClojureScript had it.
+- `(get v 1.0)` and `(nth v 1.0)` have rules of their own (nil and `2` in Clojure).
+
+## `reduce` over `map` of a vector: the order of the two functions' effects
+
+`(reduce F init (map g v))` written as one form, `v` a vector and `g` not known to be pure, calls `g` and `F` in turn, an
+element at a time. Clojure's `map` reads a vector 32 elements ahead. Measured 2026-12-25, pair `7e9b17a4afec7c58`, with a `g`
+and an `F` that print, `v` = `[1 2 3]` (`fold_fusion_test.vs`, `evaluation-order`):
+
+| | printed |
+| --- | --- |
+| ValueScript | `g 1 F 1 g 2 F 2 g 3 F 3` |
+| Clojure 1.12.0 | `g 1 g 2 g 3 F 1 F 2 F 3` |
+
+The result is the same; only effects show the difference. It has been so since 2026-12-03, for speed: the analyzer turns the form into
+one walk of the vector (`src/vs/analyzer.vs`, THE FUSED REDUCE-MAP). A list keeps Clojure's order, one element at a time.
+**Open:** six checks of `fold_fusion_test.vs` ask for Clojure's order and are red. Whether the order or the checks change is
+not decided.
+
+## A record's class: two open faults
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`, with `(defrecord R [a b])` in a program that carries `vs.interop`, beside
+Clojure 1.12.0; `r` is `(->R 1 2)` or `(assoc (->R 1 2) :c 3)`:
+
+| form | ValueScript | Clojure |
+| --- | --- | --- |
+| `(instance? clojure.lang.IPersistentMap r)` | `false` | `true` |
+| `(ifn? r)` | `true` | `false` |
+
+`vs.interop` knows a class's interfaces from its registration, and a record that declares none registers none: its own
+(`IRecord`, `IPersistentMap`, …) are known to protocol dispatch alone (`core.vs` `prog-h-proto-supers`), so a protocol extended to
+`clojure.lang.IRecord` answers for every record. `map?` is right for every record.
+
+## Objects of host classes: the collection functions read the collection
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`, a compiled program beside Clojure 1.12.0; both give the same answers. `count` of an
+`ArrayList`, `HashMap`, `HashSet`, `LinkedList`, `TreeMap`, `ArrayDeque`, a `StringBuilder` and of what `Arrays/asList` answers is
+the number of its elements; `get` and a keyword read a `HashMap`, `contains?` a `HashMap` and a `HashSet`, `nth` an `ArrayList`;
+an `ArrayList` of 1 2 3 and `[1 2 3]` are `=` both ways; `(map? m)` of a `HashMap` is false. In `vs -e` `count`, `nth` and `=` of an
+`ArrayList` were asked, and answer the same. The version before (pair `7e9b17a4afec7c58`) read the object's own state there: `count`
+of an `ArrayList` was 2, whatever it held. What is still wrong for a `java.util.Map` is HI-JCOLL-1 and HI-JCOLL-2 in
+`docs/maintenance.md`.
+
+`*out*` bound to a `java.io.StringWriter` is written to: `(binding [*out* w] (println "in"))` leaves the line in `w`, compiled and in
+`vs -e`. `(.write *out* "x")` inside `with-out-str` is refused, "No matching method write"; in Clojure it writes.
+
+## eve's atoms: an open fault
+
+Measured 2026-12-29 on pair `a6564d81a53a08e6`. A map, a vector, a set or a list cannot be read back from one of eve's own atoms
+(`vs.atom/atom`) in a ValueScript program, and a program that loads `vs.atom` without `vs.alpha`, `vs.dataset`, `vs.flat` and
+`vs.tensor` can make one such atom: the next `(vs.atom/atom …)` throws, whatever it is to hold, `eve->clj: a persistent Eve value of no
+kind eve->clj knows`. eve keeps the names of its atoms in a map of its own and reads that map each time an atom is made; `eve->clj`,
+which reads it, asks `map?`, and `map?` of eve's own map is false in ValueScript. A program that loads all four made further atoms and
+read a number back; why has not been read out. For the same reason `(swap! a assoc …)` on an atom that holds a map throws (run with
+`vs.alpha` in the program), and so do `conj` onto one of eve's lists (`conj: not a collection: object`) and the reading of a typed array
+committed to an atom (`Don't know how to create ISeq from: eve.array.EveArray`). The released version (`958fa00a9e2`) makes one atom
+too; the reads after it throw `mmap-atom: unknown root value type-id`. The repair needs eve's types to keep their Clojure interfaces and
+part of eve's records made anew; it is not in this release: EVE-ATOM-1 in `docs/maintenance.md`. `vs.base.atom` and the names `vs.atom`
+takes from it (`join!`, `named-atom`, `new-atom`, `value`, `update!`) go another way and are not concerned (`test/vs/eve_disk_test.vs`).
+
+A dataset of eve's arrays and a tensor could not be made inside a `swap!` before landing #30 (`reset: not an atom`). That was no fault
+of eve's atoms: inside a function's `loop` the compiler changed the name of a core function before a macro read it. It hands the macro
+the written name now (`test/vs/loop_macro_core_name_test.vs`); inside the `swap!` both are made and answer right.
+Read back from the atom they are not: that is EVE-ATOM-1, and `test/vs/eve_libraries_test.vs` ends at it.
+
+## `print-method` onto `*out*`: an open fault
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`. `(print-method 1 *out*)` prints `1` in Clojure 1.12.0. Here it throws, compiled and
+in `vs -e`, "No matching method write found taking 1 args for class java.lang.Object": `*out*` is no `java.io.Writer`. Onto a
+`java.io.StringWriter` it writes, `(let [w (java.io.StringWriter.)] (print-method [1 "a"] w) (str w))` answers `[1 "a"]`; to print a
+value, `pr`.
+
+## A reified interface, and three a type may implement: six open faults
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`, compiled, and the first three in `vs -e` too, beside Clojure 1.12.0. `T` is
+`(deftype T [a] …)`.
+
+| Line | Here | Clojure |
+| --- | --- | --- |
+| `((reify clojure.lang.IFn (invoke [_ x] (+ 4 x))) 1)` | `nil` | `5` |
+| `@(reify clojure.lang.IDeref (deref [_] 7))` | throws "deref: not an atom or volatile" | `7` |
+| `(sort (reify java.util.Comparator (compare [_ a b] (- b a))) [1 3 2])` | `(2 3 1)` | `(3 2 1)` |
+| `T` with `Comparable` (`compareTo` over `a`): `(sort [(T. 5) (T. 4)])` | throws "Cannot compare" | the one with 4, then the one with 5 |
+| `T` with `clojure.lang.IReduceInit` (`(reduce [_ f i] (f i a))`): `(reduce + 1 (T. 4))` | throws "Don't know how to create ISeq from: object" | `5` |
+| `T` with `Iterable` (`iterator`): `(seq (T. 4))` | throws "Don't know how to create ISeq from: …T" | `(4)` |
+
+A compiled program has two more. An `IFn` type called with no argument or with three throws a ClassCastException; with one or two it
+answered on the pair before (2026-12-26). A record or type that is no `IFn` answered `nil` there when it was called, `((->R 4) :a)`,
+where Clojure throws ClassCastException, unless the program uses a host class. `vs -e` was right in both.
+
+Around them: a `deftype` in place of the `reify` answers for `IFn` and `IDeref`; `sort` takes a function, `(sort (fn [a b] (- b a))
+[1 3 2])`; `(compare (T. 4) (T. 5))` is right, so `(sort compare [(T. 5) (T. 4)])` sorts.
+
+## Names of `clojure.core` in a backquote: an open fault
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`, compiled and in `vs -e`, beside Clojure 1.12.0. A backquote does not know every name of
+`clojure.core`: `numerator`, `denominator`, `class`, `unchecked-inc` and `line-seq` are written into the macro's own namespace,
+`my.app/numerator` where Clojure writes `clojure.core/numerator`. On the pair before (2026-12-26) the other `unchecked-` functions
+were too, and a program with such a name compiled without a message and stopped when it reached the line, with
+`RUN-TRIP form 4 my.app/numerator`, which no `try` catches. Around it: write the bare name with `~'`,
+``(defmacro half [x] `(~'numerator ~x))``. Outside a backquote the names are right.
+
+## The name of an interface: an open fault
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`. `(str java.lang.CharSequence)` is "interface java.lang.CharSequence" in Clojure 1.12.0
+and in the ready evaluator (`vs -e`); a compiled program says "class java.lang.CharSequence". `(println java.lang.CharSequence)`
+printed `java.lang.CharSequence` in all three on the pair before.
+
+## The hash of minus zero: an open fault
+
+Measured 2026-12-27 on pair `547cdaf387a7e0b2`. `(= 0.0 -0.0)` is `true` and `(= (hash 0.0) (hash -0.0))` is `false`, and so, on the
+pair before, for a vector or a map that holds one; in Clojure 1.12.0 both are `true`. `hash` is eve's hash of the value's bytes, and
+the two zeros' bytes differ.
+`get`, `contains?`, sets, `count` and `frequencies` treat the two as one key, with 100 entries and with vectors as keys too.
+**Open:** which of the two changes is not decided (`test/vs/pkt_a2_numbers_test.vs`, one check red).
 
 ## Strings: three index units
 

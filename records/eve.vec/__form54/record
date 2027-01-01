@@ -21,6 +21,5 @@ leaf meta.1 8 "-sab-retire-diff!"
 leaf meta.1 9 "vs.core/prog-h-ptab-put!"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
-inline eve.vec/retire-replaced-trie-path!
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

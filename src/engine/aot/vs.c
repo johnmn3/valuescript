@@ -579,7 +579,7 @@ static int git_head(const char *root, char out[41]) {
  * MEASURED before: with docs/build.md edited, a line with a new definition was never compiled and ran interpreted at
  * every run, and nothing said why. The list is from a trace, not a guess: `strace -f -e openat` of a definitions
  * compile (2026-12-23) opened 50 of the tree's files outside the engine's out/ and prebuilt/, all under these five but
- * the C emitter's four (pins.sha256, vsmod.h, ModC.java, Encoding.java), which the object's key hashes by content. The front's own sources (src/vs/main/front.sources) are under src/vs too.
+ * the C emitter's (vsmod.h, and then the translator's sources), which the object's key holds. The front's own sources (src/vs/main/front.sources) are under src/vs too.
  * SNAP_READS adds what the two start images are built from. test/vs/interpreted_reason_test.vs holds the lists. */
 static const char *const COMPILE_READS[] = {"src/vs", "vendor", "toolchain/eve-closure.txt", "scripts/eval-render.vs",
                                             "deps.edn", 0};
@@ -868,6 +868,7 @@ static size_t e_form_end(const char *s, size_t i, size_t n) {   /* one form from
   int depth = 0;
   if (s[i] != '(' && s[i] != '[' && s[i] != '{' && !(s[i] == '#' && i + 1 < n && (s[i + 1] == '(' || s[i + 1] == '{'))) {
     if (s[i] == '"') goto str;
+    if (s[i] == '#' && i + 1 < n && s[i + 1] == '"') { i++; goto str; }   /* a pattern: `#"re"` is one form, not `#` and a string */
     while (i < n && !strchr(" \t\r\n,()[]{}\";", s[i])) { if (s[i] == '\\') i++; i++; }
     return i;
   }
@@ -910,9 +911,24 @@ static int e_head_is(const char *f, size_t len, const char *word) {   /* `(word 
   while (i < len && strchr(" \t\r\n,", f[i])) i++;
   return i + w < len && !strncmp(f + i, word, w) && strchr(" \t\r\n,)", f[i + w]);
 }
-/* the line's definitions program in *prog and its rest in *rest (the caller frees both): 1 when the text is leading
- * definitions then at least one other form; 0 otherwise (nothing here is keyed by it) */
-static int e_split(const char *text, char **prog, char **rest) {
+/* does the form f[0,n) hold code of its own: a function, or a body that is run again or later */
+static int e_code(const char *f, size_t n) {
+  static const char *const w[] = {"fn", "fn*", "letfn", "loop", "for", "doseq", "dotimes", "while", "reify", "proxy", "delay", "lazy-seq", "lazy-cat", "future", 0};
+  for (size_t i = 0; i < n; i++) {
+    if (f[i] == ';') { while (i < n && f[i] != '\n') i++; }
+    else if (f[i] == '\\') i++;
+    else if (f[i] == '"') { for (i++; i < n && f[i] != '"'; i++) if (f[i] == '\\') i++; }
+    else if (f[i] == '(') {
+      if (i && f[i - 1] == '#') return 1;
+      for (int k = 0; w[k]; k++) if (e_head_is(f + i, n - i, w[k])) return 1;
+    }
+  }
+  return 0;
+}
+/* the line's definitions program in *prog and its rest in *rest (the caller frees both), and each definition's own text in
+ * defs[0..*nd), as many as `max`: 1 when the text is leading definitions then at least one other form; 0 otherwise (nothing
+ * here is keyed by it) */
+static int e_split(const char *text, char **prog, char **rest, char **defs, int max, int *nd) {
   enum { MAXF = 256 };
   size_t st[MAXF], en[MAXF], n = strlen(text), base = 0;
   int k = e_forms(text, n, st, en, MAXF);
@@ -929,6 +945,11 @@ static int e_split(const char *text, char **prog, char **rest) {
                    e_head_is(t + st[d], en[d] - st[d], "def")))
     d++;
   if (d == 0 || d == k) return 0;
+  /* values alone, `(def y 1) (inc y)`: nothing of them would run faster compiled, so the line is the ready evaluator's, as one
+   * without a definition is. MEASURED before (2026-12-26): 0.8 s for the compile of a constant */
+  int code = 0;
+  for (int j = 0; j < d; j++) code |= !e_head_is(t + st[j], en[j] - st[j], "def") || e_code(t + st[j], en[j] - st[j]);
+  if (!code) return 0;
   for (int j = d; j < k; j++)   /* a definition after the rest: its order with the rest's effects is the line's own */
     if (e_head_is(t + st[j], en[j] - st[j], "defn") || e_head_is(t + st[j], en[j] - st[j], "defn-") ||
         e_head_is(t + st[j], en[j] - st[j], "def") || e_head_is(t + st[j], en[j] - st[j], "ns"))
@@ -949,6 +970,8 @@ static int e_split(const char *text, char **prog, char **rest) {
   r[o] = 0;
   *prog = p;
   *rest = r;
+  for (*nd = 0; *nd < d && *nd < max; ++*nd) defs[*nd] = strndup(t + st[*nd], en[*nd] - st[*nd]);
+  if (d > max) *nd = 0;
   return 1;
 }
 
@@ -1293,8 +1316,10 @@ static void repl_fast(const char *front, int argc, const char *head, const char 
  * dense-image path). Windows, or a kick that only built snap.cwasm, keeps wasmtime. A packed snap.img may bake
  * CI ROOT — snap_dir keys on tree/env (v2: not the working directory), so the kick is local: bin/vs runs it in the
  * foreground when it installs an engine pack (VS_E_SNAP_SYNC), and the pack's snap.wasm and objects make it compile nothing.
- * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
- * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
+ * Not taken: -- args, -q, VS_REPL / :vs/repl, the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image
+ * artifacts) no wasmtime (WASMTIME_BIN or PATH). A form naming `exit` is taken since 2026-12-26: the evaluator writes out what it
+ * holds before it leaves (src/vs/repl/session.vs leaving, line.vs leave!). MEASURED before: the word anywhere in the line, in a
+ * string too, sent it to the compiled route, minutes for its first run. */
 /* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
  * "A drip server that is always running? That's cheating"). The snapshot ran as a second process — posix_spawn of
  * out/vs-load, its output piped back — so every -e paid two process starts and the pipe copy. MEASURED before
@@ -1376,9 +1401,18 @@ static int snap_wasmtime(char *out, size_t n) {
   return 0;
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
-/* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC,
- * VS_E_SNAP_SYNC, VS_E_TIER) left out: how a build or a run goes, not what the image reads */
+/* what the image's initialisation reads: every VS_* / VALUESCRIPT_* variable (the kernel's switches, the evaluator's
+ * own), LIB_CHAIN_SKIP, and the cache home a hydrated release is under (session.vs release-dir: XDG_CACHE_HOME, else
+ * HOME), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_E_REST, VS_REPL_SNAP_SYNC, VS_E_SNAP_SYNC,
+ * VS_E_TIER) left out: how a build or a run goes, not what the image reads.
+ * NOTHING ELSE OF THE ENVIRONMENT: a variable the initialisation does not read is no reason for another image, and a
+ * run reads its own (System/getenv asks the host at each call, after the restore), so none of it can answer for
+ * another's. VS_E_REST is such a one: a line's own text after its definitions, set by main for the program the line runs
+ * as. It was here until 2026-12-25, so each different line with a definition built and left an image of its own (3 of the
+ * box's 15 images were such lines', 55 MB each). TMPDIR and every XDG_* were here until the same day: a prepared
+ * install's first -e from a shell with another XDG_DATA_DIRS or TMPDIR, or a new login (XDG_SESSION_ID), found no image,
+ * answered in 238-340 ms instead of 20-30, built the same image again behind the user and left 55 MB for each (MEASURED
+ * 2026-12-25, box, load 14). */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1387,10 +1421,11 @@ static char *snap_env(void) {
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
     if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
-        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10))
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10) ||
+        !strncmp(s, "VS_E_REST=", 10))
       continue;   /* how a build runs, not what it reads */
-    if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
-        !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
+    if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_CACHE_HOME=", 15) ||
+        !strncmp(s, "HOME=", 5) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
   char *t = v ? malloc(len) : 0;
   if (t) {
@@ -1437,7 +1472,7 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
    * macos-15 gate, Actions run 46799489589): `vs -e '(+ 1 2)' -q` was refused here for its fourth word and went to
    * the front's per-form compile — exit 66 on a machine with no C compiler. */
   if ((x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
-  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl")) return 0;
   char *env = snap_env();
   if (!env) return 0;
   if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
@@ -1457,6 +1492,33 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   free(env);
   snprintf(dir, dn, "%s/vs/run-e-snap/%s", home, hex);
   return 1;
+}
+/* WHICH EVALUATOR A SNAPSHOT IS OF (2026-12-26). The directory's `commit` says the tree it was built at, and an engine pack is
+ * not the tree: a pull, a `vs -e` on the engine still installed, then `vs upgrade` put a new evaluator beside a snapshot of
+ * the old one, made at that very commit, and the launcher went on answering from the old one until the next commit. So the
+ * directory holds `from`, the packed evaluator it was made of (size and mtime: one stat a launch), and a snapshot of
+ * another one is not run: the evaluator answers itself, one line says so, and nothing is built at a launch; the install's
+ * own step (THE PREPARE) makes it again. "" is a tree with no pack: the evaluator is the commit's own. */
+static void snap_from(const char *self_aot, char *out, size_t n) {
+  char p[PATH_MAX + 220];
+  struct stat st;
+  out[0] = 0;
+  snprintf(p, sizeof p, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+  if (stat(p, &st) != 0) return;
+#ifdef __APPLE__
+  snprintf(out, n, "%lld %lld.%09ld", (long long) st.st_size, (long long) st.st_mtimespec.tv_sec, (long) st.st_mtimespec.tv_nsec);
+#elif defined(_WIN32)
+  snprintf(out, n, "%lld %lld", (long long) st.st_size, (long long) st.st_mtime);
+#else
+  snprintf(out, n, "%lld %lld.%09ld", (long long) st.st_size, (long long) st.st_mtim.tv_sec, (long) st.st_mtim.tv_nsec);
+#endif
+}
+static int snap_is_of(const char *dir, const char *self_aot) {
+  char f[PATH_MAX + 192], was[96], now[96];
+  snprintf(f, sizeof f, "%s/from", dir);
+  if (!read_line(f, was, sizeof was)) was[0] = 0;   /* none, or an empty one: built before this check, or with no pack */
+  snap_from(self_aot, now, sizeof now);
+  return !strcmp(was, now);
 }
 /* av run: stdin /dev/null when logging (logfd), else ours; stdout captured (out, olen), else to the file `outp`, else
  * to logfd; stderr captured (err, elen), else to logfd. The exit code, or -1 when it could not start */
@@ -1534,12 +1596,31 @@ static int snap_write_image(const char *src, const char *dst) {
   return n >= 0;
 }
 
-/* the snapshot run for this command line, printed as run_eval_file_bb prints (eval_exec's rule); -1 when not taken or
- * when its exit is not 0 (the compiled route's then, nothing of this run shown). POSIX prefers vs-load --image. */
-static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen) {
-  unsetenv("VS_E_FORM");
-  if (rc != 0) { free(out); free(err); return -1; }
-  if (elen) fwrite(err, 1, elen, stderr);
+/* THE LINE'S ANSWER, OR ANOTHER ROUTE (2026-12-25). A ready evaluator ran the line, its output captured: 0 or an exit code when
+ * that is the line's answer, printed as run_eval_file_bb prints (eval_exec's rule); -1 when the line is another route's, nothing
+ * of this run shown. It is another route's only when the evaluator says it lacks something the line needs, or fell itself, AND
+ * the run had no effect outside it: with one, a second run would do it twice, so the line ends here with the fault named.
+ * What the evaluator says is a line of stderr behind the byte 1 (src/vs/repl/line.vs mark!, vs-load.c line_says):
+ *   vs-wants <what>   handed on · vs-ended <code>   the line's own end: an uncaught throw, an exit · vs-refused <code>   the
+ *   compiler's refusal, its program never run: nothing printed is shown · vs-effect
+ * MEASURED before: every exit but 0 was "another route's": `vs -e '(/ 1 0)'` compiled for minutes to say so, and
+ * `(do (spit "f" "x" :append true) (throw (ex-info "x" {})))` wrote its line in the evaluator and tried it again after. */
+static char LINE_WHY[320];   /* why the line is not a ready evaluator's: line_says_wait */
+static int line_mark(char *err, size_t *elen, const char *what, char *rest, size_t rn) {
+  char key[32];
+  int n = snprintf(key, sizeof key, "\001vs-%s", what), seen = 0;
+  for (size_t i = 0; i + (size_t) n <= *elen;) {
+    if (memcmp(err + i, key, (size_t) n)) { i++; continue; }
+    char *z = memchr(err + i, '\n', *elen - i);
+    size_t e = z ? (size_t) (z - err) + 1 : *elen;
+    if (rest && !seen) snprintf(rest, rn, "%.*s", (int) (e - i - (size_t) n - (z ? 1 : 0)), err + i + n);
+    memmove(err + i, err + e, *elen - e);
+    *elen -= e - i;
+    seen = 1;
+  }
+  return seen;
+}
+static void line_print(char *out, size_t len, char *err, size_t elen) {
   while (len && out[len - 1] == '\n') len--;
   if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
     if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
@@ -1547,18 +1628,64 @@ static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen
     fputc('\n', stdout);
   }
   fflush(stdout);
+  if (elen) fwrite(err, 1, elen, stderr);
   fflush(stderr);
+}
+static int line_verdict(int rc, char *out, size_t len, char *err, size_t elen) {
+  char wants[256] = "";
+  int effect = line_mark(err, &elen, "effect", 0, 0), ended = line_mark(err, &elen, "ended", 0, 0);
+  if (line_mark(err, &elen, "refused", 0, 0)) ended = 1, len = 0;
+  int lacks = line_mark(err, &elen, "wants ", wants, sizeof wants);
+  if (rc != 0 && !ended && !lacks) {
+    /* the evaluator fell, or did not start: the loader's own words, no word of the evaluator's */
+    err = realloc(err, elen + 1);
+    if (!err) die(71, "the run's output", "out of memory");
+    err[elen] = 0;
+    char *t = strstr(err, "vs-load: trap: ");
+    if (t) snprintf(wants, sizeof wants, "a run that does not end in \"%.*s\"", (int) strcspn(t + 15, "\n"), t + 15);
+    else if (strstr(err, "vs-load: ") || strstr(err, "vs-aot: ") || rc == 75) snprintf(wants, sizeof wants, "a usable copy of itself (exit %d)", rc);
+    lacks = wants[0] != 0;
+  }
+  if (lacks && !effect) {
+    snprintf(LINE_WHY, sizeof LINE_WHY, "the ready evaluator has not got %s", wants);
+    rc = -1;
+  } else {
+    line_print(out, len, err, elen);
+    if (lacks) {
+      fprintf(stderr, "vs: this is a fault in vs: its ready evaluator has not got %s, which this line needs, and the line had already "
+                      "changed something outside itself, so it was not run a second time. To run it whole, put it in a file and "
+                      "`vs run` that file.\n", wants);
+      rc = 70;
+    }
+  }
   free(out);
   free(err);
-  return 0;
+  return rc;
+}
+/* the wait, said once, when a line goes to the compiler after all */
+static void line_says_wait(void) {
+  if (LINE_WHY[0]) fprintf(stderr, "vs: compiling this line, which can take minutes: %s.\n", LINE_WHY);
+  LINE_WHY[0] = 0;
 }
 
+#define SNAP_PACK_MIXED " failed: the pack's"
 static int snap_run(int argc, char **argv, const char *head, const char *self_aot) {
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], *envt, *mine;
   char img[PATH_MAX + 192], so[PATH_MAX + 192], hot[PATH_MAX + 192], load[PATH_MAX + 32];
   if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return -1;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return -1;
+  if (c[40]) {   /* not built at this commit: said when the pack is why (snap_kick), else it goes on as with none */
+    if (!strcmp(c + 40, SNAP_PACK_MIXED) && snap_is_of(dir, self_aot))
+      fprintf(stderr, "vs: -e: this engine pack's fast start is of another evaluator than the pack's own (a fault of the pack: report "
+                      "it); answering from the evaluator itself. Log: %s/log\n", dir);
+    return -1;
+  }
+  if (!snap_is_of(dir, self_aot)) {
+    fprintf(stderr, "vs: -e: this commit's fast start is of another evaluator than the installed one; answering from the evaluator "
+                    "itself. `vs upgrade` makes the fast start again\n");
+    return -1;
+  }
   snprintf(f, sizeof f, "%s/env", dir);
   envt = slurp(f, 0);
   mine = snap_env();
@@ -1582,6 +1709,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     int rc;
     char root_dir[] = "/::/";   /* writable: vsload_main's --dir parse splits it in place, as a child's argv */
     av[n++] = load;
+    av[n++] = "--line";
     av[n++] = "--inherit-env";
     av[n++] = "--dir";
     av[n++] = root_dir;
@@ -1593,7 +1721,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     av[n] = 0;
     rc = snap_inproc(av, &out, &len, &err, &elen);
     if (rc < 0) { unsetenv("VS_E_FORM"); return -1; }
-    return snap_finish_out(rc, out, len, err, elen);
+    return (unsetenv("VS_E_FORM"), line_verdict(rc, out, len, err, elen));
   }
   snprintf(f, sizeof f, "%s/snap.cwasm", dir);
   if (!snap_wasmtime(w, sizeof w) || !exists(f)) { unsetenv("VS_E_FORM"); return -1; }
@@ -1614,7 +1742,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     av[n++] = f;
     av[n] = 0;
     rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
-    return snap_finish_out(rc, out, len, err, elen);
+    return (unsetenv("VS_E_FORM"), line_verdict(rc, out, len, err, elen));
   }
 }
 /* A PREBUILT EVALUATOR for a first -e (John 2026-12-01: first -e in seconds, no clang.wasm).
@@ -1629,7 +1757,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   const char *x;
   if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
   if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_build) */
-  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
   snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
@@ -1641,6 +1769,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   int n = 0;
   av[n++] = aotbin;
   av[n++] = "--host";
+  av[n++] = "--line";
   av[n++] = "--inherit-env";
   av[n++] = "--env";
   av[n++] = ENVROOT;
@@ -1654,19 +1783,8 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   size_t len = 0, elen = 0;
   int rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
   unsetenv("VS_E_FORM");
-  if (rc != 0) { free(out); free(err); return -1; }
-  if (elen) fwrite(err, 1, elen, stderr);
-  while (len && out[len - 1] == '\n') len--;
-  if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
-    if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
-    fwrite(out, 1, len, stdout);
-    fputc('\n', stdout);
-  }
-  fflush(stdout);
-  fflush(stderr);
-  free(out);
-  free(err);
-  return 0;
+  if (rc < 0) return -1;
+  return line_verdict(rc, out, len, err, elen);
 }
 
 /* a step of the build, logged; 1 when it exited 0 */
@@ -1683,7 +1801,14 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], lock[PATH_MAX + 192], lp[PATH_MAX + 200];
   if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or failed, at this commit */
+  /* VS_E_SNAP_SYNC=1 is the install's own step (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing
+   * users to compile what can already be pre-compiled, other than the expression or file itself, before they try on the first
+   * time"): this -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
+   * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
+  const char *sy = getenv("VS_E_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
+  /* built, or failed, at this commit: done, and a launch builds no other. The install does when it is of another evaluator */
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40) && (!sync || snap_is_of(dir, self_aot))) return;
   if (!snap_wasmtime(w, sizeof w)) w[0] = 0;
   {
     char aotbin[PATH_MAX + 16], loadbin[PATH_MAX + 16];
@@ -1700,19 +1825,19 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
     if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
     struct stat lst;
     int gone = holder > 0 ? (kill((pid_t) holder, 0) != 0 && errno == ESRCH) : (stat(lock, &lst) == 0 && time(0) - lst.st_mtime > 30);
+    /* a build begun before this install may be of the evaluator the install replaced: waited for, then judged like any other */
+    for (int k = 0; sync && !gone && k < 1200; k++) {
+      usleep(100000);
+      gone = stat(lock, &lst) != 0 || (holder > 0 && kill((pid_t) holder, 0) != 0 && errno == ESRCH);
+    }
     if (!gone) return;
+    if (sync && read_line(f, c, sizeof c) && !strncmp(c, head, 40) && snap_is_of(dir, self_aot)) return;
     unlink(lp);
     rmdir(lock);
     if (mkdir(lock, 0755) != 0) return;
   }
   fflush(stdout);
   fflush(stderr);
-  /* VS_E_SNAP_SYNC=1 (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing users to compile what
-   * can already be pre-compiled, other than the expression or file itself, before they try on the first time"): this
-   * -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
-   * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
-  const char *sy = getenv("VS_E_SNAP_SYNC");
-  int sync = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* the -e answered; the build goes on detached (John 9:02 AM ET: said once, on stderr), or is waited for */
@@ -1759,6 +1884,8 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
   snprintf(loadbin, sizeof loadbin, "%s/out/vs-load", self_aot);
   snprintf(ea, sizeof ea, "%s", src);
+  char from[96];   /* read before the evaluator is copied: a pack that lands while this runs makes it another's, and it is not run */
+  snap_from(self_aot, from, sizeof from);
   char *env = snap_env();
   setenv("VSROOT", ROOT, 1);
   setenv("PWD", CWD, 1);
@@ -1799,7 +1926,20 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), then either
    * bake-image + vs-aot --build (POSIX, r8-native-snap: a named build is an object-cache hit against eval-any except
    * _start) or the wasmtime bake + dense-image compile (fallback, Windows, or if the native path failed). */
-  int native_ok = 0, wasmtime_ok = 0, packed_miss = 0;
+  int native_ok = 0, wasmtime_ok = 0, packed_miss = 0, mixed = 0;
+  /* the pack's two made modules are of the pack's evaluator, or they are not used: snap.of is the sha256 of the eval-any.wasm
+   * they were made from (build-and-pack.sh snap_objects). Beside another one they would answer with the old evaluator's words
+   * (MEASURED 2026-12-26, a tree with a new eval-any.wasm beside a snap.wasm of the day before: 35 of 382 lines wrong, silently) */
+  { char pins[PATH_MAX + 220], psnap[PATH_MAX + 220], pof[PATH_MAX + 220], of[80] = "", is[65] = "";
+    snprintf(pins, sizeof pins, "%s/prebuilt/eval-any/instr.wasm", self_aot);
+    snprintf(psnap, sizeof psnap, "%s/prebuilt/eval-any/snap.wasm", self_aot);
+    snprintf(pof, sizeof pof, "%s/prebuilt/eval-any/snap.of", self_aot);
+    if (ok && (exists(pins) || exists(psnap)) && (!read_line(pof, of, sizeof of) || !sha_file(eaw, is) || strcmp(of, is))) {
+      dprintf(log, "the pack's instr.wasm and snap.wasm are of the evaluator %s, the pack's eval-any.wasm is %s: not used\n",
+              of[0] ? of : "(no snap.of)", is);
+      ok = 0;
+      mixed = 1;
+    } }
   if (ok && exists(aotbin) && exists(loadbin)) {
     char sopath[PATH_MAX + 16];
     /* THE SNAPSHOT NEVER COMPILES C. Its modules (eval-any, the instrumented one, the baked one) are functions of
@@ -1873,7 +2013,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
                    "max-wasm-stack=67108864", __VA_ARGS__, 0}
-  if (!native_ok && w[0] && !packed_miss) {
+  if (!native_ok && w[0] && !packed_miss && !mixed) {
     ok = 1;
     { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
     { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
@@ -1909,14 +2049,106 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
   if (!ok) { unlink(so); unlink(img); }
   unlink(cwt);
+  snprintf(f, sizeof f, "%s/from", dir);
+  if (!put_file(f, from)) ok = 0;
   snprintf(f, sizeof f, "%s/commit", dir);
-  snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
+  snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : mixed ? SNAP_PACK_MIXED : " failed");
   put_file(f, fail);
   dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried at this commit)");
   free(env);
   unlink(lp);
   rmdir(lock);
   _exit(ok ? 0 : 1);
+}
+
+/* A NEW FUNCTION'S FIRST RUN (B-25; vs-unit.c has the design). A line of definitions and a rest is answered by vs-unit: each
+ * definition compiled alone against the pack's own builder, kept by its text and what it names, and the rest read by the
+ * pack's evaluator. MEASURED before (2026-12-25, linux-x86_64, 4 cores, a fresh cache): `(defn fib …) (fib 25)` 296 s, in
+ * tier_build below, which links the definitions with the core and the evaluator into one program of 1,090 C files. That
+ * route stays for the lines vs-unit does not take, and says why (`vs-another <why>`, before anything of the line ran); what it
+ * ran is judged as the ready evaluator's runs are (line_verdict), since the evaluator is the same.
+ * Not asked: VS_E_UNIT=0, a caller's own route (VS_E_TIER=0, VS_E_ANY=0), the caches off, `--` arguments, and any VS_ variable
+ * that names a source, a switch of the compile or a program's own setting (the image is of none).
+ *   <cache home>/vs/unit/<sha256 of the tree, 16 digits>/   eval.img, stamp (`vs-unit image`: made by THE PREPARE, or here when
+ *                                                    the pack or the evaluator's sources moved), d/ the definitions */
+typedef struct { char exe[PATH_MAX + 32], aot[PATH_MAX + 32], pack[PATH_MAX + 32], state[PATH_MAX + 64]; } unit_at;
+/* where vs-unit, the pack's evaluator and this tree's own state are; 0 when the engine has no such evaluator */
+static int unit_where(unit_at *u, const char *self_aot) {
+  char home[PATH_MAX], hex[65], p[PATH_MAX + 64];
+  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  snprintf(u->exe, sizeof u->exe, "%s/out/vs-unit", self_aot);
+  snprintf(u->aot, sizeof u->aot, "%s/out/vs-aot", self_aot);
+  snprintf(u->pack, sizeof u->pack, "%s/prebuilt/eval-unit", self_aot);
+  snprintf(p, sizeof p, "%s/of", u->pack);
+  if (access(u->exe, X_OK) != 0 || !exists(p)) return 0;
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha_str(ROOT, hex);
+  snprintf(u->state, sizeof u->state, "%s/vs/unit/%.16s", home, hex);
+  return 1;
+}
+/* the standing image made (no compile, half a second), or found as it should be: 1 when it is there after */
+static int unit_image(const unit_at *u) {
+  char *av[] = {(char *) u->exe, "image", ROOT, (char *) u->pack, (char *) u->state, (char *) u->aot, 0};
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  return snap_spawn(av, "/dev/null", -1, 0, 0, 0, 0) == 0;
+}
+/* THE PREPARE's own -e (VS_E_SNAP_SYNC=1): the image is made while the install says what it is doing, not at a user's line */
+static void unit_prepare(const char *self_aot) {
+  const char *sy = getenv("VS_E_SNAP_SYNC");
+  unit_at u;
+  if (sy && !strcmp(sy, "1") && unit_where(&u, self_aot)) unit_image(&u);
+}
+static int unit_answer(int argc, char **argv, char *const *defs, int nd, const char *self_aot) {
+  static const char *const known[] = {"VS_FRONT=", "VS_E_REST=", "VS_E_FORM=", "VS_E_SNAP_SYNC=", "VS_REPL_SNAP_SYNC=", "VS_MESH_PREOPEN=", "VS_MAX_THREADS=",
+                                      "VS_AOT_", "VS_CC_WASM", "VS_HOST_CC=", "VS_ENGINE_CC=", "VS_UNIT_", "VS_LAUNCHER=", "VS_ENGINE_PREBUILT_", 0};
+  char slot[PATH_MAX + 128];
+  const char *x;
+  unit_at u;
+  int dd;
+  long workers;
+  if (nd < 1 || ((x = getenv("VS_E_UNIT")) && !strcmp(x, "0")) || ((x = getenv("VS_E_TIER")) && !strcmp(x, "0")) ||
+      ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) || ((x = getenv("VS_REPL")) && !strcmp(x, "1")))
+    return -1;
+  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
+  for (char **e = environ; *e; e++) {
+    int ok = strncmp(*e, "VS_", 3) != 0 && strncmp(*e, "VALUESCRIPT_", 12) != 0;
+    for (int k = 0; known[k] && !ok; k++) ok = !strncmp(*e, known[k], strlen(known[k]));
+    if (!ok && strncmp(*e, "VS_E_TIER", 9) != 0) {
+      snprintf(LINE_WHY, sizeof LINE_WHY, "%.*s is set, and the ready program is made without it", (int) strcspn(*e, "="), *e);
+      return -1;
+    }
+  }
+  if (!unit_where(&u, self_aot)) return -1;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  char **av = calloc((size_t) nd + 8, sizeof *av);
+  if (!av) return -1;
+  int n = 0, rc = -1;
+  av[n++] = u.exe; av[n++] = "line"; av[n++] = ROOT; av[n++] = u.state; av[n++] = u.aot;
+  for (int k = 0; k < nd; k++) av[n++] = defs[k];
+  /* its stderr is kept as its stdout is, so the one thing the user should read while waiting goes past it */
+  char say[16];
+  int tell = dup(2);
+  snprintf(say, sizeof say, "%d", tell);
+  if (tell >= 0) setenv("VS_UNIT_FD", say, 1);
+  for (int pass = 0; pass < 2; pass++) {
+    char *out = 0, *err = 0;
+    size_t len = 0, elen = 0;
+    int r = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+    int another = r >= 0 && line_mark(err, &elen, "another ", LINE_WHY, sizeof LINE_WHY);
+    int none = r >= 0 && line_mark(err, &elen, "no-image", 0, 0);
+    if (r >= 0 && !another && !none) { rc = line_verdict(r, out, len, err, elen); break; }
+    free(out);
+    free(err);
+    /* the standing image is not there or not of this pack: made now (no compile), and the line asked again */
+    if (!none || pass || !unit_image(&u)) break;
+  }
+  if (tell >= 0) close(tell);
+  unsetenv("VS_UNIT_FD");
+  free(av);
+  return rc;
 }
 
 /* THE -e TIER-UP (John 7:40 PM ET 2026-12-06, his M5: a `defn-` fib over `bin/vs -e`, 2.05 s at fib 25 and 5.30 s at
@@ -1986,8 +2218,8 @@ static int tier_host_dir(const char *self_aot, char *out, size_t n) {
   return stat(out, &st) == 0 && S_ISDIR(st.st_mode);
 }
 static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t *olen, char **err, size_t *elen);
-/* what this machine translates a new module with, in vs-aot's words (`vs-aot --emitter`: `native <path>`, `java`,
- * `none <why>`), and in `sig` the state a failed build is remembered under */
+/* what translates a new module to C, in vs-aot's words (`vs-aot --emitter`: `native <the translator's id>`), and in `sig` the
+ * state a failed build is remembered under */
 #define TIER_DISK_MB 512
 static unsigned long long TIER_FREE_MB = ~0ULL;   /* free where the caches are (tier_sig): a failed compile says it when short */
 static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17]) {
@@ -2012,21 +2244,11 @@ static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17
   sha_hex(&s, hex);
   snprintf(sig, 17, "%.16s", hex);
 }
-/* vs-aot's words when the pack's own module compiler ran out of its heap on the program (vs-aot.c die_too_large) */
-#define TOO_LARGE_SAID "too large for the engine pack's own module compiler"
-static int tier_too_large(const char *dir) {
-  char p[PATH_MAX + 224];
-  snprintf(p, sizeof p, "%s/log", dir);
-  char *t = slurp(p, 0);
-  int y = t && strstr(t, TOO_LARGE_SAID);
-  free(t);
-  return y;
-}
 /* the build's state at this commit and `sig`: 0 none or retry, 1 built / refused / out of tries (nothing to do); why, in
  * TIER_WHY, when it stands failed or refused (dir: the build's, for its log) */
 static int tier_done(const char *f, const char *head, const char *sig, const char *emitter, const char *dir) {
   char c[160], was[24] = "";
-  int k = 0, none = !strncmp(emitter, "none", 4);
+  int k = 0;
   if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return 0;
   const char *r = c + 40;
   if (!*r) return 1;
@@ -2039,18 +2261,12 @@ static int tier_done(const char *f, const char *head, const char *sig, const cha
              cap ? cap : "64", dir);
     return 1;
   }
-  if (none) tier_why("they need compiling and %s. They are compiled at the first run after that changes", emitter + 5);
-  else if (tier_too_large(dir)) {
-    tier_why("the program they make is " TOO_LARGE_SAID " (its heap is 2 GB), and there is no Java on PATH. They are "
-             "compiled at the first run with a JDK on PATH");
-    return 1;
-  }
-  else if (TIER_FREE_MB < TIER_DISK_MB)
+  if (TIER_FREE_MB < TIER_DISK_MB)
     tier_why("compiling them failed, and the disk the caches are on has %llu MB free, too little for a compile. They are "
              "compiled at the first run after it has %d MB; log: %s/log", TIER_FREE_MB, TIER_DISK_MB, dir);
   else if (k >= TIER_TRIES) tier_why("compiling them failed %d times; log: %s/log. VS_AOT_RETRY=1 tries again", k, dir);
   else tier_why("compiling them failed (try %d of %d; the next run tries again); log: %s/log", k, TIER_TRIES, dir);
-  return k >= (none ? 1 : TIER_TRIES);
+  return k >= TIER_TRIES;
 }
 /* the first file of COMPILE_READS that differs from HEAD, for the message */
 static void tier_dirty_file(char *out, size_t n) {
@@ -2169,6 +2385,8 @@ static int tier_built(const char *f, const char *head) {
  * the first's lock and then finds its entry — and no edit to a file the compile reads (COMPILE_READS). Where no entry
  * can be built (no objects, such an edit, the cap refused, three failures) the line runs interpreted and TIER_WHY says
  * why. 1 when this commit's entry was built. */
+static int no_compiler(const char *outd);
+#define NO_COMPILER "no wasmtime on this machine's PATH, and the C compiler runs on it. Install wasmtime 45.0.1 (https://wasmtime.dev)"
 static int tier_build(int argc, char **argv, const char *head, const char *self_aot) {
   char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
        objs[PATH_MAX + 64];
@@ -2178,6 +2396,9 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   int retry = re && !strcmp(re, "1");
   char emitter[1000], sig[17];
   if ((x && !strcmp(x, "0")) || !self_aot || !*self_aot) return 0;   /* the caller's own switch: nothing to say */
+  char outd[PATH_MAX + 8];
+  snprintf(outd, sizeof outd, "%s/out", self_aot);
+  if (no_compiler(outd)) { LINE_WHY[0] = 0; tier_why(NO_COMPILER ", and they are compiled at the next run"); return 0; }
   if (!*head) { tier_why("%s is not a git checkout with a commit, and compiled code is kept by commit", ROOT); return 0; }
   if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) {   /* no pack objects: no system compile */
     tier_why("this engine has no pack objects (%s), so compiling them would compile the whole core. `vs upgrade` installs the pack", objs);
@@ -2208,6 +2429,7 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   mkdirs(dir);
   int tty = isatty(2);
   double t0 = tier_now_ms();
+  if (LINE_WHY[0]) { line_says_wait(); tty = 0; }
   if (tty) fprintf(stderr, "vs: compiling this line's definitions (once: a later line that uses them runs native) ...");
   fflush(stdout);
   fflush(stderr);
@@ -2559,8 +2781,9 @@ static int relaunch(int argc, char **argv) {
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
 }
 
-/* this engine out of the stub's way (renamed: a running executable can be renamed on every host, not always removed) */
-static void retire_engine(const char *outd) {
+/* this engine out of the stub's way (renamed: a running executable can be renamed on every host, not always removed); `back`:
+ * in its place again when the stub brought no other (a failed download left a clone with no engine until 2026-12-26) */
+static void retire_engine(const char *outd, int back) {
   char from[PATH_MAX + 16], to[PATH_MAX + 32];
 #ifdef _WIN32
   snprintf(from, sizeof from, "%s/vs.exe", outd);
@@ -2569,6 +2792,7 @@ static void retire_engine(const char *outd) {
   snprintf(from, sizeof from, "%s/vs", outd);
   snprintf(to, sizeof to, "%s/vs.retired", outd);
 #endif
+  if (back) { if (!exists(from)) rename(to, from); return; }
   unlink(to);
   if (rename(from, to) != 0 && errno != ENOENT) die(73, from, strerror(errno));
 }
@@ -2633,13 +2857,13 @@ static void launch_notices(const char *root, const char *outd) {
 }
 
 /* one step of THE PREPARE: this engine run with `av`, `in` on its stdin, its output dropped, the environment this
- * process's without VS_UPGRADE and with `set` (NAME=VALUE strings) added. Waited for; its result is not the install's. */
-static void prepare_step(const char *self, char *const av[], const char *in, const char *const set[]) {
+ * process's without VS_UPGRADE and with `set` (NAME=VALUE strings) added. Waited for: its exit, which is not the install's. */
+static int prepare_step(const char *self, char *const av[], const char *in, const char *const set[]) {
   size_t ne = 0, ns = 0;
   while (environ[ne]) ne++;
   while (set[ns]) ns++;
   char **env = calloc(ne + ns + 1, sizeof *env);
-  if (!env) return;
+  if (!env) return -1;
   size_t k = 0;
   for (size_t i = 0; i < ne; i++) {
     int drop = !strncmp(environ[i], "VS_UPGRADE=", 11);
@@ -2668,7 +2892,121 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
     close(p[1]);
   }
   free(env);
-  if (r == 0) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+  int st = -1;
+  if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return r == 0 && WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+}
+
+/* A NEW ENGINE IS TRIED BEFORE IT IS USED. Nothing looked at what the steps of THE PREPARE below answered, so a pack whose
+ * translator crashed was "done" (MEASURED 2026-12-26, a pack broken on purpose), and the first new function was where a
+ * person found out: on a Mac above all, whose pack is made on Linux and tried by nobody. The first launch after an unpack
+ * translates and runs one small program, test/tried.wat: by the interpreter before anything else, and as native code once the
+ * C compiler of the prepare stands ready (none is fetched or waited for here). It is a part of THE PREPARE and never of a
+ * launch after it: the compiled half of an install's (`vs --version`, `vs hydrate`) or an upgrade's only, so that a line run
+ * straight after an unpack waits for the interpreted half alone (prepare_once). MEASURED 2026-12-26 on a loaded Linux box,
+ * a whole first launch that finds its evaluator made: 43 and 76 ms, 125 and 159 ms with the compiled half. The right
+ * answer leaves out/worked, the commit it was right at. A wrong one, or a program that dies, ends the launch before anything
+ * is prepared or moved up; the next launch tries again. The way back is the version before, whose pack is still in the
+ * download cache: its engine cannot serve this tree's sources (engine_stale), so none is put back here. It is no answer on
+ * the engine when the program could not be written, or the compile itself failed (a machine without a linker): that is said
+ * where it happens. VS_ENGINE_CHECK=0 goes on without it. */
+static const char TRIED[] =
+    "\x00\x61\x73\x6d\x01\x00\x00\x00\x01\x11\x03\x60\x01\x7f\x01\x7f\x60\x04\x7f\x7f\x7f\x7f\x01\x7f\x60\x00\x00\x02"
+    "\x23\x01\x16\x77\x61\x73\x69\x5f\x73\x6e\x61\x70\x73\x68\x6f\x74\x5f\x70\x72\x65\x76\x69\x65\x77\x31\x08\x66\x64"
+    "\x5f\x77\x72\x69\x74\x65\x00\x01\x03\x03\x02\x00\x02\x04\x04\x01\x70\x00\x01\x05\x03\x01\x00\x01\x07\x13\x02\x06"
+    "\x6d\x65\x6d\x6f\x72\x79\x02\x00\x06\x5f\x73\x74\x61\x72\x74\x00\x02\x09\x07\x01\x00\x41\x00\x0b\x01\x01\x0a\x80"
+    "\x01\x02\x1f\x00\x20\x00\x41\x02\x49\x04\x7f\x20\x00\x05\x20\x00\x41\x01\x6b\x41\x00\x11\x00\x00\x20\x00\x41\x02"
+    "\x6b\x10\x01\x6a\x0b\x0b\x5e\x02\x01\x7e\x01\x7f\x41\x14\x10\x01\xad\x42\xc3\x84\x3d\x7e\x21\x00\x41\x3f\x21\x01"
+    "\x20\x01\x41\x0a\x3a\x00\x00\x03\x40\x20\x01\x41\x01\x6b\x21\x01\x20\x01\x41\x30\x20\x00\x42\x0a\x82\xa7\x6a\x3a"
+    "\x00\x00\x20\x00\x42\x0a\x80\x22\x00\x42\x00\x52\x0d\x00\x0b\x41\x00\x20\x01\x36\x02\x00\x41\x04\x41\xc0\x00\x20"
+    "\x01\x6b\x36\x02\x00\x41\x01\x41\x00\x41\x01\x41\x08\x10\x00\x1a\x0b";
+#define TRIED_ANSWER "6765020295\n"
+/* the commit the last pull, merge or checkout moved HEAD from: the version before, where no engine left its out/worked */
+static int head_before(const char *root, char out[41]) {
+  char p[PATH_MAX * 2], line[1024], last[1024] = "", now[41], *m;
+  snprintf(p, sizeof p, "%s/.git/logs/HEAD", root);
+  FILE *f = fopen(p, "r");
+  while (f && fgets(line, sizeof line, f)) if (strchr(line, '\n')) memcpy(last, line, sizeof last);
+  if (f) fclose(f);
+  if (!(m = strchr(last, '\t')) || (strncmp(m + 1, "pull", 4) && strncmp(m + 1, "merge ", 6) && strncmp(m + 1, "checkout: ", 10))) return 0;
+  last[40] = 0;
+  if (!is_sha(last) || !git_head(root, now) || !strcmp(now, last)) return 0;
+  memcpy(out, last, 41);
+  return 1;
+}
+/* what one step answered, against the right one: 1 right, 0 wrong and why */
+static int tried_right(const char *what, int rc, const char *o, size_t on, const char *err, size_t en, char *why, size_t n) {
+  const char *nl = err && en ? memchr(err, '\n', en) : 0;
+  if (rc == 0 && on == strlen(TRIED_ANSWER) && !memcmp(o, TRIED_ANSWER, on)) return 1;
+  if (rc < 0) snprintf(why, n, "%s could not be started", what);
+  else if (rc >= 128) snprintf(why, n, "%s died of signal %d", what, rc - 128);
+  else if (rc == 0) snprintf(why, n, "%s gave a wrong answer", what);
+  else snprintf(why, n, "%s failed (exit %d): %.*s", what, rc, (int) (nl ? nl - err : (long) en), en ? err : "");
+  return 0;
+}
+/* TRY_IR: translated and interpreted, before anything is prepared; TRY_CC: compiled, once THE PREPARE has got the compiler;
+ * TRY_DONE: that half left out. The last two write out/worked. */
+enum { TRY_IR, TRY_CC, TRY_DONE };
+static void engine_tried(const char *outd, int half) {
+  char dir[PATH_MAX + 32], m[PATH_MAX + 64], aot[PATH_MAX + 32], interp[PATH_MAX + 32], p[PATH_MAX * 2], worked[PATH_MAX + 32],
+       why[512], head[41] = "", *keep, *o = 0, *e = 0;
+  const char *off = getenv("VS_ENGINE_CHECK"), *was = getenv("VS_AOT_CACHE"), *nc = getenv("VS_AOT_NO_COMPILE");
+  size_t on = 0, en = 0;
+  snprintf(p, sizeof p, "%s/pin.unpacked", outd);
+  snprintf(worked, sizeof worked, "%s/worked", outd);
+  if ((off && !strcmp(off, "0")) || !newer(p, worked)) return;   /* once per unpacked pack */
+  snprintf(aot, sizeof aot, "%s/vs-aot", outd);
+  snprintf(interp, sizeof interp, "%s/vs-interp", outd);
+  snprintf(dir, sizeof dir, "%s/tried.%ld", outd, (long) getpid());
+  snprintf(m, sizeof m, "%s/tried.wasm", dir);
+  if (access(aot, X_OK) != 0 || access(interp, X_OK) != 0 || mkdir(dir, 0755) != 0) return;
+  FILE *f = fopen(m, "wb");
+  int ok = f && fwrite(TRIED, 1, sizeof TRIED - 1, f) == sizeof TRIED - 1, rc;
+  if (f && fclose(f) != 0) ok = 0;
+  if (!ok) { rm_tree(dir); return; }
+  keep = was ? strdup(was) : 0;
+  setenv("VS_AOT_CACHE", dir, 1);   /* nothing kept from before answers for this engine, and nothing of this is kept */
+  if (half != TRY_IR) {
+    char *cv[] = {aot, "--cc-ready", 0}, *nv[] = {aot, m, 0};
+    if (half == TRY_CC && !(nc && *nc && strcmp(nc, "0")) && snap_spawn(cv, 0, -1, &o, &on, &e, &en) == 0) {
+      free(o); free(e); o = e = 0; on = en = 0;
+      rc = snap_spawn(nv, 0, -1, &o, &on, &e, &en);
+      if (rc == 0 || rc >= 128) ok = tried_right("a program it compiled", rc, o, on, e, en, why, sizeof why);
+    }
+  } else {
+    char *iv[] = {aot, "--ir", m, 0}, *rv[] = {interp, p, "tried", 0};
+    rc = snap_spawn(iv, 0, -1, &o, &on, &e, &en);
+    const char *nl = rc == 0 ? memchr(o, '\n', on) : 0;
+    if (nl && (size_t) (nl - o) < sizeof p) {
+      snprintf(p, sizeof p, "%.*s", (int) (nl - o), o);
+      free(o); free(e); o = e = 0; on = en = 0;
+      rc = snap_spawn(rv, 0, -1, &o, &on, &e, &en);
+      ok = tried_right("a program it interpreted", rc, o, on, e, en, why, sizeof why);
+    } else ok = tried_right("its translator", rc, o, on, e, en, why, sizeof why);
+  }
+  free(o); free(e);
+  if (keep) setenv("VS_AOT_CACHE", keep, 1); else unsetenv("VS_AOT_CACHE");
+  free(keep);
+  rm_tree(dir);
+  snprintf(m, sizeof m, "%s/../../../..", outd);
+  if (ok) {
+    if (!git_head(m, head)) head[0] = 0;   /* an install that is no git checkout: the stamp alone */
+    if (half != TRY_IR) put_file(worked, head);
+    return;
+  }
+  if (half == TRY_CC) {   /* that step comes after out/prepared (prepare): without this the next launch would try nothing */
+    snprintf(p, sizeof p, "%s/prepared", outd);
+    unlink(p);
+  }
+  f = fopen(worked, "r");
+  if ((!f || fscanf(f, "%40s", head) != 1) && !head_before(m, head)) head[0] = 0;
+  if (f) fclose(f);
+  fprintf(stderr, "vs: this version's engine does not work on this machine: %s. No code of yours was run with it.\n", why);
+  if (head[0]) fprintf(stderr, "vs: `git checkout %.12s` goes back to the version before, its engine from the download cache; "
+                               "VS_ENGINE_CHECK=0 goes on without this check\n", head);
+  else fprintf(stderr, "vs: `git checkout` of the version you had before (`git reflog` names it) goes back to its engine; "
+                       "VS_ENGINE=wasmtime runs the interpreter; VS_ENGINE_CHECK=0 goes on without this check\n");
+  exit(69);
 }
 
 /* THE INSTALL LEAVES EVERY COMMAND HOT (John 2026-12-07, said four times: "stop forcing users to compile what can already
@@ -2676,20 +3014,45 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
  * upgrade should show the progress of the upgrade. When the upgrade is shown to be complete, _all_ fucking `vs ...` calls
  * should be going at full speed."). Once per unpacked pack (out/prepared older than out/pin.unpacked, fetch.sh's
  * stamp; per command since 2026-12-13, prepare_once below) and at the end of `vs upgrade`, in the foreground with a line per step, everything a later launch would
- * otherwise build behind the user's back: the -e evaluator (snap_kick under VS_E_SNAP_SYNC=1) and the REPL's entry and
+ * otherwise build behind the user's back: the -e evaluator (snap_kick under VS_E_SNAP_SYNC=1; and unit_image, the one a line's
+ * definitions are compiled against), the C compiler, and the REPL's entry and
  * start image (repl_snap_kick under VS_REPL_SNAP_SYNC=2, twice: the first writes them, the second starts from both, as a
  * user's first start will). Made from the pack's own modules and objects; nothing compiled. bin/vs's vs_prepare (Agent
  * C, disp-1207/c-first-run) until it moved here with the rest of the launcher's work. */
 #define PREP_E 1      /* the -e evaluator: stamp out/prepared */
 #define PREP_REPL 2   /* the REPL's entry and start image: stamp out/prepared-repl */
+#define PREP_CC 4     /* with PREP_E: the new engine's compiled half tried too (engine_tried) */
+static void step_broken(int sig) { (void) sig; }
+/* no C compiler can run here: none is precompiled for this install, and clang's module needs wasmtime (cc-wasm-boot --ready 4) */
+static int no_compiler(const char *outd) {
+  char aot[PATH_MAX + 32], boot[PATH_MAX + 32];
+  snprintf(aot, sizeof aot, "%s/vs-aot", outd);
+  snprintf(boot, sizeof boot, "%s/cc-wasm-boot", outd);
+  char *av[] = {aot, "--cc-ready", 0}, *bv[] = {boot, "--ready", 0};
+  const char *set[] = {0};
+  return access(boot, X_OK) == 0 && prepare_step(aot, av, 0, set) != 0 && prepare_step(boot, bv, 0, set) == 4;
+}
 static void prepare(const char *outd, int what) {
   char self[PATH_MAX + 16], stamp[PATH_MAX + 32], rstamp[PATH_MAX + 32];
   snprintf(self, sizeof self, "%s/vs", outd);
   snprintf(stamp, sizeof stamp, "%s/prepared", outd);
   snprintf(rstamp, sizeof rstamp, "%s/prepared-repl", outd);
-  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0;
+  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0, cc = 0;   /* cc: 0 nothing to do, 1 fetched, 3 compiled here */
+  char boot[PATH_MAX + 32], aot[PATH_MAX + 32];
+  snprintf(boot, sizeof boot, "%s/cc-wasm-boot", outd);
+  snprintf(aot, sizeof aot, "%s/vs-aot", outd);
+  if ((what & PREP_E) && access(boot, X_OK) == 0) {
+    char *av[] = {aot, "--cc-ready", 0}, *bv[] = {boot, "--ready", 0};
+    const char *set[] = {0};
+    if (prepare_step(aot, av, 0, set) != 0) cc = prepare_step(boot, bv, 0, set);
+    /* 3: there is no precompiled one (pin.h CC_WASM_KIT_COMMIT "none"), so clang is compiled on this machine, about a minute.
+     * `vs upgrade` does it: the one command that is waited for, and whose end leaves every other at full speed. A first
+     * launch does not: its line may define nothing, and a line that does says that it waits (vs-unit.c). */
+    if (cc != 1 && !(cc == 3 && (what & PREP_CC) && (what & PREP_REPL))) cc = 0;
+    n += cc != 0;
+  }
   if (what == PREP_REPL) fprintf(stderr, "vs: preparing the REPL (once per install or upgrade; nothing is compiled)\n");
-  else fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
+  else fprintf(stderr, "vs: preparing this install (once per install or upgrade%s)\n", cc == 3 ? "" : "; nothing is compiled");
   const char *es = getenv("VS_E_SNAP");
   if ((what & PREP_E) && (!es || strcmp(es, "0") != 0)) {
     time_t t0 = time(0);
@@ -2699,7 +3062,10 @@ static void prepare(const char *outd, int what) {
     prepare_step(self, av, 0, set);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
   }
-  if (what & PREP_E) put_file(stamp, "");
+  if (what & PREP_E) {
+    if (!(what & PREP_CC)) engine_tried(outd, TRY_DONE);
+    put_file(stamp, "");
+  }
   if (what & PREP_REPL) {
     time_t t1 = time(0);
     fprintf(stderr, "vs:   %d/%d `vs` REPL start ... ", ++k, n);
@@ -2710,6 +3076,22 @@ static void prepare(const char *outd, int what) {
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
     put_file(rstamp, "");
   }
+  if (cc) {
+    /* THE C COMPILER (cc-wasm-boot.c THE KIT; without one, clang's module compiled here): left to the first new function, that
+     * function waited for it (MEASURED 2026-12-25: 78 s, clang fetched and compiled twice). It is the last step, with every
+     * stamp written: broken off (^C ends the step, not the upgrade) or failed, the install is whole, and the first new function
+     * does it and says so. */
+    time_t t0 = time(0);
+    fprintf(stderr, "vs:   %d/%d the C compiler a new function is compiled with (%s) ... ", ++k, n,
+            cc == 3 ? "compiled here, once on this machine: a minute or more" : "one download");
+    char *av[] = {boot, cc == 3 ? "--version" : "--prepare", 0};   /* a run of it fetches it and compiles it */
+    const char *set[] = {0};
+    void (*was)(int) = signal(SIGINT, step_broken);   /* a handler, not SIG_IGN: the step's own program starts with the default */
+    int ok = prepare_step(boot, av, 0, set) == 0;
+    signal(SIGINT, was);
+    fprintf(stderr, "%s (%ld s)\n", ok ? "done" : "NOT done: the first new function does it, and waits for it", (long) (time(0) - t0));
+  }
+  if ((what & PREP_E) && (what & PREP_CC)) engine_tried(outd, TRY_CC);   /* after the compiler, which it compiles with */
 }
 
 /* is this launch the REPL: `vs` alone, or `vs repl` / -r / --repl (vs.main's spellings) */
@@ -2717,6 +3099,12 @@ static int repl_launch(int argc, char **argv) {
   if (argc <= 1) return 1;
   const char *a = argv[1];
   return !strcmp(a, "repl") || !strcmp(a, "-r") || !strcmp(a, "--repl");
+}
+
+/* is this launch an install's own, with no line of the user's waiting: `vs --version` (docs/release/mac-seat.sh), `vs hydrate` (README) */
+static int install_launch(int argc, char **argv) {
+  const char *a = argc > 1 ? argv[1] : "";
+  return !strcmp(a, "--version") || !strcmp(a, "-V") || !strcmp(a, "hydrate");
 }
 
 /* A PACK UNPACKED SINCE THE LAST PREPARE (a fresh clone's first launch) prepares what THIS command runs on, and nothing
@@ -2729,7 +3117,10 @@ static void prepare_once(const char *outd, int argc, char **argv) {
   int repl = repl_launch(argc, argv);
   snprintf(unp, sizeof unp, "%s/pin.unpacked", outd);
   snprintf(stamp, sizeof stamp, "%s/%s", outd, repl ? "prepared-repl" : "prepared");
-  if (exists(unp) && newer(unp, stamp)) prepare(outd, repl ? PREP_REPL : PREP_E);
+  if (exists(unp) && newer(unp, stamp)) {
+    engine_tried(outd, TRY_IR);
+    prepare(outd, repl ? PREP_REPL : PREP_E | (install_launch(argc, argv) ? PREP_CC : 0));
+  }
 }
 
 /* `vs upgrade [<command…>]` (John, 2026-12-04: the one explicit upgrade): this engine is retired and the stub fetches
@@ -2740,10 +3131,13 @@ static void prepare_once(const char *outd, int argc, char **argv) {
 static char **upgrade(const char *root, const char *outd, int *argc, char **argv) {
   if (!getenv("VS_UPGRADE_FETCHED")) {
     setenv("VS_UPGRADE_FETCHED", "1", 1);
-    retire_engine(outd);
-    exit(relaunch(*argc, argv));
+    retire_engine(outd, 0);
+    int rc = relaunch(*argc, argv);
+    retire_engine(outd, 1);
+    exit(rc);
   }
   unsetenv("VS_UPGRADE_FETCHED");
+  engine_tried(outd, TRY_IR);   /* before the records release moves up and the front is rebuilt */
   setenv("VS_UPGRADE", "1", 1);
   char rel[PATH_MAX + 32];
   snprintf(rel, sizeof rel, "%s/release/RELEASE.edn", root);
@@ -2776,8 +3170,9 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
   }
-  prepare(outd, PREP_E | PREP_REPL);
-  fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
+  prepare(outd, PREP_E | PREP_CC | PREP_REPL);
+  if (no_compiler(outd)) fprintf(stderr, "vs: upgrade complete, but a function you define in `vs -e` runs interpreted, which is slow: " NO_COMPILER ", and it is compiled\n");
+  else fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
   if (*argc <= 2) exit(0);
   argv[1] = argv[0];
   *argc -= 1;
@@ -2833,7 +3228,7 @@ int main(int argc, char **argv) {
       }
       fprintf(stderr, "vs: fetching this tree's pinned prebuilt engine (no compile)\n");
       setenv("VS_REFETCHED", "1", 1);
-      retire_engine(outd);
+      retire_engine(outd, 0);
       return relaunch(argc, argv);
     }
     unsetenv("VS_REFETCHED");
@@ -2866,9 +3261,11 @@ int main(int argc, char **argv) {
    * tiered up. */
   char **iav = argv;
 #ifndef _WIN32
-  char *eprog = 0, *erest = 0;
+  enum { UNIT_DEFS = 64 };
+  char *eprog = 0, *erest = 0, *edef[UNIT_DEFS];
+  int nedef = 0;
   if (argc >= 3 && (!strcmp(argv[1], "-e") || !strcmp(argv[1], "--eval")) && !getenv("VS_E_REST") &&
-      e_split(argv[2], &eprog, &erest)) {
+      e_split(argv[2], &eprog, &erest, edef, UNIT_DEFS, &nedef)) {
     char **eav = malloc(sizeof(char *) * (size_t) (argc + 1));
     if (eav) {
       memcpy(eav, argv, sizeof(char *) * (size_t) (argc + 1));
@@ -2882,6 +3279,7 @@ int main(int argc, char **argv) {
 #ifndef _WIN32
   /* a standing -e entry, this commit's snap, or the packed eval-any: all before any front work, so a fresh
    * clone's first -e does not compile attach-sourcemap or the form's e / e.threads (MEASURED 114 s before) */
+  unit_prepare(self_aot);
   for (int pass = 0; pass < 2; pass++) {   /* pass 1: after tier_build wrote this line's entry */
     int erc;
     char seed0[PATH_MAX + 32];
@@ -2908,7 +3306,12 @@ int main(int argc, char **argv) {
         }
       }
     }
-    /* no entry for a line with definitions: compiled now, while the user waits, then run native (tier_build) */
+    /* no entry for a line with definitions: each compiled alone and the line answered (unit_answer) … */
+    if (pass == 0 && edefs && (erc = unit_answer(argc, argv, edef, nedef, self_aot)) >= 0) {
+      if (*head) snap_kick(argc, iav, head, self_aot);
+      return erc;
+    }
+    /* … or, for a line it does not take, compiled as a program while the user waits, then run native (tier_build) */
     if (pass == 0 && edefs && tier_build(argc, argv, head, self_aot)) continue;
     if (pass == 1) tier_why("they were compiled, and the compiled code did not run here");
     if (edefs && TIER_WHY[0]) fprintf(stderr, "vs: this line's definitions run interpreted, which is slow: %s.\n", TIER_WHY);
@@ -2917,6 +3320,7 @@ int main(int argc, char **argv) {
       if (*head) snap_kick(argc, iav, head, self_aot);
       return erc;
     }
+    if (argc >= 3) line_says_wait();
     break;
   }
 #endif

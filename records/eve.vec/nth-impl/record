@@ -3,7 +3,7 @@ name eve.vec/nth-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:7bd816d6b318e9663c9c0a28b1a4f15c77eb9f2d9d134b9fd031af67a5120fc4 510
 module meta meta.wasm sha256:9bcc89158ea46995fdb54b366619f4f0ac2bf93213de0ee032b57aebc4947a53 783 kind=0
-module fn fn.wasm sha256:258fe6d00727686bcc6df273fda513210e36d54558d83614f699dedb021ee617 12440 kind=1 arity=70
+module fn fn.wasm sha256:36bc6eeae0a380cf5054b0c5c19f4de34b7cdf0859ca7eb96e20b8c058725fc2 17689 kind=1 arity=70
 leaf meta 0 "eve.vec/nth-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,17 +44,22 @@ leaf fn 17 "eve.codec/eve-bytes->value"
 leaf fn 18 "eve.vec/MASK"
 leaf fn 19 "vs.core/num-zero?"
 leaf fn 20 "vs.core/num-sub"
-leaf fn 21 "vs.core/num-dec"
-leaf fn 22 "vs.core/num-ge"
-leaf fn 23 "vs.core/num-long"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "mmap/i32"
+leaf fn 21 "identity"
+leaf fn 22 "vs.core/num-float?"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "vs.core/num-ushr"
+leaf fn 25 "vs.core/num-dec"
+leaf fn 26 "vs.core/num-ge"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "mmap/i32"
+leaf fn 30 "vs.core/num-int?"
 inline eve.vec/node-get
 inline eve.vec/read-value-block
 inline eve.vec/tail-offset-calc
 type 1 [:all [t0 t1 t2] [[:Join t0 :long :long]] [:fn [[:nil :long t0 t1 t2 :long] [:any [:arity "vs.core/num-bor" 4]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.vec/nth-impl" ["sio" "cnt" "shift" "root" "tail" "n"] [1 :let "toff" [2 :call "eve.vec/tail-offset-calc" [3 :var "cnt"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :call "eve.vec/read-value-block" [7 :var "sio"] [8 :call "eve.vec/node-get" [9 :var "sio"] [10 :var "tail"] [11 :op "-" ["box" "box"] [12 :var "n"] [13 :var "toff"]]]] [14 :let "val-off" [15 :loop [["node-off" [16 :var "root"]] ["sh" [17 :var "shift"]]] [18 :let "idx" [19 :op "bit-and" ["raw" "raw"] [20 :any "no-axiom vs.core/num-ushr"] [21 :any "op var"]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :call "eve.vec/node-get" [25 :var "sio"] [26 :var "node-off"] [27 :var "idx"]] [28 :recur [29 :call "eve.vec/node-get" [30 :var "sio"] [31 :var "node-off"] [32 :var "idx"]] [33 :op "-" ["raw" "raw"] [34 :var "sh"] [35 :any "op var"]]]]]] [36 :call "eve.vec/read-value-block" [37 :var "sio"] [38 :var "val-off"]]]]]]
+cost cir [0 :defn "eve.vec/nth-impl" ["sio" "cnt" "shift" "root" "tail" "n"] [1 :let "toff" [2 :call "eve.vec/tail-offset-calc" [3 :var "cnt"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :call "eve.vec/read-value-block" [7 :var "sio"] [8 :call "eve.vec/node-get" [9 :var "sio"] [10 :var "tail"] [11 :op "-" ["box" "box"] [12 :var "n"] [13 :var "toff"]]]] [14 :let "val-off" [15 :if [16 :any "no-axiom vs.core/num-int?"] [17 :let "shift'1" [18 :any "no-axiom vs.core/num-long"] [19 :loop [["node-off" [20 :var "root"]] ["sh" [21 :var "shift'1"]]] [22 :let "idx" [23 :op "bit-and" ["raw" "raw"] [24 :any "no-axiom vs.core/num-ushr"] [25 :any "op var"]] [26 :if [27 :any "no-axiom vs.core/num-zero?"] [28 :call "eve.vec/node-get" [29 :var "sio"] [30 :var "node-off"] [31 :var "idx"]] [32 :recur [33 :call "eve.vec/node-get" [34 :var "sio"] [35 :var "node-off"] [36 :var "idx"]] [37 :op "-" ["raw" "raw"] [38 :var "sh"] [39 :any "op var"]]]]]]] [40 :if [41 :any "no-axiom vs.core/num-float?"] [42 :let "shift'2" [43 :any "no-axiom clojure.core/double"] [44 :loop [["node-off'1" [45 :var "root"]] ["sh'1" [46 :var "shift'2"]]] [47 :let "idx'1" [48 :op "bit-and" ["raw" "raw"] [49 :any "no-axiom vs.core/num-ushr"] [50 :any "op var"]] [51 :if [52 :any "no-axiom vs.core/num-zero?"] [53 :call "eve.vec/node-get" [54 :var "sio"] [55 :var "node-off'1"] [56 :var "idx'1"]] [57 :recur [58 :call "eve.vec/node-get" [59 :var "sio"] [60 :var "node-off'1"] [61 :var "idx'1"]] [62 :op "-" ["raw" "raw"] [63 :var "sh'1"] [64 :any "op var"]]]]]]] [65 :loop [["node-off'2" [66 :var "root"]] ["sh'2" [67 :var "shift"]]] [68 :let "idx'2" [69 :op "bit-and" ["raw" "raw"] [70 :any "no-axiom vs.core/num-ushr"] [71 :any "op var"]] [72 :if [73 :any "no-axiom vs.core/num-zero?"] [74 :call "eve.vec/node-get" [75 :var "sio"] [76 :var "node-off'2"] [77 :var "idx'2"]] [78 :recur [79 :call "eve.vec/node-get" [80 :var "sio"] [81 :var "node-off'2"] [82 :var "idx'2"]] [83 :op "-" ["raw" "raw"] [84 :var "sh'2"] [85 :any "op var"]]]]]]]] [86 :call "eve.vec/read-value-block" [87 :var "sio"] [88 :var "val-off"]]]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

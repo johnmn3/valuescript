@@ -1,5 +1,5 @@
 (ns post-swap-probe-sw3)
-(defn t [label f] (println label (try (pr-str (f)) (catch :default e (str "THROWS " (ex-message e))))))
+(defn t [label f] (println label (try (pr-str (f)) (catch :default e (println label "THROWS" (ex-message e)) (System/exit 1)))))
 (t "value call" (fn [] (let [f conj] (f [] 1))))
 (t "hof call" (fn [] ((fn [g] (g [] 1)) conj)))
 (t "apply" (fn [] (apply conj [] [1])))

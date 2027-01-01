@@ -3,7 +3,7 @@ name eve.net.bignum/from-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
 module meta meta.wasm sha256:d5fa7f5512cdfea29f5221d859e092a49f990f883d306cca454d2c8039c1f115 813 kind=0
-module fn fn.wasm sha256:dcc76962aeaa3f94f5fc6b1c35efcbaa6e081c039be512fac8bf15096eb6e11a 1126 kind=1 arity=65
+module fn fn.wasm sha256:98206795bdbea0893592341528a8a6c177cdff4b88af114703044e8933fa9c5d 1126 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/from-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "clo-8d9ced90081dfe6f"
+leaf fn 3 "clo-49d2312b4b4d7fc9"
 leaf fn 4 "range"
 leaf fn 5 "vector?"
 leaf fn 6 "into"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/from-bytes-be" ["bs"] [1 :let "bs'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "bs'1"]] [6 :call "eve.net.bignum/norm" [7 :any "no-axiom vec"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

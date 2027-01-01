@@ -225,7 +225,7 @@
 (declare prog-h-aget-nil prog-h-aioobe prog-h-any-cell? prog-h-arr-1 prog-h-arr-class prog-h-arr-coerce)
 (declare prog-h-arr-from prog-h-arr-sized prog-h-bind-depth prog-h-bit-arity prog-h-cast-error prog-h-catch?)
 (declare prog-h-class-name prog-h-ns-meta prog-h-ns-state prog-h-ns-update! prog-h-pred-int? prog-h-pred-seq? prog-h-coll-empty prog-h-coll-jsobj-odd prog-h-coll-map? prog-h-coll-select-keys prog-h-coll-sorted-map)
-(declare prog-h-coll-sorted-odd prog-h-coll-sorted-set prog-h-conj-rf prog-h-core-macro? prog-h-cpr prog-h-cpr-coll?)
+(declare prog-h-cs-acc-str prog-h-coll-sorted-odd prog-h-coll-sorted-set prog-h-conj-rf prog-h-core-macro? prog-h-cpr prog-h-cpr-coll? prog-h-cs-char-at)
 (declare prog-h-def-var! prog-h-delay-force prog-h-delay? prog-h-demunge-ns prog-h-div0 prog-h-doc-chunk)
 (declare prog-h-doc-chunks prog-h-doc-meta prog-h-dup-key prog-h-ea-aget prog-h-ea-alength prog-h-ea-aset)
 (declare prog-h-ea-new prog-h-ea-nth prog-h-ea-park! prog-h-ea-snapshot prog-h-ea-wake-all! prog-h-ea?)
@@ -328,7 +328,7 @@
 (declare rt-str-byte? rt-str-char-at rt-str-cidx rt-str-find rt-str-find-last rt-str1)
 (declare rt-str? rt-stream-kind rt-stream-new rt-stream-ref rt-stream-set! rt-stream-std)
 (declare rt-stream? rt-strleaf rt-strleaf-done rt-strlen rt-strlen-gt? rt-strput rt-struct-get)
-(declare rt-struct-index rt-struct-shape rt-sweep rt-sym-copy rt-sym? rt-text-count)
+(declare rt-struct-index rt-struct-shape rt-sweep rt-sym-copy rt-sym? rt-text-ascii-base rt-text-count)
 (declare rt-text-subs2 rt-text-subs3 rt-text? rt-thread-base rt-thread-base! rt-thread-bound? rt-thread-id)
 (declare rt-thrown-value rt-thrown? rt-transient rt-transient-assoc rt-transient-dissoc rt-transient-persist)
 (declare rt-transient? rt-trap rt-trunc rt-trunc-div rt-truthy? rt-try0)
@@ -5344,7 +5344,15 @@
 ;; through to the pair's vs-nth host member and TRIPped on its unserved cons-cell leaf — uncatchable,
 ;; where (get …) at a missing count answered nil by the same fall-through (D70).
 (defn prog--nth--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: nth")))
-(declare prog-h-iterate-nth? prog-h-iterate-nth)
+(declare prog-h-iterate-nth? prog-h-iterate-nth prog-h-tr-done)
+;; a transient vector: a builder ($acc_is) that is no seq view, whose element kind is 0 (a live one) or -1 (spent, after
+;; its persistent!). A Java array's kind is positive. MEASURED (the pair 7741c969, docs/drafts/raw/transient-nth.txt):
+;; with no arm of its own nth of one walked every other test below, 17,976 instructions a call
+(defn prog-h-tv? [c] (if (rt-acc? c) (if (rt-seqview? c) false (< (num-long (rt-arr-kind c)) 1)) false))
+(defn prog-h-tv-nth [c i]
+  (if (num-equals 0 (num-long (rt-arr-kind c)))
+    (if (if (< i 0) true (if (< i (rt-seqn c 3)) false true)) (coll-nth-oob i) (rt-seqat c 3 (rt-idx i)))
+    (prog-h-tr-done)))
 (defn prog--nth--2 [c i]
   ;; THE RECEIVER'S KIND FIRST, at an INT32 index (wave 8 paths, nth-direct-leaf): each direct arm is decided by ONE
   ;; boolean kernel row — a kernel VEC root (rt-kvec?), a text (rt-text?), a tuple (rt-tuple?: tag 26, CID 0 and the
@@ -5367,6 +5375,8 @@
   ;; 11-13 us, specs/fold-fix/probes/c11/door2.vs)
   (if (if i32 (rt-tuple? c) false)
    (tuple-nth c i)
+  (if (if i32 (prog-h-tv? c) false)
+   (prog-h-tv-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
     (if (rt-bin? c)
@@ -5396,7 +5406,7 @@
           (if (prog-h-ea? c)
             (prog-h-ea-nth c i (rt-nil) false)   ;; an eventually-linear array (L09 C11)
             (let [f (prog-h-nth-method c)]
-              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
+              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i)))))))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
 (defn prog--nth--3 [c i d]
   (let [i32 (rt-int32? i)]
   (if (if i32 (rt-kvec? c) false)   ;; a kernel VEC at an INT32 index first, by its boolean row (as prog--nth--2)
@@ -5596,9 +5606,22 @@
 ;; flatten: Clojure's (filter (complement sequential?) (rest (tree-seq sequential? seq x))) — LAZY (UP1 C5): the things
 ;; that are not sequential in a nested sequential structure, in order, read only as far as they are asked for (an
 ;; unbounded or side-effecting source is fine); anything not sequential answers ()
+;; ONE WALK: s the items left at this depth, st what is left above it ([items st], nil at the top), so a leaf costs one lazy
+;; cell however deep it lies. MEASURED before (2026-12-31, the filter over tree-seq's nested mapcats): 84 us a leaf of 500
+;; pairs; 2.5 ms a leaf nested 300 deep, for every level added a concat to every step
+(defn prog-h-flat-walk [s0 st0]
+  (lazy-seq*
+    (fn []
+      (loop [s s0 st st0]
+        (let [c (prog--seq s)]
+          (if (rt-nil? c)
+            (if (rt-nil? st) (rt-nil) (recur (rt-seqat st 1 0) (rt-seqat st 1 1)))
+            (let [x (prog--first c)]
+              (if (prog--sequential?--1 x)
+                (recur x [(prog--rest c) st])
+                (lazy-cell x (prog-h-flat-walk (prog--rest c) st))))))))))
 (defn prog--flatten--1 [x]
-  (prog--filter (fn [n] (if (prog--sequential?--1 n) false true))
-                (prog--rest (prog--tree-seq--3 (fn [n] (prog--sequential?--1 n)) (fn [n] (prog--seq n)) x))))
+  (prog-h-flat-walk (if (prog--sequential?--1 x) x (rt-nil)) (rt-nil)))
 ;; distinct?: no two arguments equal
 (defn prog--distinct?--1 [x] true)
 (defn prog--distinct?--2 [a b] (if (= a b) false true))
@@ -7730,15 +7753,35 @@
 ;; but no row served 0 or 1, so both threw the arity error; prog--conj--0 / prog--conj--1 are the shape.
 (defn prog--into--0 [] (rt-vec0))
 (defn prog--into--1 [to] to)
+;; into/2 — THE LINEAR ACCUMULATOR (its section below): an IEditableCollection target is filled through its transient, as
+;; Clojure's is, made, written and sealed here. From three items on (below that a transient costs what it saves), and a vector
+;; only when the items are at least as many as it holds, for its transient copies it (into/3's note: an
+;; accumulation of short pieces onto a long vector stays linear); any other target one conj an item. MEASURED before
+;; (2026-12-31, 1,000 items): 4.3 us an item into [], 9.1 to 9.7 into a map or a set
+(declare prog-h-editable? prog-h-into-seal)
+(defn prog-h-into-lin? [to n]
+  (if (prog-h-editable? to)
+    (if (< n 3) false (if (rt-vec? to) (if (prog-h-pred-vec? to) (< (rt-count to) (+ n 1)) false) true))
+    false))
 (defn prog--into [to from]
   (let [from (prog-h-jview from)]
   (let [it (rt-lix (rt-items from))
         n (rt-hof-len it)]
-    (loop [hi 0 lo 0 t to]
-      (if (< (+ (* 4096 hi) lo) n)
-        (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
-               (prog--conj t (rt-hof-at it hi lo)))
-        t)))))
+    (if (prog-h-into-lin? to n)
+      (let [t (prog--transient--1 to)]
+        (loop [i 0 t t]
+          (if (< i n)
+            (recur (+ i 1) (prog--conj!--2 t (rt-hof-at it (bit-shift-right i 12) (bit-and i 4095))))
+            (prog-h-into-seal t to))))
+      (loop [hi 0 lo 0 t to]
+        (if (< (+ (* 4096 hi) lo) n)
+          (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
+                 (prog--conj t (rt-hof-at it hi lo)))
+          t))))))
+;; the transient t made for the target to: persistent, with to's metadata (Clojure's into gives it back)
+(defn prog-h-into-seal [t to]
+  (let [p (prog--persistent!--1 t) m (prog--meta--1 to)]
+    (if (rt-nil? m) p (prog--with-meta--2 p m))))
 
 ;; some / every? — the first deciding item answers (some: its truthy result · every?: false), else nil / true; a
 ;; delayed seq is tested one forced step at a time, and a non-lazy tail it reaches by its items
@@ -8901,14 +8944,22 @@
 ;; the :redef dev image of the tree's records, `vs run`): `(let [f binary] (f 1 2 3 4))`, `(apply binary (range 16))`,
 ;; `(let [f distinct?] (f 1 2 3 4))`, `(apply distinct? [1 2 3 4 5])` threw "Wrong number of args (n) passed to a fn"
 ;; while the direct `(binary 1 2 3 4 5)` answered 5 — rt-calln gates a core fn value out of the packed call
-;; (program_runtime.vs $calln) and nothing named these
-(declare prog--binary--& prog--format--&)
+;; (program_runtime.vs $calln) and nothing named these. `apply`, `every-pred`, `some-fn` and `vary-meta` were not named
+;; either (2026-12-25, main 5febf4addbf): as values past three args, and — THE SESSION writing a call of nine or more args
+;; as `(apply <the name's value> <the args>)` (vs.wasm.backend d-emit-spread) — called by name in any program that defines
+;; or requires a macro, they threw "Wrong number of args (9) passed to a fn". eve's deftype macro ends in a nine-argument
+;; `apply`, so no program loading vs.flat, vs.alpha or vs.dataset compiled (test/vs/session_wide_core_call_test.vs)
+(declare prog--binary--& prog--format--& prog--apply--& prog--every-pred--& prog--some-fn--& prog--vary-meta--&)
 (defn prog-h-hof-applyrest [f nm o]
   (if (= nm "binary")
     (prog--binary--& (rt-accvec o))
     (if (= nm "distinct?")
       (prog--distinct?--& (rt-accvec o))
-      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o)))))
+      (if (= nm "format") (prog--format--& (rt-accvec o))
+        (if (= nm "apply") (prog--apply--& (rt-accvec o))
+          (if (= nm "every-pred") (prog--every-pred--& (rt-accvec o))
+            (if (= nm "some-fn") (prog--some-fn--& (rt-accvec o))
+              (if (= nm "vary-meta") (prog--vary-meta--& (rt-accvec o)) (rt-calln f o)))))))))
 ;; f over the four or more args a builder holds: `concat` LAZY (A4: Clojure's apply-concat over them, prog-h-lzapplycat —
 ;; before, every part was copied into one builder at the call), `str` in one pass, `vector` as one, any other fn through
 ;; the runtime's spread (rt-calln: a rest-param or multi-arity fn by its own rule, a closure or program fn of 4-8
@@ -8925,6 +8976,9 @@
             (prog--vec--1 (rt-seq-from o 3 0))
             (prog-h-hof-applyrest f nm o))))
       (rt-calln f o))))
+;; f is `str`, which reads the items where they are: pushed on a builder first, 1,000 strings took 3.5 times as long
+(defn prog-h-hof-str? [f]
+  (let [nm (rt-clo-name f)] (if (if (rt-raw? nm) false (rt-str? nm)) (= nm "str") false)))
 (defn prog-h-hof-applyn [f pre pre? it n]
   (if pre?
     (if (< n 1)
@@ -8945,7 +8999,9 @@
               (let [d (rt-hof-at it 0 2)]
                 (if (< n 4)
                   (rt-call3 f a b d)
-                  (prog-h-hof-applyall f (prog-h-hof-pushn (rt-accnew) it n)))))))))))
+                  (if (prog-h-hof-str? f)
+                    (rt-str-all it (rt-seqkind it) n)
+                    (prog-h-hof-applyall f (prog-h-hof-pushn (rt-accnew) it n))))))))))))
 ;; F24 — a CORE fn value past its rows: its cid is its name leaf and it carries only the invoke entries of 0-3 args
 ;; (`rt-calln` throws the arity error past them), and several of its rows stop short of three. So `apply` — and a call
 ;; through a value of four or more args, which `$sv_callv` makes an `apply` — spreads each variadic core name by its
@@ -10001,6 +10057,18 @@
           m (prog--meta--1 init)]
       (if (rt-nil? m) p (prog--with-meta--2 p m)))
     r))
+;; one read of the accumulator (or of any map) by the quick door, else core's lookup; d for no entry
+(defn prog-h-lin-get [m k d]
+  (let [r (rt-get-door m k d)]
+    (if (rt-same? r m) (-c2-get3 m k d) r)))
+;; one entry onto an accumulator the library threads (merge): the value the key already holds answers m itself, as
+;; passoc does; a plain map's first change takes its transient, sealed by prog-h-lin-seal; any other m is passoc's
+(defn prog-h-lin-put [m k v]
+  (if (rt-transient? m)
+    (prog-h-assoc! m k v)
+    (if (prog-h-lin-map? m)
+      (if (rt-ident? (prog-h-lin-get m k prog-h-lin-none) v) m (prog-h-assoc! (rt-transient m) k v))
+      (rt-passoc m k v))))
 ;; THE ASSOC CHAIN (John, 2026-12-23: in-place writes "only where the compiler can prove a single-owner assoc chain";
 ;; analyzer.vs ac-* is the compile half, docs/memory-model.md THE ASSOC CHAIN). (assoc (assoc m k1 v1) k2 v2): the inner
 ;; answer is an operand of the outer call and has no name, so nothing else can hold it. The site calls prog-h-ac-open for
@@ -10008,16 +10076,19 @@
 ;; PLAIN map with no metadata takes its transient (prog-h-lin-map?), the rest write that transient in place, and the last
 ;; seals it: one map made where each assoc made its own. m itself is never written. As the written calls answer:
 ;;   - a write of the value the key already holds answers its map (passoc's rule), so a chain that changes nothing
-;;     answers m, the very object;
+;;     answers m, the very object. A number is that value only in its own class: rt-ident? compares numbers by value over
+;;     the classes (and 1.5M with 1.50M). MEASURED before (2026-12-25, pair 7e9b17a4afec7c58): (assoc {:a 1} :a 1.0 :b 2)
+;;     answered {:a 1, :b 2};
 ;;   - every other target — nil, a vector, a record, a sorted or flat map, a map with metadata, a set, a deftype, a
 ;;     transient the program made — goes through prog--assoc--3, which answers or throws as it always has. A nil's or a
 ;;     flat map's first answer is a plain map, and the next write opens it.
 ;; Rule 11: the transient is made, written and sealed on one thread and no other frame can name it.
 (defn prog-h-ac-open [m k v]
   (if (if (prog-h-lin-map? m) (if (rt-kroot? m) (rt-nil? (rt-root-meta m)) false) false)
-    (if (rt-ident? (-c2-get3 m k prog-h-lin-none) v)
-      m
-      (prog-h-assoc! (rt-transient m) k v))
+    (let [o (-c2-get3 m k prog-h-lin-none)]
+      (if (if (rt-ident? o v) (if (rt-num? v) (if (= (rt-nkind o) (rt-nkind v)) (if (= (rt-nkind v) 0) true (rt-same? o v)) false) true) false)
+        m
+        (prog-h-assoc! (rt-transient m) k v)))
     (prog--assoc--3 m k v)))
 (defn prog-h-ac-step [t k v] (if (rt-transient? t) (prog-h-assoc! t k v) (prog-h-ac-open t k v)))
 (defn prog-h-ac-last [t k v]
@@ -10081,10 +10152,17 @@
         (let [ks (rt-map-keys b)
               vl (rt-map-vals b)
               n (rt-count b)]
-          (loop [i 0 m a]
-            (if (< i n)
-              (recur (+ i 1) (rt-passoc m (rt-seqat ks 1 i) (rt-seqat vl 1 i)))
-              m)))
+          ;; THE LINEAR ACCUMULATOR from four entries on (below that a transient costs what it saves). MEASURED before
+          ;; (2026-12-31): 1,000 entries onto 20, 9.1 ms
+          (if (if (< 3 n) (not (rt-transient? a)) false)
+            (loop [i 0 m a]
+              (if (< i n)
+                (recur (+ i 1) (prog-h-lin-put m (rt-seqat ks 1 i) (rt-seqat vl 1 i)))
+                (prog-h-lin-seal m a)))
+            (loop [i 0 m a]
+              (if (< i n)
+                (recur (+ i 1) (rt-passoc m (rt-seqat ks 1 i) (rt-seqat vl 1 i)))
+                m))))
         (if (rt-vec? b)
           (if (= (rt-vcount b) 2)
             (rt-passoc a (rt-seqat b 1 0) (rt-seqat b 1 1))
@@ -10114,27 +10192,91 @@
 ;; frequencies: each distinct item -> how many times it occurs · group-by: each (f x) -> the vector of the items it
 ;; answered, in order — maps built by the program's own assoc (the program's kernel maps, not the eve
 ;; `{}` (the empty-map literal: hm_create, a HAMT) seed core.vs's own merge family uses)
+;; THE LINEAR ACCUMULATOR: the map under construction is one transient, held by this call alone. group-by keeps each
+;; group in a builder of its own and the map holds the group's number until the end, so an item costs one lookup and one
+;; push, whatever its group's size. MEASURED before (2026-12-31, an item): frequencies 3.5 to 3.9 us, group-by 7.7 to 7.9
+(defn prog-h-freq-step [t x]
+  (prog-h-assoc! t x (+ (rt-num (prog-h-lin-get t x 0)) 1)))
 (defn prog--frequencies--1 [c]
   (let [it (rt-lix (rt-items c))
-        n (rt-hof-len it)]
-    (loop [hi 0 lo 0 m (prog-h-coll-map0)]
-      (if (< (+ (* 4096 hi) lo) n)
-        (let [x (rt-hof-at it hi lo)]
-          (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
-                 (rt-passoc m x (+ (rt-num (-c2-get3 m x 0)) 1))))
-        m))))
+        n (rt-hof-len it)
+        t (rt-transient (prog-h-coll-map0))]
+    (loop [i 0]
+      (if (< i n)
+        (do (prog-h-freq-step t (rt-hof-at it (bit-shift-right i 12) (bit-and i 4095)))
+            (recur (+ i 1)))
+        (prog--persistent!--1 t)))))
+;; t: k -> [x], a group of one, or the group's number from its second item on; ks the keys, gs the builders, by number (a
+;; builder for every group of one cost more than the vectors it saved: 6.9 us an item against 5.8, 30 keys, 2026-12-31)
+(defn prog-h-group-at [gs j] (rt-hof-at gs (bit-shift-right j 12) (bit-and j 4095)))
+(defn prog-h-group-open [t ks gs k b x]
+  (rt-accpush b x)
+  (prog-h-assoc! t k (rt-hof-len ks))
+  (rt-accpush ks k)
+  (rt-accpush gs b))
+;; b with the items of the vector v after its own
+(defn prog-h-group-all [b v]
+  (let [n (rt-vcount v)]
+    (loop [i 0]
+      (if (< i n)
+        (do (rt-accpush b (rt-seqat v 1 i)) (recur (+ i 1)))
+        b))))
+(defn prog-h-group-step [t ks gs k x]
+  (let [j (prog-h-lin-get t k (rt-nil))]
+    (if (rt-num? j)
+      (rt-accpush (prog-h-group-at gs j) x)
+      (if (rt-nil? j)
+        (prog-h-assoc! t k (rt-vconj (rt-vec0) x))
+        (prog-h-group-open t ks gs k (prog-h-group-all (rt-accnew) j) x)))))
+;; a whole group v of another part onto the groups so far (C9's join, prog-h-c9-join)
+(defn prog-h-group-join [t ks gs k v]
+  (let [j (prog-h-lin-get t k (rt-nil))]
+    (if (rt-num? j)
+      (prog-h-group-all (prog-h-group-at gs j) v)
+      (if (rt-nil? j)
+        (prog-h-assoc! t k v)
+        (let [b (prog-h-group-all (prog-h-group-all (rt-accnew) j) v)]
+          (prog-h-assoc! t k (rt-hof-len ks))
+          (rt-accpush ks k)
+          (rt-accpush gs b))))))
+;; the end: each builder's vector under its key, and the map sealed
+(defn prog-h-group-done [t ks gs]
+  (let [m (rt-hof-len ks)]
+    (loop [j 0]
+      (if (< j m)
+        (do (prog-h-assoc! t (prog-h-group-at ks j) (rt-accvec (prog-h-group-at gs j)))
+            (recur (+ j 1)))
+        (prog--persistent!--1 t)))))
+;; a few items (n of them, all in the first chunk) on a persistent map and vectors: there a transient, its seal and the
+;; builders cost more than they save
+(defn prog-h-group-few [f it n]
+  (loop [i 0 m (prog-h-coll-map0)]
+    (if (< i n)
+      (let [x (rt-hof-at it 0 i)
+            k (rt-call1 f x)]
+        (recur (+ i 1)
+               (rt-passoc m k (if (rt-coll-map-has? m k)
+                                (rt-vconj (-c2-get3 m k (rt-nil)) x)
+                                (prog--vector--1 x)))))
+      m)))
+;; By the count alone, never from one way to the other: changing over costs a builder a group already met. MEASURED
+;; (2026-12-31, pair 19540d7fb8af1499, all ways in one core, the median of 48 rounds, against the persistent loop): 17 items in 8
+;; groups 0.92 when the first 16 go the few items' way, 40 items 0.94 when the first 32 do; so, 33 distinct 0.97, 33 in 8
+;; groups 2.2
 (defn prog--group-by--2 [f c]
   (let [it (rt-lix (rt-items c))
         n (rt-hof-len it)]
-    (loop [hi 0 lo 0 m (prog-h-coll-map0)]
-      (if (< (+ (* 4096 hi) lo) n)
-        (let [x (rt-hof-at it hi lo)
-              k (rt-call1 f x)]
-          (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0)
-                 (rt-passoc m k (if (rt-coll-map-has? m k)
-                                       (rt-vconj (-c2-get3 m k (rt-nil)) x)
-                                       (prog--vector--1 x)))))
-        m))))
+    (if (< n 33)
+      (prog-h-group-few f it n)
+      (let [t (rt-transient (prog-h-coll-map0))
+            ks (rt-accnew)
+            gs (rt-accnew)]
+        (loop [i 0]
+          (if (< i n)
+            (let [x (prog-h-group-at it i)]
+              (prog-h-group-step t ks gs (rt-call1 f x) x)
+              (recur (+ i 1)))
+            (prog-h-group-done t ks gs)))))))
 
 ;; interleave: the first item of each coll, then the second of each, … until the shortest ends. LAZY over the colls'
 ;; seqs (one round realized per step read), so an unbounded coll interleaves with a bounded one
@@ -10195,6 +10337,12 @@
         (let [v (if k (if (>= k 0) (if (< k 2147483647) (rt-aget1 x k) (rt-nil)) (rt-nil)) (rt-nil))]
           (if v v (prog-h-aget-nil x k))))
       r)))
+;; A BINARY IS NO ARRAY (docs/abi.md §Bytes): it never changes, and nth, binary-ubyte and count read it. aget, aset, alength
+;; and aclone refuse it, and say which function to use
+(defn prog-h-not-array [f x how]
+  (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                           (rt-scat (rt-scat f ": not an array: ")
+                                    (if (rt-bin? x) (rt-scat (rt-scat "a binary (" how) ")") (rt-jstype x))))))
 ;; an aget that read nil, or whose index was not read at once (not a number, negative, NaN, past 2^31): an array checks
 ;; the index (prog-h-int-cast) and its bounds; any other operand is the pair's own read, as before
 (defn prog-h-aget-nil [x k]
@@ -10203,8 +10351,13 @@
           n (rt-seqn x 3)]
       (if (if (< i 0) true (>= i n)) (prog-h-aioobe i n) (rt-aget1 x i)))
     ;; an eventually-linear array's handle (L09 C11) is an atom: $aget1 answered nil for it, so it is read here (an atom
-    ;; of another kind is the pair's own read, as before)
-    (if (prog-h-ea? x) (prog-h-ea-aget x k) (rt-aget1 x k))))
+    ;; of another kind is the pair's own read, as before). A binary answered nil at every index, so a copy written with
+    ;; aget failed far from its cause (2026-12-26); it is refused by name (prog-h-not-array)
+    (if (prog-h-ea? x)
+      (prog-h-ea-aget x k)
+      (if (rt-bin? x)
+        (prog-h-not-array "aget" x "nth reads its byte as -128 to 127, binary-ubyte as 0 to 255")
+        (rt-aget1 x k)))))
 ;; (aget a i j …): Clojure's and VSv1's nested indices (1b37d45e:src/vs/runtime.js:5407): each index but the last reads
 ;; the inner array the previous one answered (L09 C11's array API; the row had arity 2 only)
 (defn prog--aget--& [v]
@@ -10292,7 +10445,11 @@
         sentinel (rt-accnew)]
     (loop [m m0 i 0]
       (if (< i n)
-        (let [m1 (-c2-get3 m (rt-seqat ks kk i) sentinel)]
+        ;; an instance that is no map (a deftype, a java.util collection) is asked as `get` asks it, its own valAt. MEASURED
+        ;; before (2026-12-26, main 5febf4addbf): (get-in (java.util.HashMap. {:a {:b 2}}) [:a :b]) nil; Clojure 2
+        (let [m1 (if (= (rt-typed-kind m) 2)
+                   (prog--get--3 m (rt-seqat ks kk i) sentinel)
+                   (-c2-get3 m (rt-seqat ks kk i) sentinel))]
           (if (rt-ident? m1 sentinel) nf (recur m1 (+ i 1))))
         m))))
 ;; get-in at 1 argument (D74): Clojure throws ArityException; no row served the count (see prog--nth--1).
@@ -10349,12 +10506,14 @@
             ks (if (= (rt-seqkind ks1) 0) (if (rt-nil? ks1) ks1 (prog--vec--1 ks1)) ks1)
             kk (rt-seqkind ks)
             n (if (= kk 0) 0 (rt-seqn ks kk))]
-        (if (if (rt-map? m) (not (rt-set? m)) false)
+        (if (if (rt-map? m) (if (rt-set? m) false (not (= (rt-typed-kind m) 2))) false)   ;; an instance that is no map: `find` asks its class
+          ;; one lookup a key; from two keys on the selection, held by nothing else, is written in place
           (loop [i 0 r r0]
             (if (< i n)
-              (let [k (rt-seqat ks kk i)]
-                (recur (+ i 1) (if (rt-coll-map-has? m k) (rt-passoc r k (-c2-get3 m k (rt-nil))) r)))
-              r))
+              (let [k (rt-seqat ks kk i)
+                    v (prog-h-lin-get m k prog-h-lin-none)]
+                (recur (+ i 1) (if (rt-ident? v prog-h-lin-none) r (if (< n 2) (rt-passoc r k v) (prog-h-lin-put r k v)))))
+              (prog-h-lin-seal r r0)))
           (loop [i 0 r r0]
             (if (< i n)
               (let [e (prog--find--2 m (rt-seqat ks kk i))]
@@ -10444,7 +10603,7 @@
         (do (rt-store!) (rt-acc-set a (rt-idx i) (prog-h-aset-coerce a v)))
         (if (prog-h-ea? a)
           (prog-h-ea-aset a i v)   ;; the eventually-linear array (L09 C11): a swap of the handle's version, one task parked
-          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "aset: not an array: " (rt-jstype a))))))
+          (prog-h-not-array "aset" a "it never changes; binary makes a new one of its pieces")))
       r)))
 ;; (aset a i j … v): the indices but the last walk into the inner arrays, the last one is written there and the value
 ;; answered (Clojure's aset; VSv1 runtime.js:5408)
@@ -12283,7 +12442,8 @@
 ;; STREAMS (UP1 C6 — refs, agents, STM, IO vars). *out* *err* *in* are clojure.core's dynamic vars (analyzer.vs
 ;; core-dyn-kind), each root its standard stream — a 'strm' block (program-runtime.wat STREAMS: [kind a b c]): System/out
 ;; (1), System/err (2), System/in (4), one a program (rt-stream-std). Every print writes to *out* in force (the print
-;; sink, $vsprintx): a StringWriter (3) keeps the text as a piece, System/err writes fd 2, anything else fd 1.
+;; sink, $vsprintx): a StringWriter (3) keeps the text as a piece, System/err writes fd 2, a java.io writer (a value that
+;; is no stream) takes it through vs.interop's hook " vs-out-write", anything else fd 1.
 ;; `with-out-str` is (with-out-str* (fn [] body…)) (macros.vs): body runs with *out* bound to a fresh StringWriter, whose
 ;; text — its pieces joined — it answers, as Clojure's (binding [*out* (StringWriter.)] … (str s)) does, a throw popping
 ;; the binding. `with-in-str` is (with-in-str* s (fn [] body…)): body runs with *in* bound to a StringReader over s (5:
@@ -12291,10 +12451,11 @@
 ;; chunk at a time and keeps what it read ahead (a, from position b; c true once fd 0 answered its end); `read` /
 ;; `read+string` read *in*'s next form through the compiler's own reader (vs.reader/read-form-text: the text one form's
 ;; read takes), the value as `read-string` gives it; `line-seq` of a stream is its lines (vs.interop/line-seq hands a
-;; stream here). `flush` answers nil (a stream writes at once); `newline` writes "\n".
+;; stream here). `flush` answers nil (a stream writes at once; a java.io writer bound to *out* is flushed); `newline` writes "\n".
 (defn prog-h-out [] (rt-dyn "*out*" (rt-stream-std 1)))
 (defn prog-h-in [] (rt-dyn "*in*" (rt-stream-std 4)))
-(defn prog-h-writer-text [w] (prog-h-misc-join (rt-accvec (rt-stream-ref w 1))))
+;; joined as text, as `str` joins: two halves of a character past the BMP printed one after the other are the character
+(defn prog-h-writer-text [w] (prog-h-cs-acc-str (rt-stream-ref w 1)))
 (defn prog--with-out-str*--1 [f]
   (let [w (rt-stream-new 3)]
     (prog--with-bindings*--2 (rt-passoc (rt-map0) (rt-var-named "*out*") w) f)
@@ -12304,7 +12465,13 @@
     (rt-stream-set! r 1 (if (rt-str? s) s (prog-h-cast-error s)))
     (rt-stream-set! r 2 0)
     (prog--with-bindings*--2 (rt-passoc (rt-map0) (rt-var-named "*in*") r) f)))
-(defn prog--flush--0 [] (rt-nil))
+(defn prog--flush--0 []
+  (let [w (prog-h-out)]
+    (if (rt-stream? w)
+      (rt-nil)
+      ;; a java.io writer bound to *out*: its own flush (vs.interop's hook)
+      (let [h (rt-var-find " vs-out-flush")]
+        (if (rt-nil? h) (rt-nil) (do (rt-call1 h w) (rt-nil)))))))
 ;; (time expr) is `(time* (fn* [] expr))` (macros.vs expand-time) — Clojure's time: f's value, the elapsed time printed
 ;; to *out* first as `(prn (str "Elapsed time: " msecs " msecs"))`, msecs the monotonic clock's ns (rt-nano-time,
 ;; System/nanoTime's) over 1e6, a Double
@@ -13727,9 +13894,14 @@
 ;; the byte view (a string) until B6 moves their callers.
 ;;@arity binary 0+ binary? 1 binary-ubyte 2 slurp-bytes 1
 (defn prog-h-arr-bytes-str [a]
+  ;; the array's bytes written into ONE leaf of its length, then sealed (prog-h-misc-join's shape): a join a byte copied
+  ;; the bytes so far at every step
   (let [n (prog--alength--1 a)]
-    (loop [i 0 acc ""]
-      (if (< i n) (recur (+ i 1) (rt-bytes acc (rt-byte (prog--aget--2 a i)))) acc))))
+    (if (= n 0)
+      ""
+      (let [r (rt-strleaf n)]
+        (loop [i 0]
+          (if (< i n) (do (rt-strput r i (rt-byte (prog--aget--2 a i))) (recur (+ i 1))) (rt-strleaf-done r)))))))
 (defn prog-h-bin-piece [x]
   (if (rt-bin? x)
     (rt-bin-str x)
@@ -13747,9 +13919,13 @@
 (defn prog--binary--3 [a b c]
   (rt-bin-of (rt-bytes (rt-bytes (prog-h-bin-piece a) (prog-h-bin-piece b)) (prog-h-bin-piece c))))
 (defn prog--binary--& [v]
+  ;; every piece's bytes in one builder, joined once (rt-bytes-all, `(apply bytes pieces)`'s row): a join a piece copied the
+  ;; bytes so far at every step
   (let [n (rt-vcount v)]
-    (loop [i 0 acc ""]
-      (if (< i n) (recur (+ i 1) (rt-bytes acc (prog-h-bin-piece (rt-seqat v 1 i)))) (rt-bin-of acc)))))
+    (loop [i 0 o (rt-accnew)]
+      (if (< i n)
+        (recur (+ i 1) (rt-accpush o (prog-h-bin-piece (rt-seqat v 1 i))))
+        (rt-bin-of (rt-bytes-all o (rt-seqkind o) n))))))
 (defn prog--binary?--1 [x] (rt-bin? x))
 (defn prog-h-bin-in? [b i]
   (if (rt-num? i) (if (< i 0) false (< i (rt-bin-len b))) false))
@@ -14030,17 +14206,28 @@
   (if (rt-str? s)
     (if (rt-str? x) (rt-str-find s x (if (< from 0) 0 from)) (rt-trap))
     (rt-trap)))
-;; (rt- primitives only, as every row here: a generic core call in a row tripped vs.core/__vs-eqStrict — MEASURED.
+;; (rt- primitives and prog-h-cs-acc-str only: a generic core call in a row tripped vs.core/__vs-eqStrict — MEASURED.
 ;; A character is read as the first character of the next four bytes, its own width the step)
 (defn prog--clojure-string--escape [s cmap]
   (if (rt-str? s)
-    (let [n (rt-strlen s)]
-      (loop [i 0 out ""]
+    ;; cmap is called with each UTF-16 unit, as the JVM's: a character past the BMP (four bytes, lead 240 on) is its two.
+    ;; The pieces are joined once, as text. MEASURED before (main 958fa00a9e2): the walk stepped three bytes into the four
+    ;; and answered broken bytes, and each step copied the text so far
+    (let [n (rt-strlen s)
+          o (rt-accnew)]
+      (loop [i 0]
         (if (< i n)
-          (let [c (rt-first-char (rt-ssub s i (if (< (+ i 4) n) (+ i 4) n)))
+          (let [t (rt-ssub s i (if (< (+ i 4) n) (+ i 4) n))
+                c (rt-first-char t)
                 r (rt-call1 cmap c)]
-            (recur (+ i (rt-strlen c)) (rt-scat out (if (rt-nil? r) c (rt-str1 r)))))
-          out)))
+            (rt-accpush o (if (rt-nil? r) c (rt-str1 r)))
+            (if (if (= (rt-strlen c) 3) (>= (rt-str-byte-at t 0) 240) false)
+              (let [d (rt-str-char-at t 1 (rt-nil))
+                    q (rt-call1 cmap d)]
+                (rt-accpush o (if (rt-nil? q) d (rt-str1 q)))
+                (recur (+ i 4)))
+              (recur (+ i (rt-strlen c)))))
+          (prog-h-cs-acc-str o))))
     ;; nil is the JVM's NullPointerException, any other non-CharSequence its ClassCastException (UP1 C3: a trap before,
     ;; which no `try` could take — test/up1-conformance c5400)
     (if (rt-nil? s)
@@ -14144,6 +14331,12 @@
 ;; string prints as `vs-pr-str` already prints it (docs/binary-abi.md §6: printing is outside the binary ABI).
 (defn prog-h-rgx-text [x] (rt-scat "#\"" (rt-scat (rt-str1 x) "\"")))
 (defn prog-h-pr1 [x] (if (rt-regex? x) (prog-h-rgx-text x) (vs-pr-str x)))
+;; a Java object marked as no map (vs.interop new-opaque: a java.util collection, a StringBuilder) under print: Clojure's
+;; #object[<class> 0x<hash> <toString>], from vs.interop's hook; nil for any other value
+(defn prog-h-print-bare [x]
+  (if (= (rt-typed-kind x) 2)
+    (let [h (rt-var-find " vs-print-bare")] (if (rt-nil? h) (rt-nil) (rt-call1 h x)))
+    (rt-nil)))
 (defn prog-h-print1 [x]
   (if (rt-nil? x)
     "nil"
@@ -14157,7 +14350,9 @@
           (prog-h-print1 (prog-h-rec-mat x))   ;; P1: a record struct prints as its record map
         (if (if (prog-h-cpr-coll? x) (prog-h-print-text? x) false)
           (prog-h-cpr x [(rt-nil) (rt-nil) false false] 0)
-          (if (prog-h-reduced? x) (prog-h-print-reduced x) (prog-h-pr1 x)))))))))
+          (if (prog-h-reduced? x)
+            (prog-h-print-reduced x)
+            (let [b (prog-h-print-bare x)] (if (rt-nil? b) (prog-h-pr1 x) b))))))))))
 ;; print / println render a collection as *print-readably* nil does (UP1 C6: Clojure's print binds it): a string or a
 ;; char in it bare (prog-h-cpr under [nil nil false false]) — taken only for a collection that holds one at any depth
 ;; (this walk), every other one printing as pr prints it, by the native printer
@@ -14173,7 +14368,7 @@
         (if (if (rt-map? x) (not (rt-set? x)) false)
           (if (prog-h-print-text-seq? (prog--seq (rt-map-keys x))) true (prog-h-print-text-seq? (prog--seq (rt-map-vals x))))
           (prog-h-print-text-seq? (prog--seq x)))
-        false))))
+        (not (rt-nil? (prog-h-print-bare x)))))))
 ;; ── THE INSTANT and the printer's objects (UP1 D5) ───────────────────────────────────────────────────────────────
 ;; The reader reads `#inst "…"` to the map java.util.Date's shim makes, {:vs-type "java.util.Date" :millis <epoch ms>}
 ;; (reader.vs vs-read-inst), so an instant is that one value however it is made: a literal, (java.util.Date. ms), a
@@ -14882,10 +15077,14 @@
   (if (rt-acc? t)
     (if (prog-h-tr-spent? t) (prog-h-tr-done) (do (rt-store!) (rt-accpush t x)))
     (if (rt-transient? t) (prog-h-tr-conj t x) (if (rt-persisted? t) (prog-h-tr-done) (prog--conj (prog-h-tr-check t) x)))))
+;; a transient vector's key that is no INT32 (rt-int trapped for 1.5, which no try sees): a long or a BigInt by its low
+;; 32 bits, as Clojure's intValue; any other key is its IllegalArgumentException
+(defn prog-h-vkey [k]
+  (if (num-integer? k) (num-uint k) (throw (prog-h-throwable "java.lang.IllegalArgumentException" "Key must be integer"))))
 (defn prog-h-assoc! [t k v]
   (if (if (rt-acc? t) (prog-h-tr-spent? t) false) (prog-h-tr-done) nil)
   (if (rt-acc? t)
-    (let [i (rt-int k)
+    (let [i (if (rt-int32? k) k (prog-h-vkey k))
           n (rt-seqn t 3)]
       (rt-store!)
       (if (< i n)
@@ -14912,6 +15111,9 @@
 (defn prog--disj!--& [v]
   (loop [i 1 t (rt-seqat v 1 0)]
     (if (< i (rt-vcount v)) (recur (+ i 1) (prog--disj!--2 t (rt-seqat v 1 i))) t)))
+(defn prog--dissoc!--& [v]
+  (loop [i 1 t (rt-seqat v 1 0)]
+    (if (< i (rt-vcount v)) (recur (+ i 1) (prog--dissoc!--2 t (rt-seqat v 1 i))) t)))
 (defn prog--pop!--1 [t]
   (if (if (rt-acc? t) (prog-h-tr-spent? t) false) (prog-h-tr-done) nil)
   (if (rt-acc? t)
@@ -15048,12 +15250,24 @@
                    (prog-h-reductions f (prog--first s) (prog--rest s)))))))
 ;; tree-seq [branch? children root] — LAZY, Clojure's: the nodes depth first, pre-order; a node's children are read when
 ;; the walk reaches it, and branch? is not called until an element is asked for
+;; ONE WALK (prog-h-flat-walk's): s the nodes left at this depth, st what is left above it; branch? and children are called
+;; for a node when it is reached, as before. Before: a mapcat a level, each step through every level above it
+(defn prog-h-tree-next [br ch s0 st0]
+  (lazy-seq*
+    (fn []
+      (loop [s s0 st st0]
+        (let [c (prog--seq s)]
+          (if (rt-nil? c)
+            (if (rt-nil? st) (rt-nil) (recur (rt-seqat st 1 0) (rt-seqat st 1 1)))
+            (let [node (prog--first c)]
+              (lazy-cell node
+                         (if (rt-truthy? (rt-call1 br node))
+                           (prog-h-tree-next br ch (rt-call1 ch node) [(prog--rest c) st])
+                           (prog-h-tree-next br ch (prog--rest c) st))))))))))
 (defn prog-h-tree-walk [br ch node]
   (lazy-seq* (fn []
                (lazy-cell node
-                          (if (rt-truthy? (rt-call1 br node))
-                            (prog--mapcat--2 (fn [n] (prog-h-tree-walk br ch n)) (rt-call1 ch node))
-                            (rt-nil))))))
+                          (if (rt-truthy? (rt-call1 br node)) (prog-h-tree-next br ch (rt-call1 ch node) (rt-nil)) (rt-nil))))))
 (defn prog--tree-seq--3 [br ch root] (prog-h-tree-walk br ch root))
 ;; xml-seq [root]: Clojure's (tree-seq (complement string?) (comp seq :content) root) — a lazy depth-first seq of the
 ;; element maps clojure.xml/parse makes, and their string content. MEASURED before (UP1 finish, the b9 builder):
@@ -15791,7 +16005,7 @@
                     (rt-scat (rt-scat (if (prog-h-fmt-has? f 32) "," "") (if (prog-h-fmt-has? f 64) "(" ""))
                              (if (prog-h-fmt-has? f 128) "<" "")))))
 ;; the byte at i of s (an ASCII specifier byte), -1 past the end
-(defn prog-h-fmt-at [s i] (if (rt-strlen-gt? s i) (rt-char-code (rt-ssub s i (+ i 1))) -1))
+(defn prog-h-fmt-at [s i] (rt-str-byte-at s i))
 (defn prog-h-fmt-digit? [c] (if (< c 48) false (if (> c 57) false true)))
 (defn prog-h-fmt-letter? [c] (if (if (< c 65) false (< c 91)) true (if (< c 97) false (< c 123))))
 (defn prog-h-fmt-chr [c] (rt-str1 (rt-char-of-code c)))
@@ -15859,13 +16073,25 @@
     (if (> dt 0)
       (rt-scat (rt-scat s3 (if up "T" "t")) (prog-h-fmt-chr dt))
       (rt-scat s3 (prog-h-fmt-chr (if up (- c 32) c))))))
-;; digits of s from i: [their value (-2 past 9 digits: Integer.parseInt overflows) · the index after them]
-(defn prog-h-fmt-num [s i]
-  (loop [j i v 0]
-    (let [c (prog-h-fmt-at s j)]
-      (if (prog-h-fmt-digit? c)
-        (recur (+ j 1) (if (< v 0) v (if (> (- j i) 8) -2 (+ (* v 10) (- c 48)))))
-        (let [o (rt-accnew)] (rt-accpush o v) (rt-accpush o j) o)))))
+;; the end of the digits of s from i
+(defn prog-h-fmt-num-end [s i] (loop [j i] (if (prog-h-fmt-digit? (prog-h-fmt-at s j)) (recur (+ j 1)) j)))
+;; the value of the digits of s in [i, j): -2 past 9 of them (Integer.parseInt overflows), 0 when there are none
+(defn prog-h-fmt-num [s i j]
+  (if (> (- j i) 9)
+    -2
+    (loop [k i v 0] (if (< k j) (recur (+ k 1) (+ (* v 10) (- (prog-h-fmt-at s k) 48))) v))))
+;; the end of the flags of s from i
+(defn prog-h-fmt-flags-end [s i] (loop [j i] (if (> (prog-h-fmt-flag-bit (prog-h-fmt-at s j)) 0) (recur (+ j 1)) j)))
+;; the flags of s in [i, j), their bits; the first one written twice raises as the JDK does
+(defn prog-h-fmt-flags [s i j]
+  (loop [k i bits 0]
+    (if (< k j)
+      (let [b (prog-h-fmt-flag-bit (prog-h-fmt-at s k))]
+        (if (prog-h-fmt-has? bits b)
+          (let [d (prog-h-fmt-flags-str b)]
+            (throw (rt-passoc (prog-h-fmt-ex "DuplicateFormatFlagsException" (rt-scat (rt-scat "Flags = '" d) "'")) :flags d)))
+          (recur (+ k 1) (+ bits b))))
+      bits)))
 ;; the checks the JDK's constructor makes past index / flags / width / precision, by the conversion's category
 (defn prog-h-fmt-bad-flag [sp f c bits]
   ;; checkBadFlags: the first of the listed flags present (in the JDK's order) is a mismatch
@@ -15938,39 +16164,25 @@
         (let [up (if (< c0 97) (if (= c0 37) false true) false)
               c (if up (+ c0 32) c0)]
           (prog-h-fmt-mk (+ n 2) (if (if (= c 110) true (= c 37)) -2 0) (if up 256 0) -1 -1 c 0))
-        (let [ia (prog-h-fmt-num s (+ n 1))
-              i0 (prog-h-fmt-sp ia 1)
+        (let [i0 (prog-h-fmt-num-end s (+ n 1))
               has-idx (if (> i0 (+ n 1)) (= (prog-h-fmt-at s i0) 36) false)
               p1 (if has-idx (+ i0 1) (+ n 1))
-              ;; the flags: [bits · the end · the first duplicate's bit (0: none)]
-              fl (loop [j p1 bits 0 dup 0]
-                   (let [b (prog-h-fmt-flag-bit (prog-h-fmt-at s j))]
-                     (if (> b 0)
-                       (recur (+ j 1) (if (prog-h-fmt-has? bits b) bits (+ bits b)) (if (= dup 0) (if (prog-h-fmt-has? bits b) b 0) dup))
-                       (let [o (rt-accnew)] (rt-accpush o bits) (rt-accpush o j) (rt-accpush o dup) o))))
-              p2 (prog-h-fmt-sp fl 1)
-              wa (prog-h-fmt-num s p2)
-              p3 (prog-h-fmt-sp wa 1)
+              p2 (prog-h-fmt-flags-end s p1)
+              p3 (prog-h-fmt-num-end s p2)
               has-w (> p3 p2)
               has-p (if (= (prog-h-fmt-at s p3) 46) (prog-h-fmt-digit? (prog-h-fmt-at s (+ p3 1))) false)
-              pa (if has-p (prog-h-fmt-num s (+ p3 1)) wa)
-              p4 (if has-p (prog-h-fmt-sp pa 1) p3)
+              p4 (if has-p (prog-h-fmt-num-end s (+ p3 1)) p3)
               ct (prog-h-fmt-at s p4)
               ;; [tT] then a letter: the date-time form; a lone t / T is the conversion itself
               dt? (if (if (= ct 116) true (= ct 84)) (prog-h-fmt-letter? (prog-h-fmt-at s (+ p4 1))) false)
               cv (if dt? (prog-h-fmt-at s (+ p4 1)) ct)]
           (if (if (prog-h-fmt-letter? cv) true (= cv 37))
-            (let [idx (if has-idx (prog-h-fmt-sp ia 0) 0)
+            (let [idx (if has-idx (prog-h-fmt-num s (+ n 1) i0) 0)
                   _ (if has-idx (if (< idx 1) (prog-h-fmt-bad-index (if (= idx -2) -2147483648 idx)) 0) 0)
-                  _ (if (> (prog-h-fmt-sp fl 2) 0) (let [d (prog-h-fmt-flags-str (prog-h-fmt-sp fl 2))]
-                                                   (throw (rt-passoc (prog-h-fmt-ex "DuplicateFormatFlagsException"
-                                                                                    (rt-scat (rt-scat "Flags = '" d) "'"))
-                                                                     :flags d)))
-                        0)
-                  bits (prog-h-fmt-sp fl 0)
-                  w (if has-w (prog-h-fmt-sp wa 0) -1)
+                  bits (prog-h-fmt-flags s p1 p2)
+                  w (if has-w (prog-h-fmt-num s p2 p3) -1)
                   _ (if (= w -2) (prog-h-fmt-bad-width -2147483648) 0)
-                  p (if has-p (prog-h-fmt-sp pa 0) -1)
+                  p (if has-p (prog-h-fmt-num s (+ p3 1) p4) -1)
                   _ (if (= p -2) (prog-h-fmt-bad-precision -2147483648) 0)
                   up (if dt? (= ct 84) (if (< cv 97) (if (= cv 37) false true) false))
                   c (if dt? 116 (if up (+ cv 32) cv))]
@@ -15980,7 +16192,8 @@
                   (prog-h-fmt-mk (if dt? (+ p4 2) (+ p4 1))
                                  (if (if (= c 110) true (= c 37)) -2 (if (prog-h-fmt-has? bits 128) -1 idx))
                                  (if up (+ bits 256) bits) w p c (if dt? cv 0)))))
-            (prog-h-fmt-unknown (prog-h-fmt-chr c0))))))))
+            ;; the whole character: its lead byte says how many bytes it takes
+            (prog-h-fmt-unknown (rt-ssub s (+ n 1) (+ n (cond (< c0 192) 2 (< c0 224) 3 (< c0 240) 4 :else 5))))))))))
 ;; the whole string parsed: a builder of the specifiers and text runs, in order
 (defn prog-h-fmt-parse [s]
   (let [o (rt-accnew)
@@ -15999,7 +16212,13 @@
 ;; ── printing ──
 ;; n copies of the one-byte string c
 (defn prog-h-fmt-rep [c n]
-  (loop [k 0 out ""] (if (< k n) (recur (+ k 1) (rt-scat out c)) out)))
+  (cond
+    (<= n 0) ""
+    (if (<= n 32) (if (= c " ") true (= c "0")) false)
+      (rt-ssub (if (= c " ") "                                " "00000000000000000000000000000000") 0 n)
+    (= n 1) c
+    :else (let [h (rt-floor-div n 2) t (prog-h-fmt-rep c h) d (rt-scat t t)]
+            (if (= (+ h h) n) d (rt-scat d c)))))
 ;; appendJustified: s padded with spaces to the width, on the right with '-'
 (defn prog-h-fmt-justify [s f w]
   (let [k (- w (rt-text-count s))]
@@ -16142,8 +16361,13 @@
 ;; Integer.toHexString of the signed 32-bit h
 (defn prog-h-fmt-hex32 [h] (prog-h-fmt-radix (if (< h 0) (+ h 4294967296) h) 16))
 ;; ── the integral conversions d o x ──
-;; the decimal digits of the non-negative integral value v
-(defn prog-h-fmt-dec [v] (if (< v 9007199254740992) (prog-h-fmt-radix v 10) (prog-h-fmt-big-dec v)))
+;; the decimal digits of the integral value v, without its sign
+(defn prog-h-fmt-dec [v]
+  ;; v's sign is dropped: a negative Long is given as it is, since 0 - Long/MIN_VALUE is no Long
+  (if (= (rt-nkind v) 0)
+    (if (< v 0) (rt-ssub-r (rt-str1 v) 1 0) (rt-str1 v))   ;; a Long's own text is its digits
+    (let [v (if (< v 0) (- 0 v) v)]
+      (if (< v 9007199254740992) (prog-h-fmt-radix v 10) (prog-h-fmt-big-dec v)))))
 (defn prog-h-fmt-big-dec [v]
   ;; past 2^53 the double's own digits: its shortest rendering spelled out to an integer
   (let [ds (prog-h-fmt-digits v)
@@ -16190,7 +16414,7 @@
 (defn prog-h-fmt-integral [c x f w]
   (let [neg (< x 0)]
     (if (= c 100)
-      (prog-h-fmt-justify (rt-scat (prog-h-fmt-magnitude (prog-h-fmt-lead f neg) (prog-h-fmt-dec (if neg (- 0 x) x)) f (prog-h-fmt-adjw w f neg))
+      (prog-h-fmt-justify (rt-scat (prog-h-fmt-magnitude (prog-h-fmt-lead f neg) (prog-h-fmt-dec x) f (prog-h-fmt-adjw w f neg))
                                    (prog-h-fmt-trail f neg))
                           f w)
       (do (prog-h-fmt-bad-flag 0 f (if (prog-h-fmt-has? f 256) (- c 32) c) 76)
@@ -16924,19 +17148,35 @@
 ;; value, its UTF-8 width its rt-strlen)
 (defn prog-h-cs-acc-str [o]
   (let [k (rt-seqkind o)] (if (= k 0) "" (rt-str-all o k (rt-seqn o k)))))
-(defn prog-h-cs-char-at [s i n] (rt-first-char (rt-ssub s i (if (< (+ i 4) n) (+ i 4) n))))
-;; s with every char's code point in upper (true) or lower case; String.toUpperCase's one-to-many ß -> SS
+;; (a char past U+FFFF is one here, its four bytes as a string: rt-first-char answers the first half of its pair, whose
+;; three bytes are not the string's, so a walk by its width stepped into the middle of the char. MEASURED before,
+;; 2026-12-26: trim, trimr, upper-case, lower-case, capitalize and clojure.edn/read-string of a text with an emoji
+;; threw "not a character", reverse and escape answered broken bytes)
+(defn prog-h-cs-char-at [s i n]
+  (let [b (rt-str-byte-at s i)]
+    (if (< b 128)
+      (rt-char-of-code b)
+      (let [t (rt-ssub s i (if (< (+ i 4) n) (+ i 4) n))
+            c (rt-first-char t)]
+        (if (if (>= b 240) (= (rt-strlen c) 3) false) t c)))))
+;; s with every char's code point in upper (true) or lower case; String.toUpperCase's one-to-many ß -> SS. A text whose
+;; class word says every byte is ASCII is the kernel's byte row, one block for the whole text (the count classifies a leaf
+;; no one has read yet). Every other text takes the walk: a non-ASCII one, bytes that are no UTF-8, one led by U+0001 (its
+;; word is the text mark, never the ASCII class), the empty one. MEASURED before (2026-12-27, c12-census): the walk makes
+;; 3.6 blocks a character, 108 of str_join_build's 143 a unit
 (defn prog-h-cs-case [s up]
-  (let [n (rt-strlen s)
-        o (rt-accnew)]
-    (loop [i 0]
-      (if (< i n)
-        (let [c (prog-h-cs-char-at s i n)
-              p (rt-char-code c)
-              q (prog-h-cs-case-cp p up)]
-          (rt-accpush o (if (= q p) (if (if up (= p 223) false) "SS" c) (rt-char-of-code q)))
-          (recur (+ i (rt-strlen c))))
-        (prog-h-cs-acc-str o)))))
+  (if (if (= (rt-text-count s) (rt-strlen s)) (= (rt-text-ascii-base s) 0) true)
+    (let [n (rt-strlen s)
+          o (rt-accnew)]
+      (loop [i 0]
+        (if (< i n)
+          (let [c (prog-h-cs-char-at s i n)
+                p (rt-char-code c)
+                q (prog-h-cs-case-cp p up)]
+            (rt-accpush o (if (= q p) (if (if up (= p 223) false) "SS" c) (rt-char-of-code q)))
+            (recur (+ i (rt-strlen c))))
+          (prog-h-cs-acc-str o))))
+    (if up (clojure.string/upper-case s) (clojure.string/lower-case s))))
 ;; clojure.string's view of an argument, by what Clojure 1.12's body calls on it (MEASURED with babashka, whose
 ;; clojure.string is Clojure's own compiled code; test/up1-conformance c5399, c5400, c6288, c6289): k 0 `(.toString s)`
 ;; — any object: a keyword ":a/b", a symbol its name, a char its text, a number its digits (`(upper-case :asdf/x)` is
@@ -17026,6 +17266,25 @@
             (recur (+ i (rt-strlen c))))
           (do (rt-accpush o rr) (prog-h-cs-acc-str o)))))
     (clojure.string/replace s m r)))
+;; the DOT form's replace, java.lang.String's (char, char) and (CharSequence, CharSequence): EVERY occurrence, the replacement
+;; literal, an empty target at every char and at both ends. The host leg replaces the first one and reads `$&` in the
+;; replacement, as JavaScript does (MEASURED 2026-12-25: (.replace "aba" "a" "c") answered "cba", Clojure "cbc"); the CLJS
+;; dialect and the language's own namespaces keep it. nil is the JDK's NullPointerException; anything else that is no text
+;; is the reflector's no-match, as Clojure's. analyzer.vs java-served-node calls it, and vs.repl.vocab's row.
+(defn prog-h-jreplace-text? [x] (if (rt-char? x) true (prog--string?--1 x)))
+(defn prog-h-jreplace [s t r]
+  (if (if (prog--string?--1 s) (if (prog-h-jreplace-text? t) (prog-h-jreplace-text? r) false) false)
+    (char-replace s t r)
+    (throw
+      (if (if (rt-nil? s) true (if (rt-nil? t) true (rt-nil? r)))
+        (prog-h-throwable "java.lang.NullPointerException"
+                          (if (rt-nil? s)
+                            "Cannot invoke \"Object.getClass()\" because \"target\" is null"
+                            (if (rt-nil? t)
+                              "Cannot invoke \"java.lang.CharSequence.toString()\" because \"target\" is null"
+                              "Cannot invoke \"java.lang.CharSequence.toString()\" because \"replacement\" is null")))
+        (prog-h-throwable "java.lang.IllegalArgumentException"
+                          (rt-scat "No matching method replace found taking 2 args for class " (prog-h-class-name s)))))))
 ;; last-index-of s x from in CHARS — the 3-arity body of the routed name vs.core/char-last-index-of (its `;;@arity` row
 ;; declares 2,3), as prog--vs-core--char-index-of--3 serves index-of: the char index from counts chars (past the end
 ;; reads the whole string, a negative one finds nothing), the answer too
@@ -17089,13 +17348,12 @@
           (if (rt-nil? q)
             (prog-h-cs-acc-str o)
             (do (rt-accpush o (prog--first q)) (recur (prog--next q)))))))))
-;; join coll: (apply str coll)
+;; join coll: (apply str coll). A vector's items are read where they are, any other seqable's from its vector; `seq` raises for
+;; what is none. MEASURED before (2026-12-31): a `first` and a `next` an item, 4.1 µs each over a vector of 1,000 strings
 (defn prog--clojure-string--join--1 [coll]
-  (let [o (rt-accnew)]
-    (loop [q (prog--seq coll)]
-      (if (rt-nil? q)
-        (prog-h-cs-acc-str o)
-        (do (rt-accpush o (rt-str1 (prog--first q))) (recur (prog--next q)))))))
+  (if (= (rt-seqkind coll) 1)
+    (rt-str-all coll 1 (rt-seqn coll 1))
+    (if (rt-nil? (prog--seq coll)) "" (prog-h-cs-acc-str (prog--vec--1 coll)))))
 ;; re-quote-replacement: Matcher/quoteReplacement — every \ and $ escaped with a backslash
 (defn prog--clojure-string--re-quote-replacement [r]
   (let [t (prog-h-cs-text r 0)
@@ -18165,9 +18423,9 @@
 (defn prog-h-keep-meta [r m]
   (let [mm (prog--meta--1 m)] (if (rt-nil? mm) r (prog--with-meta--2 r mm))))
 (defn prog--update-keys--2 [m f]
-  (prog-h-keep-meta (prog--reduce-kv (fn [acc k v] (rt-passoc acc (rt-call1 f k) v)) (rt-map0) m) m))
+  (prog-h-keep-meta (prog--persistent!--1 (prog--reduce-kv (fn [acc k v] (prog-h-assoc! acc (rt-call1 f k) v)) (rt-transient (rt-map0)) m)) m))
 (defn prog--update-vals--2 [m f]
-  (prog-h-keep-meta (prog--reduce-kv (fn [acc k v] (rt-passoc acc k (rt-call1 f v))) (rt-map0) m) m))
+  (prog-h-keep-meta (prog--persistent!--1 (prog--reduce-kv (fn [acc k v] (prog-h-assoc! acc k (rt-call1 f v))) (rt-transient (rt-map0)) m)) m))
 ;; volatile? — the kernel's volatile block (prog--volatile!--1) · regex? and transient? are jolt's predicates the corpus
 ;; names (atom? and ref? are core.vs's for the same reason): a Pattern; a live transient — a vector's (a builder
 ;; transient answered) or a map's / set's (the kernel's transient root)
@@ -18227,22 +18485,27 @@
 ;; native-field-set-form)
 (defn prog-h-set-prop! [o k v] (aset o k v) v)
 ;; an instance holding a field cell prints as the same instance holding its values — a cell is never printed (C10)
+;; both read the instance's own keys and values (rt-map-keys, rt-map-vals), never rt-items: that answers what the
+;; instance's class gives as its seq. MEASURED before (2026-12-26): an instance whose seq is (1 "a" :k) was read as
+;; entries, its items as blocks: "page 4712… is not resident and no tier serves it"
 (defn prog-h-any-cell? [x]
-  (let [it (rt-items x)
-        n (rt-state-fcount it)]
+  (let [vs (rt-map-vals x)
+        kk (rt-seqkind vs)
+        n (rt-seqn vs kk)]
     (loop [i 0]
       (if (< i n)
-        (if (prog-h-field-cell? (rt-seqat (rt-seqat it 1 i) 1 1)) true (recur (+ i 1)))
+        (if (prog-h-field-cell? (rt-seqat vs kk i)) true (recur (+ i 1)))
         false))))
 (defn prog-h-uncell [x]
-  (let [it (rt-items x)
-        n (rt-state-fcount it)]
+  (let [ks (rt-map-keys x)
+        vs (rt-map-vals x)
+        kk (rt-seqkind ks)
+        vk (rt-seqkind vs)
+        n (rt-seqn ks kk)]
     (loop [i 0 r (rt-passoc (rt-map0) :vs-type (-c2-get3 x :vs-type (rt-nil)))]
       (if (< i n)
-        (let [e (rt-seqat it 1 i)
-              k (rt-seqat e 1 0)
-              v (rt-seqat e 1 1)]
-          (recur (+ i 1) (rt-passoc r k (if (prog-h-field-cell? v) (rt-atom-peek v) v))))
+        (let [v (rt-seqat vs vk i)]
+          (recur (+ i 1) (rt-passoc r (rt-seqat ks kk i) (if (prog-h-field-cell? v) (rt-atom-peek v) v))))
         (rt-typed r 2)))))
 ;; ══ FIXED-LAYOUT DEFTYPES (L11 C12, RAM-04) ═══════════════════════════════════════════════════════════════════════
 ;; A deftype whose fields ALL carry a layout hint (^:int32 ^:float64 ^:boolean ^:ref, none ^:mutable — macros.vs -leg-slab?)
@@ -18798,6 +19061,39 @@
 ;; pmap's own window, so a fold over one stays as written
 (defn prog-h-fold-counted? [s]
   (if (rt-vec? s) true (line-view? s)))
+;; DOES THE SPLIT PAY (2026-12-31). A split costs about 0.7 ms however little it holds (the fold's futures, joins and slices) and
+;; about 1 us an item, and it saves the share of the work the other processors take. What an item costs is the program's fn,
+;; which neither the count nor the compiler can tell, so the first 64 items are run once and timed. The site's stages are proved
+;; pure (the analyzer splits no other), so running them twice changes nothing.
+;; THE CLOCK DECIDES ONLY WHETHER THE SITE SPLITS, NEVER WHAT IT ANSWERS: both ways answer the written form's value, and a
+;; call may be split on one run and not on the next. A sample that throws (the program's exception, or a deopt) says no: the
+;; written form then runs and throws what it throws.
+;; MEASURED (pair 3d16cc8dca0cf592, four processors, nine calls at 200, 1,000, 10,000 and 50,000 items, the choice over the better
+;; of the two, a program's prototype): split past 117 items 1.66x at the geometric mean and 21.1x at worst; the sample 1.13x and 3.5x
+(def prog-h-pay-sample 64)
+(def prog-h-pay-fold-ns 700000)
+(def prog-h-pay-item-ns 1000)
+(defn prog-h-pay-head [coll]   ;; the first 64 items of a vector or a Long range as a slice, nil for any other source
+  (if (if (file-range? coll) true (line-view? coll))
+    (rt-nil)
+    (if (rt-vec? coll)
+      (if (< (rt-vcount coll) prog-h-pay-sample) (rt-nil) (prog-h-coll-subvec coll 0 prog-h-pay-sample))
+      (if (= (prog-h-gen-kind coll) 1)
+        (let [a (num-long (frame-slot-int coll 5))
+              st (num-long (frame-slot-int coll 6))]
+          (if (< (num-long (frame-slot-int coll 7)) prog-h-pay-sample) (rt-nil) (prog-h-coll-range a (+ a (* prog-h-pay-sample st)) st)))
+        (rt-nil)))))
+(defn prog-h-pay-count [coll] (if (rt-vec? coll) (rt-vcount coll) (num-long (frame-slot-int coll 7))))
+(defn prog-h-pay-rule [n ns w]   ;; ns: the sample's time; the work saved less the hand-over of every item, against the fold
+  (let [c (prog--quot--2 ns prog-h-pay-sample)]
+    (< prog-h-pay-fold-ns (* n (- (prog--quot--2 (* c (- w 1)) w) prog-h-pay-item-ns)))))
+(defn prog-h-split-pays? [slice-fn coll]
+  (let [hd (prog-h-pay-head coll)]
+    (if (rt-nil? hd)
+      true   ;; a line view, a file, a source under 64 items (a few large elements): split as before
+      (let [t0 (System/nanoTime)
+            ok (try (do (slice-fn hd) true) (catch :default e false))]
+        (if ok (prog-h-pay-rule (prog-h-pay-count coll) (- (System/nanoTime) t0) (prog--available-processors--0)) false)))))
 ;; THE SITE'S ENGINE (2026-11-14): (reduce rf init (pmap chunk-fn chunks)) with every unit under the engine's protocol —
 ;; an exception or a deopt captured by its unit, the W12 runner when the cache is armed — and REDUCE's own combine
 ;; instead of fold's: every partial is handed to rf as the value it is (a reduced one too: to a reduce it is an
@@ -19538,6 +19834,8 @@
   (if (= (rt-vcount p0) 0)
     a
     (let [p (prog--nth--2 p0 0)]
+    (if (if (= code 6) true (if (= code 7) true (= code 9)))
+      (rt-vconj a p)   ;; the slices' maps in slice order, joined once at the end (prog-h-c9-join)
     (if (rt-ident? a :vs.fold/none)
       p
       (if (< code 3)
@@ -19548,15 +19846,52 @@
           (let [r (prog-h-c9-merge-c (- code 2) a p)] (if (rt-ident? r :vs.fold/c9-deopt) (prog--reduced--1 r) r))
           (if (= code 5)
             (prog--reduce--3 (fn [m x] (prog--conj m x)) a p)
-            (if (= code 7)
-              (prog--reduce-kv (fn [m k v]
-                                 (if (rt-coll-map-has? m k)
-                                   (rt-passoc m k (prog--into (-c2-get3 m k (rt-nil)) v))
-                                   (rt-passoc m k v)))
-                               a p)
-              (if (= code 6)
-                (prog--reduce-kv (fn [m k v] (rt-passoc m k (+ (rt-num (-c2-get3 m k 0)) (rt-num v)))) a p)
-                (+ (rt-num a) (rt-num p)))))))))))
+            (+ (rt-num a) (rt-num p))))))))))
+;; frequencies (6) and group-by (7): the slices' maps joined, each key's counts added or its vectors one after another in
+;; slice order, through the one transient and the builders the whole form writes. MEASURED before (2026-12-31, pair
+;; 086be7edbfcd650f, 4 workers, 1,000 items, 8 keys): a persistent map an item in each slice and a key in each join,
+;; 2.8 us an item for frequencies and 6.2 for group-by, where the unsplit forms take 0.42 and 0.48
+(defn prog-h-c9-join [code ps]
+  (let [t (rt-transient (prog-h-coll-map0))
+        ks (rt-accnew)
+        gs (rt-accnew)
+        n (rt-vcount ps)
+        f (if (= code 6)
+            (fn [m k v] (do (prog-h-assoc! t k (+ (rt-num (prog-h-lin-get t k 0)) (rt-num v))) m))
+            (fn [m k v] (do (prog-h-group-join t ks gs k v) m)))]
+    (loop [i 0]
+      (if (< i n)
+        (do (prog--reduce-kv f (rt-nil) (rt-seqat ps 1 i)) (recur (+ i 1)))
+        (prog-h-group-done t ks gs)))))
+;; one slice of either: its map, written in place on the thread that folds the slice and sealed there
+(defn prog-h-c9-slice-map [code rf xf s]
+  (let [t (rt-transient (prog-h-coll-map0))
+        ks (rt-accnew)
+        gs (rt-accnew)
+        st (if (= code 6)
+             (fn [m x] (do (prog-h-freq-step t x) m))
+             (fn [m x] (do (prog-h-group-step t ks gs (rt-call1 rf x) x) m)))
+        f (if (rt-nil? xf) st (rt-call1 xf st))]
+    (if (file-slice-desc? s) (prog-h-file-slice-fold s f 0) (prog-h-fold-reduce f 0 s))
+    (prog--vector--1 (prog-h-group-done t ks gs))))
+;; conj onto a vector (9): each slice fills one transient, and the slices' vectors go in slice order into one more, onto INIT.
+;; MEASURED before (2026-12-31, pair 0e9a78b2b72c771d, 10,000 items, 4 workers): a persistent conj an item in the slice and
+;; again in the combine, 4.0-4.5 us an item, against 2.3 unsplit
+(defn prog-h-c9-slice-conj [xf s]
+  (let [t (prog--transient--1 (rt-vec0))
+        st (fn [a x] (prog--conj!--2 a x))
+        f (if (rt-nil? xf) st (rt-call1 xf st))
+        r (if (file-slice-desc? s) (prog-h-file-slice-fold s f t) (prog-h-fold-reduce f t s))]
+    (prog--vector--1 (prog--persistent!--1 r))))
+(defn prog-h-c9-join-conj [init ps]
+  (let [k (rt-vcount ps)
+        n (loop [i 0 n 0] (if (< i k) (recur (+ i 1) (+ n (rt-vcount (prog--nth--2 ps i)))) n))]
+    (if (prog-h-into-lin? init n)
+      (loop [i 0 t (prog--transient--1 init)]
+        (if (< i k)
+          (recur (+ i 1) (prog--reduce--3 (fn [a x] (prog--conj!--2 a x)) t (prog--nth--2 ps i)))
+          (prog-h-into-seal t init)))
+      (loop [i 0 a init] (if (< i k) (recur (+ i 1) (prog--into a (prog--nth--2 ps i))) a)))))
 ;; one slice's step (before XF) and its start
 (defn prog-h-c9-step [code rf]
   (if (= code 0)
@@ -19567,15 +19902,7 @@
         (fn [a x] (prog--merge-with--3 (fn [u v] (prog-h-c9-arith (- code 2) u v)) a x))
         (if (= code 5)
           rf
-          (if (= code 6)
-            (fn [m x] (rt-passoc m x (+ (rt-num (-c2-get3 m x 0)) 1)))
-            (if (= code 7)
-              (fn [m x]
-                (let [k (rt-call1 rf x)]
-                  (rt-passoc m k (if (rt-coll-map-has? m k)
-                                   (rt-vconj (-c2-get3 m k (rt-nil)) x)
-                                   (prog--vector--1 x)))))
-              (fn [n x] (+ (rt-num n) 1)))))))))
+          (fn [n x] (+ (rt-num n) 1)))))))   ;; 8; 6 and 7 are prog-h-c9-slice-map's
 (defn prog-h-c9-seed [code]
   (if (= code 0)
     :vs.fold/none
@@ -19585,8 +19912,10 @@
         1
         (if (< code 5)
           (prog-h-coll-map0)
-          (if (= code 5) (rt-vec0) (if (= code 8) 0 (prog-h-coll-map0))))))))
+          (if (= code 8) 0 (rt-vec0)))))))   ;; 6 / 7: the slices' maps, prog-h-c9-join
 (defn prog-h-c9-slice [code rf xf s]
+  (if (if (= code 6) true (if (= code 7) true (= code 9)))
+    (if (= code 9) (prog-h-c9-slice-conj xf s) (prog-h-c9-slice-map code rf xf s))
   (let [st (prog-h-c9-step code rf)
         f (if (rt-nil? xf) st (rt-call1 xf st))
         seed (prog-h-c9-seed code)
@@ -19594,7 +19923,7 @@
         r (if (prog-h-reduced? r0) (frame-slot-offset r0 0) r0)]
     ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
     ;; here on the thread that made it), [r] otherwise
-    (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
+    (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r)))))
 ;; THE FUSED SLICE (perf-B 2026-11-27; Profile A and the C9 split married at the site): sl, when the analyzer wrote one
 ;; (f6-c9-slice-form: codes 1 / 2, 8 and 0 with a symbol rf), is the slice's reduction as SOURCE — (fn [s] (reduce STEP SEED <the stages over
 ;; s>)), STEP the checked + / * spelled inline — so F1 fuses it into one loop over the slice (a range slice by
@@ -19607,8 +19936,8 @@
 ;; whole check, compiled once: the walk from the root to each leaf (vec.vs: count @257, shift
 ;; @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and
 ;; INNER_OFFSET @16 — no layout change), every slot read checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID
-;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no foreign run (alloc.vs REGION_FL_OFF 176
-;; holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
+;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no region that may change hands or holds no
+;; page, the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
 ;; slot of the leaf the same way, its block an INT32 box (type word -791621423). A leaf is immutable and the caller holds
 ;; the vector, so what is true of a leaf's slots here is true while the loop reads them. ONE loop, every variable a long
 ;; (q the slot being checked, s the shift still to descend, lfb the leaf once the walk reached it, k the element being
@@ -19620,6 +19949,17 @@
 ;; MEASURED while it was written by hand (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363): the walk's loop
 ;; bound in an init under an `if`, then a second loop — ~96 allocations a call, the leaf's base left the rung; one leaf a
 ;; call — an allocation a leaf (rt-addr's boxed answer), 1,252 for a 40,000-long vector; this shape — 4 and 5 a whole call.
+;; THE REGIONS IT DOES NOT READ (alloc.vs; the cells by number, header-map.vs names this reader). No list of regions given
+;; back (REGION_FL_OFF 176 holds 0 or 1) and no window (WINDOW_OFF 8448, 256 bytes, read only once NO_PAGE_ANY_OFF 8704
+;; is set): in both a region may be given to another page while the loop runs, so wn is 2 with a window and the test is one
+;; compare. And the region of the slot is not entered as holding no page (NO_PAGE_OFF 8192, a bit a region), as every
+;; reader by region asks (region_head). Until 2026-12-26 a window alone made the list, so 176 said both; the windows' record
+;; moved into the header, and this fn, which still asked 176 alone, read a window's bytes (test/vs/region_slots_test.vs
+;; a-slot-that-names-a-place-inside-a-window).
+;; ONE CHECK A PAGE. pb is the base of the page checked last and p0 p1 its id, for this call alone: a slot on it is local
+;; when it carries that id, and any other base is checked in full. MEASURED 2026-12-26 at 1,000,000 numbers, smallest of
+;; 11 in three rounds: the regions asked at every slot 19.4-23.2 ms, before they were asked 16.7-20.7, this form 17.8-22.5
+;; beside 17.8-23.2 of the old one in the same run.
 (defn prog-h-vd-run
   "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below
   (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served — every slot on the
@@ -19631,49 +19971,67 @@
         t0 (num-sub n tl)
         sh (mmap/i32 (num-add r 261))
         mb (num-mul 65536 (num-long (rt-memory-pages)))
-        i0 (num-shl (num-long j) 5)]
+        i0 (num-shl (num-long j) 5)
+        wn (loop [p (if (num-equals 0 (mmap/load-i32 8704)) 8704 8448) w 0]
+             (if (num-lt p 8704)
+               (recur (num-add p 8) (if (num-equals 0 (mmap/i64 p)) w 2))
+               w))]
     (loop [q (if (num-ge i0 t0) (num-add r 273) (num-add r 337))
            s (if (num-ge i0 t0) 0 sh)
            lfb 0
            k 0
            i i0
-           c 0]
+           c 0
+           pb 0
+           p0 0
+           p1 0]
       (let [e (mmap/i32 (num-add q 16))
             b (num-add 65536 (num-band (num-sub e 65536) -1048576))
-            ;; an all-zero page-CID names no local block
-            z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
-        (if (num-ge e 65536)
-          (if (num-le e (num-sub mb 32))
-            (if (num-le (mmap/load-i32 176) 1)
-              (if (num-equals (mmap/i32 b) 1346455365)
-                (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
-                  (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
-                    (if (num-equals z 0)
-                      (if (num-equals lfb 0)
-                        ;; walking: e is a node — one more level, or it is the leaf and its first element is next
-                        (if (num-ge s 5)
-                          (recur (num-add e (num-add 265 (num-mul 64 (num-band (num-shr i s) 31)))) (num-sub s 5) 0 0 i c)
-                          (recur (num-add e 265) 0 e 0 i c))
-                        ;; checking: e is element k's block
-                        (if (num-equals (mmap/i32 e) -791621423)
-                          (if (num-lt (num-add k 1) (if (num-ge i t0) tl 32))
-                            (recur (num-add q 64) 0 lfb (num-add k 1) i c)
-                            ;; the leaf is served: the next one, or the answer
-                            (if (num-lt (num-add i 32) n)
-                              (if (num-lt (num-add c 1) 1024)
-                                (recur (if (num-ge (num-add i 32) t0) (num-add r 273) (num-add r 337))
-                                       (if (num-ge (num-add i 32) t0) 0 sh)
-                                       0 0 (num-add i 32) (num-add c 1))
-                                (num-add c 1))
-                              (num-add c 1)))
-                          c))
-                      c)
-                    c)
-                  c)
-                c)
-              c)
-            c)
-          c)))))
+            ;; 1 when the slot is local: on the page checked last, or on one checked here in full
+            g (if (num-ge e 65536)
+                (if (num-le e (num-sub mb 32))
+                  (if (num-equals b pb)
+                    (if (num-equals (mmap/i64 q) p0) (if (num-equals (mmap/i64 (num-add q 8)) p1) 1 0) 0)
+                    (if (num-le (num-add (mmap/load-i32 176) wn) 1)
+                      (if (num-equals (if (num-equals 0 (mmap/load-i32 8704))
+                                        (mmap/i32 b)
+                                        (if (num-equals 0 (num-band 1 (num-shr (mmap/load-i32 (num-add 8192 (num-shl (num-shr (num-sub b 65536) 25) 2)))
+                                                                               (num-band (num-shr (num-sub b 65536) 20) 31))))
+                                          (mmap/i32 b)
+                                          0))
+                                      1346455365)
+                        (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                          (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                            ;; an all-zero page-CID names no local block
+                            (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 0 1) 1)
+                            0)
+                          0)
+                        0)
+                      0))
+                  0)
+                0)]
+        (if (num-equals g 0)
+          c
+          (if (num-equals lfb 0)
+            ;; walking: e is a node — one more level, or it is the leaf and its first element is next
+            (if (num-ge s 5)
+              (recur (num-add e (num-add 265 (num-mul 64 (num-band (num-shr i s) 31)))) (num-sub s 5) 0 0 i c
+                     b (mmap/i64 q) (mmap/i64 (num-add q 8)))
+              (recur (num-add e 265) 0 e 0 i c b (mmap/i64 q) (mmap/i64 (num-add q 8))))
+            ;; checking: e is element k's block
+            (if (num-equals (mmap/i32 e) -791621423)
+              (if (num-lt (num-add k 1) (if (num-ge i t0) tl 32))
+                (recur (num-add q 64) 0 lfb (num-add k 1) i c b (mmap/i64 q) (mmap/i64 (num-add q 8)))
+                ;; the leaf is served: the next one, or the answer
+                (if (num-lt (num-add i 32) n)
+                  (if (num-lt (num-add c 1) 1024)
+                    (recur (if (num-ge (num-add i 32) t0) (num-add r 273) (num-add r 337))
+                           (if (num-ge (num-add i 32) t0) 0 sh)
+                           0 0 (num-add i 32) (num-add c 1)
+                           b (mmap/i64 q) (mmap/i64 (num-add q 8)))
+                    (num-add c 1))
+                  (num-add c 1)))
+              c)))))))
 ;; THE SUM OF A RANGE OF A VECTOR OF LONGS, in core (perf-C 2026-12-01; the cursor contract's first kernel: TATWD §5.2
 ;; "every source reduces itself, and offers a cursor"). The source is the vector where it lies; the cursor is an index; a
 ;; chunk is a leaf, asked of prog-h-vd-run once (its slots local, its elements INT32 boxes) and then read two loads an
@@ -19748,8 +20106,8 @@
 ;; LIST_ROOT_CID's low word 0x1111… @0, tag T_LIST 19 @256, count @257, the head slot @261) each node is reached through
 ;; the slot before it (a node's next slot @261, its value slot @325; a slot's page-CID @0..15 and INNER_OFFSET @16), and
 ;; every slot read is checked as prog-h-vd-run checks a vector's (eve_slot_resolve's LOCAL case: page-CID nonzero,
-;; INNER_OFFSET past the header and under the memory bound, no foreign run, the region base carrying 'PAGE' and the slot's
-;; page-CID) — a node's slot, then its element's, the element an INT32 box (type word -791621423, payload @+16). Nodes are
+;; INNER_OFFSET past the header and under the memory bound, THE REGIONS IT DOES NOT READ, the region base carrying 'PAGE' and
+;; the slot's page-CID) — a node's slot, then its element's, the element an INT32 box (type word -791621423, payload @+16). Nodes are
 ;; immutable and the caller holds the list, so what is true of a slot here is true while the loop reads it. Nothing is
 ;; built. It answers init plus the elements, or :vs.fold/rerun for ANYTHING it does not serve — a value that is no kernel
 ;; LIST root, a seed that is no small Long, a slot that is not local, an element that is no INT32 box, a partial at or past
@@ -19774,6 +20132,10 @@
             me (num-sub (num-mul 65536 (num-long (rt-memory-pages))) 32)
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
+            wn (loop [p (if (num-equals 0 (mmap/load-i32 8704)) 8704 8448) w 0]
+                 (if (num-lt p 8704)
+                   (recur (num-add p 8) (if (num-equals 0 (mmap/i64 p)) w 2))
+                   w))
             ;; THE PAGE MEMO (P, 2026-12-09). q the slot being checked, nd 0 while q names a node (the head slot, then
             ;; each next slot) and the node while q is its value slot, c the nodes summed. A slot whose page is the one a
             ;; slot of its kind was last checked against in full — pn and its page-CID n0 n1 for node slots, pe e0 e1 for
@@ -19797,8 +20159,14 @@
                                 (if (num-equals (mmap/i64 q) k0) (if (num-equals (mmap/i64 (num-add q 8)) k1) 1 0) 0)
                                 ;; a page not checked yet: in full (eve_slot_resolve's LOCAL case; an all-zero
                                 ;; page-CID names no local block)
-                                (if (num-le (mmap/load-i32 176) 1)
-                                  (if (num-equals (mmap/i32 b) 1346455365)
+                                (if (num-le (num-add (mmap/load-i32 176) wn) 1)
+                                  (if (num-equals (if (num-equals 0 (mmap/load-i32 8704))
+                                                    (mmap/i32 b)
+                                                    (if (num-equals 0 (num-band 1 (num-shr (mmap/load-i32 (num-add 8192 (num-shl (num-shr (num-sub b 65536) 25) 2)))
+                                                                                           (num-band (num-shr (num-sub b 65536) 20) 31))))
+                                                      (mmap/i32 b)
+                                                      0))
+                                                  1346455365)
                                     (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
                                       (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
                                         (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 0 2) 2)
@@ -20060,8 +20428,23 @@
         (let [cnt (rt-vcount coll)]
           (not (< (prog-h-fold-k cnt (prog--available-processors--0)) cnt)))
         false))))
-(defn prog-h-c9-site-s [code rf xf init coll rerun sl]
-  (if (prog-h-c9-one-slice? coll)
+;; A STAGE-LESS FREQUENCIES OVER A VECTOR IS NEVER SPLIT: it calls nothing of the program's, an item costs one map write,
+;; and the split earned nothing at any size measured (4 workers, an item, whole against split in place: 1,000 items 0.42
+;; and 1.36 us, 10,000 0.41 and 0.52, 100,000 0.44 and 0.39; all distinct, 10,000, 1.9 and 3.9; 2026-12-31)
+(defn prog-h-c9-whole? [code xf coll]
+  (if (= code 6) (if (rt-nil? xf) (if (rt-vec? coll) (not (line-view? coll)) false) false) false))
+;; code 9 (conj, f6-c9-emit) is the vector's; onto anything else — a set, a map, a list, nil — conj is code 5's, whose combine
+;; meets each slice before the next, so what a map's conj throws is thrown where it was
+(defn prog-h-c9-site-s [code0 rf xf init coll rerun sl]
+  (let [code (if (= code0 9) (if (rt-vec? init) 9 5) code0)]
+  (if (if (prog-h-c9-whole? code xf coll) true (prog-h-c9-one-slice? coll))
+    (rerun)
+  (let [sf (if (rt-nil? sl)
+             (fn [s] (prog-h-c9-slice code rf xf s))
+             (fn [s] (if (file-slice-desc? s)
+                       (prog-h-c9-slice code rf xf s)
+                       (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))]
+  (if (if (< (prog--available-processors--0) 2) false (not (prog-h-split-pays? sf coll)))
     (rerun)
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
@@ -20070,13 +20453,11 @@
       (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
         (rerun)
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
-                                  (if (rt-nil? sl)
-                                    (fn [s] (prog-h-c9-slice code rf xf s))
-                                    (fn [s] (if (file-slice-desc? s)
-                                              (prog-h-c9-slice code rf xf s)
-                                              (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
+                                  sf
                                   slices acc0 rerun)]
-          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r)))))))
+          (if (rt-ident? r :vs.fold/c9-deopt)
+            (rerun)
+            (if (if (= code 6) true (= code 7)) (prog-h-c9-join code r) (if (= code 9) (prog-h-c9-join-conj init r) r))))))))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
 ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
 ;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
@@ -22101,7 +22482,9 @@
       :else (clojure.string/lower-case s))))
 (defn prog-h-proto-supers [x]
   (let [own (cond
-              (= (rt-typed-kind x) 1) ["clojure.lang.IRecord" "clojure.lang.IPersistentMap" "clojure.lang.Associative"
+              ;; a record in either form: a fixed-layout struct (P1) is no typed map. MEASURED before (2026-12-25, main
+              ;; 5febf4addbf): (extend-protocol P clojure.lang.IRecord …) reached no record
+              (prog--record?--1 x) ["clojure.lang.IRecord" "clojure.lang.IPersistentMap" "clojure.lang.Associative"
                                        "clojure.lang.ILookup" "clojure.lang.IPersistentCollection" "clojure.lang.Seqable"
                                        "clojure.lang.Counted" "clojure.lang.IHashEq" "clojure.lang.IObj" "clojure.lang.IMeta"
                                        "clojure.lang.IKeywordLookup" "java.util.Map" "java.lang.Iterable"]
@@ -22465,13 +22848,19 @@
 (defn prog--aclone--1 [a]
   (if (prog-h-ea? a)
     (prog-h-ea-new (prog-h-ea-snapshot a))   ;; an eventually-linear array's clone is a new array, born linear (L09 C11)
-    (let [k (rt-arr-kind a)
-          n (rt-seqn a 3)
-          b (rt-accnew)]
-      (loop [i 0]
-        (if (< i n)
-          (do (rt-accpush b (rt-aget1 a i)) (recur (+ i 1)))
-          (rt-arr-kind! b k))))))
+    ;; an array, or a vector as before. Of anything else rt-seqn reads no length: a string, a number or a binary was copied
+    ;; without end, a map answered (nil) (2026-12-26); Clojure's aclone takes arrays only
+    (if (if (rt-acc? a) true (prog--vector?--1 a))
+      (let [k (rt-arr-kind a)
+            n (rt-seqn a 3)
+            b (rt-accnew)]
+        (loop [i 0]
+          (if (< i n)
+            (do (rt-accpush b (rt-aget1 a i)) (recur (+ i 1)))
+            (rt-arr-kind! b k))))
+      (if (rt-nil? a)
+        (throw (prog-h-throwable "java.lang.NullPointerException" "aclone: nil is not an array"))
+        (prog-h-not-array "aclone" a "it never changes, so it needs no copy")))))
 (defn prog--bytes?--1 [x] (= (rt-arr-kind x) 1))
 (defn prog--aset-byte--3 [a i v] (prog--aset--3 a i (num-byte v)) v)
 (defn prog--aset-short--3 [a i v] (prog--aset--3 a i (prog--short--1 v)) v)
@@ -22481,6 +22870,22 @@
 (defn prog--aset-double--3 [a i v] (prog--aset--3 a i (prog--double--1 v)) v)
 (defn prog--aset-char--3 [a i v] (prog--aset--3 a i (prog--char--1 v)) v)
 (defn prog--aset-boolean--3 [a i v] (prog--aset--3 a i (prog--boolean--1 v)) v)
+;; (aset-int a i j … v), Clojure's [array idx idx2 & idxv]: the indices but the last walk into the inner arrays, as
+;; prog--aset--& does, and the setter of three writes the last one. MEASURED before (pair 12eacccabeb68a19, 2026-12-26):
+;; `(aset-int a 0 1 5)` threw "Wrong number of args (4)", its seven sisters too, `(dissoc! t 1 2)` "… (3)"
+(defn prog-h-aset-inner [v]
+  (let [n (- (rt-vcount v) 2)]
+    (loop [x (rt-seqat v 1 0) i 1]
+      (if (< i n) (recur (prog--aget--2 x (rt-seqat v 1 i)) (+ i 1)) x))))
+(defn prog-h-aset-last [v back] (rt-seqat v 1 (- (rt-vcount v) back)))
+(defn prog--aset-byte--& [v] (prog--aset-byte--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-short--& [v] (prog--aset-short--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-int--& [v] (prog--aset-int--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-long--& [v] (prog--aset-long--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-float--& [v] (prog--aset-float--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-double--& [v] (prog--aset-double--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-char--& [v] (prog--aset-char--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
+(defn prog--aset-boolean--& [v] (prog--aset-boolean--3 (prog-h-aset-inner v) (prog-h-aset-last v 2) (prog-h-aset-last v 1)))
 ;; vector-of [t & xs]: a vector of xs cast to t's type (:int :long :float :double :byte :short :char :boolean) — the
 ;; elements Clojure's gvec holds; its class stays a PersistentVector here (clojure.core.Vec is no type of this leg)
 (defn prog-h-vof-kind [t]
@@ -23052,7 +23457,12 @@
 ;; every other value the ground row's own answer: a member's generic `(count x)` / `(alength x)` is the ground row (program-runtime
 ;; $cnt / $len_any) -- `char-count`, which every user namespace's `count` is routed to (analyzer.vs text-core-name), is exactly that
 ;; call, and its refusals and answers are what a program sees today.
-(defn prog--alength--1 [x] (if (prog-h-ea? x) (prog-h-ea-alength x) (alength x)))
+(defn prog--alength--1 [x]
+  (if (rt-acc? x)
+    (alength x)
+    (if (prog-h-ea? x)
+      (prog-h-ea-alength x)
+      (if (rt-bin? x) (prog-h-not-array "alength" x "count is its length") (alength x)))))
 (defn prog--count--1 [x]
   (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
     (if (rt-nil? f)

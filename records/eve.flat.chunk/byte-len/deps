@@ -2,6 +2,8 @@ alength
 clojure.core/list
 clojure.core/merge
 clojure.core/with-meta
+eve.flat-io/chunk-len
+eve.flat.chunk/host-bytes?
 vs.core/num-ulong
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

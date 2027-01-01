@@ -1,0 +1,45 @@
+vs-record 1
+name vavs.thread/with-pool
+source src/vs/thread.vs
+span sha256:9315ba27e61499c8c337d2fe23d4391150bc8fdff44c57940dc8aff0eef0f366 106
+module meta meta.wasm sha256:894f467148f6c3d4e39ddf706475ff3018c4de51ba98c82dc63342464754d763 543 kind=0
+module meta.1 meta.1.wasm sha256:bcf61f01e4ff6a14c97b3c8f4ec617235234e6f296d75ed91366ad93bf7e4164 854 kind=0
+module meta.2 meta.2.wasm sha256:894f467148f6c3d4e39ddf706475ff3018c4de51ba98c82dc63342464754d763 543 kind=0
+module meta.3 meta.3.wasm sha256:eb79b8a78143e049cec747ef4e359c7e3018e4f3004fd2b2b74af6f18f47d4f7 454 kind=0
+leaf meta 0 "\x01vavs.thread/with-pool"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "vs.thread/with-pool"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "vs.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01with-pool"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01p"
+leaf meta.1 10 "\x01&"
+leaf meta.1 11 "\x01body"
+leaf meta.1 12 "vs.core/rt-vec-lit"
+leaf meta.1 13 "list"
+leaf meta.1 14 "\x02:doc"
+leaf meta.1 15 "body with eve.thread/*pool* bound to p"
+leaf meta.1 16 "zipmap"
+leaf meta.1 17 "merge"
+leaf meta.1 18 "\x02:macro"
+leaf meta.1 19 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vavs.thread/with-pool"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "vs.thread/with-pool"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/with-pool" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

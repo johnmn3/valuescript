@@ -1,21 +1,23 @@
 vs-record 1
 name vs.core/prog--update-vals--2
 source src/vs/core.vs
-span sha256:6a6f55ad1374ce3e493d14f4a2cd0db22dfa274bd1ea2a2c036f452234150f4f 134
-module fn fn.wasm sha256:753eb07497d6e98fb88fe2624c88f81eecfb35d0418c8151dd259295e79bbcd2 640 kind=1
-module clo-7633d668993735cb clo-7633d668993735cb.wasm sha256:3eb4c28077f36720291952b77306db5e2240bda2afd9b351336313bfe8302feb 380 kind=1 cid=clo-7633d668993735cb capc=1 argc=3
-leaf fn 0 "clo-7633d668993735cb"
+span sha256:41a3ad88cca98dfbe6f6bfffe7633f2fc4e5c25784c3090e8bb0666238c68cb8 176
+module fn fn.wasm sha256:3b831b5fe99726eea0a1167e0d7b142ecc81fc02a1784885c0d4bdb53432e1a8 708 kind=1
+module clo-eb15dd7f14e625cb clo-eb15dd7f14e625cb.wasm sha256:46f6b8dd5de5bc279f97539c9cffc5c50fbd47c8d77f35112aa822752d7a162f 384 kind=1 cid=clo-eb15dd7f14e625cb capc=1 argc=3
+leaf fn 0 "clo-eb15dd7f14e625cb"
 leaf fn 1 "vs.core/rt-map0"
-leaf fn 2 "vs.core/prog--reduce-kv"
-leaf fn 3 "vs.core/prog--meta--1"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/prog--with-meta--2"
-leaf clo-7633d668993735cb 0 "vs.core/rt-call1"
-leaf clo-7633d668993735cb 1 "vs.core/rt-passoc"
+leaf fn 2 "vs.core/rt-transient"
+leaf fn 3 "vs.core/prog--reduce-kv"
+leaf fn 4 "vs.core/prog--persistent!--1"
+leaf fn 5 "vs.core/prog--meta--1"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog--with-meta--2"
+leaf clo-eb15dd7f14e625cb 0 "vs.core/rt-call1"
+leaf clo-eb15dd7f14e625cb 1 "vs.core/prog-h-assoc!"
 inline vs.core/prog-h-keep-meta
-type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any :call-any]]]]
+type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--update-vals--2" ["m" "f"] [1 :any "no-axiom vs.core/prog-h-keep-meta"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

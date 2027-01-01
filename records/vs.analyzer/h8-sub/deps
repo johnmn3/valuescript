@@ -13,6 +13,7 @@ vs.analyzer/h8-has?
 vs.analyzer/h8-kept?
 vs.analyzer/h8-local
 vs.analyzer/h8-no-enter?
+vs.analyzer/h8-reads-forms?
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

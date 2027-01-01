@@ -105,9 +105,12 @@
     (is (= 10 (m9-private 5))))
   (testing "defonce defines once"
     (is (= 7 m9-once)))
-  (testing "declare makes the names resolvable"
-    (is (nil? m9-declared-a))
-    (is (nil? m9-declared-b)))
+  (testing "declare makes the names resolvable: a declared name holds Clojure's unbound value, which is not nil and which a
+            call refuses (docs/semantics.md, \"a var that is declared\")"
+    (is (false? (nil? m9-declared-a)))
+    (is (false? (nil? m9-declared-b)))
+    (is (= "Attempting to call unbound fn: #'macros-by-name-test/m9-declared-a"
+           (try (m9-declared-a 1) (catch IllegalStateException e (ex-message e))))))
   (testing "defmulti / defmethod dispatch"
     (is (= "an a" (m9-kind {:kind :a})))
     (is (= "something else" (m9-kind {:kind :z}))))

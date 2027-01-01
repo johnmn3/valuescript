@@ -112,18 +112,15 @@
     (sh! "mkdir" ["mkdir" "-p" o] {})
     (warm! w)
     (product (str o "/vs-load.exe") (cc! w "vs-load.exe" (concat c ["-o" (str o "/vs-load.exe") (str a "/vs-load.c")] l)))
-    (product (str o "/vs-aot.exe") (cc! w "vs-aot.exe" (concat c [def-aot "-o" (str o "/vs-aot.exe") (str a "/vs-aot.c")] l)))
+    (product (str o "/vs-aot.exe") (cc! w "vs-aot.exe" (concat c [def-aot "-o" (str o "/vs-aot.exe") (str a "/vs-aot.c") (str a "/vs-modc.c")] l)))
     ;; vs.exe as the windows-gate workflow builds it: the warm -e's mesh in-process (win32/vs_inproc_mesh.c, -lwinmm),
-    ;; the interpreter's adapters (<aot>/out/vs-interp-adapters.h — the linux step, or aot/build, writes it) and JNI's
-    ;; headers ($VS_CC_WASM_JDK, default /usr/lib/jvm/default-java; MEASURED 05:08 ET: without the mesh source,
-    ;; "undefined symbol: vs_inproc_mesh")
-    (let [jdk (env "VS_CC_WASM_JDK" "/usr/lib/jvm/default-java")]
-      (product (str o "/vs.exe")
-               (cc! w "vs.exe" (concat c [(str "-I" a "/out") (str "-I" jdk "/include") (str "-I" jdk "/include/linux")
-                                          def-aot "-DVSEN_AOT_DIR=\"C:/vs/src/engine/aot\"" "-DVS_ROOT=\"C:/vs\""
-                                          "-Wno-unused-function" "-o" (str o "/vs.exe") (str a "/vs.c")
-                                          (str a "/win32/vs_inproc_mesh.c")]
-                                       l ["-lwinmm"]))))
+    ;; the interpreter's adapters (<aot>/out/vs-interp-adapters.h — the linux step, or aot/build, writes it; MEASURED
+    ;; 05:08 ET: without the mesh source, "undefined symbol: vs_inproc_mesh")
+    (product (str o "/vs.exe")
+             (cc! w "vs.exe" (concat c [(str "-I" a "/out") def-aot "-DVS_ROOT=\"C:/vs\""
+                                        "-Wno-unused-function" "-o" (str o "/vs.exe") (str a "/vs.c")
+                                        (str a "/win32/vs_inproc_mesh.c")]
+                                     l ["-lwinmm"])))
     0))
 
 (defn run [[step t w]]

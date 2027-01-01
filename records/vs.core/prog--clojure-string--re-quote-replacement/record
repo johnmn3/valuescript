@@ -2,21 +2,23 @@ vs-record 1
 name vs.core/prog--clojure-string--re-quote-replacement
 source src/vs/core.vs
 span sha256:e709f6eb75df4654264a0beac401ccb68e4fb064109a53cdf57907a0a6e87c1c 405
-module fn fn.wasm sha256:3b555d63605fe077bc4b601688052219cfb9ea56e85ef293ecede82fb7146595 1357 kind=1
+module fn fn.wasm sha256:6f3f89068428641b4275a494f3d883a8aa8ff9fa42849159611054ad1ae950fc 1667 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-accnew"
-leaf fn 3 "vs.core/rt-ssub"
-leaf fn 4 "vs.core/rt-first-char"
-leaf fn 5 "vs.core/rt-str-byte?"
-leaf fn 6 "\\"
-leaf fn 7 "vs.core/rt-accpush"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "values-equal"
-leaf fn 11 ""
-leaf fn 12 "vs.core/rt-seqn"
-leaf fn 13 "vs.core/rt-str-all"
+leaf fn 3 "vs.core/rt-str-byte-at"
+leaf fn 4 "vs.core/rt-char-of-code"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/rt-first-char"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.core/rt-str-byte?"
+leaf fn 9 "\\"
+leaf fn 10 "vs.core/rt-accpush"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/rt-seqkind"
+leaf fn 13 ""
+leaf fn 14 "vs.core/rt-seqn"
+leaf fn 15 "vs.core/rt-str-all"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
@@ -24,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-string--re-quote-replacement" ["r"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-cs-text"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :let "o" [6 :any "no-axiom vs.core/rt-accnew"] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :any "no-axiom vs.core/prog-h-cs-char-at"] [13 :any "op do"]] [14 :any "no-axiom vs.core/prog-h-cs-acc-str"]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

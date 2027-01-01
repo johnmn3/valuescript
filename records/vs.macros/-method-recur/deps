@@ -1,0 +1,11 @@
+nil?
+string?
+vs.form-runtime/isVector
+vs.macros/-acc-from
+vs.macros/-fnth
+vs.macros/-list-cons
+vs.macros/-make-list
+vs.macros/-method-arity-recur
+vs.macros/-method-recur-items
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,33 @@
+vs-record 1
+name clo-d7770095baa00842
+source src/java/lang/String.vs
+span sha256:d36b6a5a8cf86b110b1c9b2f1069fe0129b7d38af8c5e6b2dc7c1d2d3842ecdf 5391
+module clo-d7770095baa00842 clo-d7770095baa00842.wasm sha256:4bdf2a20203248ad058dbdf1b912ed2677429e28dff7a0ef4a1bf81e23bb4ab1 1777 kind=1 cid=clo-d7770095baa00842 capc=0 argc=2 arity=66
+leaf clo-d7770095baa00842 0 "string?"
+leaf clo-d7770095baa00842 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-d7770095baa00842 2 "s"
+leaf clo-d7770095baa00842 3 "\" is null"
+leaf clo-d7770095baa00842 4 "str"
+leaf clo-d7770095baa00842 5 "\x02:vs-type"
+leaf clo-d7770095baa00842 6 "java.lang.NullPointerException"
+leaf clo-d7770095baa00842 7 "\x02:message"
+leaf clo-d7770095baa00842 8 "\x02:cause"
+leaf clo-d7770095baa00842 9 "vs.core/rt-kvmap-own"
+leaf clo-d7770095baa00842 10 "throw-error"
+leaf clo-d7770095baa00842 11 "map?"
+leaf clo-d7770095baa00842 12 "get"
+leaf clo-d7770095baa00842 13 "vs.core/rt-typed-kind"
+leaf clo-d7770095baa00842 14 "less-than"
+leaf clo-d7770095baa00842 15 "vs.core/-c2-get3"
+leaf clo-d7770095baa00842 16 "java.lang.CharSequence"
+leaf clo-d7770095baa00842 17 "vs.interop/instance-of?"
+leaf clo-d7770095baa00842 18 "toString"
+leaf clo-d7770095baa00842 19 "vs.interop/invoke"
+leaf clo-d7770095baa00842 20 "class "
+leaf clo-d7770095baa00842 21 "vs.interop/class-name-of"
+leaf clo-d7770095baa00842 22 " cannot be cast to class java.lang.String"
+leaf clo-d7770095baa00842 23 "java.lang.ClassCastException"
+leaf clo-d7770095baa00842 24 "java.lang.String/indexOf*"
+leaf clo-d7770095baa00842 25 "greater-or-equal"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

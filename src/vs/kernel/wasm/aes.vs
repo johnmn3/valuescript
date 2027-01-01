@@ -92,7 +92,7 @@
        (wasm/let [base :- :i32 (wasm/atomic-load :i32 (wasm/global-get AES_SBOX_BASE_OFF))
                prev :- :i32 0]
          (wasm/when (wasm/not= base 0) (wasm/return base))
-         (wasm/set! base (claim_region))
+         (wasm/set! base (claim_low 1))
          (wasm/when (wasm/< base 0) (wasm/return -1))
          (aes_build_sbox base)
          (wasm/set! prev (wasm/atomic-rmw-cas :i32 (wasm/global-get AES_SBOX_BASE_OFF) 0 base))

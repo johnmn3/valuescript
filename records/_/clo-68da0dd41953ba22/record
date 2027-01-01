@@ -1,8 +1,8 @@
 vs-record 1
 name clo-68da0dd41953ba22
 source src/java/lang/String.vs
-span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module clo-68da0dd41953ba22 clo-68da0dd41953ba22.wasm sha256:3c9c0618950f43099ddc8ff62c0c1f6e3e3104982ea771af3ab00dc8d11de520 1917 kind=1 cid=clo-68da0dd41953ba22 capc=0 argc=2 arity=66
+span sha256:d36b6a5a8cf86b110b1c9b2f1069fe0129b7d38af8c5e6b2dc7c1d2d3842ecdf 5391
+module clo-68da0dd41953ba22 clo-68da0dd41953ba22.wasm sha256:4782419cc03b9909b92dbdcf98e1da6a519b4f3376dcc0c5d66c7bf062d08996 3221 kind=1 cid=clo-68da0dd41953ba22 capc=0 argc=2 arity=66
 leaf clo-68da0dd41953ba22 0 "string?"
 leaf clo-68da0dd41953ba22 1 "\x02:vs-type"
 leaf clo-68da0dd41953ba22 2 "java.lang.NullPointerException"
@@ -16,11 +16,18 @@ leaf clo-68da0dd41953ba22 9 "vs.interop/class-name-of"
 leaf clo-68da0dd41953ba22 10 " cannot be cast to class java.lang.String"
 leaf clo-68da0dd41953ba22 11 "str"
 leaf clo-68da0dd41953ba22 12 "java.lang.ClassCastException"
-leaf clo-68da0dd41953ba22 13 "java.lang.String/units"
-leaf clo-68da0dd41953ba22 14 "count"
+leaf clo-68da0dd41953ba22 13 "count"
+leaf clo-68da0dd41953ba22 14 "vs.core/char-count"
 leaf clo-68da0dd41953ba22 15 "values-equal"
-leaf clo-68da0dd41953ba22 16 "nth"
-leaf clo-68da0dd41953ba22 17 "java.lang.Character/upper-cp"
-leaf clo-68da0dd41953ba22 18 "java.lang.Character/lower-cp"
+leaf clo-68da0dd41953ba22 16 "java.lang.String/units"
+leaf clo-68da0dd41953ba22 17 "vs.core/rt-scope-open-mark"
+leaf clo-68da0dd41953ba22 18 "vs.core/rt-map?"
+leaf clo-68da0dd41953ba22 19 "get"
+leaf clo-68da0dd41953ba22 20 "charCodeAt"
+leaf clo-68da0dd41953ba22 21 "vs.interop/invoke"
+leaf clo-68da0dd41953ba22 22 "nth"
+leaf clo-68da0dd41953ba22 23 "java.lang.Character/upper-cp"
+leaf clo-68da0dd41953ba22 24 "java.lang.Character/lower-cp"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

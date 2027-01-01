@@ -1,0 +1,19 @@
+vs-record 1
+name vs.compare/compare
+source src/vs/compare.vs
+span sha256:5f2470a075e4a3a3462d02655946b9c7ed533993b6b5545b4e4db8e957280d6b 23
+module value value.wasm sha256:bb83efec4bf514671321e71b9e0f786b47729d1a7eda074f6c4f223edbfceec5 502 kind=2
+module meta meta.wasm sha256:e583db00e9ea52f2e1f32a8f3b4186d4df0892c11e358eff9e0ebd9cd3bbd5e0 483 kind=0
+leaf value 0 "vs.compare/compare"
+leaf value 1 "eve.compare/compare"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.compare/compare"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[[:or :nil [:tuple :long [:any [:no-summary "vs.core/rt-text-subs3"]] :long [:any [:no-summary "vs.core/rt-text-subs2"]]]] [:or :nil [:tuple :long [:any [:no-summary "vs.core/rt-text-subs3"]] :long [:any [:no-summary "vs.core/rt-text-subs2"]]]]] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.compare/compare" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

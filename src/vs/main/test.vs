@@ -190,6 +190,22 @@
               (when-let [m (re-find #"vs-test-engine: +(native|interp)" l)] (second m))))
         (take 20 (lines text))))
 
+(defn marker-host
+  "The file's `;; vs-test-host: native` in its first 20 lines -> :native: its run is started with the vs.host bridge on
+   (vs-load.c --host: proc, net, fetch, timer, sql), so its tests may start programs. nil without the line: the run has no
+   host, `(vs.host/served)` is empty and every op is refused, which the suite's own tests of a missing host rely on.
+   `native` is the one value; a line that says anything else is no marker and is not passed over: {:bad <what it says>}."
+  [text]
+  (some (fn [[i l]]
+          (when-let [m (re-find #"^;+[ \t]*vs-test-host\b(.*)$" l)]
+            (if (re-find #"^:[ \t]+native[ \t]*$" (second m))
+              :native
+              {:bad (str "line " (inc i) ", `" (str/trim l) "`: the one value is `;; vs-test-host: native`")})))
+        (map-indexed vector (take 20 (lines text)))))
+
+(def ask-for-a-host
+  "`vs test` runs a file without a host; the line `;; vs-test-host: native` in its first 20 lines gives it one")
+
 (defn- bounded
   "`timeout <s> argv…`: its exit code, stdout and stderr captured; {:exit :out :err}."
   [ctx s argv opts]
@@ -197,11 +213,41 @@
 
 (defn- first-line [re text] (some (fn [l] (when (re-find re l) l)) (lines text)))
 
+(def said-lines 60)
+(defn- said
+  "The lines a file whose checks failed printed, its summary line left out: `is` prints each failing check (macros.vs
+   m08-report), so these name the check, what it expected and what it got. The last said-lines of them, a long line cut."
+  [out]
+  (let [ls (vec (remove (fn [l] (or (= l "") (re-find #"^[0-9]+ passed, [0-9]+ failed$" l))) (lines out)))
+        n (count ls)
+        cut (fn [l] (if (> (count l) 400) (str (subs l 0 400) " …") l))]
+    (vec (concat (when (> n said-lines) [(str "(" (- n said-lines) " earlier lines not shown: vs run the file for all of them)")])
+                 (map cut (take-last said-lines ls))))))
+
+(defn refused-ops
+  "The refusals among a file's failed checks, for a run without a host: `is` catches the throw and counts it (macros.vs
+   m08-guard), so the program goes on to its end and prints no RUN-TRIP line; the check's line ends in the refusal."
+  [out]
+  (vec (keep (fn [l] (when-let [m (re-find #"^ *ERROR: .* threw (no host serves op family :[^ ]+)$" l)] (second m))) (lines out))))
+
+(defn checks-verdict
+  "The verdict of a run that came to its end, by its summary line (nil: none). A file with no host in which no check passed
+   and every failed one is a refused op could not run: it is walled, as the file is whose throw ended it, and told of the
+   line. Any other failed check, or one that passed, and it is FAIL, with every failed check's own text under it."
+  [host out summary]
+  (let [[_ p f] (when summary (last (re-seq #"([0-9]+) passed, ([0-9]+) failed" summary)))
+        ops (if host [] (refused-ops out))]
+    (cond (or (nil? f) (= "0" f)) "PASS"
+          (and (= "0" p) (seq ops) (= f (str (count ops)))) (str "WALLED(run: " (str/join ", " (distinct ops)) "; " ask-for-a-host ")")
+          :else "FAIL")))
+
 (defn test-one
   "test_one: one file's compile and run in a scratch directory of its own, the verdict as the bash reads it —
-   {:kind PASS|FAIL|WALLED :nrow <unresolved callee rows> :line <the verdict line>}."
+   {:kind PASS|FAIL|WALLED :nrow <unresolved callee rows> :line <the verdict line>}, and for a file whose checks failed
+   :said <what the program printed>: each failing check's own text, its expected and its actual value in it."
   [ctx f dir tmo core]
   (let [text (or (fs/read-text f) "")
+        host (marker-host text)
         ftmo (let [m (marker-timeout text)] (if (and m (> m tmo)) m tmo))
         ;; THE COMPILE'S BOUND, apart from the run's: VS_TEST_COMPILE_TIMEOUT (default 600 s), raised by the file's marker
         ;; as the run's is. A compile's time follows the source it composes, not the test: MEASURED (2026-12-04, alone on
@@ -227,9 +273,11 @@
             pre (try {:ctx (b/git-prefetch ctx src)}
                      (catch :default e
                        (if (= 3 (:vs.main/exit (ex-data e))) {:why (ex-message e)} (throw e))))]
-        (if-let [why (:why pre)]
-          (let [w (str/replace (let [s (str why "\n")] (.slice s 0 (min 300 (.-length s)))) "\n" " ")]
-            {:kind "WALLED" :nrow 0 :line (line (str "WALLED(compile rc 3: " (if (= w "") "git fetch failed" w) ")") nil)})
+        (if-let [why (or (:bad host) (:why pre))]
+          (if (:bad host)
+            {:kind "FAIL" :nrow 0 :line (line (str "FAIL(" why ")") nil)}
+            (let [w (str/replace (let [s (str why "\n")] (.slice s 0 (min 300 (.-length s)))) "\n" " ")]
+              {:kind "WALLED" :nrow 0 :line (line (str "WALLED(compile rc 3: " (if (= w "") "git fetch failed" w) ")") nil)}))
           (let [ctx (b/served-ctx (b/table-ctx (:ctx pre)) src)   ; THE SERVED STREAM, decided before the chain is walked
                 comp (b/compose ctx src)
                 sink (atom "")
@@ -302,9 +350,12 @@
                     ;; nothing else running, VS_TEST_TIMEOUT=600): u3_effect_rows_test.vs with its own cache entries
                     ;; aside, compile 60.4 s and run 139.5 s (513 C texts, 418 objects and a 27.8 MB module.so built in
                     ;; the run), where a warm box's run took 3.1 s — the first run read FAIL(timeout 120s)
-                    _ (when-not (= "interp" (marker-tier text)) (bounded ctx ctmo [(b/aot ctx) "--build" module] {}))
-                    argv (b/program-argv ctx opts module [] (or (marker-tier text) "interp"))
-                    native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
+                    ;; A FILE THAT ASKS FOR A HOST (marker-host) runs on the native engine, the one that has the bridge;
+                    ;; its files are the others' (the working directory at /), so a relative name is the same file to it and
+                    ;; to a program it starts
+                    _ (when (or host (not= "interp" (marker-tier text))) (bounded ctx ctmo [(b/aot ctx) "--build" module] {}))
+                    native (fn [] (vec (concat [(b/aot ctx)] (when host ["--host"]) (if (fs/file? names) ["--names" names] []) opts [module])))
+                    argv (if host (native) (b/program-argv ctx opts module [] (or (marker-tier text) "interp")))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
                     ;; an uninterpretable module (rc 70) or a trap (rc 134) on the interpreter tier falls back to native
                     r (if (and (not= (first argv) (b/aot ctx))
@@ -319,8 +370,7 @@
                     summary (last (filter (fn [l] (re-find #"[0-9]+ passed, [0-9]+ failed" l)) (lines out)))
                     verdict
                     (cond
-                      (= rc 0) (let [m (when summary (second (re-find #".*[^0-9]([0-9]+) failed" summary)))]
-                                 (if (or (nil? m) (= "0" m)) "PASS" "FAIL"))
+                      (= rc 0) (checks-verdict host out summary)
                       ;; the bound the run had, the file's marker raising the suite's: scope_threads_test.vs (marker 300) read
                       ;; `FAIL(timeout 60s)` in the suite at 35c8fc3e0f6 (2026-12-04), bounded at 300 s
                       (= rc 124) (str "FAIL(timeout " ftmo "s)")
@@ -329,22 +379,29 @@
                             why (when-let [m (re-find #"Invalid input WebAssembly code at offset [0-9]+: .*" out)]
                                   (str/replace m #"^Invalid input WebAssembly code at offset [0-9]+: " ""))]
                         (str "WALLED(invalid module: " (if fnm (str fnm ": ") "") why ")"))
-                      (first-line #"^RUN-TRIP " out) (str "WALLED(run: " (subs (first-line #"^RUN-TRIP " out) 9) ")")
+                      (first-line #"^RUN-TRIP " out)
+                      (str "WALLED(run: " (subs (first-line #"^RUN-TRIP " out) 9)
+                           (if (and (not host) (re-find #"no host serves op family" out)) (str "; " ask-for-a-host) "") ")")
                       (or (= rc 134) (str/includes? out "wasm trap"))
                       (let [l (first-line #"^ +[0-9]+: 0x[0-9a-f]+ - " out)]
                         ;; wasmtime's frame `N: 0x… - <unknown>!<name>`, or THE TRAP REPORT's innermost frame (vs-load
                         ;; --names) written as wasmtime writes a frame of a module with no name section
                         (str "WALLED(run trap" (cond l (str ": " (str/replace l #".* - " "")) report (str ": <unknown>!" report) :else "") ")"))
                       :else (str "FAIL(rc " rc ")"))]
-                {:kind (first (str/split verdict #"\(")) :nrow nrow :line (line verdict summary)})))))
+                (cond-> {:kind (first (str/split verdict #"\(")) :nrow nrow
+                         ;; a file walled for its host says no counts, as one a throw ended
+                         :line (line verdict (when-not (and (= rc 0) (str/starts-with? verdict "WALLED")) summary))}
+                  (= verdict "FAIL") (assoc :said (cond-> (said out)
+                                                    (and (not host) (seq (refused-ops out))) (conj (str "(" ask-for-a-host ")"))))))))))
       (finally (fs/rm-rf t)))))
 
-(defn- result-text [r] (str (:kind r) "\n" (:nrow r) "\n" (:line r) "\n"))
+(defn- result-text [r] (str (:kind r) "\n" (:nrow r) "\n" (:line r) "\n" (str/join (map (fn [l] (str l "\n")) (:said r)))))
 
 (defn- read-result [p]
   (when-let [t (fs/read-text p)]
-    (let [[k n l] (lines t)]
-      (when l {:kind k :nrow (or (parse-long n) 0) :line l}))))
+    (let [[k n l & more] (lines t)]
+      ;; the text ends in a newline, so its last piece is empty and no line of what the program said
+      (when l {:kind k :nrow (or (parse-long n) 0) :line l :said (vec (butlast more))}))))
 
 (defn test-one-to
   "`--test-one <file> <result> <dir> <timeout> <core>` (a --jobs child): test_one's result written to <result>.tmp and
@@ -521,6 +578,7 @@
                                                 (update (case (:kind r) "PASS" :pass "FAIL" :fail :walled) inc)
                                                 (cond-> (pos? (:nrow r)) (-> (update :urows + (:nrow r)) (update :ufiles inc))))))
                           (when (or verbose (not= "PASS" (:kind r))) (b/out! ctx (str "  " (:line r) "\n")))
+                          (when (seq (:said r)) (b/out! ctx (str/join (map (fn [l] (str "      " l "\n")) (:said r)))))
                           (recur)))))
             results (atom {})
             no-verdict (fn [i] {:kind "FAIL" :nrow 0 :line (str (pad7 "FAIL(no verdict)") " "

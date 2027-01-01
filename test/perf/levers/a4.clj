@@ -3,7 +3,7 @@
 ;;   answers eq_raw's string arm at once (length first, then content and the TXT1 mark) — before the collection ladder
 ;;   (pchp, lzfam_p, recp, arr_kind, seqkind, mapp) and eq_raw's nil / xkind / numk tests, every one false of a string.
 ;;   COUNTS BEFORE SEALS: two sequentials, or two maps, of different counts are unequal before eve_seal_eq is read.
-;; Scoreboard rows: none of prim_rows.clj compares strings; modi.vs (src/engine/emit-c/modc-vs) is the program row —
+;; Scoreboard rows: none of prim_rows.clj compares strings; modi.vs (0433c035507:src/engine/emit-c/modc-vs; removed since) is the program row —
 ;; its `(= o "I32_EQZ")` tests and core's name chains (prog-h-hof-spreadkind, reached by `(apply str ...)`).
 ;; Micro rows (strings built at run time, so no two are one block):
 ;;   a4-str-miss-len   (= s "I32_EQZ") over names of other lengths — the length rejects. Expected: much faster.

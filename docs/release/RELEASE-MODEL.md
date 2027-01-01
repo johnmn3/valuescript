@@ -16,7 +16,7 @@ John's decisions (2026-12-06, 2:00–2:51 PM ET):
   no `installed.edn`) is told that `vs hydrate` installs the pinned release; a tree with an older release installed is told
   that `vs upgrade` moves up. `bin/vs hydrate` installs, `bin/vs upgrade` (the engine pack, then `hydrate`) moves.
 - The blob store sits behind fetch/put/has: today a file store mirrored to `r8-artifacts/records-image`
-  (`toolchain/release-store`), later a workerd network-atom store.
+  (`src/vs/main/relstore.vs`), later a workerd network-atom store.
 - **Caps are enforced** at cut, at refreeze and at hydrate. A library's records may reach only the capabilities its
   `release/caps/<lib>.caps.edn` grants, and a delta may only redefine its own library's Vars (or carry an owner grant).
 

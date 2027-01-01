@@ -1,7 +1,10 @@
 +
 <
+=
 vs.core/prog--aget--2
 vs.core/prog--alength--1
 vs.core/rt-byte
-vs.core/rt-bytes
+vs.core/rt-strleaf
+vs.core/rt-strleaf-done
+vs.core/rt-strput
 vs.macros/defn-core

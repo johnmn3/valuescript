@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c4ad173e73925c46
+source src/java/util/AbstractCollection.vs
+span sha256:108df869698db0e31921b3aff26dc014b6ee20b0827b9e26f5f95d26ce5e061f 1363
+module clo-c4ad173e73925c46 clo-c4ad173e73925c46.wasm sha256:4003f471287e04d76d724784b5d8b480e4bb66d6cc51339fb0cae0e74818538e 904 kind=1 cid=clo-c4ad173e73925c46 capc=0 argc=2 arity=66
+leaf clo-c4ad173e73925c46 0 "java.util.Set"
+leaf clo-c4ad173e73925c46 1 "vs.interop/instance-of?"
+leaf clo-c4ad173e73925c46 2 "contains"
+leaf clo-c4ad173e73925c46 3 "vs.interop/invoke"
+leaf clo-c4ad173e73925c46 4 "true?"
+leaf clo-c4ad173e73925c46 5 "contains? not supported on type: "
+leaf clo-c4ad173e73925c46 6 "vs.interop/class-name-of"
+leaf clo-c4ad173e73925c46 7 "str"
+leaf clo-c4ad173e73925c46 8 "\x02:vs-type"
+leaf clo-c4ad173e73925c46 9 "java.lang.IllegalArgumentException"
+leaf clo-c4ad173e73925c46 10 "\x02:message"
+leaf clo-c4ad173e73925c46 11 "\x02:cause"
+leaf clo-c4ad173e73925c46 12 "vs.core/rt-kvmap-own"
+leaf clo-c4ad173e73925c46 13 "throw-error"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

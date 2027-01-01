@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f22d4cecf652213c
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module clo-f22d4cecf652213c clo-f22d4cecf652213c.wasm sha256:9f9f21fd86af7941c44f40830d1b16355dcc0b904c8a4f38b5851f06dedb889d 711 kind=1 cid=clo-f22d4cecf652213c capc=3 argc=1 arity=68
+leaf clo-f22d4cecf652213c 0 "clo-27c0c77702d3889f"
+leaf clo-f22d4cecf652213c 1 "lazy-seq*"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

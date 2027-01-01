@@ -35,7 +35,7 @@
 (defn -with-entries
   "a TreeMap of comparator cmp holding the entries es (already in order)"
   [cmp es]
-  (i/new-object "java.util.TreeMap" {:state (atom {:sorted true :cmp cmp :es (vec es)})}))
+  (i/new-opaque "java.util.TreeMap" {:state (atom {:sorted true :cmp cmp :es (vec es)})}))
 
 (defn -range
   "the entries of this between from and to (nil: unbounded), each end inclusive or not"
@@ -68,7 +68,7 @@
            ([] (am/-new "java.util.TreeMap" true nil))
            ([x] (cond (nil? x) (am/-new "java.util.TreeMap" true nil)
                       (-comparator? x) (am/-new "java.util.TreeMap" true x)
-                      (= (get x :vs-type) "java.util.TreeMap") (-with-entries (-cmp x) (-es x))
+                      (= (i/class-name-of x) "java.util.TreeMap") (-with-entries (-cmp x) (-es x))
                       :else (am/-from "java.util.TreeMap" true nil x))))
    :methods
    {"comparator"      (fn [this] (-cmp this))

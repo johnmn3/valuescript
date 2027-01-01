@@ -1,0 +1,10 @@
+<
+vs.core/coll-nth-oob
+vs.core/num-equals
+vs.core/num-long
+vs.core/prog-h-tr-done
+vs.core/rt-arr-kind
+vs.core/rt-idx
+vs.core/rt-seqat
+vs.core/rt-seqn
+vs.macros/defn-core

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.interop/-object-text
+source src/vs/interop.vs
+span sha256:448410297364affd4c587fb07107b3149e1354c3ec0ffb51afe6f5bc198db5d0 161
+module fn fn.wasm sha256:3eca0b3c4e3565a42599cbf51f71338ce2e15285066816b663fcbe2d51b1481b 1295 kind=1 arity=67
+leaf fn 0 "#object["
+leaf fn 1 " 0x"
+leaf fn 2 "vs.interop/-java-hash"
+leaf fn 3 "number-negative?"
+leaf fn 4 ""
+leaf fn 5 "quot"
+leaf fn 6 "0123456789abcdef"
+leaf fn 7 "subs"
+leaf fn 8 "str"
+leaf fn 9 "values-equal"
+leaf fn 10 " "
+leaf fn 11 "]"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t1 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t5 :long t3] [:Arith :sub :long [:or :nil t0] t6] [:Arith :sub t5 t4 :long] [:Join :long t7 t8] [:Join :long t8 t9] [:Join :long t9 t1] [:Join t10 :long t7] [:Join t11 t3 t5] [:Join t2 t1 t11] [:Join t6 [:or :nil t0] t10] [:Seqable [:or :nil t0] t12]] [:fn [[[:or :nil t0] :string :string] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/-object-text" ["x" "cn" "s"] [1 :any "no-axiom str"]]
+cost none :any 1
+layout value collection
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

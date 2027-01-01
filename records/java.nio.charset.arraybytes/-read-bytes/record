@@ -1,0 +1,48 @@
+vs-record 1
+name java.nio.charset.arraybytes/-read-bytes
+source src/java/nio/charset/arraybytes.vs
+span sha256:34873c56ea8cab632177f45d39b3af95902d0b3ccdd2a3d9dee8979dd806432c 368
+module meta meta.wasm sha256:16bbbda3de419f9cc02100310b6586a630a185d4d2f73c77e36b416ecb6dc2ca 1102 kind=0
+module fn fn.wasm sha256:1a53ae2572e849a79cf4f6c21b6aa521eee994778f921526a38511f1a3597d5c 2764 kind=1 arity=67
+leaf meta 0 "java.nio.charset.arraybytes/-read-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "java.nio.charset.arraybytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-read-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the `n` bytes of the byte[] `a` from `from` as a byte string written into one block; n at most 32,768"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01from"
+leaf meta 17 "\x01long"
+leaf meta 18 "\x01n"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "java.nio.charset.arraybytes/__vs-rt-strleaf"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "java.nio.charset.arraybytes/-byte-strs"
+leaf fn 4 "lookup-value"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/rt-nth-ix"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "java.nio.charset.arraybytes/__vs-rt-strput"
+leaf fn 10 "vs.core/rt-strleaf-done"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-strleaf-done"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.charset.arraybytes/-read-bytes" ["a" "from" "n"] [1 :loop [["a'1" [2 :var "a"]] ["from'1" [3 :any "no-axiom vs.core/num-long"]] ["n'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "out" [6 :call "java.nio.charset.arraybytes/__vs-rt-strleaf" [7 :var "n'1"]] [8 :any "op do"]]]]
+cost none :any 3
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/maxslot
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f2e393e84424ce0248737ac251cef7326d4b70d0e9a65c0de6b31459af834dad 615
-module kbody k1.body sha256:e6f9aac3768adef6b78a14b395b161008ff875b1dabe4e5fc804256490b8bfa1 193 mode=k1
+module kbody k1.body sha256:73180b724a9901f543d0d67c44f9bf2f8aff3a3c37d81d1bdb5ecf6ffc70cdd6 193 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

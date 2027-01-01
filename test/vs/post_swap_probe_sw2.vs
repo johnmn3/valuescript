@@ -1,5 +1,5 @@
 (ns post-swap-probe-sw2)
-(defn t [label f] (println label (try (pr-str (f)) (catch :default e (str "THROWS " (ex-message e))))))
+(defn t [label f] (println label (try (pr-str (f)) (catch :default e (println label "THROWS" (ex-message e)) (System/exit 1)))))
 (t "swap vec conj" (fn [] (let [a (atom [])] (swap! a conj 1) @a)))
 (t "swap set conj" (fn [] (let [a (atom #{})] (swap! a conj 1) @a)))
 (t "swap list conj" (fn [] (let [a (atom '())] (swap! a conj 1) @a)))

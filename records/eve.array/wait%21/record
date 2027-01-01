@@ -4,7 +4,7 @@ source vendor/eve/src/eve/array.cljc
 span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
 module meta meta.wasm sha256:536157947d91fce1e27987ff062a0cae41c3c20fc442119d0548183e4b6aeb11 976 kind=0
 module fn fn.wasm sha256:960e49e002e7e749e411d53d73da35dba56ef908efe826e5820a0b98bffcc124 554 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:412b957ef432ee007aaaa888ad3a5fc3372f952fd4d60f5bad0d03b730870a49 3699 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:985e8d81a518accf8d6b70e20c042d0960852fd842beedf7cbf9df5fd78674ad 3633 kind=1 arity=68
 leaf meta 0 "eve.array/wait!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,7 +57,7 @@ leaf fn.1 26 "number?"
 leaf fn.1 27 "eve.slab-io/domains"
 leaf fn.1 28 "deref"
 leaf fn.1 29 "mmap/i32"
-leaf fn.1 30 "vs.core/rt-nth-door"
+leaf fn.1 30 "vs.core/rt-nth-ix"
 leaf fn.1 31 "vs.core/prog--nth--2"
 leaf fn.1 32 "eve.deftype-proto.alloc/-sio-mem-region"
 leaf fn.1 33 "nth"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/wait!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

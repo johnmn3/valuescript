@@ -1,0 +1,43 @@
+vs-record 1
+name eve.map/__form66.1
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+order 4
+module meta meta.wasm sha256:fe98d75a8dec018105dcf3b412bc1f0c8a98a28fa4531be178c56107ca195353 1444 kind=0
+leaf meta 0 "eve.map/EveHashMap"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:type-id"
+leaf meta 3 "\x02:name-hash"
+leaf meta 4 "\x02:type-tag"
+leaf meta 5 "eve/EveHashMap"
+leaf meta 6 "\x02:total-size"
+leaf meta 7 "\x02:type-key"
+leaf meta 8 "\x02:storage"
+leaf meta 9 "\x02:slab"
+leaf meta 10 "\x02:fields"
+leaf meta 11 "\x02:size"
+leaf meta 12 "\x02:offset"
+leaf meta 13 "\x02:cached?"
+leaf meta 14 "\x02:sym"
+leaf meta 15 "\x01cnt"
+leaf meta 16 "\x02:int32"
+leaf meta 17 "zipmap"
+leaf meta 18 "with-meta"
+leaf meta 19 "\x02:derive"
+leaf meta 20 "\x02:type-class"
+leaf meta 21 "\x02:primitive"
+leaf meta 22 "\x02:type-hint"
+leaf meta 23 "\x02:name"
+leaf meta 24 "cnt"
+leaf meta 25 "\x02:mutability"
+leaf meta 26 "\x02:immutable"
+leaf meta 27 "vs.core/rt-ds-lit"
+leaf meta 28 "vs.core/rt-ds-put"
+leaf meta 29 "vs.core/rt-kvmap-ds"
+leaf meta 30 "\x01root-off"
+leaf meta 31 "root-off"
+leaf meta 32 "vs.core/rt-vec-lit"
+leaf meta 33 "\x02:record/portable?"
+leaf meta 34 "eve.deftype.registry/register-host-type!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

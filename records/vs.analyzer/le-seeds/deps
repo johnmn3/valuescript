@@ -1,0 +1,15 @@
++
+<
+form-count
+form-nth
+reader-symbol-name
+vs.analyzer/f1-local?
+vs.analyzer/f1-locals0
+vs.analyzer/le-feeds-ok?
+vs.analyzer/le-operand?
+vs.analyzer/zh-binds?
+vs.analyzer/zh-half
+vs.analyzer/zl-plain?
+vs.analyzer/zl-with
+vs.macros/add-binding-locals
+vs.macros/defn-core

@@ -1,0 +1,9 @@
+#!/bin/bash
+# seq.sh <label> <image|-> <dir of step folders 1,2,3…>: `vs run m.vs` in one folder, its files replaced by each step's; the compile's work folder kept
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$S/bench/after; L=$1; W=/dev/shm/sq-$L; rm -rf "/dev/shm/sq-${L:?}"; mkdir -p $W/u $W/w $W/p $W/keep
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/nat/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS VS_SOURCE_DIR; [ $2 = - ] || export VS_CLI_SESSION_IMAGE=$2; export PATH=$S/bench/cc-guard:$PATH; cd $W/p; export PWD=$W/p
+for d in $(ls $3 | sort -n); do cp -r $3/$d/. $W/p/; s=$(date +%s%N)
+ ( while :; do for f in /root/.cache/vs/run-records/*/*m.vs/work; do [ -e $f/harvest.rows ] && [ ! -e $W/keep/$d ] && cp -r $f $W/keep/$d; done; sleep 0.05; done ) & k=$!
+ timeout 200 $T/bin/vs run m.vs > $W/$d.out 2> $W/$d.err; echo "step $d exit $? $(( ($(date +%s%N)-s)/1000000 )) ms: $(head -c 200 $W/$d.out | tr '\n' ' ') $(grep -aE '^RECORDS|TRIP' $W/$d.err | head -3 | cut -c1-240)"; kill $k; done

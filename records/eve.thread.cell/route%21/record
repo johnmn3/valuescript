@@ -3,7 +3,7 @@ name eve.thread.cell/route!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:dc8d2014a5a3d2b751bb51f211db355ceb6d18e57ec5a7d05fe59aad5a114839 779
 module meta meta.wasm sha256:ba3bbd2a698d742e9f9d3628ce80cfddf4a8382622754cf58ed0c1ec43dc777c 1262 kind=0
-module fn fn.wasm sha256:91311267d3f33bd1fafe146b3fb756d52ab5ccb00cf1fa5811cf632d56f0fc46 4510 kind=1 arity=67
+module fn fn.wasm sha256:6909be2c0574f6646f299b88583f797ddbbd69205ba3f1fcc4afb133cb9e9218 4487 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/route!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,13 +61,14 @@ leaf fn 34 "vs.core/rt-vec-ds"
 leaf fn 35 "\x02:members"
 leaf fn 36 "contains?"
 leaf fn 37 "\x02:pool"
-leaf fn 38 "conj"
-leaf fn 39 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 40 "vs.core/num-add"
-leaf fn 41 "mmap/notify!"
-leaf fn 42 "eve.thread.cell/routed"
-leaf fn 43 "swap!"
-leaf fn 44 "vs.core/num-mul"
+leaf fn 38 "vs.core/rt-get-long"
+leaf fn 39 "conj"
+leaf fn 40 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 41 "vs.core/num-add"
+leaf fn 42 "mmap/notify!"
+leaf fn 43 "eve.thread.cell/routed"
+leaf fn 44 "swap!"
+leaf fn 45 "vs.core/num-mul"
 inline eve.thread-host/self
 inline eve.thread-host/send!
 inline eve.thread.cell/now
@@ -76,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/route!" ["e" "to" "pool-desc"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

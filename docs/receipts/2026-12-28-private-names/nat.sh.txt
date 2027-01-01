@@ -1,0 +1,5 @@
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+S=/tmp/claude-0/s/034846819771/scratchpad; source /home/user/k6logs/env; mkdir -p /dev/shm/nat/u /dev/shm/nat/w
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=/dev/shm/nat/u,workdir=/dev/shm/nat/w /root/.cache || exit 9
+s=$SECONDS; A=$S/bench/after/src/engine/aot; export VS_AOT_DIR=$A VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+timeout 1500 $A/out/vs-aot --build $1 2>&1 | tail -6 | cut -c1-300; echo "rc ${PIPESTATUS[0]} $((SECONDS-s)) s"; du -sm /dev/shm/nat/u; echo NAT-END

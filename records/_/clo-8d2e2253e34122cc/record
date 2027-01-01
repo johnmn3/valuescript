@@ -1,0 +1,25 @@
+vs-record 1
+name clo-8d2e2253e34122cc
+source src/java/util/AbstractCollection.vs
+span sha256:108df869698db0e31921b3aff26dc014b6ee20b0827b9e26f5f95d26ce5e061f 1363
+module clo-8d2e2253e34122cc clo-8d2e2253e34122cc.wasm sha256:e1a05e552b6c904c910ae59efe78727918544a190fcb33929ddf737c33d2b967 980 kind=1 cid=clo-8d2e2253e34122cc capc=0 argc=2 arity=66
+leaf clo-8d2e2253e34122cc 0 "java.util.RandomAccess"
+leaf clo-8d2e2253e34122cc 1 "vs.interop/instance-of?"
+leaf clo-8d2e2253e34122cc 2 "get"
+leaf clo-8d2e2253e34122cc 3 "vs.interop/invoke"
+leaf clo-8d2e2253e34122cc 4 "nth"
+leaf clo-8d2e2253e34122cc 5 " not supported on this type: "
+leaf clo-8d2e2253e34122cc 6 "vs.interop/class-name-of"
+leaf clo-8d2e2253e34122cc 7 "[.$]"
+leaf clo-8d2e2253e34122cc 8 "vs--regex"
+leaf clo-8d2e2253e34122cc 9 "clojure.string/split"
+leaf clo-8d2e2253e34122cc 10 "last"
+leaf clo-8d2e2253e34122cc 11 "str"
+leaf clo-8d2e2253e34122cc 12 "\x02:vs-type"
+leaf clo-8d2e2253e34122cc 13 "java.lang.UnsupportedOperationException"
+leaf clo-8d2e2253e34122cc 14 "\x02:message"
+leaf clo-8d2e2253e34122cc 15 "\x02:cause"
+leaf clo-8d2e2253e34122cc 16 "vs.core/rt-kvmap-own"
+leaf clo-8d2e2253e34122cc 17 "throw-error"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

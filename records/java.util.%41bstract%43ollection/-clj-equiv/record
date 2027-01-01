@@ -1,0 +1,46 @@
+vs-record 1
+name java.util.AbstractCollection/-clj-equiv
+source src/java/util/AbstractCollection.vs
+span sha256:3756673bf5821219768dbc8ee94531a4668c4d2e0dd1564504f6b57177df59d4 398
+module fn fn.wasm sha256:76c54ae97f09529a129927498c13d6a167bf733c1e4f057fd1e8d4f06814ff47 5201 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "string?"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "equals"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "true?"
+leaf fn 10 "java.util.List"
+leaf fn 11 "vs.interop/instance-of?"
+leaf fn 12 "sequential?"
+leaf fn 13 "vs.interop/class-name-of"
+leaf fn 14 "#"
+leaf fn 15 "toArray"
+leaf fn 16 "str"
+leaf fn 17 "vs.interop/-methods"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "contains?"
+leaf fn 21 "vs.interop/find-method*"
+leaf fn 22 "vs.core/rt-win-open"
+leaf fn 23 "vs.core/rt-win-q1"
+leaf fn 24 "vs.core/rt-win-q2"
+leaf fn 25 "assoc"
+leaf fn 26 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 27 "vec"
+leaf fn 28 "entrySet"
+leaf fn 29 "vector?"
+leaf fn 30 "seq"
+leaf fn 31 "values-equal"
+leaf fn 32 "java.util.Set"
+leaf fn 33 "set?"
+leaf fn 34 "set"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Get t1 [:key :vs-type] t3] [:Join [:or :nil t0] [:vec t4] t5] [:Join [:tuple] t6 t7] [:Join [:vec [:any :apply-unknown]] t5 t8] [:Join [:vec [:any :apply-unknown]] t8 t6] [:Seqable [:or :nil t0] t4] [:Seqable t7 t9]] [:fn [[[:or :nil t0] t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.AbstractCollection/-clj-equiv" ["this" "o"] [1 :if [2 :call "java.util.AbstractCollection/-shim?" [3 :var "o"]] [4 :any "no-axiom true?"] [5 :if [6 :call "vs.interop/instance-of?" [7 :const :other] [8 :var "this"]] [9 :let "and__0" [10 :any "no-axiom sequential?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]] [15 :if [16 :call "vs.interop/instance-of?" [17 :const :other] [18 :var "this"]] [19 :let "and__0'1" [20 :any "no-axiom set?"] [21 :if [22 :var "and__0'1"] [23 :any "no-axiom ="] [24 :var "and__0'1"]]] [25 :any "no-axiom true?"]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -15,7 +15,7 @@
 (defn -cmp [this] (get (as/-st this) :cmp))
 
 (defn -with-elements [cmp es]
-  (i/new-object "java.util.TreeSet" {:state (atom {:sorted true :cmp cmp :es (vec es)})}))
+  (i/new-opaque "java.util.TreeSet" {:state (atom {:sorted true :cmp cmp :es (vec es)})}))
 
 (defn -elem-at [this x mode]
   (let [es (-es this) n (tm/-nav es (-cmp this) x mode)] (if (nil? n) nil (first (nth es n)))))
@@ -28,7 +28,7 @@
     (if (empty? es) nil (let [x (first (f es))] (as/-remove! this x) x))))
 
 (defn -range [this from fi to ti]
-  (tm/-range {:vs-type "java.util.TreeMap" :state (get this :state)} from fi to ti))
+  (tm/-range (i/new-opaque "java.util.TreeMap" {:state (i/field this :state)}) from fi to ti))
 
 (i/register-class! "java.util.TreeSet"
   {:super "java.util.AbstractSet"
@@ -38,7 +38,7 @@
            ([] (as/-new "java.util.TreeSet" true nil))
            ([x] (cond (nil? x) (i/throw! "java.lang.NullPointerException" nil)
                       (tm/-comparator? x) (as/-new "java.util.TreeSet" true x)
-                      (= (get x :vs-type) "java.util.TreeSet") (-with-elements (-cmp x) (-es x))
+                      (= (i/class-name-of x) "java.util.TreeSet") (-with-elements (-cmp x) (-es x))
                       :else (as/-from "java.util.TreeSet" true nil x))))
    :methods
    {"comparator"     (fn [this] (-cmp this))

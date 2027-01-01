@@ -294,16 +294,18 @@ def http(port, path, method="GET", body=None, headers=None, timeout=60):
 
 class WsClient:
     """a minimal RFC 6455 client (python3 standard library only) on 127.0.0.1:<port><path>: the upgrade, text frames out
-    (masked, as a client's must be) and in. status is the upgrade's HTTP status (101 when accepted); recv(timeout) is the
-    next text message, None on a timeout or a close (closed then holds the close code)"""
+    (masked, as a client's must be) and in. status is the upgrade's HTTP status (101 when accepted) and head its answer's
+    status line and headers; a refused one's body is buf. recv(timeout) is the next text message, None on a timeout or a
+    close (closed then holds the close code)"""
 
-    def __init__(self, port, path, timeout=30):
+    def __init__(self, port, path, timeout=30, headers=None):
         import base64
         import socket
         self.s = socket.create_connection(("127.0.0.1", port), timeout=timeout)
         key = base64.b64encode(os.urandom(16)).decode()
+        more = "".join("%s: %s\r\n" % kv for kv in (headers or {}).items())
         self.s.sendall(("GET %s HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
-                        "Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n\r\n" % (path, port, key)).encode())
+                        "Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n%s\r\n" % (path, port, key, more)).encode())
         head = b""
         while b"\r\n\r\n" not in head:
             c = self.s.recv(4096)
@@ -311,9 +313,13 @@ class WsClient:
                 break
             head += c
         head, _, self.buf = head.partition(b"\r\n\r\n")
+        self.head = head.decode("latin-1")
         line = head.split(b"\r\n", 1)[0].decode("latin-1")
         self.status = int(line.split()[1]) if len(line.split()) > 1 else 0
         self.closed = None
+        if self.status != 101:
+            n = [ln.split(":", 1)[1] for ln in self.head.split("\r\n") if ln.lower().startswith("content-length:")]
+            self._need(int(n[0]) if n else 0, time.monotonic() + timeout)
 
     def send(self, text, op=1):
         import struct

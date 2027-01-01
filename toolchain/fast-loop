@@ -30,6 +30,7 @@
 # only on GREEN. Rows and the session's stderr stay in <work-dir> (default vs/.work/fast-loop, emptied first).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+[ "$VS" -ef "$HERE/.." ] || { echo "fast-loop: $VS is not the checkout this script lies in: start it through one named vs (vs build makes .work/layout)" >&2; exit 2; }
 . "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 IMG="$(cd "$(dirname "${1:?usage: fast-loop <dev-image.wasm> [<work-dir>]}")" && pwd)/$(basename "$1")"
 [ -s "$IMG" ] || { echo "fast-loop: no dev image $IMG" >&2; exit 2; }

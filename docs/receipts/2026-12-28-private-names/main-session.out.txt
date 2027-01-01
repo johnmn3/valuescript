@@ -1,0 +1,19 @@
+FAIL five functions, five names: #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+ok   the file compiled again
+FAIL form by form: #{"hbk.a/inner#45068800" "lfn02aef480" "lfn02b0cb40" "lfn02aa31c0" "lfn02aef140"}, not #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+FAIL form by form, after another file's forms: #{"lfn02aad1c0" "lfn02afcb40" "hbk.a/inner#45124096" "lfn02afce00" "lfn03650100"}, not #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+ok   two sessions at once, the first
+FAIL two sessions at once, the second: #{"hbk.a/inner#45068800" "lfn02aef480" "lfn02b0cb40" "lfn02aa31c0" "lfn02aef140"}, not #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+FAIL f's own names are two: #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+FAIL a sibling more: #{"lfn02af4c40" "lfn02a981c0" "lfn02aeeec0" "lfn02af16c0" "lfn02af50c0" "hbk.a/inner#45083200"}; f's before #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}, the others' #{"lfn02b02300" "hbk.a/inner#45025856" "lfn02b06140"}
+FAIL the siblings the other way round: #{"lfn02a64980" "lfn02af1300" "lfn02ac41c0" "hbk.a/inner#45074944" "lfn02af1880"}; f's before #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}, the others' #{"lfn02b02300" "hbk.a/inner#45025856" "lfn02b06140"}
+FAIL a sibling less: #{"lfn02af1240" "lfn02aa29c0" "hbk.a/inner#45068800" "lfn02b0cb00"}; f's before #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}, the others' #{"lfn02b02300" "hbk.a/inner#45025856" "lfn02b06140"}
+ok   f as it was
+ok   twelve siblings of one text, twelve names
+FAIL and the same twelve in another session: #{"lfn02af4940" "lfn02af58c0" "lfn02af5bc0" "lfn02af5380" "lfn02af4c00" "lfn02af5600" "lfn02af5100" "lfn02af5e80" "lfn02af6140" "lfn02af6400" "lfn02af4e80" "lfn02af6680"}, then #{"lfn02aef480" "lfn02b096c0" "lfn02b0a400" "lfn02b0ba40" "lfn02b09940" "lfn02b0b780" "lfn02b0acc0" "lfn02aef140" "lfn02b0b500" "lfn02b0aa40" "lfn02b0b240" "lfn02b09e40" "lfn02b0af80" "lfn02b0a700"}
+ok   one text in two namespaces, no name in common
+FAIL the file's forms, and one of them again unchanged: #{"hbk.a/inner#45068800" "lfn02aef480" "lfn02b0cb40" "lfn02aa31c0" "lfn02aef140"}, not #{"lfn02ae41c0" "lfn02af1540" "hbk.a/inner#45079360" "lfn02a839c0" "lfn02af1880"}
+FAIL a form replaced and brought back: two more names: #{"lfn02aef140" "lfn02aff040" "lfn02aef480" "lfn02afed80"}
+FAIL the number's key has a mark no other key has: form_nth nil, fn_key nil
+RESULT: FAIL (12)
+exit 1

@@ -1,0 +1,14 @@
+ok   k answers
+ok   k names
+ok   k a answers
+ok   k a names
+FAIL a b answers: :a1 :a1, not :a1 :b1 (exit 0) 
+FAIL a b names: in two definitions lfn02af8040 lfn02af8840
+ok   k m answers
+ok   k m names
+ok   k m a answers
+ok   k m a names
+FAIL k a b answers: :k1 :a1 :a1, not :k1 :a1 :b1 (exit 0) 
+FAIL k a b names: in two definitions lfn02afb040 lfn02afb840
+RESULT: FAIL (4)
+exit 1

@@ -1058,7 +1058,8 @@ The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
 the archaeology was written: `esc-zh-loop` (`src/vs/analyzer.vs:6618-6645`, "THE CELL'S COLLECTION IS ZH'S") hands
 ESC's carried loop to ZH, and `test/vs/escape_analysis_test.vs` pins `q-vdot`, `q-mb7` and `q-mb7-direct` under 20,000
 allocations for 10,000 conj (`a-collection-cell-is-a-transient`, `a-let-exit-is-local`). What still misses is modi as
-it is written (`src/engine/emit-c/modc-vs/modi.vs`, namespace `modvs.modi`): its per-function state is built by a
+it is written (`0433c035507:src/engine/emit-c/modc-vs/modi.vs`, namespace `modvs.modi`; removed after that commit, when
+the systems-ValueScript translator replaced it): its per-function state is built by a
 constructor call, `F (assoc (new-fn M idx ty locs) :writes …)` (modi.vs:939, `new-fn` at :472), not a map literal in the
 let (THE CELL MAP requires a map literal, `(if (form-map? v)` at analyzer.vs:6583). It is threaded through the 34
 helpers whose parameter vector starts `[F` (grep of modi.vs) and a `step` of 194 lines (modi.vs:731-924), which THE
@@ -1363,7 +1364,7 @@ the same probe pair as the rest. Everything that changes what the analyzer emits
 step 5's kernel half (the summary transport) needs a **landing** and is shared with unit 1.
 
 1. **Measure** (rule 18). On the shipped pair: the allocation pins of `escape_analysis_test.vs` and the museum c16 rows
-   (§5); `VS_ESC_TRACE=1` over `src/engine/emit-c/modc-vs/modi.vs` to record which lets ESC refuses and why (the
+   (§5); `VS_ESC_TRACE=1` over `0433c035507:src/engine/emit-c/modc-vs/modi.vs` to record which lets ESC refuses and why (the
    census this unit must move); whether the q-vol / cell-map / v1 / v7 / mb7 probe files still exist anywhere (the
    archaeology's are not in this tree — NOT VERIFIED where they live). No code. Output: rows in
    `docs/receipts/2026-12-11-type-system-phase0/` (the coordinator's) or this unit's own receipt.

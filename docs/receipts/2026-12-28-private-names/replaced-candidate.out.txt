@@ -1,0 +1,23 @@
+cand-small on 4ad245b11, 2:56:22 AM ET
+ok k:k1: printed ':k1', wanted ':k1', exit 0, 39745 ms
+   k: lfn027f2dc0 lfn027f3100 
+ok k:k1,a:a1: printed ':k1 :a1', wanted ':k1 :a1', exit 0, 48740 ms
+   k: lfn027f2dc0 lfn027f3100 
+   a: lfn027f97c0 lfn027fa000 
+FAIL a:a1,b:b1: printed ':a1 :a1', wanted ':a1 :b1', exit 0, 38119 ms
+   a: lfn027f97c0 lfn027fa000 
+   b: lfn027f97c0 lfn027fa000 
+END
+cand-swap on 4ad245b11, 2:58:29 AM ET
+ok k:k1,m:m1: printed ':k1 :m1', wanted ':k1 :m1', exit 0, 39868 ms
+   k: lfn027f35c0 lfn027f3900 
+   m: lfn02803640 lfn02803d00 
+ok k:k1,m:m1,a:a1: printed ':k1 :m1 :a1', wanted ':k1 :m1 :a1', exit 0, 37552 ms
+   k: lfn027f35c0 lfn027f3900 
+   m: lfn02803640 lfn02803d00 
+   a: lfn027fbfc0 lfn027fc840 
+FAIL k:k1,a:a1,b:b1: printed ':k1 :a1 :a1', wanted ':k1 :a1 :b1', exit 0, 38695 ms
+   k: lfn027f35c0 lfn027f3900 
+   a: lfn027fbfc0 lfn027fc840 
+   b: lfn027fbfc0 lfn027fc840 
+END

@@ -3,7 +3,7 @@ name eve.net.ed25519/verify
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:07caebfbaecd4d27906a27132a815773810cc183f9e7b40523a61dac9a3eec35 538
 module meta meta.wasm sha256:d641191e88871de9ed09120cf5cfdde06471125b350f4bbb8932940b89941629 976 kind=0
-module fn fn.wasm sha256:06c3744ba30a4860a5b65b016123db64f0ce316964db58661ebc569d223ec650 5467 kind=1 arity=67
+module fn fn.wasm sha256:e8f5c287acbad16f042b7858e9c7ce970154fff4d2e21d09fd9d4cf3ca7f6053 5321 kind=1 arity=67
 leaf meta 0 "eve.net.ed25519/verify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "eve.net.ed25519/unpack25519"
 leaf fn 4 "eve.net.ed25519/pack25519"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/rt-nth-ix"
+leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/prog--nth--2"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "assoc"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/verify" ["pub" "msg" "sig"] [1 :let "pub'1" [2 :any "no-axiom vec"] [3 :let "sig'1" [4 :any "no-axiom vec"] [5 :any "no-axiom boolean"]]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

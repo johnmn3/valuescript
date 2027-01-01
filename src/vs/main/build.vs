@@ -248,16 +248,44 @@
       (vec (concat [(interp ctx) "--promote" (or (env ctx "VS_PROMOTE") "1000") "--wasm" module] opts [ir module] args))
       (vec (concat [(aot ctx)] opts [module] args)))))
 
+(declare refuse-unread!)
+
 (defn guest-env-args
   "guest_env_args: --env pairs of the switches the guest reads with System/getenv, each only when set: VS_UNI_FRAME,
    then THE COMPILER'S SWITCHES (scripts/mesh-fast GUEST_SWITCHES). VS_T1 (jit_wasm.vs w5-f3-read-mask, lever T1) is one:
    MEASURED before (2026-12-03, pair 08eb915035051988) a `VS_T1=1 vs compile` of bench rows wrote a module byte-equal to
    the compile without it — the guest never saw the switch — and VS_T1=1 test runs exercised nothing of T1."
   [ctx]
+  (refuse-unread! ctx)
   (vec (mapcat (fn [n] (when-let [v (env ctx n)] ["--env" (str n "=" v)]))
                ["VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h"
-                "VS_F3r" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC"
-                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_T1"])))
+                "VS_F3r" "VS_RUNG" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC"
+                "VS_F6" "VS_F6_FWD" "VS_T1" "VS_F3j" "VS_BYTEROW"
+                "VS_F3i" "VS_PAR" "VS_PAR_TRACE" "VS_ZH" "VS_SBV" "VS_KSR" "VS_ESC_TRACE" "VS_ZL" "VS_OWN" "VS_OWN_TRACE" "VS_PASS_TRACE" "VS_F6_ROUTE_U" "VS_TYPES" "VS_TYPES_TRACE" "VS_TYPES_EXACT"
+                "VS_TYPES_STAT" "VS_TYPES_LIVE"])))
+
+(def late-switches
+  "the switches the compiler reads (analyzer.vs) that the front handed over from 2026-12-26 on: in a cache key only when set, so
+   the keys of a compile that sets none are what they were. Before (read here 2026-12-25; seen for VS_ESC_TRACE 2026-12-11): VS_PAR=0 and seven
+   more that the wasmtime launcher hands over changed nothing and said nothing; eleven more (VS_F3i, VS_ZL to the end) no launcher
+   handed over"
+  ["VS_F3i" "VS_PAR" "VS_PAR_TRACE" "VS_ZH" "VS_SBV" "VS_KSR" "VS_ESC_TRACE" "VS_ZL" "VS_OWN" "VS_OWN_TRACE" "VS_PASS_TRACE" "VS_F6_ROUTE_U" "VS_TYPES" "VS_TYPES_TRACE" "VS_TYPES_EXACT"
+   "VS_TYPES_STAT" "VS_TYPES_LIVE"])
+
+(def unread-switches
+  "switches this front handed over, or kept in its keys, that no compiler source reads any more: set, one would change nothing
+   (VS_STAB_VEC is not one: a program's own runtime reads it, program_runtime.vs pscr_promote_core)"
+  ["VS_F2" "VS_F4" "VS_F6_LINES" "VS_LINEVIEW" "VS_ROW"])
+
+(defn refuse-unread!
+  "A switch that would change nothing is refused by its name, never ignored (exit 2): two builds compared under it would be one."
+  [ctx]
+  (when-let [n (first (filter (fn [n] (env ctx n)) unread-switches))]
+    (die (str n " is set, and this compiler reads no such switch: it would change nothing (unset it)") 2))
+  (when (= "0" (env ctx "VS_EVE_STREAM"))
+    (die "VS_EVE_STREAM=0 is set, and this command never compiles the vendored eve from its sources: it would change nothing (unset it)" 2)))
+
+(defn- late-key [ctx] (refuse-unread! ctx) (str/join (keep (fn [n] (when-let [v (env ctx n)] (str " " n "=" v))) late-switches)))
 
 (def guest-switches
   ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG"
@@ -423,14 +451,25 @@
   [libs more]
   (reduce (fn [v l] (if (some (fn [x] (= x l)) v) v (conj v l))) libs more))
 
+(defn- composed-chain
+  "The library sources a program composes: its require chain (lib-chain), then what THE CLJS PRELUDE adds for a
+   ClojureScript program's spellings (cljs-libs: `js/document` brings src/vs/dom.vs, and eve.dom behind it), which no
+   require names."
+  [ctx file]
+  (let [libs (c/lib-chain ctx file)]
+    (dedupe-into libs (j/cljs-libs ctx (into [file] libs)))))
+
 (defn- served-stream-reached?
   "Does the file's chain compose a source of a vendored family the served stream carries — eve's tree, cohost's or
-   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2)."
+   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2). THE CLJS PRELUDE's
+   sources count: MEASURED before (2026-12-24, test/cljs/dom_test.cljs), a program that spells js/document and requires
+   nothing was read as reaching no eve, so eve's sources were composed and the compile stopped at the first of eve's
+   own macros: `X 2 0 2881 macroexpand: the macro eve.host/defcore is not loaded`."
   [ctx file]
   (let [v (:vsroot ctx)
         fams [(str v "/vendor/eve/") (str v "/vendor/cohost/") (str v "/vendor/cohost-core/")]]
     (boolean (and (not (env ctx "VS_EVE_ROOT"))
-                  (some (fn [p] (some (fn [f] (str/starts-with? p f)) fams)) (c/lib-chain ctx file))))))
+                  (some (fn [p] (some (fn [f] (str/starts-with? p f)) fams)) (composed-chain ctx file))))))
 
 (defn macro-live?
   "macro_live: does the text hold a `(defmacro` form its read keeps — not in a `;` comment, a string or a regex
@@ -1153,7 +1192,7 @@
   [ctx pre-text b]
   (str (cache-home ctx) "/vs-hosts/lib-stream/"
        (.slice (sha256-hex (str "lib-v1\n" (sha-line ctx (artifact ctx))
-                                (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
+                                (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) (late-key ctx) "\n"
                                 (sha256-hex (.slice pre-text 0 b)) "  -\n"
                                 ;; THE OVERFLOW MODE (ovf-words): a throw compile's libraries are another stream.
                                 ;; Nothing for the default, so every stream minted before the mode keeps its key
@@ -1427,7 +1466,7 @@
                   x)]
       (trace
        (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
-        (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
+        (let [rest (composed-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
               re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
               macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
@@ -2122,7 +2161,7 @@
           " unres=" (or (env ctx "VS_UNRESOLVED") "warn") "\n"
           ;; THE MESH LINK: a compile that asks for the link's threads output is another entry
           (if (= "1" (env ctx "VS_LINK_MESH")) "mesh-link\n" "")
-          "switches" (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
+          "switches" (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) (late-key ctx) "\n"
           ;; the map's `sources` names the file as the output's directory reaches it, so that name is the module's too
           (if (not= "0" (env ctx "VS_SOURCEMAP")) (str "map-source=" smsrc "\n") "")))))
 

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.interop/-clojure-view
+source src/vs/interop.vs
+span sha256:626b744b01bd7b10d2d8dc7f65f9ff4272539021eb55ae1f24b8549aa82e2cd6 463
+module fn fn.wasm sha256:5ce60c32f6b50ed9e0382f8145464ec0adf90fbb50d27befc90436d89eb2a959 1357 kind=1 arity=66
+leaf fn 0 "vs.interop/-views"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "vs.interop/-clojure-view*"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "assoc-in"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 11 "false?"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/-clojure-view" ["cn" "mname"] [1 :let "views" [2 :any "no-axiom get"] [3 :let "hit" [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :any "no-axiom get"]] [8 :if [9 :any "no-axiom nil?"] [10 :let "f" [11 :call "vs.interop/-clojure-view*" [12 :var "cn"] [13 :var "mname"]] [14 :any "op do"]] [15 :if [16 :any "no-axiom false?"] [17 :const nil] [18 :var "hit"]]]]]]
+cost none :any 2
+layout value
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,29 @@
+vs-record 1
+name eve.set/__form50.4
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+order 7
+module meta meta.wasm sha256:af74e0546096fbc1390dde90ea0d59fe4d8157f8dd2ed58276e379870e2f0536 953 kind=0
+leaf meta 0 "eve.set/EveHashSet"
+leaf meta 1 "\x02:name"
+leaf meta 2 "\x02:keyword"
+leaf meta 3 "\x02:type-class"
+leaf meta 4 "\x02:type-hint"
+leaf meta 5 "\x02:mutability"
+leaf meta 6 "\x02:offset"
+leaf meta 7 "cnt"
+leaf meta 8 "\x02:cnt"
+leaf meta 9 "\x02:primitive"
+leaf meta 10 "int32"
+leaf meta 11 "\x02:immutable"
+leaf meta 12 "zipmap"
+leaf meta 13 "root-off"
+leaf meta 14 "\x02:root-off"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:generated-by"
+leaf meta 17 "\x02:cached-derivations"
+leaf meta 18 "\x02:proto-deftype"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "eve.flat.sister/register-sister!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

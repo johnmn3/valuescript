@@ -178,7 +178,7 @@
   ([a b c] (-compare-arrays a b c)))
 
 ;; ── asList: a fixed-size list over the array ──────────────────────────────────────────────────────────────────
-(defn -list-v [this] (vec (get this :array)))
+(defn -list-v [this] (vec (i/field this :array)))
 
 (defn -index-check
   "the JDK's message for an index outside the array (a[k] of Arrays$ArrayList's get / set)"
@@ -190,10 +190,10 @@
   {:super "java.lang.Object"
    :interfaces ["java.util.List" "java.util.RandomAccess" "java.util.Collection" "java.lang.Iterable" "java.io.Serializable"]
    :methods
-   {"size"     (fn [this] (count (get this :array)))
-    "isEmpty"  (fn [this] (= 0 (count (get this :array))))
+   {"size"     (fn [this] (count (i/field this :array)))
+    "isEmpty"  (fn [this] (= 0 (count (i/field this :array))))
     "get"      (fn [this k] (let [v (-list-v this)] (-index-check (count v) k) (nth v k)))
-    "set"      (fn [this k x] (let [a (get this :array)]
+    "set"      (fn [this k x] (let [a (i/field this :array)]
                                 (-index-check (count a) k)
                                 (let [old (nth (vec a) k)] (-writable! a) (aset a k x) old)))
     "contains" (fn [this x] (ac/-contains? (-list-v this) x))
@@ -201,7 +201,7 @@
     "toArray"  (fn ([this] (-list-v this)) ([this t] (-list-v this)))
     "iterator" (fn [this] (it/-over (-list-v this) nil))
     "forEach"  (fn [this f] (doseq [x (-list-v this)] (ac/-fn1 f x "accept")) nil)
-    "sort"     (fn [this c] (-sort-array (get this :array) c) nil)
+    "sort"     (fn [this c] (-sort-array (i/field this :array) c) nil)
     "equals"   (fn [this o] (= (-list-v this) (ac/-items o)))
     "hashCode" (fn [this] (ac/-list-hash (-list-v this)))
     "toString" (fn [this] (ac/-to-string this (-list-v this)))
@@ -220,7 +220,7 @@
    arguments (the JDK's varargs array: set and sort write it)"
   [& xs]
   (let [a (if (and (= 1 (count xs)) (-arr? (first xs))) (first xs) (-array-of xs))]
-    (i/new-object "java.util.Arrays$ArrayList" {:array a})))
+    (i/new-opaque "java.util.Arrays$ArrayList" {:array a})))
 
 (defn stream [& args]
   (i/throw! "java.lang.UnsupportedOperationException" "Arrays.stream: java.util.stream is not carried"))

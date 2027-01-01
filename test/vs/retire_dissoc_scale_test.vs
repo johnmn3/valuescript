@@ -38,4 +38,5 @@
       r4 (run 1000)]
   (println (str "\n  RESULT: "
                 (if (and r1 r2 r3 r4) "PASS — dissoc churn consistent at all sizes"
-                    "FAIL — dissoc churn inconsistency"))))
+                    "FAIL — dissoc churn inconsistency")))
+  (when-not (and r1 r2 r3 r4) (System/exit 1)))   ; `vs test` reads the exit code: until 2026-12-27 a FAIL line ended with 0

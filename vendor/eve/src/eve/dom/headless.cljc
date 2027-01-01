@@ -14,8 +14,9 @@
    properties that reflect attributes (id, className, disabled) and the ones that do not once the user (or a program)
    set them (value, checked, selected), text escaping, void elements, svg children in the svg namespace, selectors
    (tag, #id, .class, [attr], [attr=v], compound, descendant), listeners added once per function, events with
-   preventDefault. NOT modelled: layout, computed style, CSS transitions, HTML parsing (an innerHTML write of markup is
-   kept as text).
+   preventDefault, the session history (pushState, replaceState, back, forward, go, with location and popstate). NOT
+   modelled: layout, computed style, CSS transitions, HTML parsing (an innerHTML write of markup is kept as text),
+   leaving the page (a write to location is an error), hashchange, dot segments in a relative URL.
 
    CALLBACKS: a guest function crosses as a callback id; the model holds a stub and, when the page would call it (a
    listener, an animation frame), files the call. take-calls! hands the filed calls to the guest's host, which runs
@@ -27,7 +28,7 @@
 ;; ---------------------------------------------------------------------------------------------------------------
 ;; the registry
 
-(defonce ^:private st (atom {:objs {} :next 16 :calls [] :t0 nil :raf [] :stubs {}}))
+(defonce ^:private st (atom {:objs {} :next 16 :calls [] :t0 nil :raf [] :tasks [] :stubs {}}))
 
 (defn- now-ms []
   #?(:cljs (js/Date.now) :default (System/currentTimeMillis)))
@@ -240,6 +241,11 @@
                    "HTMLElement"))
       :style "CSSStyleDeclaration"
       :class-list "DOMTokenList"
+      :attributes "NamedNodeMap"
+      :attr "Attr"
+      :dataset "DOMStringMap"
+      :history "History"
+      :location "Location"
       :event "Event"
       :native "Function"
       :callback "Function"
@@ -262,6 +268,18 @@
                                              (when (and v (not (str/blank? k))) [(str/trim k) (str/trim v)])))
                                    (str/split (str text) #";")))))
 
+(defn- kebab "rowId as row-id" [k] (str/replace k #"[A-Z]" (fn [m] (str "-" (str/lower-case m)))))
+
+(defn- camel "row-id as rowId" [k] (str/replace k #"-[a-z]" (fn [m] (str/upper-case (subs m 1)))))
+
+(defn- css-name
+  "the declaration a CSSStyleDeclaration property names: backgroundColor background-color, WebkitMask -webkit-mask,
+   cssFloat float; a name written as in CSS is itself"
+  [k]
+  (if (= "cssFloat" k) "float" (kebab k)))
+
+(defn- decl [s k] (some (fn [[dk dv]] (when (= dk k) dv)) (:decls @s)))
+
 (defn- set-decl! [s k v]
   (swap! s update :decls (fn [ds] (let [ds (filterv (fn [[dk _]] (not= dk k)) ds)]
                                     (if (or (nil? v) (= "" v)) ds (conj ds [k (js-str v)])))))
@@ -273,13 +291,50 @@
         (swap! n assoc :class-list l)
         l)))
 
+(defn- part-of
+  "element n's one object of class k over its attributes (attributes, dataset): live, the same one each time"
+  [n k]
+  (or (get @n k)
+      (let [o (obj {:class k :owner n :nodes {}})]
+        (swap! n assoc k o)
+        o)))
+
+(defn- attr-node
+  "the attribute k of the element whose attributes object is as, as a node; nil when the element has none"
+  [as k]
+  (when (some? (attr (:owner @as) k))
+    (or (get-in @as [:nodes k])
+        (let [a (obj {:class :attr :owner (:owner @as) :name k})]
+          (swap! as assoc-in [:nodes k] a)
+          a))))
+
+(defn- attributes-get [as k]
+  (let [names (mapv first (:attrs @(:owner @as)))
+        i (first (keep-indexed (fn [i _] (when (= k (str i)) i)) names))]
+    (cond (= "length" k) (count names)
+          i (attr-node as (nth names i))
+          :else (or (attr-node as k) ::undefined))))
+
+(defn- attr-get [a k]
+  (let [{:keys [owner] nm :name} @a]
+    (case k
+      ("name" "localName" "nodeName") nm
+      ("value" "nodeValue" "textContent") (or (attr owner nm) "")
+      "ownerElement" owner
+      "nodeType" 2
+      ::undefined)))
+
+(defn- dataset-names [d] (vec (keep (fn [[k _]] (when (str/starts-with? k "data-") (camel (subs k 5)))) (:attrs @(:owner @d)))))
+
+(defn- dataset-get [d k] (let [v (attr (:owner @d) (str "data-" (kebab k)))] (if (nil? v) ::undefined v)))
+
 (defn- set-classes! [n cs] (if (empty? cs) (remove-attr! n "class") (set-attr! n "class" (str/join " " cs))))
 
 (defn- class-vec [n] (vec (remove str/blank? (str/split (or (attr n "class") "") #"\s+"))))
 
 (def ^:private reflected-bool #{"disabled" "hidden" "required" "readonly" "multiple" "autofocus"})
 
-(declare doc)
+(declare doc win)
 
 (defn- el-get [n k]
   (let [m @n]
@@ -314,6 +369,9 @@
         "className" (or (attr n "class") "")
         "style" (style-of n)
         "classList" (class-list-of n)
+        ("attributes" "dataset") (if (= :element (:class m))
+                                   (part-of n (if (= "dataset" k) :dataset :attributes))
+                                   ::undefined)
         "value" (or (attr n "value") "")
         "checked" (some? (attr n "checked"))
         "selected" (some? (attr n "selected"))
@@ -396,7 +454,8 @@
    "getBoundingClientRect" (fn [_ _] {"x" 0 "y" 0 "width" 0 "height" 0 "top" 0 "left" 0 "right" 0 "bottom" 0})
    "cloneNode" (fn [n [deep]]
                  ((fn cl [x] (let [m @x
-                                   y (obj (assoc m :h nil :parent nil :children [] :listeners {} :style nil :class-list nil))]
+                                   y (obj (assoc m :h nil :parent nil :children [] :listeners {} :style nil :class-list nil
+                                                 :attributes nil :dataset nil))]
                                (when deep (doseq [ch (:children m)] (insert! y (cl ch) nil)))
                                y))
                   n))})
@@ -416,12 +475,79 @@
                 (set-classes! n (if on (if has (class-vec n) (conj (class-vec n) cl)) (vec (remove #{cl} (class-vec n)))))
                 on))})
 
+(def ^:private attributes-methods
+  {"item" (fn [as [i]] (let [a (attributes-get as (js-str (or i 0)))] (if (= ::undefined a) nil a)))
+   "getNamedItem" (fn [as [k]] (attr-node as (str k)))})
+
+;; ---------------------------------------------------------------------------------------------------------------
+;; the session history: its entries (a URL without the origin, and a state), where it stands, and location over it
+
+(def ^:private ORIGIN "http://localhost")
+
+(defn- cut [s c] (let [i (str/index-of s c)] (if i [(subs s 0 i) (subs s i)] [s ""])))
+
+(defn- url-parts "[path search hash] of a URL without its origin; a lone ? or # is none" [url]
+  (let [[u hash] (cut url "#") [path search] (cut u "?")]
+    [path (if (= "?" search) "" search) (if (= "#" hash) "" hash)]))
+
+(defn- here "history h's present entry" [h] (get (:entries @h) (:at @h)))
+
+(defn- resolve-url
+  "url against the present entry's; another origin's is refused, as a page refuses it"
+  [h url]
+  (let [url (if (or (= ORIGIN url) (str/starts-with? url (str ORIGIN "/"))) (str "/" (str/replace (subs url (count ORIGIN)) #"^/" "")) url)
+        [path search hash] (url-parts url)
+        [path0 search0] (url-parts (:url (here h)))]
+    (cond
+      (re-find #"^([A-Za-z][A-Za-z0-9+.-]*:|//)" url)
+      (throw (page-error "SecurityError" (str "A history state object with URL '" url "' cannot be created in a document with origin '" ORIGIN "'.")))
+      (= "" path) (str path0 (if (= "" search) search0 search) hash)
+      (str/starts-with? path "/") (str path search hash)
+      :else (str (subs path0 0 (inc (str/last-index-of path0 "/"))) path search hash))))
+
+(defn- entry [h [state _ url]] {:state state :url (if (nil? url) (:url (here h)) (resolve-url h (str url)))})
+
+(defn- traverse!
+  "history.go: a task, so the code running now ends first; then the page stands at the other entry and window hears
+   popstate. Past either end, or by 0 (a page would reload), nothing."
+  [h by]
+  (swap! st update :tasks conj
+         (fn []
+           (let [to (+ (:at @h) by)]
+             (when (and (not= 0 by) (< -1 to (count (:entries @h))))
+               (swap! h assoc :at to)
+               (let [e (event "popstate" (win) nil)]
+                 (swap! e assoc-in [:props "state"] (:state (here h)))
+                 (dispatch! (win) e))))))
+  ::undefined)
+
+(def ^:private history-methods
+  {"pushState" (fn [h args] (let [e (entry h args)]
+                              (swap! h (fn [{:keys [at] :as m}]
+                                         (-> m (update :entries (fn [es] (conj (subvec es 0 (inc at)) e))) (assoc :at (inc at)))))
+                              ::undefined))
+   "replaceState" (fn [h args] (let [e (entry h args)] (swap! h (fn [m] (assoc-in m [:entries (:at m)] e))) ::undefined))
+   "back" (fn [h _] (traverse! h -1))
+   "forward" (fn [h _] (traverse! h 1))
+   "go" (fn [h [n]] (traverse! h (long (or n 0))))})
+
+(defn- location-get [h k]
+  (let [url (:url (here h)) [path search hash] (url-parts url)]
+    (case k
+      "href" (str ORIGIN url)
+      "origin" ORIGIN
+      "protocol" "http:"
+      ("host" "hostname") "localhost"
+      "port" ""
+      "pathname" path
+      "search" search
+      "hash" hash
+      ::undefined)))
+
 (def ^:private event-methods
   {"preventDefault" (fn [e _] (swap! e assoc :default-prevented true) ::undefined)
    "stopPropagation" (fn [e _] (swap! e assoc :bubbles false) ::undefined)
    "stopImmediatePropagation" (fn [e _] (swap! e assoc :bubbles false) ::undefined)})
-
-(declare win)
 
 (defn- doc-get [d k]
   (let [m @d]
@@ -430,6 +556,7 @@
       "head" (:head m)
       "documentElement" (:html m)
       "defaultView" (win)
+      "location" (:location @(win))
       "nodeType" 9
       "readyState" "complete"
       "title" (or (get-in m [:props "title"]) "")
@@ -468,6 +595,8 @@
     ("window" "self" "globalThis") (win)
     "document" (doc)
     "performance" @performance
+    "history" (:history @w)
+    "location" (:location @w)
     (if (contains? (:props @w) k) (get (:props @w) k) ::undefined)))
 
 (defn- methods-of [o]
@@ -477,6 +606,9 @@
     :window win-methods
     :style style-methods
     :class-list class-list-methods
+    :attributes attributes-methods
+    :history history-methods
+    :location {"toString" (fn [l _] (location-get (:history @l) "href"))}
     :event event-methods
     :performance {"now" (fn [_ _] (double (- (now-ms) (or (:t0 @st) 0))))}
     {}))
@@ -491,7 +623,12 @@
         :window (win-get o k)
         :style (case k
                  "cssText" (style-text o)
-                 (or (some (fn [[dk dv]] (when (= dk k) dv)) (:decls m)) (get (:props m) k ::undefined)))
+                 (or (decl o (css-name k)) (get (:props m) k ::undefined)))
+        :attributes (attributes-get o k)
+        :attr (attr-get o k)
+        :dataset (dataset-get o k)
+        :history (case k "length" (count (:entries m)) "state" (:state (here o)) (get (:props m) k ::undefined))
+        :location (location-get (:history m) k)
         :class-list (case k "length" (count (class-vec (:owner m))) "value" (or (attr (:owner m) "class") "") ::undefined)
         :event (case k
                  "type" (:type m) "target" (:target m) "currentTarget" (:current m)
@@ -502,8 +639,18 @@
 (defn- prop-set! [o k v]
   (case (:class @o)
     (:element :text) (el-set! o k v)
-    :style (if (= "cssText" k) (do (parse-style! o v) (sync-style! o)) (set-decl! o k v))
+    :style (if (= "cssText" k) (do (parse-style! o v) (sync-style! o)) (set-decl! o (css-name k) v))
+    :dataset (set-attr! (:owner @o) (str "data-" (kebab k)) v)
+    :attr (when (contains? #{"value" "nodeValue" "textContent"} k) (set-attr! (:owner @o) (:name @o) v))
+    :location (throw (page-error "NotSupportedError" "eve.dom headless: leaving the page is not modelled"))
     (swap! o assoc-in [:props k] v)))
+
+(defn- prop-delete! [o k]
+  (if (= :dataset (:class @o))
+    (remove-attr! (:owner @o) (str "data-" (kebab k)))
+    (swap! o update :props dissoc k)))
+
+(defn- prop-names [o] (if (= :dataset (:class @o)) (dataset-names o) (vec (keys (:props @o)))))
 
 (defn- call! [o k args]
   (if-let [f (get (methods-of o) k)]
@@ -517,7 +664,8 @@
 ;; the document
 
 (defn- fresh-page []
-  (let [w (obj {:class :window :props {}})
+  (let [h (obj {:class :history :entries [{:url "/" :state nil}] :at 0})
+        w (obj {:class :window :props {} :history h :location (obj {:class :location :history h})})
         d (obj {:class :document :props {}})
         html (element "html" nil)
         head (element "head" nil)
@@ -530,7 +678,7 @@
     (swap! html assoc :parent d)
     (swap! d assoc :html html :head head :body body :children [html])
     ;; handles only ever grow: a guest keeps the range it was allocated across a fresh page
-    (reset! st {:objs {} :next (max 16 (or (:next @st) 16)) :calls [] :t0 (now-ms) :raf [] :stubs {}})
+    (reset! st {:objs {} :next (max 16 (or (:next @st) 16)) :calls [] :t0 (now-ms) :raf [] :tasks [] :stubs {}})
     (put-at! 1 w)
     (put-at! 2 d)
     nil))
@@ -636,7 +784,7 @@
               c/OP-CALLAS (let [rh (c/r-i32 r) o (lookup (c/r-i32 r)) k (c/r-str r) args (read-args r)
                                 v (call! o k (mapv arg args))]
                             (when (model? v) (put-at! rh v)))
-              c/OP-DEL (let [o (lookup (c/r-i32 r)) k (c/r-str r)] (swap! o update :props dissoc k))
+              c/OP-DEL (let [o (lookup (c/r-i32 r)) k (c/r-str r)] (prop-delete! o k))
               c/OP-RELEASE (dotimes [_ (c/r-u32 r)] (let [hd (c/r-i32 r)]
                                                        (when (> hd 2) (swap! st update :objs dissoc hd)))))
             (catch #?(:clj Throwable :cljs :default :default :default) _
@@ -655,7 +803,7 @@
                 c/OP-GLOBAL (write-value out (global-get (c/r-str r)) false 0)
                 c/OP-HAS (let [o (lookup (c/r-i32 r)) k (c/r-str r)]
                            (write-value out (not= ::undefined (prop-get o k)) false 0))
-                c/OP-KEYS (let [o (lookup (c/r-i32 r))] (write-value out (vec (keys (:props @o))) false 0))
+                c/OP-KEYS (let [o (lookup (c/r-i32 r))] (write-value out (prop-names o) false 0))
                 c/OP-ALLOC (let [k (c/r-u32 r) b (:next @st)]
                              (swap! st assoc :next (+ b k))
                              (write-value out b false 0))
@@ -667,11 +815,18 @@
     (c/bytes out)))
 
 (defn take-calls!
-  "The guest callback calls the page has filed since the last take ([id args-bytes] each, in order), now forgotten."
+  "The guest callback calls the page has filed since the last take ([id args-bytes] each, in order), now forgotten.
+   With none filed, the page's waiting tasks (history.back and its like) run first, one after another, up to the first
+   that files a call: its calls are the answer, and the next task waits until the guest has run them and takes again."
   []
-  (let [cs (:calls @st)]
-    (swap! st assoc :calls [])
-    cs))
+  (loop []
+    (let [{:keys [calls tasks]} @st]
+      (cond
+        (seq calls) (do (swap! st assoc :calls []) calls)
+        (seq tasks) (do (swap! st update :tasks (fn [ts] (vec (rest ts))))
+                        ((first tasks))
+                        (recur))
+        :else []))))
 
 (defn tick-animation-frame!
   "Run the animation frames requested so far, as one frame at the page's clock (their calls filed)."

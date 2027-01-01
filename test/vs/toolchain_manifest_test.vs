@@ -5,10 +5,11 @@
    reads a names file as it reads its stdin, and source-digests answers its lines over a corpus tree. The expected
    values were computed independently by vs/scripts/the-link/member-src.py over the same text. The tree is the
    committed fixture vs/toolchain/fixtures/linktools/repo-tree, read relative to the working directory: the suite runs
-   from the repository root, and from vs/ too."
+   from the repository root, and from vs/ too. And its ABI verdict, abi-failures, on small modules built here."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.manifest :as man]
-            [vs.toolchain.sha256 :as sha256]))
+            [vs.toolchain.sha256 :as sha256]
+            [vs.toolchain.wasm :as wasm]))
 
 (defn- forms
   "the normalized text of every top-level list of src"
@@ -58,3 +59,25 @@
   (testing "no-file, with the file, for a tree that lacks it"
     (is (= "vs.reader/smoke-reader no-file vs/src/vs/reader.vs\n"
            (man/source-digests (str tree "/no-such-dir") ["vs.reader/smoke-reader"] true)))))
+
+(defn- module "a module of one empty function, one memory and these exports, [name kind index] each" [exports]
+  (let [sec (fn [id body] (into [id (count body)] body))]
+    (apply str (map char (concat [0 97 115 109 1 0 0 0] (sec 1 [1 96 0 0]) (sec 3 [1 0]) (sec 5 [1 0 1])
+                                 (sec 7 (into [(count exports)] (mapcat (fn [[nm k i]] (concat [(count nm)] (map int nm) [k i])) exports)))
+                                 (sec 10 [1 2 0 11]))))))
+
+(defn- verdict [exports flags] (vec (man/abi-failures (wasm/parse (module exports)) flags)))
+
+(deftest a-shipped-module-exports-memory-and-start-alone
+  (let [two [["memory" 2 0] ["_start" 0 0]]
+        said (fn [n] [(str "exports " n " (beside 0 published) — I1 wants exactly memory (memory 0) and _start (func)")])]
+    (is (= [] (verdict two 0)))
+    (testing "one more, and three more: five passed here until 2026-12-26, where scripts/check-abi refused them. No module this
+              tree makes has five (MEASURED that day over the caches' modules above 3 MB: 2, or a program's 8 or 15)"
+      (is (= (said 3) (verdict (conj two ["ks_sync" 0 0]) 0)))
+      (is (= (said 5) (verdict (into two [["alloc_set_current_thread_id" 0 0] ["sarr_set_current_thread_id" 0 0] ["ks_sync" 0 0]]) 0))))
+    (testing "two, but not those two"
+      (is (= (said 2) (verdict [["memory" 2 0] ["start" 0 0]] 0)))
+      (is (= (said 2) (verdict [["mem" 2 0] ["_start" 0 0]] 0)))
+      (is (= (said 1) (verdict [["memory" 2 0]] 0))))
+    (testing "a table flagged probe" (is (= 1 (count (verdict two 2)))))))

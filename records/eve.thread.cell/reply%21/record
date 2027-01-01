@@ -3,7 +3,7 @@ name eve.thread.cell/reply!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4928e7e5f9e3dd47e10910e6ab13d8cdb4dc5e5d63bbe85218153ef2b564087e 544
 module meta meta.wasm sha256:d1d05e809246c26c72d50dc70efc5477cd15a34347e48219539645018c66eb7b 795 kind=0
-module fn fn.wasm sha256:4fd2a546eb2ba77cc20a5a53cfc2ddf5fe98da496d28bc0e5a3374f9b2884c18 2860 kind=1 arity=66
+module fn fn.wasm sha256:65c26e50f8dfed1a4f7e455e897324fd37b7a82615b2769c1c2b4c67ebce4e7d 2853 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/reply!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,22 +47,23 @@ leaf fn 22 "vs.core/prog-h-ac-last"
 leaf fn 23 "eve.thread-host/registry"
 leaf fn 24 "lookup-value"
 leaf fn 25 "deref"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/rt-win-open"
-leaf fn 28 "vs.core/rt-win-q1"
-leaf fn 29 "vs.core/rt-win-q2"
-leaf fn 30 "\x02:queue"
-leaf fn 31 "conj"
-leaf fn 32 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 33 "eve.thread-host/window"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "mmap/add-i32!"
-leaf fn 36 "mmap/notify!"
-leaf fn 37 "vs.core/num-mul"
+leaf fn 26 "vs.core/rt-get-long"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/rt-win-open"
+leaf fn 29 "vs.core/rt-win-q1"
+leaf fn 30 "vs.core/rt-win-q2"
+leaf fn 31 "\x02:queue"
+leaf fn 32 "conj"
+leaf fn 33 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 34 "eve.thread-host/window"
+leaf fn 35 "vs.core/num-add"
+leaf fn 36 "mmap/add-i32!"
+leaf fn 37 "mmap/notify!"
+leaf fn 38 "vs.core/num-mul"
 inline eve.thread-host/send!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t0 t2] [:Assoc t3 [:key :error] [:any [:no-summary "vs.core/rt-kvmap-own"]] t4] [:Assoc t5 [:key :ok] :boolean t3] [:Dissoc t1 [:key :value] t5] [:Get t1 [:key :ok] t6]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/reply!" ["home" "m"] [1 :let "vec__0" [2 :call "eve.thread-host/attempt" [3 :fn []]] [4 :let "ok?" [5 :any "no-axiom clojure.core/nth"] [6 :let "_" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :any "no-axiom not"] [10 :call "eve.thread-host/send!" [11 :var "home"] [12 :let "a1__acf1019178144_0" [13 :any "no-axiom dissoc"] [14 :let "a3__acf1019178144_0" [15 :const :other] [16 :let "a5__acf1019178144_0" [17 :any "no-axiom vs.core/rt-kvmap-own"] [18 :any "no-axiom vs.core/prog-h-ac-last"]]]]] [19 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

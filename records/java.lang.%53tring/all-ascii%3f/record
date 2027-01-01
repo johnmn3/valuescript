@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.String/all-ascii?
+source src/java/lang/String.vs
+span sha256:9596a71ee8a9e61a982b70ca9cc4d27a0a2b684c73f97306f3674aca021717d2 124
+module fn fn.wasm sha256:ce2629cb55c07c1c662c41d1ba027440846ced1a2ddc59b6d7c3aeffb60228cf 486 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "values-equal"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.String/all-ascii?" ["s"] [1 :any "no-axiom ="]]
+cost none :any 1
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

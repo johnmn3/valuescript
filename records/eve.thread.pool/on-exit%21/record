@@ -5,7 +5,7 @@ span sha256:a5a350ebd33d9e35f7054b7b1ba7d219680b6d34994b85fb1c56cb3a0ce36978 150
 module meta meta.wasm sha256:5ad87c98b74588cb9e8e04a75c292834e68b4004a488b2aa6e5de2958a7f97fa 1183 kind=0
 module value value.wasm sha256:bff94a416d591b1c908fc0ccc7a260c4f778a67c669d5a69a1935169e0a37486 519 kind=2
 module meta.1 meta.1.wasm sha256:ea598d33d90341c1080135b3af508939a063f91188ddc37bc1d569a522ebafa7 690 kind=0
-module fn fn.wasm sha256:46fc5b1df92b408bf2c7150cbbe787ffbd328abf14e4b2b76ec68bc9e2123218 7313 kind=1 arity=66
+module fn fn.wasm sha256:6ce04e86c441ede41762bef91048c5a358784aa28d72f304f3615745eddb782b 7213 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/on-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -89,8 +89,8 @@ leaf fn 41 "vs.core/rt-count-raw"
 leaf fn 42 "vs.core/char-count"
 leaf fn 43 "seq"
 leaf fn 44 "first"
-leaf fn 45 "vs.core/rt-lng-bits"
-leaf fn 46 "vs.core/rt-nth-door"
+leaf fn 45 "vs.core/rt-nth-ix"
+leaf fn 46 "vs.core/rt-lng-bits"
 leaf fn 47 "vs.core/prog--nth--2"
 leaf fn 48 "eve.thread-host/registry"
 leaf fn 49 "vs.core/rt-win-open"
@@ -131,4 +131,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/on-exit!" ["p" "p__1"] [1 :let "map__0" [2 :var "p__1"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "addr" [9 :let "r__gdf1194747396_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1194747396_0"]]] [15 :let "reason" [16 :let "r__gdf1194747396_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1194747396_1"]]] [22 :any "op do"]]]]]]
 cost none :any 5
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

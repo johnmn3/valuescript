@@ -213,6 +213,8 @@
 (def ^:private -core (vs.core/rt-extcid-core))
 (def ^:private -inner (vs.core/rt-extcid-inner-off))
 (def ^:private -vbyte (vs.core/rt-extcid-version-off))
+(def ^:private -flags (vs.core/rt-extcid-flags-off))
+(def ^:private -sha (vs.core/rt-extcid-sha-off))
 
 ;; the page image's layout: alloc.vs's page header (PHV2: magic, PAGE_CID, class, block size, region size, total blocks,
 ;; header size, data offset, owner, version), bm_bytes_for, tally.vs desc_bytes_for — eve.net.pages' numbers
@@ -344,6 +346,44 @@
         base (get bases (bytes/hex-at c 0 16))]
     (when base (+ base (mod (- (-u48 c -inner) 65536) page-bytes)))))
 
+(defn- -bases "{page CID (32 hex) its region's slab offset}, every page this slab holds now" []
+  (into {} (keep (fn [k] (let [c (vs.core/rt-page-cid-at k)] (when c [c (+ 65536 (* k page-bytes))])))
+                 (range (:regions (stats))))))
+
+(defn- -loaded-child
+  "the slab offset of the child of the deferred slot at offset p of the block at off, its page not in this slab: the
+   block's own image is asked for, which needs the child's and so loads the page through the tier (a page no tier has
+   is the fault's IllegalStateException), and the pages held are read again into the atom bases. A path copy carries
+   the slot of a neighbour nothing has read, and a page written before slots left with their images has it blank"
+  [bases off p]
+  (vs.core/rt-block-image-bin off)
+  (reset! bases (-bases))
+  (-local-of @bases (+ off p)))
+
+(defn- -deferred-slot
+  "the patches that finish the DEFERRED slot at offset p of a block being written, its child the block at slab offset c:
+   the child's image, computed now (vs.core/rt-child-image, the bytes slot_store writes eagerly), and its seal-equality
+   bits. The kernel seals a collection at its first crossing and never writes the digest back into a slot that names it
+   (eve.vs THE PENDING COLLECTION SEAL), so a slot may still hold 32 zero bytes and FLAGS of ACTIVE alone. A kernel that
+   adopts the page images such a slot from the child; any other reader folds the zeros and refuses the block
+   (eve.net.pages/read-pages: a block's digest is not the SHA its header carries). A page is a crossing, so a slot leaves
+   with both. The bits are eve.vs _seq_tier1_bits's; where that needs a kind this walk does not hold (a flat value),
+   IDENT: an equal seal then decides nothing and = reads the entries"
+  [p c]
+  (let [k (vs.core/rt-child-image c)
+        img (vs.core/rt-block-text-bin (+ (vs.core/rt-addr k) -sha) 32)
+        _ (vs.core/rt-kstat-free k)
+        h (vs.core/rt-block-text-bin c -core)
+        kind (when (= c (-u48 h -inner)) (get -kind-of-cid (bytes/hex-at h 0 16)))
+        own (bit-and (-u32 h -flags) 960)                ;; EXTCID_F_SEQ_ALL
+        bits (cond
+               (or (= kind :node) (= kind :vec-node)) own
+               (= kind :vec-root) (bit-or own 512)        ;; XREP
+               (= kind :map-root) (let [m (vs.core/rt-block-text-bin (+ c 324) 12)]   ;; ROOT_FLAGS_OFF 325, ROOT_META_OFF 332
+                                    (if (and (<= (bytes/at m 1) 1) (zero? (-u32 m 8))) own (bit-or own 128)))
+               :else (bit-or own 128))]                   ;; IDENT
+    [[(+ p -flags) (bytes/u32le (bit-or 1 bits))] [(+ p -sha) img]]))
+
 (defn write-pages
   "the pages that carry v's blocks the receiver does not hold — {:root text :pages {cid text} :blocks n :bytes m}:
    :root the base64 of v's 64-byte reference naming its written place (as root-text's, the image and flags kept),
@@ -353,9 +393,8 @@
    nothing: {:root (root-text v) :pages {}}"
   [v held? salt]
   (let [held? (if (set? held?) (fn [c] (contains? held? c)) held?)
-        bases (into {} (keep (fn [k] (let [c (vs.core/rt-page-cid-at k)] (when c [c (+ 65536 (* k page-bytes))])))
-                             (range (:regions (stats)))))
-        rcore (bytes/from-b64 (vs.core/rt-slot-text v))
+        rcore (bytes/from-b64 (vs.core/rt-slot-text v))   ;; first: it seals v, and the seal may load pages
+        bases (atom (-bases))
         rcid (bytes/hex-at rcore 0 16)]
     (if (or (bytes/zero-at? rcore 0 16) (held? rcid))
       {:root (root-text v) :pages {} :blocks 0 :bytes 0}
@@ -380,7 +419,7 @@
                                            ;; is kept; a deferred slot's zero image still names its child's page
                                            (if (or (bytes/zero-at? b p 16) (held? (bytes/hex-at b p 16)))
                                              m
-                                             (let [c (-local-of bases at)]
+                                             (let [c (-local-of @bases at)]
                                                (when (nil? c)
                                                  (-refuse "a slot names a page this slab does not hold"
                                                           {:off off :slot p :cid (bytes/hex-at b p 16)}))
@@ -400,14 +439,24 @@
                                                         (:offs p)))
                                    pages))
             image (fn [off]
-                    (let [{:keys [b bs kind extent kids]} (get blocks off)
+                    (let [{:keys [b bs kind extent kids slots]} (get blocks off)
                           [_ at] (get place off)
                           n (min bs extent)
                           ps (if (= kind :value) [] [[-inner (-le48 at)]])
                           ps (if (= kind :vec-root) (conj ps [-vec-owner (-zeros 4)]) ps)
                           ps (reduce (fn [ps [p c]]
                                        (let [[ccid cat] (get place c)] (conj ps [p ccid] [(+ p -inner) (-le48 cat)])))
-                                     ps kids)]
+                                     ps kids)
+                          ;; a deferred slot leaves with its image, one naming a held page too (a path copy's)
+                          ps (reduce (fn [ps p]
+                                       (if (or (bytes/zero-at? b p 16) (not (bytes/zero-at? b (+ p -sha) 32)))
+                                         ps
+                                         (let [c (or (get kids p) (-local-of @bases (+ off p)) (-loaded-child bases off p))]
+                                           (when (nil? c)
+                                             (-refuse "a slot names a page this slab does not hold"
+                                                      {:off off :slot p :cid (bytes/hex-at b p 16)}))
+                                           (into ps (-deferred-slot p c)))))
+                                     ps slots)]
                       (bytes/join [(-patch b n ps) (-zeros (- bs n))])))
             texts (mapv (fn [p]
                           (let [n (count (:offs p))
@@ -737,11 +786,15 @@
 (defn page-store-tier "the tier over a page store: its :get" [store] (:get store))
 
 (defn save!
-  "writes every page of this slab and the reference of v (under \"root\") to `store`: the number of pages written"
+  "writes every page of this slab and the reference of v (under \"root\") to `store`: the number of pages written. The
+   reference is made FIRST: it seals v, and with it every block v reaches that nothing had asked the digest of
+   (kernel eve.vs THE PENDING COLLECTION SEAL), so no page is cut with a blank digest in a header a reader of v will
+   read. Before (2026-12-25) the pages were cut first and carried them"
   [store v]
-  (let [ids (page-ids)]
+  (let [root (root-text v)
+        ids (page-ids)]
     (doseq [cid ids] ((:put store) cid (page-text cid)))
-    ((:put store) -root-key (root-text v))
+    ((:put store) -root-key root)
     (count ids)))
 
 (defn restore

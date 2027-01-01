@@ -1,16 +1,25 @@
 vs-record 1
 name java.nio.charset.Charset/-byte-array
 source src/java/nio/charset/Charset.vs
-span sha256:ef56a36c77d20433e8b288d85807d428f60b8bb5b427aec45926ab645ef214c2 649
-module fn fn.wasm sha256:e8cc0208a134c40f48b6e8b20257b3e998fd133e1b82827fb290df14a0089b5f 588 kind=1 arity=65
-leaf fn 0 "clo-c895c64e0142da7a"
-leaf fn 1 "count"
-leaf fn 2 "range"
-leaf fn 3 "mapv"
-leaf fn 4 "byte-array"
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] [:array :long]]]]
+span sha256:3e285234b0dc84ecc8d2defc8fa539588127784c423e0c082f236ee0242831b9 1123
+module fn fn.wasm sha256:c0dc5b31b64e2670b715ad7c18d6dc12c54b99ead4330036676bf9b906b4157c 1694 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-acc-sized"
+leaf fn 2 "min"
+leaf fn 3 "values-equal"
+leaf fn 4 "subs"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "vs.core/rt-arr-kind!"
+type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.nio.charset.Charset/-byte-array" ["bs"] [1 :any "no-axiom byte-array"]]
-cost none :any 1
+cost cir [0 :defn "java.nio.charset.Charset/-byte-array" ["bs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "a" [4 :any "no-axiom vs.core/rt-acc-sized"] [5 :loop [["k" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "e" [10 :any "no-axiom min"] [11 :let "p" [12 :if [13 :any "no-axiom ="] [14 :var "bs"] [15 :any "no-axiom subs"]] [16 :let "m" [17 :any "no-axiom -"] [18 :any "op do"]]]] [19 :any "no-axiom vs.core/rt-arr-kind!"]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

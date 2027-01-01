@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/le-seeds
+source src/vs/analyzer.vs
+span sha256:e861d5cd33b6262eb01eda46839c31def57f6399dca64887f3b3ef28994875f2 802
+module fn fn.wasm sha256:0ba1e85674d1e22f3a09e2a397b99e32446116744441834ad2d3853a33ae5438 3709 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.macros/add-binding-locals"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/make-vector"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/le-operand?"
+leaf fn 7 "vs.analyzer/le-feeds-ok?"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-half
+inline vs.analyzer/zl-plain?
+inline vs.analyzer/zl-with
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-seeds" ["f" "bv" "locals" "ns"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :let "l2" [4 :call "vs.macros/add-binding-locals" [5 :var "bv"] [6 :var "locals"]] [7 :loop [["p" [8 :const 0]] ["out" [9 :call "vs.analyzer/f1-locals0"]]] [10 :if [11 :any "no-axiom <"] [12 :let "b" [13 :any "no-axiom form-nth"] [14 :let "x" [15 :any "no-axiom form-nth"] [16 :let "ok" [17 :if [18 :if [19 :call "vs.analyzer/zl-plain?" [20 :var "b"]] [21 :call "vs.analyzer/zl-plain?" [22 :var "x"]] [23 :const :other]] [24 :let "xn" [25 :any "no-axiom reader-symbol-name"] [26 :let "a" [27 :any "no-axiom reader-symbol-name"] [28 :if [29 :if [30 :call "vs.analyzer/f1-local?" [31 :var "locals"] [32 :var "xn"]] [33 :loop [["q" [34 :const 0]]] [35 :if [36 :any "no-axiom <"] [37 :if [38 :call "vs.analyzer/zh-binds?" [39 :any "no-axiom form-nth"] [40 :var "xn"]] [41 :const :other] [42 :recur [43 :any "no-axiom +"]]] [44 :const :other]]] [45 :const :other]] [46 :if [47 :call "vs.analyzer/le-operand?" [48 :var "f"] [49 :var "a"] [50 :var "l2"] [51 :var "ns"]] [52 :call "vs.analyzer/le-feeds-ok?" [53 :var "f"] [54 :const 2] [55 :call "vs.analyzer/zh-half" [56 :var "p"]] [57 :var "l2"] [58 :var "ns"]] [59 :const :other]] [60 :const :other]]]] [61 :const :other]] [62 :recur [63 :any "no-axiom +"] [64 :if [65 :var "ok"] [66 :call "vs.analyzer/zl-with" [67 :var "out"] [68 :any "no-axiom reader-symbol-name"]] [69 :var "out"]]]]]] [70 :var "out"]]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

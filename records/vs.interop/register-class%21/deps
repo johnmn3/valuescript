@@ -11,5 +11,6 @@ vs.core/rt-kvmap-own
 vs.interop/-calls
 vs.interop/-chains
 vs.interop/-methods
+vs.interop/-views
 vs.interop/registry
 vs.macros/defn-core

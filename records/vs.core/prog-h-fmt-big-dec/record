@@ -2,18 +2,17 @@ vs-record 1
 name vs.core/prog-h-fmt-big-dec
 source src/vs/core.vs
 span sha256:2a0782b6cd8323a5dbc279dd37759a725795bf0004978a89219ecd18638eeb5a 264
-module fn fn.wasm sha256:7918ef4925dd732183b3c81a91bddcda995f781640cceaacdc4795093e31ee4b 674 kind=1
+module fn fn.wasm sha256:aaa402fefe0deef0eea8fecda2922d7f42152cd08a8b8dbea510c6decd84b5ee 621 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-digits"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-strlen"
-leaf fn 3 ""
-leaf fn 4 "0"
+leaf fn 2 "0"
+leaf fn 3 "vs.core/rt-strlen"
+leaf fn 4 "vs.core/prog-h-fmt-rep"
 leaf fn 5 "vs.core/rt-scat"
-inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-sp
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :double t2] [:Arith :div t0 :double t3] [:Arith :mul t3 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fmt-big-dec" ["v"] [1 :let "ds" [2 :any "no-axiom vs.core/prog-h-fmt-digits"] [3 :let "d" [4 :any "no-axiom vs.core/prog-h-fmt-sp"] [5 :let "e" [6 :any "no-axiom vs.core/prog-h-fmt-sp"] [7 :any "no-axiom vs.core/rt-scat"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

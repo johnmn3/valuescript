@@ -2,10 +2,10 @@ vs-record 1
 name eve.encoding/HEX2
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
-module value value.wasm sha256:2b5e3c47de97ee5d2644818322f417501080b25b71c660854da23d6782ddaed2 617 kind=2
+module value value.wasm sha256:f9f5877c26957caabe4d98108b1717ff136abaa56ce480d94ef0ecbf5a5d9e9c 617 kind=2
 module meta meta.wasm sha256:105e661341b30c50d66f5ad8d28e91e2b43cbfbb8f0b9ffa1d7aee3362a61680 672 kind=0
 leaf value 0 "eve.encoding/HEX2"
-leaf value 1 "clo-e4d1bc2e4c6d7f6c"
+leaf value 1 "clo-9693fb33e05b82d2"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/HEX2" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

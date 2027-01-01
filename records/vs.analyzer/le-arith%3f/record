@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/le-arith?
+source src/vs/analyzer.vs
+span sha256:2840a92e224ec35b7bb115f88921c4d864088e2c6da62087595ee092bf48c258 295
+module fn fn.wasm sha256:10819cca2b57c43b5da0da82d3047163725af4679268d79586ebcb6ff46023d6 999 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/le-arith-name?"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-arith?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :if [10 :call "vs.analyzer/le-arith-name?" [11 :any "no-axiom reader-symbol-name"]] [12 :call "vs.analyzer/f1-core-head?" [13 :var "h"] [14 :any "no-axiom reader-symbol-name"] [15 :var "locals"] [16 :var "ns"]] [17 :const :other]] [18 :const :other]]] [19 :const :other]] [20 :const :other]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

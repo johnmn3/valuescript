@@ -88,9 +88,19 @@ fi
   echo "gate-fresh-clone: fetch left no out/vs" >&2; exit 1
 }
 
-# The snapshot first, as a clone's first command would be: gate.sh's paths write into the tree's caches and the
-# snapshot is built only for a clean tree at its commit.
+# The C compiler's kit beside the pack, when it is there (toolchain/cc-wasm/kit.vs): the files about to be published, held to
+# pin.h's digests; else the published ones.
+if ls "$dest/clang-kit-$host"* >/dev/null 2>&1; then export VS_CC_WASM_URL="file://$dest"; fi
+# THE INSTALL ENDS AS A PERSON'S DOES, with `bin/vs --version`: what it leaves done, and the first -e after it
+# (aot/test/first-e.c). fetch.sh alone only unpacks, and the first -e would be the launch that prepares.
+echo "gate-fresh-clone: first-e (the install, then the first -e: 6 in 50 ms, nothing prepared, tried or built in it)"
 set +e
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/first-e" "$scratch/src/src/engine/aot/test/first-e.c" \
+  && "$scratch/first-e" "$scratch/src" "$dest/FIRST-$host.txt"
+first_ec=$?
+
+# The snapshot next, one of its own under forbidden compilers: gate.sh's paths write into the tree's caches and the
+# snapshot is built only for a clean tree at its commit.
 echo "gate-fresh-clone: snap-verify (the first -e, the snapshot built with no compile, six forms, RSS)"
 sv="$scratch/src/toolchain/engine-prebuilt/gate/snap-verify.sh"
 [ -f "$sv" ] || sv="$tree/toolchain/engine-prebuilt/gate/snap-verify.sh"
@@ -107,15 +117,65 @@ echo "gate-fresh-clone: running zero-compile gate"
 bash "$scratch/src/toolchain/engine-prebuilt/gate.sh" "$scratch/src"
 gate_ec=$?
 # Last, with the compilers allowed: a function the machine has never seen has to be compiled, and has to run native
-# (aot/test/define-e.c). Every row above forbids compiling, so none of them could catch a line left interpreted.
+# (aot/test/define-e.c): within 10 s the first time, native the second. Every row above forbids compiling, so none of them
+# could catch a line left interpreted, or one that waits for a whole program's compile.
 echo "gate-fresh-clone: define-e (a new function at native speed: a doc edited, no Java, a library edited)"
 "${CC:-cc}" -Wno-format-truncation -o "$scratch/define-e" "$scratch/src/src/engine/aot/test/define-e.c" \
   && "$scratch/define-e" "$scratch/src" "$GATE_SUMMARY"
 def_ec=$?
+# and with a Java on PATH that only records its starts (aot/test/no-java.c): none, in a home of its own
+echo "gate-fresh-clone: no-java (what a new user runs starts no Java)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/no-java" "$scratch/src/src/engine/aot/test/no-java.c" \
+  && "$scratch/no-java" "$scratch/src" "$GATE_SUMMARY"
+nojava_ec=$?
+# the translator this pack's vs-aot carries: what it writes, and what it refuses by name and place (aot/test/modc.c)
+echo "gate-fresh-clone: modc (the module translator: a module's C, and every bad module refused)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/modc-test" "$scratch/src/src/engine/aot/test/modc.c" \
+  && "$scratch/modc-test" "$scratch/src/src/engine/aot"
+modc_ec=$?
+# and a compile with a macro whose record is called often: it becomes machine code, and no "vsmod.h" stands in the session's err
+# (aot/test/session-native.c). Only an installed pack shows that fault: its engine was built in another folder.
+echo "gate-fresh-clone: session-native (a compile's hot record becomes machine code)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/session-native" "$scratch/src/src/engine/aot/test/session-native.c" \
+  && "$scratch/session-native" "$scratch/src" "$GATE_SUMMARY"
+hot_ec=$?
+# and that a start image is only ever used with the evaluator it was made of (aot/test/snap-of.c: this launcher, a pack of words)
+echo "gate-fresh-clone: snap-of (an image of another evaluator is not used)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/snap-of" "$scratch/src/src/engine/aot/test/snap-of.c" \
+  && SNAP_TEST_AOT="$scratch/src/src/engine/aot" SNAP_TEST_VS="$scratch/src/src/engine/aot/out/vs" "$scratch/snap-of" > "$scratch/snap-of.txt" 2>&1
+snapof_ec=$?
+cat "$scratch/snap-of.txt"
+echo "snap-of: $(tail -1 "$scratch/snap-of.txt" 2>/dev/null) (rc $snapof_ec)" | tee -a "$GATE_SUMMARY"
+# and that an install which was there before is as fast after `vs upgrade`, on the new evaluator (aot/test/upgrade-e.c; the last
+# release is the commit that last moved the pin, its pack fetched as a user's is)
+old=$(git -C "$tree" log -1 --format=%H -- toolchain/engine-prebuilt/pin.h 2>/dev/null)
+echo "gate-fresh-clone: upgrade-e (the last release ${old:0:11}, a pull, vs upgrade, and the next (+ 1 2 3) within 50 ms)"
+if [ -n "$old" ]; then
+  "${CC:-cc}" -Wno-format-truncation -o "$scratch/upgrade-e" "$scratch/src/src/engine/aot/test/upgrade-e.c" \
+    && UPGRADE_NEW_DIR="$dest" "$scratch/upgrade-e" "$tree" "$old" "$scratch/src" "$GATE_SUMMARY"
+  up_ec=$?
+else
+  echo "FAIL  upgrade-e: $tree has no history to take the last release from" | tee -a "$GATE_SUMMARY"
+  up_ec=1
+fi
+# and that a program over eve compiles its own definitions and none of eve's (aot/test/eve-first.c), in a home of its own
+echo "gate-fresh-clone: eve-first (a program over eve on a fresh install)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/eve-first" "$scratch/src/src/engine/aot/test/eve-first.c" \
+  && "$scratch/eve-first" "$scratch/src" "$GATE_SUMMARY"
+eve_ec=$?
+# and every line of test/hosts/native/e_line_answers.vs on the evaluator just installed, with a cache of its own: what each prints,
+# its exit code, and that none is compiled. The program starts `bin/vs -e`, which `vs test` gives no test (no --host).
+echo "gate-fresh-clone: e-line (what a \`vs -e\` line answers, on the installed evaluator)"
+( cd "$scratch/src" && bin/vs compile test/hosts/native/e_line_answers.vs -o "$scratch/e-line.wasm" \
+  && src/engine/aot/out/vs-aot --host --inherit-env --env PWD="$scratch/src" --dir /::/ "$scratch/e-line.wasm" ) > "$dest/E-LINE-$host.txt" 2>&1
+line_ec=$?
+line_sum="$(grep '^[0-9][0-9]* passed, [0-9][0-9]* failed' "$dest/E-LINE-$host.txt" | tail -1)"
+case "$line_sum" in [1-9]*" passed, 0 failed"*) ;; *) line_ec=1; grep '^FAIL\|TRIP' "$dest/E-LINE-$host.txt" | head -20 >&2 ;; esac
+echo "e-line: ${line_sum:-no end} (rc $line_ec)" | tee -a "$GATE_SUMMARY"
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec)" >&2
+if [ "$first_ec" -ne 0 ] || [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ] || [ "$modc_ec" -ne 0 ] || [ "$hot_ec" -ne 0 ] || [ "$snapof_ec" -ne 0 ] || [ "$up_ec" -ne 0 ] || [ "$eve_ec" -ne 0 ] || [ "$line_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (first-e=$first_ec gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec modc=$modc_ec session-native=$hot_ec snap-of=$snapof_ec upgrade-e=$up_ec eve-first=$eve_ec e-line=$line_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"

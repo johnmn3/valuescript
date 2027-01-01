@@ -1,0 +1,13 @@
+-
+>
+not
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-fnth
+vs.macros/-head-recur-in?
+vs.macros/-own-recur-head?
+vs.macros/-recur-head-name
+vs.macros/-tail-head?
+vs.macros/-val-eq
+vs.macros/cond-core
+vs.macros/defn-core

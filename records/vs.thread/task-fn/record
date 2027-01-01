@@ -1,0 +1,19 @@
+vs-record 1
+name vs.thread/task-fn
+source src/vs/thread.vs
+span sha256:4a0a1e883a38c66eca2bb213fc9e06a4cbff8a96ed0b6460d7278c7a48093b81 23
+module value value.wasm sha256:a57897ac1e32b82244d339333e5a7c1d7d4d6c5fb1ffa4e501e156497071580e 499 kind=2
+module meta meta.wasm sha256:6fe025f3fe665c5dfa514bfb47034e3c4d41f5e651dbeb8abe345ee7a68abf77 485 kind=0
+leaf value 0 "vs.thread/task-fn"
+leaf value 1 "eve.thread/task-fn"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.thread/task-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:string] [:any :ambiguous]] [[:string :string] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/task-fn" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

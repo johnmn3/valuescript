@@ -119,8 +119,8 @@
      (wasm/import kernel/alloc_coalesc_page [:i32])
      (wasm/import kernel/coalesc_alloc_in_page [:i32 :i32])
      ;; a source past one coalescing region (the kernel driver's prelude: ~2 MB) reads into
-     ;; CONSECUTIVE raw regions claimed here
-     (wasm/import kernel/claim_region [])
+     ;; CONSECUTIVE raw regions claimed here, in one claim, entered as holding no page (alloc.vs claim_regions)
+     (wasm/import kernel/claim_regions [:i32])
      (wasm/import kernel/tally_scope_open [])   ;; THE SESSION's units posture: every request a tally scope (ses_toss)
      (wasm/import kernel/bnd_n [])   ;; THE SESSION: the per-thread binding stack's depth (bnd.vs), unwound at a request's end (ses_unbind)
      (wasm/import kernel/bnd_pop_frame [])
@@ -205,6 +205,7 @@
      (wasm/import program/defindex [:i32 :i32])   ;; (forms ns0) Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
+     (wasm/import program/formtext [:i32 :i32 :i32 :i32])   ;; the form's digest, for its private names (ses_unit)
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
      (wasm/import program/rowarity [:i32 :i32])   ;; THE ARMS (D9-48): a session fn record's arity, from its def node
      (wasm/import program/rowarity_get [:i32])   ;; … read back by `dump` (its A rows), so a record minted from THE SESSION carries it
@@ -3092,8 +3093,10 @@
      ;; -24 -16 -8, which then passed and were loaded as an address — MEASURED on the shipped artifact e2101c4c: every
      ;; program holding such a literal (`(println -8)`, `(+ -8 1)`, `[-16]`) trapped `out of bounds` in the link
      ;; ($lk_note <- $lk_rewrite); every other value answered exactly as before.
+     ;; No leaf lies below region 16 (16842752, alloc.vs LOW_END): the regions under it hold tables and windows, and a
+     ;; window's bytes (a file's) may look like one, so an address there is a number.
      (wasm/defn- lk_leafp {:raw-memory true} [L v]
-       (wasm/when (wasm/bit-or (wasm/<u v 65536) (wasm/bit-and v 7)) (wasm/return 0))
+       (wasm/when (wasm/bit-or (wasm/<u v 16842752) (wasm/bit-and v 7)) (wasm/return 0))
        (wasm/when (wasm/>=u v (wasm/i32-load L :offset 8)) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ v 24) (wasm/i32-load L :offset 8)) (wasm/return 0))
        (wasm/when (wasm/not= (wasm/i32-load v) 2610732338) (wasm/return 0))
@@ -3117,7 +3120,7 @@
          (wasm/set! lf (lk_leafp L v))
          (wasm/when (wasm/zero? lf)
            (wasm/when (wasm/i32-load L :offset 960)
-             (wasm/when (wasm/bit-and (wasm/>=u v 65536) (wasm/zero? (wasm/bit-and v 3)))
+             (wasm/when (wasm/bit-and (wasm/>=u v 16842752) (wasm/zero? (wasm/bit-and v 3)))   ;; no block below ($lk_leafp)
                (wasm/when (wasm/<u v (wasm/i32-load L :offset 8))
                  (wasm/when (wasm/<=u (wasm/+ v 28) (wasm/i32-load L :offset 8))
                    (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load v) 1802988646) (wasm/= (wasm/i32-load v) 1667787878))
@@ -4007,10 +4010,11 @@
                    (wasm/when (wasm/zero? (wasm/i32-load8-u (wasm/- (wasm/+ bs bl) 2)))
                      (wasm/set! tl 2))))
                (wasm/when tl
-                 ;; the packed passes' room (k = 1 only): one $lk_pkarm a value leaf, its arm-table row
+                 ;; the packed passes' room (k = 1 only): one $lk_pkarm a value leaf, its arm-table row; one more is the
+                 ;; chain's own refusal, in the tail
                  (wasm/set! pkb
                    (wasm/if (wasm/= k 1)
-                     (wasm/* (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 768) 0))
+                     (wasm/* (wasm/+ (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 1) 768) 0))
                  (wasm/set! pka
                    (wasm/if (wasm/= k 1)
                      (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 0))
@@ -4169,6 +4173,14 @@
                  ;; is below 65536, leafeq answers 0 there) and, bucketed, fails the STRING_LEAF guard straight to here
                  (wasm/set! d
                    (lk_rowpro L d k (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 76) (wasm/shl fi 2)))))
+                 ;; THE CHAIN'S OWN REFUSAL of a pack, a PAIR link's, before the cut's own arms (a program link copies it with the
+                 ;; template's tail): $calln packs a wide call of any fn value by name, and a name with no packed arm above —
+                 ;; one the image never pushed as a value, `(apply (resolve 'cons) [1 2 3 4])` — would meet a genuine one-param
+                 ;; arm, the pack its argument (`first` of the args' block), or the wall. It is the arity error at the pack's
+                 ;; count, which $calln threw for every core name before the link's packed arms answered for them
+                 (wasm/when (wasm/bit-and (wasm/bit-and (wasm/= k 1) (wasm/not= (wasm/i32-load L :offset 676) 0))
+                              (wasm/bit-and (wasm/>= fa 0) (wasm/>= vc 0)))
+                   (wasm/set! d (lk_pkarm L d 0 vc -1 fa)))
                  (wasm/memory-copy d (wasm/+ bs ll) (wasm/- (wasm/- bl tl) ll))
                  (wasm/set! d (wasm/+ d (wasm/- (wasm/- bl tl) ll)))
                  ;; F18b: a value leaf nothing above answers at k ($st_resolve fails) whose declared arity set excludes k — a
@@ -5070,9 +5082,13 @@
            (wasm/i32-store8 d 16)
            (wasm/return (put_u (wasm/+ d 1) fi)))
          (wasm/when (wasm/bit-and (wasm/= kind 1) (wasm/= p 1))
-           (wasm/i32-store16 d 544)   ;; local.get 2: the pack IS the rest ($lk_spshape's kind-1 shortcut)
-           (wasm/i32-store8 (wasm/+ d 2) 16)
-           (wasm/return (put_u (wasm/+ d 3) fi)))
+           ;; every arg is the rest: the vector $lk_spshape's kind-1 shortcut finds on a spread site is made of the pack here
+           ;; (fnth's index -2^31, program_runtime.vs $pak_tail). The pack itself was passed (it is no kernel vector since
+           ;; the form layout): MEASURED before (pair 12eacccabeb68a19, 2026-12-26), `(apply clojure.set/union xs)` over
+           ;; four to eight sets threw "Don't know how to create ISeq from: object"
+           (wasm/set! d (lk_spnth2 d -2147483648 fth))
+           (wasm/i32-store8 d 16)
+           (wasm/return (put_u (wasm/+ d 1) fi)))
          (wasm/when (wasm/= kind 2)
            (wasm/i32-store8 d 65)
            (wasm/set! d (put_s (wasm/+ d 1) n)))
@@ -5147,14 +5163,16 @@
      ;; $lk_pkshape) — else the arity error at the pack's own count ($fa), the answer $calln's tail gave
      ;; before this arm existed. Placed before the name's genuine arms, as a row's packed entry precedes
      ;; its one-param entry ($lk_rowfill) -> the end
+     ;; With no leaf ($k 0) it is THE CHAIN'S OWN REFUSAL of a pack: no name is asked, the count alone is thrown ($lk_clofill)
      (wasm/defn- lk_pkarm {:raw-memory true} [L d k vc fth fa]
        (wasm/let [m 0 fi 0 j 0 a 0]
-         (wasm/i32-store16 d 32)   ;; local.get 0
-         (wasm/set! d (lk_put_k L (wasm/+ d 2) k))
-         (wasm/i32-store8 d 16)   ;; call leafeq (slot 9)
-         (wasm/set! d (put_u (wasm/+ d 1) (st_slot L 9)))
-         (wasm/i32-store16 d 16388)   ;; if
-         (wasm/set! d (wasm/+ d 2))
+         (wasm/when k
+           (wasm/i32-store16 d 32)   ;; local.get 0
+           (wasm/set! d (lk_put_k L (wasm/+ d 2) k))
+           (wasm/i32-store8 d 16)   ;; call leafeq (slot 9)
+           (wasm/set! d (put_u (wasm/+ d 1) (st_slot L 9)))
+           (wasm/i32-store16 d 16388)   ;; if
+           (wasm/set! d (wasm/+ d 2)))
          ;; the stamp test, immediate-guarded as $lk_rowfill's: below 65536 a0 is no block to load
          (wasm/i32-store16 d 544)   ;; local.get 2
          (wasm/i32-store8 (wasm/+ d 2) 65)   ;; i32.const 65536
@@ -5239,7 +5257,12 @@
                  (wasm/set! d (lk_spnth2 d j fth))
                  (wasm/set! j (wasm/+ j 1))
                  (wasm/br xl)))
-             (wasm/set! d (lk_spnth2 d (wasm/- 0 m) fth))   ;; the rest: the pack's tail from p-1
+             ;; the rest: the pack's tail from p-1 — or, of a member resolved over the table whose one param is the rest
+             ;; ($st_pspread's row), every arg as the vector a spread site hands it: such a row reads its vector by index
+             (wasm/set! d
+               (lk_spnth2 d
+                 (wasm/if (wasm/bit-and (wasm/= m 1) (wasm/= (wasm/i32-load L :offset 372) 1)) -2147483648 (wasm/- 0 m))
+                 fth))
              (wasm/i32-store8 d 16)   ;; call $fi
              (wasm/set! d (put_u (wasm/+ d 1) fi))
              (wasm/i32-store8 d 15)   ;; return
@@ -5257,6 +5280,7 @@
              (wasm/i32-store8 d 0)   ;; unreachable, as $lk_rowfill's fa < 0 sites
              (wasm/set! d (wasm/+ d 1))))
          (wasm/i32-store8 d 11)   ;; end: stamped
+         (wasm/when (wasm/zero? k) (wasm/return (wasm/+ d 1)))
          (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end: the leaf's arm
          (wasm/+ d 2)))
      ;; is there already a row for leaf $k in the arm table $at (of $na rows, key at +8, text-compared)?
@@ -7465,12 +7489,65 @@
          (wasm/i32-store L buf :offset 272)
          (wasm/i32-store L (wasm/+ (wasm/- p buf) 1) :offset 276)
          (wasm/drop (wasi_snapshot_preview1/fd_write 2 (wasm/+ L 272) 1 (wasm/+ L 280)))))
+     ;; ONE ANSWER PER CALLEE. $lk_dres reads every def of the program three times to answer one site (a rest arm, the def of
+     ;; the name, a member's shadow), so a link cost sites x defs: MEASURED 2026-12-26, a test over eve (13,911 bodies, a
+     ;; 31 MB module) linked in 76.2 s of CPU, and in 21.4 s with this table, the module, its names and its rows byte for
+     ;; byte the same. In the patch pass every def is known, so a site's answer depends on its leaf, its arity and whether its
+     ;; record was minted as a program (L+292): the table at $T keeps it, 131,072 rows of [leaf · n | L+292 << 16 · the
+     ;; callee · L+852], and after 100,000 rows a new callee is resolved and not kept. Two things are the site's own and go
+     ;; past the table: a site in a body whose def may shadow the member it names (THE SELF TEST, $lk_self_def reads L+956),
+     ;; and a site $lk_optdirect prints a row for. A pair link and THE DELTA make no table ($T 0): there $lk_pyield asks for
+     ;; the body too. RULE 12: $T is the link's arena; $lk_dpatch writes every row empty before the first read, and the table
+     ;; goes with the arena. test/vs/link_lookups_test.vs holds each part of the key.
+     ;; is the body L+956 names one of a def that names a member?
+     (wasm/defn- lk_dself {:raw-memory true} [L]
+       (wasm/let [i 0 a 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 352)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+             (wasm/when (lk_self_def L a)
+               (wasm/when (lk_defmember L i (wasm/i32-load a)) (wasm/return 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; $lk_dres through the table at $T + 16 ($T: its count · the body last asked about · $lk_dself's answer for it)
+     (wasm/defn- lk_dres1 {:raw-memory true} [L T k n]
+       (wasm/let [q 0 h 0 s 0 e 0 o 0]
+         (wasm/when (wasm/bit-or (wasm/zero? T) (wasm/zero? k)) (wasm/return (lk_dres L k n)))
+         (wasm/when (wasm/not= (wasm/i32-load T :offset 4) (wasm/i32-load L :offset 956))
+           (wasm/i32-store T (wasm/i32-load L :offset 956) :offset 4)
+           (wasm/i32-store T (lk_dself L) :offset 8))
+         (wasm/when (wasm/i32-load T :offset 8) (wasm/return (lk_dres L k n)))
+         (wasm/set! q (wasm/bit-or n (wasm/shl (wasm/i32-load L :offset 292) 16)))
+         (wasm/set! h (wasm/shr-u (wasm/* (wasm/bit-xor k (wasm/* q 40503)) -1640531535) 15))
+         (wasm/block none
+           (wasm/loop l
+             (wasm/set! s (wasm/+ (wasm/+ T 16) (wasm/shl h 4)))
+             (wasm/br-if none (wasm/zero? (wasm/i32-load s)))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load s) k) (wasm/= (wasm/i32-load s :offset 4) q))
+               (wasm/i32-store L (wasm/i32-load s :offset 12) :offset 852)
+               (wasm/return (wasm/i32-load s :offset 8)))
+             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 131071))
+             (wasm/br l)))
+         (wasm/set! o (wasm/i32-load L :offset 1020))
+         (wasm/set! e (lk_dres L k n))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load L :offset 1020) o) (wasm/<u (wasm/i32-load T) 100000))
+           (wasm/i32-store s k)
+           (wasm/i32-store s q :offset 4)
+           (wasm/i32-store s e :offset 8)
+           (wasm/i32-store s (wasm/i32-load L :offset 852) :offset 12)
+           (wasm/i32-store T (wasm/+ (wasm/i32-load T) 1)))
+         e))
      ;; THE PATCH PASS, after every record is read (the defs known): each direct-call site resolved ($lk_dres), then each
      ;; patched body compacted in place, its sites in address order — a direct site loses its name const, and every
      ;; placeholder becomes a minimal LEB; the body's appended length (L+64 entry +8) follows
      (wasm/defn- lk_dpatch {:return :none :raw-memory true} [L]
-       (wasm/let [i 0 n 0 a 0 b 0 f 0 s 0 e 0 w 0 r 0]
+       (wasm/let [i 0 n 0 a 0 b 0 f 0 s 0 e 0 w 0 r 0 T 0]
          (wasm/set! n (wasm/i32-load L :offset 804))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/i32-load L :offset 676) (wasm/i32-load L :offset 624)))
+           (wasm/set! T (lk_alloc L 2097168))   ;; $lk_dres1's table: 16 + 131,072 x 16
+           (wasm/memory-fill T 0 2097168))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
@@ -7488,7 +7565,7 @@
              (wasm/i32-store a
                (wasm/if (wasm/>=u (wasm/i32-load a :offset 16) 256)
                  (lk_tres L (wasm/i32-load a :offset 12) (wasm/- (wasm/i32-load a :offset 16) 256) (wasm/i32-load a))
-                 (lk_dres L (wasm/i32-load a :offset 12) (wasm/i32-load a :offset 16)))
+                 (lk_dres1 L T (wasm/i32-load a :offset 12) (wasm/i32-load a :offset 16)))
                :offset 20)
              (wasm/i32-store L 0 :offset 292)
              (wasm/i32-store a (wasm/i32-load L :offset 852) :offset 24)
@@ -8883,7 +8960,7 @@
              (wasm/br l)))))
      ;; is $v a STRING_LEAF in THIS process holding exactly these bytes? (a baked leaf: the same address in every cut)
      (wasm/defn- pl_leaf_here [v buf n]
-       (wasm/when (wasm/bit-or (wasm/<u v 65536) (wasm/bit-and v 7)) (wasm/return 0))
+       (wasm/when (wasm/bit-or (wasm/<u v 16842752) (wasm/bit-and v 7)) (wasm/return 0))   ;; $lk_leafp's bound
        (wasm/when (wasm/>u (wasm/+ (wasm/+ v 24) n) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
        (wasm/when (wasm/not= (wasm/i32-load v) 2610732338) (wasm/return 0))
        (wasm/when (wasm/not= (wasm/i32-load v :offset 16) n) (wasm/return 0))
@@ -15527,7 +15604,7 @@
      ;; classes up to 10,240 B, a coalescing page up to 983,040 B, else consecutive regions); the CID stamp copied from the
      ;; session's own kernel-minted empty leaf (ss+1432, made once at its start), the length and the index word 0
      (wasm/defn- ses_leaf [stg ss n]
-       (wasm/let [need 0 buf 0 page 0 e 0 r 0]
+       (wasm/let [need 0 buf 0 page 0 e 0]
          (wasm/set! need (wasm/+ n 24))
          (wasm/if (wasm/<=u need 10240)
            (wasm/set! buf (alloc_or_die need))
@@ -15538,18 +15615,8 @@
                (wasm/set! buf (kernel/coalesc_alloc_in_page page need))
                (wasm/when (wasm/< buf 0) (die 73)))
              (wasm/do
-               (wasm/set! page (kernel/claim_region))
-               (wasm/when (wasm/< page 0) (die 70))
-               (wasm/set! buf page)
-               (wasm/set! e (wasm/- (wasm/shr-u (wasm/+ need 1048575) 20) 1))
-               (wasm/block cd
-                 (wasm/loop cl
-                   (wasm/br-if cd (wasm/<= e 0))
-                   (wasm/set! r (kernel/claim_region))
-                   (wasm/when (wasm/not= r (wasm/+ page 1048576)) (die 73))
-                   (wasm/set! page r)
-                   (wasm/set! e (wasm/- e 1))
-                   (wasm/br cl))))))
+               (wasm/set! buf (kernel/claim_regions (wasm/shr-u (wasm/+ need 1048575) 20)))
+               (wasm/when (wasm/< buf 0) (die 70)))))
          (wasm/set! e (wasm/i32-load ss :offset 1432))
          (wasm/i64-store buf (wasm/i64-load e))
          (wasm/i64-store buf (wasm/i64-load e :offset 8) :offset 8)
@@ -16240,9 +16307,15 @@
              (wasm/set! sb (ses_leaf stg ss (wasm/shl scap 3)))
              (wasm/drop (ses_scan src (wasm/+ sb 16))))
            (wasm/set! nsp -1))
+         (wasm/drop (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src 0 (wasm/i32-load src :offset 16)))
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>= pfi pnf))
+             ;; the form's text for its private names (program-runtime $formtext); without spans, one more of the request's text
+             (wasm/drop (wasm/if (wasm/= nsp pnf)
+               (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3)))) (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))))
+               (program/formtext 0 src 0 0)))
              (wasm/set! t0 (ses_now ss))
              (wasm/set! pg0 (wasm/memory-size))
              (wasm/set! pf (program/fnth acc pfi))
@@ -18419,12 +18492,12 @@
          (wasm/set! need (wasm/+ (wasm/+ size psize) 24))
          (wasm/if (wasm/<=u need 10240)
            (wasm/set! buf (alloc_or_die need))
-           ;; past one page — ceil(need / 1 MB) CONSECUTIVE regions from claim_region (it
-           ;; reserves the next region index and grows memory; no page header is written, so no allocator
+           ;; past one page — ceil(need / 1 MB) CONSECUTIVE regions from claim_regions (it
+           ;; reserves the next region indexes and grows memory; no page header is written, so no allocator
            ;; hands a block out of them). MEASURED why: the wasm-leg kernel driver's prelude (vs.wasm.transpile
            ;; + the kernel's 36 child modules, 39,980 lines, 2,031,785 B) died here at 73 (one page caps the
-           ;; source at ~1 MB). A region scan reads a region's first 4 bytes for 'PAGE' before trusting it;
-           ;; source text at a region boundary spelling exactly that and a class index is the residual risk.
+           ;; source at ~1 MB). The run is entered as holding no page (alloc.vs THE REGIONS THAT HOLD NO PAGE), so a
+           ;; region scan reads nothing of the source text at a region boundary.
            (wasm/if (wasm/<=u need 983040)   ;; within one coalescing page
              (wasm/do
                (wasm/set! page (kernel/alloc_coalesc_page 0))
@@ -18434,18 +18507,8 @@
                (wasm/when (wasm/< buf 0)
                  (die 73)))
              (wasm/do
-               (wasm/set! page (kernel/claim_region))
-               (wasm/when (wasm/< page 0) (die 70))
-               (wasm/set! buf page)
-               (wasm/set! e (wasm/- (wasm/shr-u (wasm/+ need 1048575) 20) 1))
-               (wasm/block cd
-                 (wasm/loop cl
-                   (wasm/br-if cd (wasm/<= e 0))
-                   (wasm/set! nread (kernel/claim_region))
-                   (wasm/when (wasm/not= nread (wasm/+ page 1048576)) (die 73))
-                   (wasm/set! page nread)
-                   (wasm/set! e (wasm/- e 1))
-                   (wasm/br cl))))))
+               (wasm/set! buf (kernel/claim_regions (wasm/shr-u (wasm/+ need 1048575) 20)))
+               (wasm/when (wasm/< buf 0) (die 70)))))
          (wasm/set! e (kernel/string_create stg 0))
          (wasm/when (wasm/< e 0)
            (die 70))

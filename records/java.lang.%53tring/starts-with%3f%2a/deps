@@ -1,9 +1,13 @@
 +
 <=
+=
 >=
+clojure.string/starts-with?
 count
+java.lang.String/all-ascii?
 java.lang.String/cs-arg!
 java.lang.String/match-at?
 java.lang.String/units
+subs
 vs.macros/and-core
 vs.macros/defn-core

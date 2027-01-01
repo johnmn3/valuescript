@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/byte-len
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:b8d39fc8b95c09b4d6f1e25e7cd1b889e1c9ed00425f2772e44845a48e26c00c 484
-module meta meta.wasm sha256:66dbc6945a36e13f7b92507d0d6a19366b52a9bc50d9176afde1c3ce8702e349 1305 kind=0
-module fn fn.wasm sha256:39ec029decadc210fba6776cf958c4653588518c2210962569854839932e0355 707 kind=1 arity=65
+span sha256:e33cf2e607bdcfa3da0711f0932f658e5b8ed80a14a36fcf390f18364fc7dc12 664
+module meta meta.wasm sha256:c93aa731bea77feea48f9bcd56274ffbed2cf001f22760624f977feb343465cc 1436 kind=0
+module fn fn.wasm sha256:b4ce06248b1268854f92ea453f5bf574349a64926b84e06e5befef425665915d 1071 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/byte-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01byte-len"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The length of a host byte array (a Uint8Array on ClojureScript, whose\x0a   alength is its .length). The ^bytes hint is load-bearing, not style:\x0a   unhinted, this call went reflective under the bb launcher's SCI\x0a   (RT.alength(byte[]) has no GraalVM registration there \xe2\x80\x94\x0a   MissingReflectionRegistrationError, measured in the\x0a   cohost-media demo, 2026-11-16). atom.cljc's digest loop hints\x0a   the same way."
+leaf meta 9 "The length of a host byte array (a Uint8Array on ClojureScript, whose\x0a   alength is its .length). The ^bytes hint is load-bearing, not style:\x0a   unhinted, this call went reflective under the bb launcher's SCI\x0a   (RT.alength(byte[]) has no GraalVM registration there \xe2\x80\x94\x0a   MissingReflectionRegistrationError, measured in the\x0a   cohost-media demo, 2026-11-16). atom.cljc's digest loop hints\x0a   the same way. Host bytes that are no byte array are a chunk's own (on\x0a   ValueScript a packed chunk is a binary): eve.flat-io answers for those."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "vs.core/rt-vec-lit"
@@ -25,12 +25,18 @@ leaf meta 17 "\x02:private"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "alength"
-leaf fn 2 "vs.core/num-ulong"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-ulong"]]]]]
+leaf fn 0 "[B"
+leaf fn 1 "vs.interop/for-name"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.interop/instance-of?"
+leaf fn 4 "alength"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-ulong"
+inline eve.flat-io/chunk-len
+inline eve.flat.chunk/host-bytes?
+type 1 [:all [t0] [[:Counted [:or :nil t0]]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/byte-len" ["bs"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

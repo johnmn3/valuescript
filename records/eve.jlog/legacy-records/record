@@ -3,7 +3,7 @@ name eve.jlog/legacy-records
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d2135bdca7fffbe2b14f4c2b9adc0d2ec1b66784544613ff51a86e14ce417ed8 1208
 module meta meta.wasm sha256:0d32d8887893d4611ae06e6401a6c207803d9f4101e1459f93d3f89edfd2f6c9 1280 kind=0
-module fn fn.wasm sha256:bcf22bcf9c47f79c463afcbcd36df0414bbeedc7bfa91c00b1c91608abda2d6b 19285 kind=1 arity=65
+module fn fn.wasm sha256:5802fabacc2f4bc09adaf7ad3e71506dc83d3e1287fd4cd37c87d53d80a4d5a8 21009 kind=1 arity=65
 leaf meta 0 "eve.jlog/legacy-records"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,19 +45,22 @@ leaf fn 17 "update"
 leaf fn 18 "vs.interop/invoke"
 leaf fn 19 "getValue"
 leaf fn 20 "byte-array"
-leaf fn 21 "vs.core/num-double"
-leaf fn 22 "aset"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "identity"
-leaf fn 26 "\x02:epoch"
-leaf fn 27 "\x02:table"
-leaf fn 28 "\x02:pos"
-leaf fn 29 "vs.core/rt-vec-lit"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "vs.core/rt-conj-door"
-leaf fn 32 "vs.core/prog--conj!--2"
-leaf fn 33 "vs.core/num-bnot"
+leaf fn 21 "binary?"
+leaf fn 22 "vs.core/rt-nth-ix"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "aset"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.core/num-double"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "identity"
+leaf fn 29 "\x02:epoch"
+leaf fn 30 "\x02:table"
+leaf fn 31 "\x02:pos"
+leaf fn 32 "vs.core/rt-vec-lit"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "vs.core/rt-conj-door"
+leaf fn 35 "vs.core/prog--conj!--2"
+leaf fn 36 "vs.core/num-bnot"
 inline eve.crc32/crc32
 inline eve.encoding/arraycopy
 inline eve.int32/i32
@@ -67,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/legacy-records" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "magic" [4 :call "eve.int32/i32" [5 :any "op var"]] [6 :loop [["pos" [7 :const 0]] ["acc" [8 :op "vector" []]]] [9 :if [10 :op ">" ["raw" "raw"] [11 :op "+" ["raw" "raw"] [12 :var "pos"] [13 :const 16]] [14 :var "n"]] [15 :var "acc"] [16 :let "len" [17 :call "eve.jlog/get-i32-be" [18 :var "b"] [19 :op "+" ["box" "box"] [20 :var "pos"] [21 :const 4]]] [22 :let "tlen" [23 :call "eve.jlog/get-i32-be" [24 :var "b"] [25 :op "+" ["box" "box"] [26 :var "pos"] [27 :const 12]]] [28 :if [29 :let "and__0" [30 :any "no-axiom =="] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom =="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom =="] [39 :if [40 :var "and__2"] [41 :let "and__3" [42 :any "no-axiom vs.core/num-le"] [43 :if [44 :var "and__3"] [45 :any "no-axiom =="] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :let "table" [51 :any "no-axiom clojure.core/byte-array"] [52 :any "op do"]] [53 :recur [54 :op "inc" ["raw"] [55 :var "pos"]] [56 :var "acc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

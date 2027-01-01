@@ -1,7 +1,13 @@
 *
 +
 <
+bit-and
+bit-shift-right
 vs.core/prog--conj
+vs.core/prog--conj!--2
+vs.core/prog--transient--1
+vs.core/prog-h-into-lin?
+vs.core/prog-h-into-seal
 vs.core/prog-h-jview
 vs.core/rt-hof-at
 vs.core/rt-hof-len

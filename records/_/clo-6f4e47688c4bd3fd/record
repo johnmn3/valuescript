@@ -1,0 +1,16 @@
+vs-record 1
+name clo-6f4e47688c4bd3fd
+source src/java/util/AbstractCollection.vs
+span sha256:108df869698db0e31921b3aff26dc014b6ee20b0827b9e26f5f95d26ce5e061f 1363
+module clo-6f4e47688c4bd3fd clo-6f4e47688c4bd3fd.wasm sha256:f19e5c47c665fd5602f9aa13246bf8b5c5a6c8b75154a61d4fbf8a9cb4d96db7 695 kind=1 cid=clo-6f4e47688c4bd3fd capc=0 argc=2 arity=66
+leaf clo-6f4e47688c4bd3fd 0 "find not supported on type: "
+leaf clo-6f4e47688c4bd3fd 1 "vs.interop/class-name-of"
+leaf clo-6f4e47688c4bd3fd 2 "str"
+leaf clo-6f4e47688c4bd3fd 3 "\x02:vs-type"
+leaf clo-6f4e47688c4bd3fd 4 "java.lang.IllegalArgumentException"
+leaf clo-6f4e47688c4bd3fd 5 "\x02:message"
+leaf clo-6f4e47688c4bd3fd 6 "\x02:cause"
+leaf clo-6f4e47688c4bd3fd 7 "vs.core/rt-kvmap-own"
+leaf clo-6f4e47688c4bd3fd 8 "throw-error"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,10 +2,10 @@ vs-record 1
 name clo-1560ae5098df6576
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c8e9e4d4f903b6b49cfab1ffaded26ee48ef6e32fe7846ce63c24825b5e6e82 664
-module clo-1560ae5098df6576 clo-1560ae5098df6576.wasm sha256:fd536d07a096a021a84b15be4e589a956bad78f16f03d78e37d60e165a1365e1 7360 kind=1 cid=clo-1560ae5098df6576 capc=1 argc=1 arity=66
+module clo-1560ae5098df6576 clo-1560ae5098df6576.wasm sha256:88e561c088e424d893b0441b5dabe246578bae9b24f88d01f5ce946072ea85d2 7230 kind=1 cid=clo-1560ae5098df6576 capc=1 argc=1 arity=66
 leaf clo-1560ae5098df6576 0 "eve.deftype-proto.alloc/desc-row"
-leaf clo-1560ae5098df6576 1 "vs.core/rt-lng-bits"
-leaf clo-1560ae5098df6576 2 "vs.core/rt-nth-door"
+leaf clo-1560ae5098df6576 1 "vs.core/rt-nth-ix"
+leaf clo-1560ae5098df6576 2 "vs.core/rt-lng-bits"
 leaf clo-1560ae5098df6576 3 "vs.core/prog--nth--2"
 leaf clo-1560ae5098df6576 4 "number?"
 leaf clo-1560ae5098df6576 5 "vs.core/num-add"
@@ -39,4 +39,4 @@ leaf clo-1560ae5098df6576 32 "vs.core/rt-vec-ds"
 leaf clo-1560ae5098df6576 33 "vs.core/rt-kvmap-own"
 leaf clo-1560ae5098df6576 34 "vs.core/num-long"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

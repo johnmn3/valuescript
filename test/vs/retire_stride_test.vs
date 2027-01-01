@@ -80,8 +80,14 @@
     (is (every? (fn [i] (= (* 10 i) (get m i))) (range 40)))))
 
 ;; Frees are queued with the write's epoch and released by the flush once no reader can still be on it (the memory
-;; model: below the minimum pinned epoch − 2): a few more committed writes elsewhere advance the epoch past the write's.
-(defn- advance! [] (let [b (atom 0)] (dotimes [_ 8] (swap! b inc)) @b))
+;; model: below the minimum pinned epoch − 2). THE FLUSH IS BATCHED (docs/maintenance.md, 2026-11-13; boot.vs's default):
+;; it waits until 1,024 blocks stand at zero, so this asks for one, as the census tests settle. MEASURED (2026-12-25, pair
+;; 7e9b17a4afec7c58): after eight writes elsewhere, which this file made before, v1's root and node read live; the same
+;; program under VS_TALLY_FLUSH=strict reads both freed, and there 100, 1,000 and 4,000 swaps of a 40-key map leave the same
+;; 3 blocks. So the blocks waited, they did not leak
+(defn- advance! []
+  (dotimes [_ 4] (vs.core/rt-epoch-inc))
+  (dotimes [_ 3] (vs.core/rt-sweep)))
 
 (def T_HAMT_NODE_BITMAP 1)    ;; eve.vs: a bitmap node's tag @256
 ;; every bitmap node under a map root, reached through the slots at the 64-byte stride (the walk retire.vs makes)

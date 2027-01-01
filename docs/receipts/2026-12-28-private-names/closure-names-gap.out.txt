@@ -1,0 +1,7 @@
+ok   ab.vs answers
+ok   ba.vs answers
+FAIL the same function in two files is one closure: 2, not 1
+ok   whichever file comes first
+ok   which function the inner one calls
+ok   two outer functions and two inner ones
+RESULT: FAIL (1)

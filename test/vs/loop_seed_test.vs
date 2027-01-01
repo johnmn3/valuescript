@@ -1,0 +1,52 @@
+(ns loop-seed-test
+  (:require [clojure.test :refer [deftest is]]))
+;; A loop that starts from a local answers the same whatever that local holds: a long, a double, a ratio, nil, a collection.
+(defn pick [v j] (nth v j))
+(defn rounds [x k] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (rem (+ (* a 31) i) 1009)) a)))
+(defn from-let [v j k] (let [x (pick v j)] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (rem (+ (* a 31) i) 1009)) a))))
+(defn with-let [v j k] (let [x (pick v j)] (loop [i 0 a x] (if (< i k) (let [b (* a 31) c (+ b i)] (recur (+ i 1) (rem c 1009))) a))))
+(defn gcd [a b] (loop [a a b b] (if (zero? b) a (recur b (rem a b)))))
+(defn add-up [v j k] (let [x (pick v j)] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (+ a i)) a))))
+(defn to-double [v j] (let [x (pick v j)] (loop [i 0 a x] (if (< i 3) (recur (inc i) (* a 1.5)) a))))
+(defn x-again [v j] (let [x (pick v j)] (loop [i 0 a x] (if (< i 3) (recur (inc i) (+ a 1)) [a x i]))))
+(defn shadow [v j] (let [x (pick v j)] (loop [x x i 0] (if (< i 3) (recur (+ x 1) (inc i)) x))))
+(defn hidden [v j] (let [x (pick v j)] (loop [x 5 a x i 0] (if (< i 3) (recur x (+ a x) (inc i)) [a x]))))
+(defn two [v j k] (let [x (pick v j) y (pick v k)] (loop [i 0 a x b y] (if (< i 4) (recur (inc i) (+ a b) (- b 1)) [a b]))))
+(defn captured [v j] (let [x (pick v j)] (loop [i 0 a x fs []] (if (< i 3) (recur (inc i) (+ a 1) (conj fs (fn [] a))) (mapv (fn [f] (f)) fs)))))
+(defn refuses [f] (try (f) :answered (catch Throwable _ :threw)))
+(deftest longs
+  (let [v (vec (range -50 200))]
+    (doseq [j (range (count v))]
+      (is (= (rounds (nth v j) 7) (from-let v j 7) (with-let v j 7)))
+      (is (= (+ (nth v j) 6) (add-up v j 4)))))
+  (is (= [6 6 1 17 0] [(gcd 54 24) (gcd (pick [54] 0) (pick [24] 0)) (gcd 17 4) (gcd 17 0) (gcd 0 0)]))
+  (is (= [7 4 3] (x-again [4] 0)))
+  (is (= 7 (shadow [4] 0)))
+  (is (= [20 5] (hidden [4] 0)))
+  (is (= [(+ 1 10 9 8 7) 6] (two [1 10] 0 1)))
+  (is (= [4 5 6] (captured [4] 0))))
+(deftest other-numbers
+  (is (= 6.5 (add-up [0.5] 0 4)))
+  (is (= 1.6875 (to-double [0.5] 0)))
+  (is (= 6.75 (to-double [2] 0)))
+  (is (= 13/2 (add-up [1/2] 0 4)))
+  (is (= 7N (add-up [1N] 0 4)))
+  (is (= [-4.0 -3.5] (two [0 0.5] 0 1)))
+  (is (= 2.5 (add-up [2.5] 0 0))))
+(deftest no-number
+  (is (= [nil :k "s" [1]] [(add-up [nil] 0 0) (add-up [:k] 0 0) (add-up ["s"] 0 0) (add-up [[1]] 0 0)]))
+  (is (= :threw (refuses #(add-up [nil] 0 2))))
+  (is (= :threw (refuses #(add-up [:k] 0 2)))))
+(defn halve [x k] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (+ (* a 0.5) i)) a)))
+(defn halve-let [v j k] (let [x (pick v j)] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (+ (* a 0.5) i)) a))))
+(defn halve-cast [v j k] (let [x (double (pick v j))] (loop [i 0 a x] (if (< i k) (recur (+ i 1) (+ (* a 0.5) i)) a))))
+(deftest doubles
+  (doseq [x (map #(/ % 8.0) (range -40 40))]
+    (is (= (halve x 9) (halve-let [x] 0 9) (halve-cast [x] 0 9))))
+  (is (= [##Inf ##-Inf] [(halve-let [##Inf] 0 3) (halve-let [##-Inf] 0 3)]))
+  (is (NaN? (halve-let [##NaN] 0 3)))
+  (is (= ##-Inf (/ 1.0 (halve-let [-0.0] 0 0))))
+  (is (= [2.0 -7.0 0.5] [(double (pick [2] 0)) (double (pick [-7] 0)) (double (pick [1/2] 0))]))
+  (is (= :threw (refuses #(double (pick [nil] 0)))))
+  (is (= :threw (refuses #(double (pick ["1"] 0)))))
+  (is (= :threw (refuses #(halve-cast [:k] 0 2)))))

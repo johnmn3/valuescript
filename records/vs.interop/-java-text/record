@@ -1,0 +1,15 @@
+vs-record 1
+name vs.interop/-java-text
+source src/vs/interop.vs
+span sha256:f3aa57fd9686c41a1591eff7f0a39c5541dfd062b058641da294951e9413407e 184
+module fn fn.wasm sha256:bdf54be5cf9beaff7d67b28e8c980172f9a09d610df3a58b8c1f876f7497d1de 740 kind=1 arity=66
+leaf fn 0 "toString"
+leaf fn 1 "vs.interop/-own-method"
+leaf fn 2 "vs.interop/-java-to-string"
+leaf fn 3 "str"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add t2 :long t3] [:Arith :mul t4 :long t5] [:Arith :quot t6 :long t4] [:Arith :sub :long [:or :nil t0] t7] [:Arith :sub t6 t5 :long] [:Get [:or :nil t0] [:key :data] t8] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t9] [:Join :long t10 t11] [:Join :long t11 t12] [:Join :long t12 t2] [:Join [:tuple t1] [:vec [:any :ambiguous]] t15] [:Join t13 :long t10] [:Join t14 t4 t6] [:Join t15 [:vec [:any :ambiguous]] t16] [:Join t3 t2 t14] [:Join t7 [:or :nil t0] t13] [:Seqable [:or :nil t0] t17] [:Seqable t16 [:any :ambiguous]]] [:fn [[[:or :nil t0] t1] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/-java-text" ["x" "cn"] [1 :let "f" [2 :call "vs.interop/-own-method" [3 :var "cn"] [4 :const :other]] [5 :if [6 :any "no-axiom nil?"] [7 :call "vs.interop/-java-to-string" [8 :var "x"]] [9 :any "no-axiom str"]]]]
+cost none :callee 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

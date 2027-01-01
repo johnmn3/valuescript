@@ -2,8 +2,7 @@ vs-record 1
 name eve.vec/vec-assoc-n-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
-order 1
-module fn fn.wasm sha256:bf57457cebfc4ada8543db2168319ce54559084027c54af765405b080e0630af 18042 kind=1 arity=72
+module fn fn.wasm sha256:93a9f615cf3f464cd70e4d5f6d8ac3231c4da2614e337b03936eefe4e3669488 17931 kind=1 arity=72
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -11,8 +10,8 @@ leaf fn 3 "number?"
 leaf fn 4 "eve.slab-io/domains"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/rt-nth-ix"
+leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
@@ -46,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/vec-assoc-n-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len" "n" "v"] [1 :let "val-bytes" [2 :call "eve.vec/serialize-element-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "val-off" [6 :call "eve.vec/make-value-block!" [7 :var "sio"] [8 :var "val-bytes"]] [9 :let "toff" [10 :call "eve.vec/tail-offset-calc" [11 :var "cnt"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :let "new-tail" [15 :call "eve.vec/clone-node!" [16 :var "sio"] [17 :var "tail"]] [18 :any "op do"]] [19 :let "new-root" [20 :call "eve.vec/do-assoc" [21 :var "sio"] [22 :var "shift"] [23 :var "root"] [24 :var "n"] [25 :var "val-off"]] [26 :call "eve.vec/make-vec-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "new-root"] [31 :var "tail"] [32 :var "tail-len"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068 cutoff=779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,7 +3,7 @@ name eve.map/copy-node-replace-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:b3fd77ee57298de80c792aeb3ae4584b541511e493b420ae081329fefbebeb54 2380
 module meta meta.wasm sha256:334c86342cf241616d1921c12deed8abf35c0fa80031dfcb1989922bf98b8728 1140 kind=0
-module fn fn.wasm sha256:8ebb14ca0e6b262398d10751696e5120cb02473b2dfbfde8d632d7a019134b8a 52384 kind=1 arity=72
+module fn fn.wasm sha256:01916f7af473d0ff8cc6b200f9ff35b8cdff392be3fa8673dbd10c27bd5c1c13 58210 kind=1 arity=72
 leaf meta 0 "eve.map/copy-node-replace-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,7 +48,7 @@ leaf fn 12 "vs.core/num-zero?"
 leaf fn 13 "number?"
 leaf fn 14 "eve.slab-io/domains"
 leaf fn 15 "deref"
-leaf fn 16 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/rt-nth-ix"
 leaf fn 17 "vs.core/prog--nth--2"
 leaf fn 18 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 19 "eve.deftype-proto.alloc/-sio-alloc!"
@@ -94,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/copy-node-replace-kv!" ["sio" "src-off" "data-bm" "node-bm" "data-idx" "kh" "kb" "vb"] [1 :let "vec__0" [2 :call "eve.map/kv-pos-and-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"] [7 :var "data-idx"]] [8 :let "kv-pos" [9 :any "no-axiom clojure.core/nth"] [10 :let "old-kv-size" [11 :any "no-axiom clojure.core/nth"] [12 :let "new-kv-size" [13 :call "eve.map/calc-kv-size" [14 :var "kb"] [15 :var "vb"]] [16 :let "size-diff" [17 :any "op - on a non-number"] [18 :let "old-nsize" [19 :call "eve.map/node-byte-size" [20 :var "sio"] [21 :var "src-off"] [22 :var "data-bm"] [23 :var "node-bm"]] [24 :let "new-nsize" [25 :op "+" ["raw" "raw"] [26 :var "old-nsize"] [27 :var "size-diff"]] [28 :let "dc" [29 :call "eve.hamt-util/popcount32" [30 :var "data-bm"]] [31 :let "cc" [32 :call "eve.hamt-util/popcount32" [33 :var "node-bm"]] [34 :if [35 :any "no-axiom vs.core/num-zero?"] [36 :let "dst-off" [37 :call "eve.slab-io/alloc!" [38 :var "sio"] [39 :var "new-nsize"]] [40 :any "op do"]] [41 :let "dst-off'1" [42 :call "eve.slab-io/alloc!" [43 :var "sio"] [44 :var "new-nsize"]] [45 :let "kv-total" [46 :op "+" ["raw" "raw"] [47 :call "eve.map/node-kv-total-size" [48 :var "sio"] [49 :var "src-off"] [50 :var "data-bm"] [51 :var "node-bm"]] [52 :var "size-diff"]] [53 :let "children-end" [54 :op "+" ["raw" "raw"] [55 :any "op var"] [56 :op "*" ["raw" "raw"] [57 :const 4] [58 :var "cc"]]] [59 :any "op do"]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

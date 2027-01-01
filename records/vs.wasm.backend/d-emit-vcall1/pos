@@ -6,16 +6,20 @@ b0+17 2 6 9 6 19
 b0+51 2 6 5 11 27
 b0+53 2 7 7 7 46 vs.wasm.backend/gap!
 b0+276 2 6 5 11 27
-b0+277 2 8 77 8 98 vs.jit-wasm/bind-init
-b0+331 2 8 64 8 101 vs.jit-wasm/call-arg
-b0+378 2 8 45 8 106 vs.wasm.backend/d-host-operand
-b0+394 2 9 77 9 101
-b0+400 2 9 64 9 104 vs.jit-wasm/call-arg
-b0+447 2 9 45 9 109 vs.wasm.backend/d-host-operand
-b0+463 2 8 31 9 110
-b0+467 2 8 16 10 47 vs.wasm.backend/dcall-form
-b0+469 2 10 33 10 46
-b0+473 2 8 16 10 47 vs.wasm.backend/dcall-form
-b0+499 2 8 7 11 26
-b0+509 2 6 5 11 27
-b0+510 0 0 0 0 0
+b0+277 2 8 77 8 98
+b0+287 2 8 64 8 101
+b0+303 2 8 77 8 98
+b0+313 2 8 64 8 101
+b0+329 2 8 45 8 106 vs.wasm.backend/d-host-operand
+b0+345 2 9 77 9 101
+b0+351 2 9 64 9 104
+b0+367 2 9 77 9 101
+b0+373 2 9 64 9 104
+b0+389 2 9 45 9 109 vs.wasm.backend/d-host-operand
+b0+405 2 8 31 9 110
+b0+409 2 8 16 10 47 vs.wasm.backend/dcall-form
+b0+411 2 10 33 10 46
+b0+415 2 8 16 10 47 vs.wasm.backend/dcall-form
+b0+441 2 8 7 11 26
+b0+451 2 6 5 11 27
+b0+452 0 0 0 0 0

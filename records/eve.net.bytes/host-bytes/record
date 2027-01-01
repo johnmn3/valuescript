@@ -3,7 +3,7 @@ name eve.net.bytes/host-bytes
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:a4ffb3a7edc1c48ae57443c980bfc3c4d0c75ac3a1188dff75fbcfa8f0021471 431
 module meta meta.wasm sha256:241283221331421cc7ec169a0984d8e67b8ae7d876d2e1f3b5dad1893190a72a 982 kind=0
-module fn fn.wasm sha256:9b0b46f4ef8aa82beb870673217a92d23a967fa3e47480964bcc9632b72f27d0 2547 kind=1 arity=65
+module fn fn.wasm sha256:f98cba6e3091712a912d6b9c711666a350dcc0bf1a109912b226044017014db8 2503 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/host-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,8 +42,8 @@ leaf fn 17 "vs.core/rt-kvmap-own"
 leaf fn 18 "ex-info"
 leaf fn 19 "throw-error"
 leaf fn 20 "\x02:run"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 21 "vs.core/rt-nth-ix"
+leaf fn 22 "vs.core/rt-lng-bits"
 leaf fn 23 "vs.core/prog--nth--2"
 leaf fn 24 "vs.core/num-zero?"
 leaf fn 25 "eve: binaries are eve.bin's values: require eve.bin"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/host-bytes" ["b"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,13 +3,12 @@
  * OOM killer under memory pressure sends SIGKILL to cc1), vs-aot compiles that file again alone, once, and then goes
  * on at half the parallelism. A kill is either cc's own death by a signal or, as gcc's driver reports a killed cc1,
  * exit 1 with "Killed signal terminated program" in the log. A cc that fails otherwise is not retried, and neither is
- * a second kill. The emitter's steps (javac, ModC's java) go through run_kill_retry: a step killed once runs again;
- * killed twice, it fails with killed set, and the build is not kept as <key>.failed.
+ * a second kill.
+ * And of two things a build of many files has to keep (2027-01-01, a program over eve, 8,207 files): a failed build leaves the
+ * objects of the install where they lie (it deleted each one it had meant to link), and a list of names longer than a command
+ * line can be still reaches the linker.
  *
- * The native module compiler out of its heap (NATIVE_OOM) is not run again, whatever signal ended it; its module is kept
- * at <key>.toolarge and the next launch without a JVM says so and starts nothing.
- *
- *   cc -Wno-format-truncation -o <aot>/out/aot-retry-test <aot>/test/aot-retry.c && <aot>/out/aot-retry-test
+ *   cc -Wno-format-truncation -o <aot>/out/aot-retry-test <aot>/test/aot-retry.c <aot>/out/vs-modc.o && <aot>/out/aot-retry-test
  *
  * Its cc is itself under the name fake-cc. On the first compile of each file named sig*.c it kills itself, and of each
  * kill*.c it says what gcc's driver says of a killed cc1 and exits 1 (every compile when FAKE_CC_ALWAYS=1). It fails
@@ -51,14 +50,13 @@ static int fake_cc(int argc, char **argv) {
 }
 
 /* one compile_native run on a fresh C dir holding the named files; its exit status */
+static const char *CACHE; /* the next build's object cache is <its folder>/objects */
 static int build(const char *name, const char *const *files, int always) {
   char cdir[PATH_MAX * 2], host[PATH_MAX * 2], obj[PATH_MAX * 2], p[PATH_MAX * 3];
   snprintf(cdir, sizeof cdir, "%s/%s/c", T, name);
   snprintf(host, sizeof host, "%s/%s/host", T, name);
   snprintf(obj, sizeof obj, "%s/%s/module.so", T, name);
-  snprintf(p, sizeof p, "%s/%s", T, name);
-  mkdir(p, 0755);
-  mkdir(cdir, 0755);
+  mkdirs(cdir);
   snprintf(p, sizeof p, "%s/vsmod.h", cdir);
   put(p, "/* stub ABI header */\n");
   for (int i = 0; files[i]; i++) {
@@ -74,7 +72,8 @@ static int build(const char *name, const char *const *files, int always) {
   pid_t c = fork();
   if (c == 0) {
     if (always) setenv("FAKE_CC_ALWAYS", "1", 1); else unsetenv("FAKE_CC_ALWAYS");
-    compile_native(cdir, host, obj, 0, 0);
+    snprintf(p, sizeof p, "%s/%s/objects", T, name);
+    compile_native(cdir, host, obj, CACHE ? p : 0);
     _exit(access(obj, F_OK) == 0 ? 0 : 99);
   }
   int st;
@@ -82,21 +81,34 @@ static int build(const char *name, const char *const *files, int always) {
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128;
 }
 
+/* a build with an object cache, in an install whose pack brings the object of a.c: is that object still there after it? */
+static int pack_object_kept(const char *name, const char *second, int *rc) {
+  char p[PATH_MAX * 2], cdir[PATH_MAX * 2], objs[PATH_MAX * 2], hhex[65], prhex[65], line[300], key[65];
+  const char *f[] = {"a.c", second, 0};
+  snprintf(p, sizeof p, "%s/aot", T);
+  setenv("VS_AOT_DIR", p, 1);
+  snprintf(objs, sizeof objs, "%s/aot/prebuilt/objects/" HOST, T);
+  mkdirs(objs);
+  CACHE = name;
+  build(name, (const char *const[]) {0}, 0);   /* the C directory and its header, which the key reads */
+  snprintf(cdir, sizeof cdir, "%s/%s/c", T, name);
+  snprintf(p, sizeof p, "%s/a.c", cdir);
+  put(p, "int f_a(void) { return 1; }\n");
+  snprintf(line, sizeof line, "pack-objects-v1 %s %s", aot_opt(), GUARD);
+  sha_str(line, prhex);
+  if (!header_hash(cdir, hhex) || !obj_key(p, hhex, prhex, key)) return 0;
+  snprintf(line, sizeof line, "cc -fPIC -c -o '%.180s/%.64s.o' -x c /dev/null", objs, key);
+  if (system(line) != 0) return 0;
+  *rc = build(name, f, 0);
+  CACHE = 0;
+  snprintf(p, sizeof p, "%s/%s.o", objs, key);
+  return access(p, F_OK) == 0;
+}
+
 int main(int argc, char **argv) {
   const char *b = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
   char self[PATH_MAX], cc[PATH_MAX * 2];
   if (!strcmp(b, "fake-cc")) return fake_cc(argc, argv);
-  if (!strcmp(b, "fake-step")) { /* argv[1]: a mark file; argv[2]: kill-once | kill-always | exit3 */
-    if (!strcmp(argv[2], "exit3")) return 3;
-    if (!strcmp(argv[2], "oom")) {   /* TeaVM's end when its heap is out; one line of the mark a run */
-      FILE *f = fopen(argv[1], "a");
-      if (f) { fputs("1\n", f); fclose(f); }
-      fprintf(stderr, NATIVE_OOM "\n");
-      abort();
-    }
-    if (!strcmp(argv[2], "kill-always") || access(argv[1], F_OK) != 0) { put(argv[1], "1\n"); raise(SIGKILL); }
-    return 0;
-  }
   snprintf(T, sizeof T, "/tmp/aot-retry.XXXXXX");
   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
   ssize_t k = readlink("/proc/self/exe", self, sizeof self - 1);
@@ -113,28 +125,17 @@ int main(int argc, char **argv) {
   { const char *f[] = {"kill1.c", "bad1.c", 0}; check(build("mixed", f, 0) == 73, "a kill and an error: exit 73"); }
   { const char *f[] = {"a.c", "kill1.c", 0}; check(build("always", f, 1) == 73, "a file killed twice: exit 73, no third try"); }
   { const char *f[] = {"a.c", "bad1.c", 0}; check(build("bad", f, 0) == 73, "a cc that exits 1: exit 73, not retried"); }
-  {
-    char step[PATH_MAX * 2], mark[PATH_MAX * 2], log[PATH_MAX * 2];
-    int killed;
-    snprintf(step, sizeof step, "%s/fake-step", T);
-    snprintf(log, sizeof log, "%s/step.log", T);
-    if (symlink(self, step) != 0) { perror("symlink"); return 2; }
-    snprintf(mark, sizeof mark, "%s/once.mark", T);
-    { char *a[] = {step, mark, "kill-once", 0}; killed = 0;
-      check(run_kill_retry(a, log, &killed) == 1 && !killed, "an emitter step killed once: run again, ok"); }
-    snprintf(mark, sizeof mark, "%s/always.mark", T);
-    { char *a[] = {step, mark, "kill-always", 0}; killed = 0;
-      check(run_kill_retry(a, log, &killed) == 0 && killed, "an emitter step killed twice: fails, killed (no .failed)"); }
-    { char *a[] = {step, mark, "exit3", 0}; killed = 0;
-      check(run_kill_retry(a, log, &killed) == 0 && !killed, "an emitter step that exits 3: fails, not killed (kept as .failed)"); }
-    snprintf(mark, sizeof mark, "%s/oom.mark", T);
-    { char *a[] = {step, mark, "oom", 0}, n[16] = ""; killed = 0;
-      int r = run_kill_retry(a, log, &killed);
-      FILE *f = fopen(mark, "r");
-      size_t got = f ? fread(n, 1, sizeof n - 1, f) : 0;
-      if (f) fclose(f);
-      check(r == 0 && !killed && got == 2, "the native module compiler out of its heap: run once, not again, not killed"); }
-  }
+  { int rc = -1;
+    check(pack_object_kept("linked", "b.c", &rc) && rc == 0, "a build that links an object of the install leaves it there");
+    check(pack_object_kept("failed", "bad1.c", &rc) && rc == 73, "a build that fails leaves the install's objects there"); }
+  { enum { MANY = 700 };
+    static char names[MANY][16];
+    static const char *f[MANY + 1];
+    char deep[PATH_MAX];
+    size_t at = 0;
+    for (int i = 0; i < MANY; i++) { snprintf(names[i], sizeof names[i], "m%d.c", i); f[i] = names[i]; }
+    while (at < 3000) at += (size_t) snprintf(deep + at, sizeof deep - at, "%s%0200d", at ? "/" : "", 0);
+    check(build(deep, f, 0) == 0, "700 objects of 3,000 characters each in their names, 2.1 MB: linked"); }
   printf("%s: %d failed\n", FAILS ? "FAIL" : "PASS", FAILS);
   return FAILS ? 1 : 0;
 }

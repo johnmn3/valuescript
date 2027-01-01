@@ -1,4 +1,3 @@
-clojure.core/conj
 clojure.core/deref
 clojure.core/first
 clojure.core/merge

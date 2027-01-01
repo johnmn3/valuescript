@@ -1,0 +1,9 @@
+vs-record 1
+name clo-590c788d01f682f9
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-590c788d01f682f9 clo-590c788d01f682f9.wasm sha256:9d67f704573fed433fbef804932085c4a8504b6cc53fb8857cb620c9ebb9854c 570 kind=1 cid=clo-590c788d01f682f9 capc=1 argc=1 arity=66
+leaf clo-590c788d01f682f9 0 "clo-578b983f29ce5cc3"
+leaf clo-590c788d01f682f9 1 "lazy-seq*"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

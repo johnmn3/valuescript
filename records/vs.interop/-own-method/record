@@ -1,13 +1,13 @@
 vs-record 1
 name vs.interop/-own-method
 source src/vs/interop.vs
-span sha256:537796f991d79be3968fd7a5493316b18c98c81c950e5c60be5c7a75340001a4 370
-module fn fn.wasm sha256:ea9fd9120130885f241987de1b53cfbcb70c9dde780ea2918983c6df28b47a01 1655 kind=1 arity=66
+span sha256:05d8abdede48577e41b8dc372bf6e5e2fa7cc367591a5b57dea7bb3b10580bf5 403
+module fn fn.wasm sha256:b6e15647cfae87e9288fe337c231713f643837ecbb91915438e35d8d15da8e81 1703 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
-leaf fn 1 "empty?"
-leaf fn 2 "first"
-leaf fn 3 "java.lang.Object"
-leaf fn 4 "values-equal"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "java.lang.Object"
 leaf fn 5 "vs.interop/-builtin"
 leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
@@ -17,10 +17,9 @@ leaf fn 10 "get"
 leaf fn 11 "vs.interop/registry"
 leaf fn 12 "merge"
 leaf fn 13 "\x02:methods"
-leaf fn 14 "rest"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/-own-method" ["cn" "mname"] [1 :loop [["cs" [2 :call "vs.interop/linearize" [3 :var "cn"]]]] [4 :if [5 :any "no-axiom empty?"] [6 :const nil] [7 :let "c" [8 :any "no-axiom first"] [9 :let "f" [10 :if [11 :any "no-axiom ="] [12 :const nil] [13 :any "no-axiom get"]] [14 :if [15 :any "no-axiom nil?"] [16 :recur [17 :any "no-axiom rest"]] [18 :var "f"]]]]]]]
+cost cir [0 :defn "vs.interop/-own-method" ["cn" "mname"] [1 :let "cs" [2 :call "vs.interop/linearize" [3 :var "cn"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom ="] [10 :const nil] [11 :let "c" [12 :any "no-axiom nth"] [13 :let "f" [14 :if [15 :any "no-axiom ="] [16 :const nil] [17 :any "no-axiom get"]] [18 :if [19 :any "no-axiom nil?"] [20 :recur [21 :any "no-axiom +"]] [22 :var "f"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -16,6 +16,9 @@
      (wasm/module <name> <form>...)
      (wasm/defn <name> <opts-map?> [<p> :- <t> ...] <body>...)
      (wasm/let  [<sym> :- <t> <init> ...] <body>...)
+                                           each name set to its value every time the let is reached. One name is
+                                           ONE local of the fn: a let that binds the name of a let around it
+                                           writes over that one's value, and it stays so after the inner let
      (wasm/if   <c> <t> <e>)
      (wasm/do   <e>...)
      (wasm/+ a b) ... (wasm/= a b) ... (wasm/bit-xor a b) ... (wasm/shl a b) ...
@@ -3728,9 +3731,8 @@
 
 (defn- zero-init-of-type?
   "True when `init-ast` is a parsed literal 0 matching the local's type
-   (integer 0 for int locals, float 0.0 for float locals). WASM zero-
-   initializes locals by default, so a matching `(local.set $x 0)` is
-   pure overhead and we skip emitting it."
+   (integer 0 for int locals, float 0.0 for float locals): what WASM
+   starts the local with. Whether it still holds that is holds-zero?'s."
   [local init-ast]
   (and (= :const (:op init-ast))
        (let [ty (:type local)]
@@ -3740,12 +3742,36 @@
            (contains? #{:f32 :f64} ty) (= 0.0 (:value init-ast))
            :else false))))
 
+(defn- mentions?
+  "whether the name stands anywhere in an AST"
+  [nm x]
+  (cond (map? x)        (boolean (some (fn [v] (mentions? nm v)) (vals x)))
+        (sequential? x) (boolean (some (fn [v] (mentions? nm v)) x))
+        :else           (= nm x)))
+
+(defn- holds-zero?
+  "Whether decl `i` of a let, a zero, needs no set. A local starts at 0, and one name is one local of the fn (emit :fn),
+   so it still holds that where the let stands in no loop — in a loop it holds what the turn before left — and no let of
+   its name ran before it: it is the only one, or all the others stand in it. (That is what wat->vs reads: one let over
+   the whole fn that declares every local, and a run of sets below it as a let of the same names. A zero written there
+   came back as one more set at every round.) Elsewhere the zero is needed, but for a local that the very next form
+   (the next decl's value, or the body) sets from a value that does not read it."
+  [node i ctx]
+  (let [nm        (:name (first (nth (:decls node) i)))
+        others    (dec (get (:let-counts ctx) nm 1))
+        within    (fn [] (count (filter (fn [l] (= nm (:name l)))
+                                        (collect-locals {:op :let :decls (drop (inc i) (:decls node)) :body (:body node)}))))
+        next-form (loop [f (if (< (inc i) (count (:decls node))) (second (nth (:decls node) (inc i))) (:body node))]
+                    (if (= :do (:op f)) (recur (first (:exprs f))) f))]
+    (or (and (not (:in-loop? ctx)) (or (zero? others) (= others (within))))
+        (and (= :set! (:op next-form)) (= nm (:local next-form)) (not (mentions? nm (:expr next-form)))))))
+
 (defmethod emit :let [node ctx]
   ;; In folded WAT a `let` desugars to: (local.set $x <init>) per decl,
   ;; then the body. Local declarations are hoisted to the fn header by
   ;; emit :fn via collect-locals.
   ;;
-  ;; Skip emitting (local.set $x 0) — WASM zero-inits locals by default.
+  ;; Skip emitting (local.set $x 0) where the local holds its 0 already (holds-zero?).
   ;;
   ;; When the let's body has a non-nil return type AND there are
   ;; set-instruction prefixes, we must wrap the whole thing in a
@@ -3755,11 +3781,12 @@
   ;; which is invalid at the text level and semantically wrong at
   ;; runtime.
   (let [set-strs (filterv some?                    ;; a vector, not a list: see paren
-                   (map (fn [[local init]]
-                          (when-not (zero-init-of-type? local init)
-                            (paren "local.set" (symstr (:name local))
-                                   (emit init ctx))))
-                        (:decls node)))
+                   (map-indexed
+                     (fn [i [local init]]
+                       (when-not (and (zero-init-of-type? local init) (holds-zero? node i ctx))
+                         (paren "local.set" (symstr (:name local))
+                                (emit init ctx))))
+                     (:decls node)))
         body-str (emit (:body node) ctx)
         ret-ty (:type node)]
     (cond
@@ -3858,6 +3885,8 @@
         local-strs (map (fn [l] (paren "local" (symstr (:name l))
                                        (tyname (:type l))))
                         locals)
+        ;; how many lets of this fn bind each name: such a local may hold another let's value (holds-zero?)
+        ctx        (assoc ctx :let-counts (frequencies (map :name all-locals)))
         ;; K1 INLINE (2026-10-29): in a module that defines KS_ON_G (the kernel), a lowered load or store tests the
         ;; flag inline and takes the plain access when it is off; its temporaries are collected here while the body
         ;; emits (a per-fn atom: one emit, one thread) and declared after the fn's own locals
@@ -4094,7 +4123,8 @@
     (str "(" head " " body ")")))
 
 (defmethod emit :loop [node ctx]
-  (let [body (join " " (map #(emit % ctx) (:exprs node)))
+  (let [ctx  (assoc ctx :in-loop? true)                 ;; what is in it runs again: holds-zero?
+        body (join " " (map #(emit % ctx) (:exprs node)))
         ty   (:type node)
         result-str (when ty (str " (result " (tyname ty) ")"))]
     (str "(loop " (label-str (:label node))
@@ -4553,7 +4583,7 @@
 
 (defn- collect-locals [node]
   (case (:op node)
-    :let   (concat (map first (:decls node))
+    :let   (concat (mapcat (fn [[l init]] (cons l (collect-locals init))) (:decls node))   ;; a value may hold a let too
                    (collect-locals (:body node)))
     :do    (mapcat collect-locals (:exprs node))
     :if    (concat (collect-locals (:cond node))

@@ -94,7 +94,7 @@
      (wasm/defn- enc_base {:raw-memory true} [root_off] (wasm/+ root_off (wasm/global-get ENC_BASE_OFF)))
 
      ;; enc_root() -> the key ring's root region base, claiming the region
-     ;; on first call; 0 on failure (claim_region refused, or a peer's
+     ;; on first call; 0 on failure (claim_low refused, or a peer's
      ;; claim unsettled inside the spin bound). The header cell reads
      ;; 0 = none, 1 = being claimed, else the region base — the _pt_root
      ;; idiom (eve.vs). The record itself lives at base + ENC_BASE_OFF.
@@ -110,7 +110,7 @@
              (wasm/when (wasm/>u w 1000000) (wasm/return 0))
              (wasm/when (wasm/zero? t)
                (wasm/when (wasm/zero? (wasm/atomic-rmw-cas :i32 (wasm/global-get ENC_ROOT_OFF) 0 1))
-                 (wasm/set! r (claim_region))
+                 (wasm/set! r (claim_low 1))
                  (wasm/when (wasm/< r 0)
                    (wasm/atomic-store :i32 (wasm/global-get ENC_ROOT_OFF) 0)
                    (wasm/return 0))

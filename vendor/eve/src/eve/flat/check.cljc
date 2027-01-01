@@ -44,11 +44,11 @@
    owner/target are ordinals into the block table and its field
    position is absolute in the buffer — the reading Z1's producer
    (eve.flat.image) writes, confirmed against its code."
-  (:refer-clojure :exclude [bytes])
-  (:require [eve.host :refer [bytes]]
+  (:require [eve.bin]                      ;; eve.crypto-io reads the chunk through it (:eve/no-bin before it loads)
             [eve.crypto :as crypto]
             [eve.crypto-io :as io]
-            [eve.encoding :as enc]))
+            [eve.encoding :as enc]
+            [eve.flat-io :as fio]))
 
 ;; ------------------------------------------------------------------ refusals
 
@@ -68,7 +68,8 @@
   (instance? CheckedBytes x))
 
 (defn checked-bytes
-  "The bytes of a checked handle, as given to open-checked."
+  "The bytes of a checked handle: as given to open-checked, a packed
+   chunk's root recipe switched off (without-recipe)."
   [c]
   (.-buf ^CheckedBytes c))
 
@@ -85,11 +86,7 @@
 
 ;; ------------------------------------------------------------------ byte reading
 
-(defn- byte-len [bs]
-  (alength ^bytes bs))
-
-(defn- u8 [bs i]
-  (bit-and (aget ^bytes bs (int i)) 0xFF))
+(defn- u8 [bs i] (fio/u8 bs i))
 
 (defn- u16 [bs i]
   (bit-or (u8 bs i) (bit-shift-left (u8 bs (inc i)) 8)))
@@ -711,6 +708,24 @@
 
 ;; ------------------------------------------------------------------ the digest
 
+;; Flag bit 1 says two things, by kind. A packed chunk carries its root
+;; recipe — [hasheq i32][content digest, 32 bytes][pad] — in the 40 bytes
+;; after the header (eve.flat.chunk writes one in every chunk). Any other
+;; kind ends in 32 bytes, the SHA-256 of the chunk.
+
+(defn- without-recipe
+  "A copy of a packed chunk's bytes with the recipe flag off, as an appended
+   chunk has it: a reader then answers = and hash from the content. The
+   recipe is the sender's word, and = trusts it; checking it here would mean
+   writing the whole value out, which a few bytes can make as large as they
+   like (shared children, run ends)."
+  [bs len]
+  (let [w (fio/buf 2)]
+    (fio/buf-bytes w bs 0 len)
+    (fio/buf-seek w 6)
+    (fio/buf-u8 w (bit-and (u8 bs 6) (bit-not 2)))
+    (fio/chunk-bytes (fio/buf-chunk w len))))
+
 (defn- check-digest [bs len]
   (let [start (- len 32)
         want (mapv (fn [i] (u8 bs (+ start i))) (range 32))
@@ -730,9 +745,12 @@
    :max-depth — the nesting limit, 64 by default (IMPL-PLAN C4.2)."
   ([bs] (open-checked bs {}))
   ([bs opts]
-   (when-not (enc/byte-array? bs)
+   ;; ValueScript's chunks are its binaries: the bytes of a packed value there, and no byte array
+   (when-not (or (enc/byte-array? bs) #?(:vs (binary? bs)))
      (refuse :not-bytes "open-checked wants a byte array" :given (str (type bs))))
-   (let [len (byte-len bs)
+   (let [given bs
+         bs (fio/chunk bs)
+         len (fio/chunk-len bs)
          max-depth (long (get opts :max-depth 64))]
      (when (< len 32)
        (refuse :too-short (str len " bytes cannot hold a chunk header") :length len))
@@ -759,7 +777,8 @@
        (when (not (zero? (rem length 8)))
          (refuse :bad-length (str "chunk length " length " is not a multiple of 8")
                  :length length))
-       (let [digest? (not (zero? (bit-and flags 2)))
+       (let [recipe? (and (= kind 0) (not (zero? (bit-and flags 2))))
+             digest? (and (not= kind 0) (not (zero? (bit-and flags 2))))
              wide? (not (zero? (bit-and flags 1)))
              types? (not (zero? (bit-and flags 4)))
              end (- length (if digest? 32 0))
@@ -809,7 +828,7 @@
              ;; 2 directory and 3 raw bytes: header and digest only at
              ;; this lane; the directory's own checks are lane C3's.
              nil))
-         (CheckedBytes. bs length kind root))))))
+         (CheckedBytes. (if recipe? (without-recipe bs length) given) length kind root))))))
 
 (def check
   "open-checked under its shorter name."

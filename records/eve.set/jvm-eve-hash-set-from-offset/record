@@ -2,7 +2,6 @@ vs-record 1
 name eve.set/jvm-eve-hash-set-from-offset
 source vendor/eve/src/eve/set.cljc
 span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
-order 1
 module fn fn.wasm sha256:65843178443b15b31e81a661b9728b9d1cbf90224c59736cd3bc0f2fd7a1b0f9 640 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:2a2ecd5f1f4f8dc53bc41a1b7855fba05cf8321a7d067a7d64d9240f2e4b468b 674 kind=1 arity=67
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
@@ -20,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/jvm-eve-hash-set-from-offset" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

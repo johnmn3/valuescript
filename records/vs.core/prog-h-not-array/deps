@@ -1,0 +1,5 @@
+vs.core/prog-h-throwable
+vs.core/rt-bin?
+vs.core/rt-jstype
+vs.core/rt-scat
+vs.macros/defn-core

@@ -1,0 +1,37 @@
+vs-record 1
+name vs.core/prog-h-c9-join
+source src/vs/core.vs
+span sha256:1db6655025111fdf4bd3b804c2f8547098f29906c256079c8cb6e7ed8bf5f34d 485
+module fn fn.wasm sha256:027e4f0e16641416e439178e644e571745e84c8af872304dcddcfc76dffa2e66 1208 kind=1
+module clo-de16b680a0b4fa0e clo-de16b680a0b4fa0e.wasm sha256:4ffdae6e06014a300cde2e852394cabe5c7be834f78c5a5771deeccb306c7273 583 kind=1 cid=clo-de16b680a0b4fa0e capc=1 argc=3
+module clo-90e00ac1f9e885a7 clo-90e00ac1f9e885a7.wasm sha256:56710563f248be8b9a0b4e2aff3aa1a0f4270e1e68d1df46fb5da89084273eea 367 kind=1 cid=clo-90e00ac1f9e885a7 capc=3 argc=3
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-zipmap"
+leaf fn 2 "vs.core/rt-transient"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-vcount"
+leaf fn 6 "values-equal"
+leaf fn 7 "clo-de16b680a0b4fa0e"
+leaf fn 8 "clo-90e00ac1f9e885a7"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/prog--reduce-kv"
+leaf fn 11 "vs.core/rt-hof-len"
+leaf fn 12 "vs.core/rt-hof-at"
+leaf fn 13 "vs.core/rt-accvec"
+leaf fn 14 "vs.core/prog-h-assoc!"
+leaf fn 15 "vs.core/prog--persistent!--1"
+leaf clo-de16b680a0b4fa0e 0 "vs.core/rt-get-door"
+leaf clo-de16b680a0b4fa0e 1 "vs.core/-c2-get3"
+leaf clo-de16b680a0b4fa0e 2 "vs.core/rt-num"
+leaf clo-de16b680a0b4fa0e 3 "vs.core/prog-h-assoc!"
+leaf clo-90e00ac1f9e885a7 0 "vs.core/prog-h-group-join"
+inline vs.core/prog-h-coll-map0
+inline vs.core/prog-h-group-done
+inline vs.core/prog-h-lin-get
+type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-c9-join" ["code" "ps"] [1 :let "t" [2 :any "no-axiom vs.core/rt-transient"] [3 :let "ks" [4 :any "no-axiom vs.core/rt-accnew"] [5 :let "gs" [6 :any "no-axiom vs.core/rt-accnew"] [7 :let "n" [8 :any "no-axiom vs.core/rt-vcount"] [9 :let "f" [10 :if [11 :any "no-axiom ="] [12 :fn []] [13 :fn []]] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :any "op do"] [19 :any "no-axiom vs.core/prog-h-group-done"]]]]]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

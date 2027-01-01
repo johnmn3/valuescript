@@ -3,6 +3,8 @@ list
 vs.core/num-add
 vs.core/num-band
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-ushr
 vs.core/num-zero?
 vs.core/prog-h-def-meta!

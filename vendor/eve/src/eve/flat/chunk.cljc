@@ -100,9 +100,12 @@
    (RT.alength(byte[]) has no GraalVM registration there —
    MissingReflectionRegistrationError, measured in the
    cohost-media demo, 2026-11-16). atom.cljc's digest loop hints
-   the same way."
+   the same way. Host bytes that are no byte array are a chunk's own (on
+   ValueScript a packed chunk is a binary): eve.flat-io answers for those."
   ^long [bs]
-  (alength #?(:clje bs :default ^bytes bs)))
+  (if (host-bytes? bs)
+    (alength #?(:clje bs :default ^bytes bs))
+    (fio/chunk-len bs)))
 
 (defn- bytes-range
   "bs[start..end) as a fresh host byte array."
@@ -2365,6 +2368,12 @@
      :clj (instance? eve.flat.source.ISister x)
      :default (satisfies? source/ISister x)))
 
+(defn- compared
+  "What a value is compared as: a stored flat value (eve.flat.freeze's frozen value, neither a flat handle nor a host map
+   or vector) is its handle, so = answers the same either way round; any other value is itself."
+  [v]
+  (let [h (ser/stored-handle v)] (if (some? h) h v)))
+
 (defn- equiv-any
   "equiv between two read values (either may be a handle or plain):
    digests first per the format's equality section, scalar leaves by
@@ -2391,7 +2400,8 @@
   (cond
     (nil? other) false
     :else
-    (let [da (handle-digest ctx off)
+    (let [other (compared other)
+          da (handle-digest ctx off)
           db (if (flat-handle? other) (digest-of other) (eve-digest other))]
       (if (and da db)
         (= da db)
@@ -2834,6 +2844,18 @@
     (flat-handle? x) (flat-emit! (handle-ctx x) (handle-off x) out)
     :else (let [bs (flat-bytes-of-plain x)] (fio/buf-bytes out bs 0 (byte-len bs)))))
 
+(defn positioned?
+  "h is a flat handle over a chunk's node (or a batch's row): not a sister, which has fields and no position."
+  [h]
+  (and (flat-handle? h) (satisfies? IHandlePos h)))
+
+(defn content-bytes
+  "The flat (eve.codec) bytes of positioned handle h's content: its equal plain value's."
+  [h]
+  (let [out (fio/buf 4)]
+    (emit-flat-any! out h)
+    (buf-bytes-out out)))
+
 (defn- row-digest-of [h]
   (eve.host/try-any (let [out (fio/buf 4)]
          (emit-flat-any! out h)
@@ -2890,10 +2912,11 @@
    other value: a map of the same count whose every key is present
    with an equiv value."
   [entries other]
-  (and (map? other)
-       (== (count entries) (count other))
-       (every? (fn [[k v]] (and (contains? other k) (equiv-any v (get other k))))
-               entries)))
+  (let [other (compared other)]
+    (and (map? other)
+         (== (count entries) (count other))
+         (every? (fn [[k v]] (and (contains? other k) (equiv-any v (get other k))))
+                 entries))))
 
 (defn- map-equiv-of [h other]
   (entries-equiv (-entries h) other))

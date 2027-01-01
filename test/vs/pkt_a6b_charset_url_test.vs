@@ -65,7 +65,9 @@
     (is (= [97 65533 98] (d [97 -19 -96 -128 98])))                  ;; an encoded surrogate: one for all three
     (is (= [97 65533] (d [97 -32 -96])))                             ;; incomplete at the end: one
     (is (= [65279 97] (d [-17 -69 -65 97])))                         ;; a BOM is a character, kept
-    (is (= [104 233 12356 128512] (d [104 -61 -87 -29 -127 -124 -16 -97 -104 -128])))))
+    ;; U+1F600 is two chars, its surrogates: a char is a UTF-16 unit (docs/semantics.md "Strings: three index units";
+    ;; docs/binary-native.md §3.1, B1, which took the place of UP1 A1's code points, 128512 here)
+    (is (= [104 233 12356 55357 56832] (d [104 -61 -87 -29 -127 -124 -16 -97 -104 -128])))))
 
 (deftest streaming-decode
   (testing "unless at end of input, an incomplete character is left for the next bytes"

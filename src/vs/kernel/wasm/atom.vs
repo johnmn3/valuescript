@@ -289,19 +289,13 @@
 
      ;; extcid_addr_equal(a_off, b_off) -> 1 if the two ExtCIDs' ADDRESSING bands (bytes 0..21: page CID +
      ;; INNER_OFFSET, atom.vs layout note) match byte-for-byte, else 0. Identity, not content (D75 E2).
+     ;; Three words, the last over bytes 14..21, so no byte past the band is read. A slot torn by a writer answers what
+     ;; the byte walk could answer; the version CAS that follows decides, as before.
      (wasm/defn- extcid_addr_equal [a_off b_off]
-       (wasm/let [i :- :i32 0
-               ba :- :i32 0
-               bb :- :i32 0]
-         (wasm/block diff
-           (wasm/loop scan
-             (wasm/br-if diff (wasm/>=u i 22))
-             (wasm/set! ba (wasm/i32-load8-u (wasm/+ a_off i) :memory data))
-             (wasm/set! bb (wasm/i32-load8-u (wasm/+ b_off i) :memory data))
-             (wasm/when (wasm/not= ba bb) (wasm/return 0))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br scan)))
-         1))
+       (wasm/when (wasm/not= (wasm/i64-load a_off :memory data) (wasm/i64-load b_off :memory data)) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/i64-load (wasm/+ a_off 8) :memory data) (wasm/i64-load (wasm/+ b_off 8) :memory data))
+         (wasm/return 0))
+       (wasm/= (wasm/i64-load (wasm/+ a_off 14) :memory data) (wasm/i64-load (wasm/+ b_off 14) :memory data)))
 
      ;; _extcid_resolve(slot) — prepare a slot COPY for a digest compare (Landing C, W2c Arm 1): if the
      ;; copy's SHA band is the pending marker (all zero) and its FLAGS carry ACTIVE, compute the child's
@@ -309,7 +303,8 @@
      ;; A resolved band — or a zero band on a slot that is not ACTIVE — is left exactly as it stands. The
      ;; slot resolved is always a scratch copy, never an installed slot: a bare in-place resolve outside
      ;; WIP could interleave with another writer's Phase 4 and stamp the old value's image onto the new
-     ;; slot.
+     ;; slot. It never faults (a CAS runs under no page-fault guard): a child whose digest needs a page this
+     ;; slab does not hold (eve.vs THE SEAL MISS) leaves the band zero.
      (wasm/defn- _extcid_resolve {:return :none} [slot]
        (wasm/let [i :- :i32 0
                z :- :i32 1]
@@ -325,7 +320,7 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/when (wasm/= z 1)
-           (eve_child_image slot (wasm/i32-load (wasm/+ slot (wasm/global-get EXTCID_INNER_OFF)) :memory data)))))
+           (wasm/drop (eve_child_image slot (wasm/i32-load (wasm/+ slot (wasm/global-get EXTCID_INNER_OFF)) :memory data))))))
 
      ;; atom_cas_id(atom_off, expected, new, out) -> committed? (D75 E2): atom_cas_x's phases with Phase 2
      ;; comparing the ADDRESSING band instead of the digest band, so an equal-but-not-identical expected block
@@ -412,7 +407,17 @@
                         :memory data)
          (_extcid_resolve cs)
          (_extcid_resolve es)
-         (wasm/set! eq (extcid_digest_equal cs es))
+         ;; THE SEAL MISS (eve.vs): a band still zero is a value no digest can be made of here — a child's page is not in
+         ;; this slab, and a CAS runs under no guard that could fetch it. The digests then say nothing and the BLOCK
+         ;; decides, by the addressing band, as atom_cas_id. Every caller is a retry loop that expects the block it just
+         ;; read (a registry, an atom's or a var's metadata, a namespace, a lazy seq's state: compare-and-set! itself is
+         ;; atom_cas_id's), which IS the block installed until another writer wins, so the loop ends; an equal value built
+         ;; apart loses once and is read again. (nil's image is 32 zero bytes too, and its address: nil meets nil.)
+         ;; Before (2026-12-25) both bands were digests over 32 zero bytes, and a value that differed only under the
+         ;; missing page passed for the one expected: a write lost.
+         (wasm/if (wasm/bit-or (_sha32_zero cs) (_sha32_zero es))
+           (wasm/set! eq (extcid_addr_equal cs es))
+           (wasm/set! eq (extcid_digest_equal cs es)))
          (wasm/when (wasm/zero? eq) (wasm/return 0))
          ;; Phase 3: acquire WIP via CAS v → v | WIP_BIT. The CAS is also shape (a)'s re-verification
          ;; before Phase 4: it lands only if version_seq is still the validated v — if it moved, the CAS

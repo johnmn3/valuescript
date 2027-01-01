@@ -3,7 +3,7 @@ name eve.thread.cell/push-q
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4f323584e74e5ce679cd7c255b0954ebdf4ddfb6cd82205402d50987881b5059 68
 module meta meta.wasm sha256:39c2f0fd9b5e1f83c69a186ad1c6e76b7491bc78f7624f959606f827acd50b2f 792 kind=0
-module fn fn.wasm sha256:a3dbd1ebf7b51555c45940d94fbba8053ecf314f529088c914050a90b33231fa 700 kind=1 arity=66
+module fn fn.wasm sha256:49896d1ef26ea42647874f776010adef4564633090da11e228e41446fed14e04 698 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/push-q"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/push-q" ["q" "e"] [1 :any "no-axiom update"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

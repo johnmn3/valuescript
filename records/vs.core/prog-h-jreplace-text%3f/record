@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-jreplace-text?
+source src/vs/core.vs
+span sha256:fa3b48a0d42b937c6c1d0eabd945abf1cf9c67db6fcf033827ad4432fc5d89ae 76
+module fn fn.wasm sha256:246731aed9d2c0d8146f00c16ff90f70a9866ab19b28be9913c61ab7294e7073 914 kind=1
+leaf fn 0 "vs.core/rt-char?"
+leaf fn 1 "vs.core/rt-raw?"
+leaf fn 2 "vs.core/rt-str?"
+leaf fn 3 "vs.core/rt-sym?"
+leaf fn 4 "vs.core/rt-kw?"
+inline vs.core/prog--string?--1
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-jreplace-text?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-char?"] [3 :const :other] [4 :any "no-axiom vs.core/prog--string?--1"]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

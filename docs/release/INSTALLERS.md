@@ -16,20 +16,19 @@ v0.1.0 from the private repo `johnmn3/vs-lib-demo` through a `deps.edn` git coor
   that outputs universal AOT". It came in at e5030fd514 and bea248eec7. The operator's words on 2026-11-23 were "One
   universal launcher with a build system that outputs universal aot. That runs at native speed."
 - **Built by:** `mkdir -p <aot>/out && cc -o <aot>/out/build <aot>/build.c && <aot>/out/build`, which writes vs-aot,
-  vs-load, vs-interp, vs, vs-term, vs-embed-native and modc/ into `<aot>/out/` (16.8 to 43.6 s here). The sources'
+  vs-load, vs-interp, vs, vs-term and vs-embed-native into `<aot>/out/` (16.8 to 43.6 s here). The sources'
   path is compiled in (`-DVS_AOT_DIR`).
-- **What it reads:** the module and its `.names` beside it, and the toolchain id's inputs under its sources directory.
-  Those inputs are `aot/vsmod.h`, `emit-c/spike/modc/ModC.java`,
-  `endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java` and `pins.sha256`. Env: `VS_AOT_DIR`,
+- **What it reads:** the module and its `.names` beside it, and the toolchain id's one input file, `aot/vsmod.h` under
+  its sources directory (the module translator is in the executable, and its id with it). Env: `VS_AOT_DIR`,
   `VS_AOT_CACHE` (else `$XDG_CACHE_HOME/vs/aot`, else `~/.cache/vs/aot`), `CC`, `VS_AOT_JOBS`, `VS_AOT_STORE`. It
   reads no other manifest or config.
 - **How it picks the runtime and cache:** there is no separate wasm runtime. The module becomes native code and
   runs under `vs-load` beside the launcher. The key is `sha256("toolchain:<id>\nmodule:<sha>\nnames:<sha>\n")`, and the
   cheapest tier present wins:
   1. `<cache>/<key>/<host>.<recipe8>/module.so` is exec'd by vs-load.
-  2. Otherwise, the universal C `<cache>/<key>/c/` is compiled by the host's `cc` (no JVM), each file's object kept
+  2. Otherwise, the universal C `<cache>/<key>/c/` is compiled by the host's `cc`, each file's object kept
      in `<cache>/.objects/`.
-  3. Otherwise, the C is emitted from the wasm (Endive + the ModC emitter, which needs Java and the pinned jar).
+  3. Otherwise, the C is emitted from the wasm by the translator in the launcher (`src/engine/emit-c/modc-vs`).
 
   A content-keyed `module.so` can also come from `VS_AOT_STORE` or `<aot>/prebuilt`.
 - **What R5 added (vs-aot.c, THE INSTALLED APP; provenance: John, 12:48 PM ET):** copied into an installer as

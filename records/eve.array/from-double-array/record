@@ -3,7 +3,7 @@ name eve.array/from-double-array
 source vendor/eve/src/eve/array.cljc
 span sha256:f55f4632f241955f1e7fb1bac1b6ae20e679a9c0e6bfc1a96bafc6347d2d350a 372
 module meta meta.wasm sha256:b34f05bfc9f91a5e1bbed80bc4edbc8c97f8abb10f18a902c99008e535db17d9 998 kind=0
-module fn fn.wasm sha256:d1a3e1abde85c3e68941649a6c43c867875c3ac3def903ed46fcfb84458847c8 8495 kind=1 arity=65
+module fn fn.wasm sha256:682c946ad8742c08f957440590b8968dce48e906e48c3a575cc9d29caa650bad 9103 kind=1 arity=65
 leaf meta 0 "eve.array/from-double-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,24 +46,27 @@ leaf fn 18 "vs.core/num-ubyte"
 leaf fn 19 "vs.core/rt-store!"
 leaf fn 20 "vs.core/rt-acc-set"
 leaf fn 21 "aset"
-leaf fn 22 "vs.core/rt-drop-own"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "\x02:float64"
-leaf fn 25 "eve.array/eve-array-uninit"
-leaf fn 26 "vs.core/num-pos?"
-leaf fn 27 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 28 "vs.core/rt-ptc-call1"
-leaf fn 29 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 30 "eve.array/HEADER_SIZE"
-leaf fn 31 "number?"
-leaf fn 32 "vs.core/num-bnot"
-leaf fn 33 "mmap/i32"
-leaf fn 34 "mmap/u8!"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 36 "clo-47e20ff3846e5fc5"
-leaf fn 37 "range"
-leaf fn 38 "mapv"
-leaf fn 39 "eve.array/flat-eve-array"
+leaf fn 22 "binary?"
+leaf fn 23 "vs.core/rt-nth-ix"
+leaf fn 24 "vs.core/prog--nth--2"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "\x02:float64"
+leaf fn 28 "eve.array/eve-array-uninit"
+leaf fn 29 "vs.core/num-pos?"
+leaf fn 30 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 31 "vs.core/rt-ptc-call1"
+leaf fn 32 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 33 "eve.array/HEADER_SIZE"
+leaf fn 34 "number?"
+leaf fn 35 "vs.core/num-bnot"
+leaf fn 36 "mmap/i32"
+leaf fn 37 "mmap/u8!"
+leaf fn 38 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 39 "clo-47e20ff3846e5fc5"
+leaf fn 40 "range"
+leaf fn 41 "mapv"
+leaf fn 42 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/f64s->bytes-le
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
@@ -71,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/from-double-array" ["arr"] [1 :if [2 :any "op var"] [3 :call "eve.array/from-element-bytes" [4 :const :other] [5 :any "no-axiom clojure.core/alength"] [6 :call "eve.encoding/f64s->bytes-le" [7 :var "arr"]]] [8 :call "eve.array/flat-eve-array" [9 :const :other] [10 :any "no-axiom mapv"] [11 :const nil]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

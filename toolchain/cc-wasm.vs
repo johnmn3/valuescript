@@ -55,6 +55,14 @@
 
 (defn- has-prefix? [args p] (some #(str/starts-with? % p) args))
 
+(defn- hostcall-fuel
+  "the option by which wasmtime lets the linker read an object and write a library of over 128 MB, as argv; [] where this
+   wasmtime does not know it (cc-wasm-boot.c A LIBRARY OVER 128 MB)"
+  [wasmtime]
+  (if (str/includes? (str (:out (h/proc-run [wasmtime "run" "-S" "help"] {:in :null :out :capture :err :null}))) "hostcall-fuel=")
+    ["-S" "hostcall-fuel=4294967296"]
+    []))
+
 (defn- engine-argv
   "the argv that runs multicall `tool` of the module with `args` — natively when vs-aot has the module's object
    and the engine allows it, else on wasmtime"
@@ -67,7 +75,9 @@
                               (catch Exception _ false))))]
     (if native?
       (vec (concat [aot "--dir" "/::/" "--inherit-env" module tool] args))
-      (vec (concat [(env "WASMTIME" "wasmtime") "run" "-C" "cache=y" "-W" "max-wasm-stack=8388608"
+      (vec (concat [(env "WASMTIME" "wasmtime") "run" "-C" "cache=y"]
+                   (if (= tool "clang") [] (hostcall-fuel (env "WASMTIME" "wasmtime")))
+                   ["-W" "max-wasm-stack=8388608"
                     "--dir" "/::/" "--env" (str "PWD=" (env "PWD" "/"))
                     "--env" (str "TMPDIR=" (env "TMPDIR" "/tmp"))
                     "--argv0" tool module]

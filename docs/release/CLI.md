@@ -27,12 +27,12 @@ compile can be told from a warm run; they are not benchmarks.
 | `bin/vs` (also the npm `bin` names `vs` and `valuescript`) | a bash launcher with three routes, in this order: (1) THE RUN CACHE's hand-off (`scripts/mesh-fast`): `vs run <file>` and `vs <file.vs>` start the cached program directly; (2) the **native front** (`src/engine/aot/out/vs`, a C launcher over `src/vs/main/front.wasm`), when it is built and `VS_ENGINE` is not `wasmtime`; (3) otherwise the **leg**, `scripts/vs-wasm-leg --cli` (5,307 lines of bash on wasmtime) | `npm install` / `npm link`, or the path | `bin/vs` |
 | `scripts/vs-wasm-leg` | the bash CLI; `--help` is a 429-line contract (verbs, the compile / run / eval / test contracts, exit codes, 28 environment variables) | directly, or as route (3) | `scripts_vs-wasm-leg_--help.txt` |
 | `src/engine/aot/out/vs` | the native front: `vs.main` (`src/vs/main.vs`), a ValueScript program, run by `vs-aot` | built by `cc -o aot/out/build aot/build.c && aot/out/build`, which is documented only in `docs/binary-native-STATUS.md` and `docs/chicory-selfhost/STATUS.md` | `native_help.txt` |
-| `aot/out/vs-aot` | the universal native launcher: `vs-aot <module.wasm> [args]`, `--build`, `--built`, `--jar`, `--law`, `--toolchain-id`, plus `--host`, `--term`, `--inherit-env`, `--dir`, `--env` (used by `docs/examples/` and the REPL host) | the examples tell users to type it (`docs/examples/reagami_counter/README.md`) | `vs-aot_help.txt` |
+| `aot/out/vs-aot` | the universal native launcher: `vs-aot <module.wasm> [args]`, `--build`, `--built`, `--ir`, `--modc`, `--law`, `--toolchain-id`, plus `--host`, `--term`, `--inherit-env`, `--dir`, `--env` (used by `docs/examples/` and the REPL host) | the examples tell users to type it (`docs/examples/reagami_counter/README.md`) | `vs-aot_help.txt` |
 | `aot/out/vs-load`, `vs-term`, `vs-interp`, `vs-embed-native`, `vs-boot` | internal hosts that the front spawns | not meant to be typed | `aot/build.c` header |
 | `src/repl/vs-repl` | the terminal REPL (Python 3 host over a wasmtime engine) | bare `vs` on the leg; README tells users to type `vs/repl/vs-repl` | `repl_vs-repl_--help.txt` |
 | `src/repl/vs-nrepl` | the nREPL server for Calva (Python 3) | `vs/repl/vs-nrepl [--port N]` (src/repl/README.md, src/repl/CALVA.md) | `repl_vs-nrepl_--help.txt` |
 | `toolchain/vs-build.vs` | the compiler's self-build (records mint, link, land) | `vs build …` on the native front only | `native_build_help.txt` |
-| `package.json` scripts | `npm test` = `bin/vs test`; `postinstall` and `vendor` = `python3 scripts/vendor.py` | `npm install` | `package.json` |
+| `package.json` scripts | `npm test` = `bin/vs test`; `vendor` = `python3 scripts/vendor.py` | `npm install` | `package.json` |
 | `bazel.vs.edn` + `bazel/rules_vs` | the Bazel build description and rules; since Wave 7 a `.vsjar` carries `META-INF/vs/caps.edn` (its proven caps) | Bazel, not `vs` (never run locally by the lanes) | `bazel/rules_vs/docs/DESIGN.md`, `test/vs/build_jar_test.vs` |
 | `bb.edn` | lint tasks only (splint, clj-kondo) | `bb …` | `bb.edn` |
 
@@ -98,7 +98,8 @@ The leg's `--help` is the only place the table is written. `vs --help` names onl
 - `vs.main` reads **86** environment names (`src/vs/main.vs` `env-names`); the leg reads **63** `VS_*` names.
 - The leg's ENVIRONMENT section documents 28. `vs --help` names four (`VS_MAX_THREADS` — `VS_WORKERS` until 2026-11-30, now refused —, `VS_COMPILE_VALIDATE`, `VS_REPL`,
   `VS_REPL_ATTACH`).
-- Most are internal switches: `VS_F1` … `VS_F6_LINES`, `VS_ROW`, `VS_RUNG`, `VS_TUPLE`, …
+- Most are internal switches: `VS_F1` … `VS_F6_FWD`, `VS_RUNG`, `VS_TUPLE`, … A switch no compiler source reads any more
+  (`VS_F2`, `VS_F4`, `VS_F6_LINES`, `VS_LINEVIEW`, `VS_ROW`) is refused by its name, exit 2, since 2026-12-26.
 - No documented user-facing set exists.
 
 ## 3. Documentation claims checked against the CLI

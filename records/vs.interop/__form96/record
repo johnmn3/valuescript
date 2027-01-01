@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form96
+source src/vs/interop.vs
+span sha256:8a66c2c004518426e4e398badeae02accb362bcef467f5f895c49fd3e267533a 54
+module meta meta.wasm sha256:855ea21caacddd66841b311140fdff507137a75dcf19f402bcc73bb201f26c44 505 kind=0
+leaf meta 0 " vs-print-object"
+leaf meta 1 "vs.interop/-print-object"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1788,7 +1788,8 @@
   [sio ^long slab-off ^long field-off ^long len]
   (let [ctx (if (instance? JvmSlabCtx sio) sio (node-ctx* sio))]
     (if (nil? ctx)
-      (-sio-read-bytes sio slab-off field-off len)
+      ;; through eve.slab-io, as node-i32 and node-u8 below: on ValueScript a domain's slab I/O is a number
+      (slab/read-bytes sio slab-off field-off len)
       (let [ci (unsigned-bit-shift-right (bit-and slab-off 0xFFFFFFFF) BLOCK_IDX_BITS)]
         (mem/-read-bytes (aget ^objects (field ^JvmSlabCtx ctx regions) (int ci)) (node-at ctx slab-off field-off) len)))))
 
@@ -1808,11 +1809,12 @@
       ;; the region (eve.mem/IPlainLoad) — the node's bytes are published
       ;; and never change; the atomic -sio-read-u8 path cost ~100x per step
       ;; on the JVM seat (cleanup-sweep item 9b). A non-JvmSlabCtx sio
-      ;; keeps its own op.
+      ;; keeps its own op, through eve.slab-io (on ValueScript a domain's
+      ;; slab I/O is a number and no ISlabIO: the protocol call refused it).
       (if ctx
         (long (mem/-plain-load-u8 (node-region ctx slab-off)
                                   (node-at ctx slab-off field-off)))
-        (long (-sio-read-u8 sio slab-off field-off)))
+        (long (slab/read-u8 sio slab-off field-off)))
       (bit-and (long (aget ^bytes arr (int (node-at ctx slab-off field-off)))) 0xFF))))
 
 (defn node-i32
@@ -1831,7 +1833,7 @@
          (if ctx
            (long (mem/-plain-load-i32 (node-region ctx slab-off)
                                       (node-at ctx slab-off field-off)))
-           (long (-sio-read-i32 sio slab-off field-off)))
+           (long (slab/read-i32 sio slab-off field-off)))
          (bytes-i32 arr (node-at ctx slab-off field-off))))))
 
 ;; IWrappedSio is defined before node-bytes-equal? (not after it, as the JVM's

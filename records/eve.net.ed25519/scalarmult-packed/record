@@ -3,7 +3,7 @@ name eve.net.ed25519/scalarmult-packed
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3094719aa7176c681690f861653415cbfe8597662007169d2970246a5a739de1 156
 module meta meta.wasm sha256:863dfa4c6a6354297858625b2e97c77917581d96b572cc18a157e60e3585a847 869 kind=0
-module fn fn.wasm sha256:f08a3f960da8820d175c5d205ff7b5f4673b0c723f89a550cb6120704286a33f 1247 kind=1 arity=66
+module fn fn.wasm sha256:1461902ca7e73b4a60909d71b4d75e5711e54b8daaf5d3bdfb35f6ebe028606c 1213 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/scalarmult-packed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,8 +29,8 @@ leaf fn 3 "nth"
 leaf fn 4 "eve.net.ed25519/inv"
 leaf fn 5 "eve.net.ed25519/fmul"
 leaf fn 6 "eve.net.ed25519/pack25519"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/rt-nth-ix"
+leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "vs.core/num-mod"
 leaf fn 11 "vs.core/num-mul"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/scalarmult-packed" ["s" "p"] [1 :let "when_let__0" [2 :call "eve.net.ed25519/unpack" [3 :var "p"]] [4 :if [5 :var "when_let__0"] [6 :let "p'1" [7 :var "when_let__0"] [8 :call "eve.net.ed25519/pack" [9 :call "eve.net.ed25519/scalarmult" [10 :var "p'1"] [11 :any "no-axiom vec"]]]] [12 :const nil]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

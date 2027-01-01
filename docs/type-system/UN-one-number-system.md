@@ -270,8 +270,9 @@ removes the call and return boxes (typed entries, U2 §2.2 (c)); unit N removes 
 ### 2.2a What each op costs after nativization (read from the C emitter)
 
 vs-aot turns a module into C and then native code (`src/engine/aot/vs-aot.c:30-46`: the emitter is
-`src/engine/emit-c/spike/modc/ModC.java`, run under a JVM or as its native translation). ModC writes each wasm
-instruction as a C expression (ModC.java:1637-1735) and its helpers into the module's prelude (1815-1866):
+ModC; since 2026-12-25 it is ValueScript, `src/engine/emit-c/modc-vs`, writing the same bytes, and the line numbers of
+`ModC.java` in this document are its Java original's, read at `0433c035507`). ModC writes each wasm instruction as a C
+expression (ModC.java:1637-1735) and its helpers into the module's prelude (1815-1866):
 
 | wasm | C that ModC writes | machine code (NOT VERIFIED by disassembly here) |
 | --- | --- | --- |

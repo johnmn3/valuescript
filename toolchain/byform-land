@@ -10,6 +10,7 @@
 set -uo pipefail
 WORK="$(cd "$1" && pwd)"; SOURCE_COMMIT="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+[ "$VS" -ef "$HERE/.." ] || { echo "byform-land: $VS is not the checkout this script lies in: start it through one named vs (vs build makes .work/layout)" >&2; exit 2; }
 . "$VS/toolchain/git-layout"   # GITR + gp (valuescript layout)
 . "$HERE/price-guard"; price_guard land "$0" "$@"   # THE TWO-TIMES STOP (prices.tsv)
 TOOLS=$WORK/tools; mkdir -p $TOOLS $WORK/logs

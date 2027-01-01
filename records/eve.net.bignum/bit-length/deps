@@ -6,6 +6,8 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-mul
 vs.core/num-quot
 vs.core/num-zero?

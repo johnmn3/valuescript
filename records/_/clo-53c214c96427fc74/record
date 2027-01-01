@@ -1,0 +1,15 @@
+vs-record 1
+name clo-53c214c96427fc74
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
+module clo-53c214c96427fc74 clo-53c214c96427fc74.wasm sha256:0f3b84e8c28175460945863b55a91f25c0d4d17f4df97891b965ee9757adebef 925 kind=1 cid=clo-53c214c96427fc74 capc=2 argc=2 arity=68
+leaf clo-53c214c96427fc74 0 "clo-6269e078dac10ae2"
+leaf clo-53c214c96427fc74 1 "clo-2b537a531413db16"
+leaf clo-53c214c96427fc74 2 "try-runtime"
+leaf clo-53c214c96427fc74 3 "identity"
+leaf clo-53c214c96427fc74 4 "eve.flat.chunk/child-offsets-of"
+leaf clo-53c214c96427fc74 5 "vs.core/rt-nth-door"
+leaf clo-53c214c96427fc74 6 "vs.core/prog--nth--2"
+leaf clo-53c214c96427fc74 7 "vs.core/rt-vec-lit"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

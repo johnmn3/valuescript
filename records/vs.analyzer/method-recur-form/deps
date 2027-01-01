@@ -1,0 +1,5 @@
+string?
+vs.analyzer/cljs-lowering?
+vs.analyzer/vs-compile-error!
+vs.macros/defn-core
+vs.macros/method-recurs

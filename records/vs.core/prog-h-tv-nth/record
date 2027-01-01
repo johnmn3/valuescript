@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-tv-nth
+source src/vs/core.vs
+span sha256:3a22892ede5579d31e33ce6c218755c6331abb73a6e37a7e3d50eef18611a33a 202
+module fn fn.wasm sha256:6a066d86837127e56d87432bcb61b030dea243016e66bcb0e29d9c623475ee37 994 kind=1
+leaf fn 0 "vs.core/rt-arr-kind"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-seqn"
+leaf fn 4 "java.lang.IndexOutOfBoundsException"
+leaf fn 5 "nth: index out of bounds: "
+leaf fn 6 "vs.core/__vs-strConcat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-idx"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/prog-h-tr-done"
+inline vs.core/coll-nth-oob
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-tv-nth" ["c" "i"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :if [5 :any "no-axiom <"] [6 :const :other] [7 :if [8 :any "no-axiom <"] [9 :const :other] [10 :const :other]]] [11 :any "no-axiom vs.core/coll-nth-oob"] [12 :any "no-axiom vs.core/rt-seqat"]] [13 :any "no-axiom vs.core/prog-h-tr-done"]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

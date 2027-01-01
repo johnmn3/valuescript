@@ -8,9 +8,9 @@ leaf fn 1 "vs.jit-wasm/w5-vcall1?"
 leaf fn 2 "vs.wasm.backend/d-emit-vcall1"
 leaf fn 3 "vs.wasm.backend/d-emit-let-at"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-let-value" ["cx" "node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-vcall1?" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "node"] [6 :var "env"]] [7 :call "vs.wasm.backend/d-emit-vcall1" [8 :var "cx"] [9 :var "node"] [10 :var "env"]] [11 :call "vs.wasm.backend/d-emit-let-at" [12 :var "cx"] [13 :var "node"] [14 :var "env"] [15 :const :other]]]]
 cost none :callee 3
 layout value
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

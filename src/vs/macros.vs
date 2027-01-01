@@ -78,7 +78,7 @@
 ;; before their defs below; the migration census reads zero uncovered forward references.
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
-(declare -leg-field-arity-l -leg-field-impls-l)
+(declare -leg-field-arity-l -leg-field-impls-l -head-recur? -head-recur-in? -method-recur-items)
 (declare -val-eq arr-push kw-named? defn-strip-trail-meta -make-map expand-deftype-leg-k*
   expand-deftype-leg-kh* is-transducible? auto-walk-form auto-walk-list auto-walk-def auto-walk-defn
   auto-walk-doseq auto-walk-dotimes auto-walk-fn auto-walk-for auto-walk-let
@@ -1963,6 +1963,121 @@
         (if (< i n)
           (recur (+ i 1) (-acc-push acc (let [a (-fnth spec i)] (if (vs.form-runtime/isList a) (-leg-field-arity-l names mut a lay) a))))
           (-make-list acc))))))
+;; ── A RECUR TO A METHOD'S HEAD (deftype / defrecord / reify) ──
+;; Clojure leaves the object out: in (m [this a …] body…) a recur to the head gives a … alone, and `this` stays the object.
+;; The method is a fn whose first parameter is the object, so an arity with such a recur keeps its body in a loop over the
+;; others, ([this a …] (loop* [a a …] body…)); an arity without one is left as it is written. MEASURED before (main
+;; 5febf4addbf): (reify P (m [this n] (if (= n 0) :done (recur (dec n))))) was refused, "Mismatched argument count to
+;; recur, expected: 2 args, got: 1". extend-type's and extend-protocol's methods are plain fns and stay so: there a recur
+;; gives the object too, as in Clojure.
+
+;; a list head by its bare name, plain or qualified as a macro's syntax quote writes it (clojure.core/loop); "" for another
+;; namespace's, but core.async's go-loop under any alias
+(defn- -recur-head-name [h]
+  (if (reader-symbol? h)
+    (let [q (reader-symbol-ns h) nm (reader-symbol-name h)]
+      (if (or (nil? q) (-val-eq q "clojure.core") (-val-eq q "cljs.core") (-val-eq q "vs.core") (-val-eq nm "go-loop")) nm ""))
+    ""))
+;; the heads whose body keeps its recurs
+(defn- -own-recur-head? [nm]
+  (or (-val-eq nm "loop") (-val-eq nm "loop*") (-val-eq nm "go-loop") (-val-eq nm "fn") (-val-eq nm "fn*") (-val-eq nm "quote")
+      (-val-eq nm "syntax-quote") (-val-eq nm "reify") (-val-eq nm "proxy") (-val-eq nm "defn") (-val-eq nm "defn-")
+      (-val-eq nm "defmethod") (-val-eq nm "deftype") (-val-eq nm "defrecord") (-val-eq nm "extend-type")
+      (-val-eq nm "extend-protocol")))
+;; the heads whose tail is the form's own, so a recur there is certainly the enclosing head's
+(defn- -tail-head? [nm]
+  (or (-val-eq nm "if") (-val-eq nm "if-not") (-val-eq nm "if-let") (-val-eq nm "if-some") (-val-eq nm "do") (-val-eq nm "let")
+      (-val-eq nm "let*") (-val-eq nm "when") (-val-eq nm "when-not") (-val-eq nm "when-let") (-val-eq nm "when-some")
+      (-val-eq nm "when-first") (-val-eq nm "cond") (-val-eq nm "condp") (-val-eq nm "case") (-val-eq nm "and") (-val-eq nm "or")))
+;; does a recur stand in list form x that nothing further in keeps, its operand count admitted by `of?`. A head that is
+;; neither list's is another macro or a call: it may write a loop of its own around the recur, so with `sure` the walk stops
+;; there and without it the walk goes on. A recur that a user macro writes is not seen: its method is refused as before
+(defn- -head-recur? [x of? sure]
+  (if (if (vs.form-runtime/isList x) (> (vs.form-runtime/formCount x) 0) false)
+    (let [nm (-recur-head-name (-fnth x 0))]
+      (cond (-val-eq nm "recur") (of? (- (vs.form-runtime/formCount x) 1))
+            (-own-recur-head? nm) false
+            (if sure (not (-tail-head? nm)) false) false
+            :else (-head-recur-in? x 0 of? sure)))
+    false))
+;; the same over the items of x from index k
+(defn- -head-recur-in? [x k of? sure]
+  (let [n (vs.form-runtime/formCount x)]
+    (loop [i k]
+      (if (< i n) (if (-head-recur? (-fnth x i) of? sure) true (recur (+ i 1))) false))))
+;; parameter i of ps as a symbol: a destructured one is named, and taken apart inside the loop
+(defn- -head-param [ps i] (let [p (-fnth ps i)] (if (reader-symbol? p) p (-sym (str "p__m" i)))))
+;; ([params] body…) with its body in a loop over the parameters from index k on
+(defn- -head-loop [ar k]
+  (let [ps  (-fnth ar 0)
+        n   (vs.form-runtime/formCount ps)
+        des (loop [i k acc (-acc0)]
+              (if (< i n)
+                (recur (+ i 1) (if (reader-symbol? (-fnth ps i)) acc (-acc-push (-acc-push acc (-fnth ps i)) (-head-param ps i))))
+                (-make-vector acc)))
+        bnd (loop [i k acc (-acc0)]
+              (if (< i n)
+                (let [p (-sym (reader-symbol-name (-head-param ps i)))] (recur (+ i 1) (-acc-push (-acc-push acc p) p)))
+                (-make-vector acc)))
+        d?  (> (vs.form-runtime/formCount des) 0)
+        ps2 (if d?
+              (loop [i 0 acc (-acc0)]
+                (if (< i n) (recur (+ i 1) (-acc-push acc (if (< i k) (-fnth ps i) (-head-param ps i)))) (-make-vector acc)))
+              ps)
+        bdy (if d?
+              (-vec1 (-make-list (-acc-into (-acc2 (-sym "let") des) (-tail-of ar 1))))
+              (-tail-of ar 1))]
+    (-list2 ps2 (-make-list (-acc-into (-acc2 (-sym "loop*") bnd) bdy)))))
+;; a parameter vector of fixed parameters, one at least
+(defn- -fixed-params? [ps]
+  (let [n (if (vs.form-runtime/isVector ps) (vs.form-runtime/formCount ps) 0)]
+    (if (= n 0)
+      false
+      (loop [i 0]
+        (if (< i n)
+          (if (if (reader-symbol? (-fnth ps i)) (-val-eq (reader-symbol-name (-fnth ps i)) "&") false) false (recur (+ i 1)))
+          true)))))
+;; does an arity of n parameters need its loop: a recur is certainly the head's and `of?` admits its count, or stands under a
+;; head that may keep it and gives one operand less than the parameters (another count there is some macro's own loop)
+(defn- -needs-head-loop? [ar n of?]
+  (if (-head-recur-in? ar 1 of? true) true (-head-recur-in? ar 1 (fn [c] (= c (- n 1))) false)))
+;; one arity, ([this a …] body…): nil to leave it as it is, its rewrite, or the message, a string, when a recur certainly gives
+;; the object too — Clojure's text and the reason. The CLJS dialect (`cljs`) takes both spellings (cljs.analyzer adds the
+;; object only when it is missing), so there an arity whose recur gives the object stays the plain fn it is; so does, in both,
+;; an arity whose only such recur stands under a head that may keep it
+(defn- -method-arity-recur [ar cljs]
+  (let [ps (-fnth ar 0)
+        n  (if (-fixed-params? ps) (vs.form-runtime/formCount ps) 0)]
+    (cond
+      (= n 0) nil
+      (-head-recur-in? ar 1 (fn [c] (= c n)) true)
+        (if cljs
+          nil
+          (str "Mismatched argument count to recur, expected: " (- n 1) " args, got: " n
+               " (a recur in a method leaves out its first parameter, the object)"))
+      (-needs-head-loop? ar n (fn [c] (not (= c n)))) (-head-loop ar 1)
+      :else nil)))
+;; one method spec, (m [this …] body…) or (m ([this] …) ([this a] …)): nil, its rewrite or the message, as above
+(defn- -method-recur [spec cljs]
+  (if (vs.form-runtime/isVector (-fnth spec 1))
+    (let [r (-method-arity-recur (-make-list (-acc-from spec 1)) cljs)]
+      (if (or (nil? r) (string? r)) r (-list-cons (-fnth spec 0) r)))
+    (-method-recur-items spec 1 cljs (fn [x] (vs.form-runtime/isVector (-fnth x 0))) -method-arity-recur)))
+;; the list form f with every list item from `start` on that `of?` admits replaced by what `one` makes of it: nil when `one`
+;; leaves them all, the message when it refuses one
+(defn- -method-recur-items [f start cljs of? one]
+  (let [n (vs.form-runtime/formCount f)]
+    (loop [i 0 acc (-acc0) hit false]
+      (if (< i n)
+        (let [x (-fnth f i)
+              r (if (if (< i start) false (if (vs.form-runtime/isList x) (of? x) false)) (one x cljs) nil)]
+          (if (string? r) r (recur (+ i 1) (-acc-push acc (if (nil? r) x r)) (if (nil? r) hit true))))
+        (if hit (-make-list acc) nil)))))
+;; a deftype / defrecord / reify form with its methods (its lists from item `start` on) so rewritten: the form itself when
+;; none recurs to its head, the message, a string, when one is refused
+(defn method-recurs [form start cljs]
+  (let [r (-method-recur-items form start cljs (fn [x] (> (vs.form-runtime/formCount x) 1)) -method-recur)]
+    (if (nil? r) form r)))
 ;; a vector form with item j replaced by x
 (defn- -form-set [f j x]
   (let [n (vs.form-runtime/formCount f)]
@@ -9529,8 +9644,11 @@
 ;; constructor's arguments are not evaluated (cohost.shim's proxy fill reads them the same way). MEASURED before
 ;; (usermanager on the default core, THE SESSION): ring.middleware.multipart-params' `(proxy [AbstractFileUpload] [])`
 ;; stopped the compile, `E 5 2151 2 … Unable to resolve symbol: proxy in this context`.
+;; A recur in a proxy's method gives `this` too, as in Clojure, where it is a plain fn: its loop is written here, over every
+;; parameter, so the reify's reading of a head recur (method-recurs) finds none
 (defn proxy-arity [nm params body]
-  (-make-list (-acc-into (-acc-push (-acc1 nm) (-make-vector (-acc-into (-acc1 (-sym "this")) params))) body)))
+  (let [ar (-list-cons (-make-vector (-acc-into (-acc1 (-sym "this")) params)) body)]
+    (-list-cons nm (if (if (-fixed-params? (-fnth ar 0)) (-needs-head-loop? ar (vs.form-runtime/formCount (-fnth ar 0)) (fn [c] true)) false) (-head-loop ar 0) ar))))
 (defn proxy-arities [acc m]
   (let [n (vs.form-runtime/formCount m)]
     (loop [j 1 acc acc]

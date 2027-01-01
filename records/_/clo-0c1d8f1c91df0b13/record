@@ -1,0 +1,30 @@
+vs-record 1
+name clo-0c1d8f1c91df0b13
+source src/vs/interop.vs
+span sha256:d8c8df15547ef0bb51046674f34f9cf5e246dc11fec9977cfcb53992ea9765a0 203
+module clo-0c1d8f1c91df0b13 clo-0c1d8f1c91df0b13.wasm sha256:c647f4bffeccbec02f1710ec885a78698087651fc428edc417e3d13f9bcd1d72 1884 kind=1 cid=clo-0c1d8f1c91df0b13 capc=0 argc=1 arity=65
+leaf clo-0c1d8f1c91df0b13 0 "vs.interop/class-name-of"
+leaf clo-0c1d8f1c91df0b13 1 "\x02:vs-type"
+leaf clo-0c1d8f1c91df0b13 2 "vs.core/-c2-get3"
+leaf clo-0c1d8f1c91df0b13 3 "values-equal"
+leaf clo-0c1d8f1c91df0b13 4 "vs.interop/registry"
+leaf clo-0c1d8f1c91df0b13 5 "lookup-value"
+leaf clo-0c1d8f1c91df0b13 6 "deref"
+leaf clo-0c1d8f1c91df0b13 7 "get"
+leaf clo-0c1d8f1c91df0b13 8 "some?"
+leaf clo-0c1d8f1c91df0b13 9 "toString"
+leaf clo-0c1d8f1c91df0b13 10 "vs.interop/-own-method"
+leaf clo-0c1d8f1c91df0b13 11 "vs.interop/-java-to-string"
+leaf clo-0c1d8f1c91df0b13 12 "str"
+leaf clo-0c1d8f1c91df0b13 13 "#object["
+leaf clo-0c1d8f1c91df0b13 14 " 0x"
+leaf clo-0c1d8f1c91df0b13 15 "vs.interop/-java-hash"
+leaf clo-0c1d8f1c91df0b13 16 "number-negative?"
+leaf clo-0c1d8f1c91df0b13 17 ""
+leaf clo-0c1d8f1c91df0b13 18 "quot"
+leaf clo-0c1d8f1c91df0b13 19 "0123456789abcdef"
+leaf clo-0c1d8f1c91df0b13 20 "subs"
+leaf clo-0c1d8f1c91df0b13 21 " "
+leaf clo-0c1d8f1c91df0b13 22 "]"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

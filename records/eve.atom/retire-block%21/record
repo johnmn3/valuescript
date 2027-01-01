@@ -3,7 +3,7 @@ name eve.atom/retire-block!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
 module meta meta.wasm sha256:77a1897e081c210dadacd6ae4cd1e37e9315d31402b37da47e11f5346d29dc17 747 kind=0
-module fn fn.wasm sha256:7c0bdd85efaa87accf4e7f3ce505656f44f8c25b58128ba736e874b7c1ea6690 1170 kind=1 arity=66
+module fn fn.wasm sha256:7b141f30a63e8d4b7ed7963976a6589a81ee080e1c787e59f3cdfa7fdaba44a2 1164 kind=1 arity=66
 leaf meta 0 "eve.atom/retire-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/retire-block!" ["env" "descriptor-idx"] [1 :let "epoch" [2 :call "eve.atom/get-current-epoch" [3 :var "env"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

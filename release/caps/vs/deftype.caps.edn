@@ -1,0 +1,11 @@
+;; release/caps/vs/deftype.caps.edn — library vs/deftype's capability budget (docs/release-model-PLAN.md §11.3).
+;; :caps is the reach the record proof (release check --caps) finds over the records of 2026-12-26, each capability with
+;; its shortest call path. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always
+;; allowed.
+{:library "vs/deftype"
+ :by "seal (release B, 2026-12-26)"
+ :why "a new library: src/vs/deftype.vs has had records only since the mint of 2026-12-26 and had no caps file; the capabilities are those its records reach through what they call"
+ :namespaces #{"vavs.deftype" "vs.deftype"}
+ :caps #{}
+ :review {}
+ :dynamic false}

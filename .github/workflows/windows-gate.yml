@@ -36,23 +36,20 @@ jobs:
         run: |
           set -eux
           A=src/engine/aot
-          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD"); JH=$(cygpath -u "$JAVA_HOME")
+          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD")
           mkdir -p $A/out
           C="-O2 -I$A -I$A/win32 -include vs_platform.h"
           L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"
           gcc --version | head -1
           gcc $C -o $A/out/vs-load.exe $A/vs-load.c $L
-          gcc $C -DVS_AOT_DIR="\"$WA\"" -o $A/out/vs-aot.exe $A/vs-aot.c $L
-          # the pinned Endive jar, the module compiler's classes and the interpreter's adapters (aot/build.c's steps)
-          $A/out/vs-aot.exe --jar > $A/out/jar.path
-          JAR=$(head -1 $A/out/jar.path | tr -d '\r'); echo "jar: $JAR"
-          javac -nowarn -encoding UTF-8 -cp "$JAR" -d $A/out/modc $A/../emit-c/spike/modc/*.java \
-            $A/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
-          java -cp "$(cygpath -m $A/out/modc);$JAR" spike.modc.Adapters emit $A/vs-interp.sigs $A/out/vs-interp-adapters.h
-          gcc $C -I$A/out -I"$JH/include" -I"$JH/include/win32" -DVSEN_AOT_DIR="\"$WA\"" -Wno-unused-function \
-            -o $A/out/vs-embed-native.exe $A/vs-embed-native.c $L
+          gcc $C -c -o $A/out/vs-modc.o $A/vs-modc.c
+          gcc $C -DVS_AOT_DIR="\"$WA\"" -o $A/out/vs-aot.exe $A/vs-aot.c $A/out/vs-modc.o $L
+          # the interpreter's adapters (aot/build.c's step)
+          $A/out/vs-aot.exe --adapters $A/vs-interp.sigs $A/out/vs-interp-adapters.h
+          gcc $C -I$A/out -Wno-unused-function \
+            -o $A/out/vs-embed-native.exe $A/vs-embed-native.c $A/out/vs-modc.o $L
           # vs.exe after the adapters: a warm -e's mesh runs in it (win32/vs_inproc_mesh.c; no second process)
-          gcc $C -I$A/out -I"$JH/include" -I"$JH/include/win32" -DVS_AOT_DIR="\"$WA\"" -DVSEN_AOT_DIR="\"$WA\"" \
+          gcc $C -I$A/out -DVS_AOT_DIR="\"$WA\"" \
             -DVS_ROOT="\"$WR\"" -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c $L -lwinmm
           # aot/build.c's last step: <out>/engine.sources, what vs.c checks every launch (win32/engine-manifest.c)
           gcc $C -o $A/out/engine-manifest.exe $A/win32/engine-manifest.c $A/win32/vs_platform_win32.c -static -lws2_32 -lbcrypt

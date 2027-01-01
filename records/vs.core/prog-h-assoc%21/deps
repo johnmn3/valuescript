@@ -5,10 +5,11 @@ vs.core/prog-h-throwable
 vs.core/prog-h-tr-check
 vs.core/prog-h-tr-done
 vs.core/prog-h-tr-spent?
+vs.core/prog-h-vkey
 vs.core/rt-acc-set
 vs.core/rt-acc?
 vs.core/rt-accpush
-vs.core/rt-int
+vs.core/rt-int32?
 vs.core/rt-persisted?
 vs.core/rt-seqn
 vs.core/rt-store!

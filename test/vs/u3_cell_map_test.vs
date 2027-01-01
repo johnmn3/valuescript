@@ -2,7 +2,7 @@
 ;; gaps: TS-U3.5 TS-U3.6 TS-U3.9
 (ns ts-u3-cell-map-test
   "Unit 3's done bar (docs/type-system/U3-effects-ownership.md §0, §3 step 8): modi's map of volatiles, as modi writes
-   it (src/engine/emit-c/modc-vs/modi.vs: the state built by a constructor, `F (assoc (new-fn …) :writes …)` at :939,
+   it (0433c035507:src/engine/emit-c/modc-vs/modi.vs: the state built by a constructor, `F (assoc (new-fn …) :writes …)` at :939,
    threaded through helpers and a large step fn at :731), classes :local and its cells' collections are built in
    place — THE CONSTRUCTOR SEEN makes the init a literal, and THE OWNED CELL makes each cell whose every write is a
    linear update hold a transient, in the frame and in each borrowing helper's instance (U3 §3 step 8; THE STATE

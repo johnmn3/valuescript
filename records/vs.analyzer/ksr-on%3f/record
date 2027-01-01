@@ -1,19 +1,21 @@
 vs-record 1
 name vs.analyzer/ksr-on?
 source src/vs/analyzer.vs
-span sha256:9c056961095ba858501fce777962debf64b5823dd26a667477c8c3aca9e374a7 183
-module fn fn.wasm sha256:d2aa518389f2b95063f483c27fbecde8616dee467053be1da97379108545a245 691 kind=1
-leaf fn 0 "vs.analyzer/ksr-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_KSR"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
+span sha256:49617650bea033d210a54d5810e03ee47cf7872eb3a2e794ec3e44d111d79ab3 257
+module fn fn.wasm sha256:a8bcf1a5d012fa32bb3bf48585ab9cd8dea4c664f39675349c41230956eeb640 852 kind=1
+leaf fn 0 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 1 "true?"
+leaf fn 2 "vs.analyzer/ksr-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "VS_KSR"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "reset!"
 type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ksr-on?" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "on" [6 :if [7 :any "no-axiom ="] [8 :const 0] [9 :const 1]] [10 :any "op do"]] [11 :any "no-axiom ="]]]]
+cost cir [0 :defn "vs.analyzer/ksr-on?" [] [1 :if [2 :any "no-axiom true?"] [3 :const :other] [4 :let "m" [5 :any "no-axiom deref"] [6 :if [7 :any "no-axiom ="] [8 :let "on" [9 :if [10 :any "no-axiom ="] [11 :const 0] [12 :const 1]] [13 :any "op do"]] [14 :any "no-axiom ="]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

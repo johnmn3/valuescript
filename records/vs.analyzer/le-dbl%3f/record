@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/le-dbl?
+source src/vs/analyzer.vs
+span sha256:e7d31d95c46cecb6a6daecdc132501ff5f00ceaf25dff141b7c53040b3c82759 395
+module fn fn.wasm sha256:f833e167c8eee778e588b0c63ed59597f9af241e5de7d63b4ef725cb6e12b422 1401 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/le-size"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/le-dbl-feeds?"
+inline vs.analyzer/le-dbl-max
+inline vs.analyzer/zh-half
+inline vs.analyzer/zh-is?
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-dbl?" ["f" "bv" "g"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom >"] [5 :const :other] [6 :loop [["p" [7 :const 0]] ["r" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :if [13 :call "vs.analyzer/zh-is?" [14 :any "no-axiom form-nth"] [15 :var "g"]] [16 :call "vs.analyzer/le-dbl-feeds?" [17 :var "f"] [18 :const 2] [19 :call "vs.analyzer/zh-half" [20 :var "p"]]] [21 :const 0]] [22 :if [23 :any "no-axiom <"] [24 :const :other] [25 :recur [26 :any "no-axiom +"] [27 :if [28 :any "no-axiom >"] [29 :const 1] [30 :var "r"]]]]] [31 :any "no-axiom ="]]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

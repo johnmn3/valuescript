@@ -3,13 +3,16 @@
 <
 =
 >
+clojure.core/get
 count
-java.lang.String/ascii?
+java.lang.String/all-ascii?
 java.lang.String/from-units
 java.lang.String/units
 nth
 subs
 subvec
+vs.core/rt-map?
+vs.interop/invoke
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

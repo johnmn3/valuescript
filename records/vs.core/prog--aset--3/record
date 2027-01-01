@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--aset--3
 source src/vs/core.vs
-span sha256:e1b52568cd01e5990be67f0812ff6879e52b74ab55c3edccdb9701b832b6aaf0 471
-module fn fn.wasm sha256:1b012f82190a9d23116bf01a2c1ba745e2deb894f58453730d701ee78602ab89 1142 kind=1
+span sha256:51fdada81eea1f3c8525456ee4533fbbaaa8930c702509628f35047ccf5ced11 440
+module fn fn.wasm sha256:e93d1da77af17e30c03b23d702e75b0759f916f19d340580ba407d87131da6df 1357 kind=1
 leaf fn 0 "vs.core/rt-aset-door"
 leaf fn 1 "vs.core/rt-acc?"
 leaf fn 2 "vs.core/rt-store!"
@@ -14,15 +14,21 @@ leaf fn 7 "vs.core/rt-acc-set"
 leaf fn 8 "vs.core/prog-h-ea?"
 leaf fn 9 "vs.core/prog-h-ea-aset"
 leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "aset: not an array: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
+leaf fn 11 "aset"
+leaf fn 12 ": not an array: "
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "vs.core/rt-bin?"
+leaf fn 15 "a binary ("
+leaf fn 16 "it never changes; binary makes a new one of its pieces"
+leaf fn 17 ")"
+leaf fn 18 "vs.core/rt-jstype"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
 inline vs.core/prog-h-aset-coerce
+inline vs.core/prog-h-not-array
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/rt-acc-set"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--aset--3" ["a" "i" "v"] [1 :let "r" [2 :any "no-axiom vs.core/rt-aset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :if [6 :any "no-axiom vs.core/rt-acc?"] [7 :any "op do"] [8 :if [9 :any "no-axiom vs.core/prog-h-ea?"] [10 :any "no-axiom vs.core/prog-h-ea-aset"] [11 :any "op throw"]]] [12 :var "r"]]]]
+cost cir [0 :defn "vs.core/prog--aset--3" ["a" "i" "v"] [1 :let "r" [2 :any "no-axiom vs.core/rt-aset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :if [6 :any "no-axiom vs.core/rt-acc?"] [7 :any "op do"] [8 :if [9 :any "no-axiom vs.core/prog-h-ea?"] [10 :any "no-axiom vs.core/prog-h-ea-aset"] [11 :any "no-axiom vs.core/prog-h-not-array"]]] [12 :var "r"]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

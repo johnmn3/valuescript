@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-round
 source src/vs/core.vs
 span sha256:cdbe6d148225cbce26b6adf6328b1f881dc4bc3ed84405612943a0fe9c31440f 1043
-module fn fn.wasm sha256:879ed21a546dd3c59f82d4382fd101067f8397b378135253f281cd410ee04fba 2188 kind=1
+module fn fn.wasm sha256:0e9107ac49ccf59fb47b39d7c9cc964c77743589bfc3ceefaacb8b7f2167d3bf 2145 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "less-than"
@@ -16,16 +16,15 @@ leaf fn 9 "vs.core/rt-str-byte?"
 leaf fn 10 "vs.core/rt-char-of-code"
 leaf fn 11 "vs.core/rt-str1"
 leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 ""
+leaf fn 13 "vs.core/prog-h-fmt-rep"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/num-double"
 inline vs.core/prog-h-fmt-chr
-inline vs.core/prog-h-fmt-rep
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t1 :long t5] [:Arith :add t2 :long t6] [:Arith :add t3 :long t4] [:Arith :sub t2 :long t10] [:Arith :sub t2 t3 t8] [:Arith :sub t3 :long t7] [:Arith :sub t8 :long t9] [:Join t10 t7 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accnew"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t1 :long t5] [:Arith :add t2 :long t6] [:Arith :add t3 :long t4] [:Arith :sub t2 :long t9] [:Arith :sub t2 t3 t8] [:Arith :sub t3 :long t7] [:Arith :sub t8 :long [:any [:no-summary "vs.core/rt-floor-div"]]] [:Join t9 t7 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accnew"]]]]]
 typed 0 any,long,long>any fn$t0
 typed 1 any,double,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fmt-round" ["ds" "e" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :if [6 :if [7 :any "no-axiom >="] [8 :const :other] [9 :any "no-axiom <"]] [10 :any "op do"] [11 :if [12 :any "no-axiom ="] [13 :if [14 :any "no-axiom >="] [15 :any "op do"] [16 :any "op do"]] [17 :if [18 :any "no-axiom >="] [19 :let "j" [20 :loop [["i" [21 :any "no-axiom -"]]] [22 :if [23 :if [24 :any "no-axiom >="] [25 :any "no-axiom vs.core/rt-str-byte?"] [26 :const :other]] [27 :recur [28 :any "no-axiom -"]] [29 :var "i"]]] [30 :if [31 :any "no-axiom <"] [32 :any "op do"] [33 :any "op do"]]] [34 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,38 +2,39 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-present!
 source src/java/util/AbstractMap.vs
 span sha256:e1e7ed4bc27b6c862f80200c86fe1bb423aeb9c08fe85e98ce99c1a050c53acb 223
-module fn fn.wasm sha256:bda1f2b0c7910a713a44a462a9078fe0791cf86401f0f5db623257253afe10d1 3017 kind=1 arity=67
+module fn fn.wasm sha256:dd87447b26624f2439130ceff85f79e6ec3e69e6177bc04a98ec462fd953a9b4 3043 kind=1 arity=67
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
+leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:sorted"
-leaf fn 4 "true?"
-leaf fn 5 "\x02:es"
-leaf fn 6 "\x02:cmp"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "apply"
-leaf fn 26 "java.util.AbstractMap/-remove!"
-leaf fn 27 "java.util.AbstractMap/-put!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Counted t4] [:Counted t5] [:Counted t6] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t9]] [:Get t11 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t12]]]] [:Get t11 [:key :es] t4] [:Get t11 [:key :m] t15] [:Get t11 [:key :sorted] t17] [:Get t13 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t14]]]] [:Get t13 [:key :es] t6] [:Get t13 [:key :m] t16] [:Get t13 [:key :sorted] t19] [:Get t15 [:or :nil t1] t20] [:Get t16 [:or :nil t1] t21] [:Get t7 [:any :ambiguous] t8] [:Get t9 [:key :cmp] [:or :nil [:fn [[[:any :ambiguous] [:any :ambiguous]] t10]]]] [:Get t9 [:key :es] t5] [:Get t9 [:key :m] t7] [:Get t9 [:key :sorted] t18] [:Join :long t10 t25] [:Join :long t12 t22] [:Join :long t14 t23] [:Join :long t22 t24] [:Join :long t23 t26] [:Join :long t25 t27] [:Join [:tuple [:any :ambiguous] t8] :nil t38] [:Join [:tuple [:or :nil t1] t20] :nil t34] [:Join [:tuple [:or :nil t1] t21] :nil t36] [:Join t28 :nil t29] [:Join t29 t34 t35] [:Join t30 :nil t31] [:Join t31 t36 t37] [:Join t32 :nil t33] [:Join t33 t38 t39] [:Seqable t28 t1] [:Seqable t30 t1] [:Seqable t32 [:any :ambiguous]] [:Seqable t4 t28] [:Seqable t5 t32] [:Seqable t6 t30]] [:fn [[t0 [:or :nil t1] [:fn [[[:or :nil t1] t2] t3]]] [:any :ambiguous]]]]
+leaf fn 4 "get"
+leaf fn 5 "true?"
+leaf fn 6 "\x02:es"
+leaf fn 7 "\x02:cmp"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.NullPointerException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "count"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "quot"
+leaf fn 17 "nth"
+leaf fn 18 "first"
+leaf fn 19 "compare"
+leaf fn 20 "fn?"
+leaf fn 21 "false?"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "second"
+leaf fn 24 "\x02:m"
+leaf fn 25 "contains?"
+leaf fn 26 "apply"
+leaf fn 27 "java.util.AbstractMap/-remove!"
+leaf fn 28 "java.util.AbstractMap/-put!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any :ambiguous] [:fn [[[:any :ambiguous] t1] t2]]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-compute-if-present!" ["this" "k" "f"] [1 :let "old" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "nv" [7 :call "java.util.AbstractCollection/-fn2" [8 :var "f"] [9 :var "k"] [10 :var "old"] [11 :const :other]] [12 :if [13 :any "no-axiom nil?"] [14 :any "op do"] [15 :any "op do"]]]]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,7 +3,7 @@ name eve.flat.chunk/emit-magic!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a0d2f6fb47a26d0eb9f32a464f35f87e55fcab78f6fa542479116a9a42017251 57
 module meta meta.wasm sha256:a82de12e1f05a060ed1fa7e432d9d69aa38384aa13031b9b764141afe7663c63 789 kind=0
-module fn fn.wasm sha256:765f03eec0f433b7ce87a7f37dd0f455e3102767866b051ba074617e28e720bb 3298 kind=1 arity=65
+module fn fn.wasm sha256:d6f1cd435aad79bf86d4716e9fdf2d1dbed05aa9462e6ebe843f8c2aae421bbf 508 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/emit-magic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,34 +22,10 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/MAGIC"
 leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:p"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "deref"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "\x02:b"
-leaf fn 8 "alength"
-leaf fn 9 "vs.core/num-gt"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "vs.core/num-max"
-leaf fn 12 "byte-array"
-leaf fn 13 "vs.core/rt-scope-open-mark"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "aget"
-leaf fn 17 "aset"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "vs.core/rt-drop-own"
-leaf fn 20 "vs.core/rt-reset-door"
-leaf fn 21 "vs.core/prog--reset!--2"
-leaf fn 22 "binary?"
-leaf fn 23 "binary-ubyte"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "vs.core/num-ubyte"
-inline eve.flat-io/buf-bytes
+leaf fn 2 "eve.flat-io/buf-bytes"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long :long] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :p] [:atom t1]]] [:fn [[t0] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/emit-magic!" ["out"] [1 :call "eve.flat-io/buf-bytes" [2 :var "out"] [3 :any "op var"] [4 :const 0] [5 :const 2]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

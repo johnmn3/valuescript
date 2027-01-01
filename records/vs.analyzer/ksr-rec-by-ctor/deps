@@ -6,4 +6,5 @@ form-count
 form-nth
 nil?
 vs.analyzer/ksr-recs
+vs.analyzer/rt-macro-edge
 vs.macros/defn-core

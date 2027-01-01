@@ -1,18 +1,27 @@
 vs-record 1
 name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
-span sha256:97fbb606c96dc0447b1a2ecb02e999b8723a13da6d67664899a36b20fee6d982 110
-module fn fn.wasm sha256:4bf477a7a7acdd7bd5b6d5f40ca752ca2331afb53022b7d85f4a5bda3ee96ddc 2079 kind=1
+span sha256:7e1ac528305e9079d3aa9e09deffac05485029ab5ca980aeb6f38f6946de7734 141
+module fn fn.wasm sha256:78a22a71705b93bc092a4a55cbb70df0fd47210186c540f58320d1acb0519eaf 2844 kind=1
 leaf fn 0 "vs.analyzer/core-var?"
-leaf fn 1 "vs.macros/builtin-macro-name?"
-leaf fn 2 "syntax-quote"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/sq-core-macro?"
+leaf fn 1 "print-method"
+leaf fn 2 "values-equal"
+leaf fn 3 "print-method-mfn"
+leaf fn 4 "print-dup"
+leaf fn 5 "print-dup-mfn"
+leaf fn 6 "default-data-readers"
+leaf fn 7 "default-data-readers-map"
+leaf fn 8 "Inst"
+leaf fn 9 "inst-protocol"
+leaf fn 10 "vs.macros/builtin-macro-name?"
+leaf fn 11 "syntax-quote"
+leaf fn 12 "vs.analyzer/sq-core-macro?"
+inline vs.analyzer/core-value-fn
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/sq-core?" ["n"] [1 :let "or__0" [2 :call "vs.analyzer/core-var?" [3 :var "n"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom not"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :call "vs.analyzer/special-form-name?" [14 :var "n"]] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :call "vs.analyzer/sq-core-macro?" [19 :var "n"]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/sq-core?" ["n"] [1 :let "or__0" [2 :call "vs.analyzer/core-var?" [3 :var "n"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom not"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom not"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :call "vs.analyzer/special-form-name?" [19 :var "n"]] [20 :if [21 :var "or__3"] [22 :var "or__3"] [23 :call "vs.analyzer/sq-core-macro?" [24 :var "n"]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

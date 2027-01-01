@@ -1,11 +1,11 @@
 """The native engine's pinned downloads (//engine), a module extension so MODULE.bazel keeps only the sister pins:
-the Endive jar, the wasmtime c-api per platform, and llvm-mingw (the Windows half of the engine's LLVM toolchain).
+the wasmtime c-api per platform, and llvm-mingw (the Windows half of the engine's LLVM toolchain).
 
 engine = use_extension("//engine:extensions.bzl", "engine")
-use_repo(engine, "endive_wasm_jar", "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
+use_repo(engine, "llvm_mingw", "wasmtime_c_api_darwin_arm64", "wasmtime_c_api_linux_x86_64", "wasmtime_c_api_windows_x86_64")
 """
 
-load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive", "http_jar")
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 # vs-embed's prebuilt wasmtime 45.0.1 c-api, one per target platform. linux: src/term/hosts/c/build's pin (measured
 # 2026-10-30); darwin arm64 and windows x86_64 (mingw): sha256 of the release assets, measured on the box 2026-11-30
@@ -64,15 +64,6 @@ toolchain(
 _WASMTIME = "https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-"
 
 def _engine_impl(_mctx):
-    # The module compiler's pinned Endive jar (src/engine/pins.sha256; vs-aot --jar's mirrors).
-    http_jar(
-        name = "endive_wasm_jar",
-        sha256 = "3ec07534781714da4ae1e3703b04c552a3f943a31de15fcb58222929a800bfe6",
-        urls = [
-            "https://maven-central.storage-download.googleapis.com/maven2/run/endive/wasm/1.2.0/wasm-1.2.0.jar",
-            "https://repo1.maven.org/maven2/run/endive/wasm/1.2.0/wasm-1.2.0.jar",
-        ],
-    )
     http_archive(
         name = "llvm_mingw",
         build_file_content = _LLVM_MINGW_BUILD,

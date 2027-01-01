@@ -1,0 +1,42 @@
+vs-record 1
+name vavs.type/token
+source src/vs/type.vs
+span sha256:8f06a46402e9408e51c886c197d2c7df9f4adf60616a46f3c7a5121a6ea6a874 50
+module meta meta.wasm sha256:3bc325299e02f6bcacb705ed2d58229ea56e6864e488c9cecede7d2c8ff128b0 537 kind=0
+module meta.1 meta.1.wasm sha256:b0e3e1e165852d7f5e044a49a21b1003346f32fbbd2de3b1ee0e7daa33f422f7 760 kind=0
+module meta.2 meta.2.wasm sha256:3bc325299e02f6bcacb705ed2d58229ea56e6864e488c9cecede7d2c8ff128b0 537 kind=0
+module meta.3 meta.3.wasm sha256:94e2eef67966306ec5e5792f05254cf0c46686635834c35b2f09066dcff813f8 448 kind=0
+leaf meta 0 "\x01vavs.type/token"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "vs.type/token"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "vs.type"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01token"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01args"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "\x02:macro"
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vavs.type/token"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "vs.type/token"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.type/token" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

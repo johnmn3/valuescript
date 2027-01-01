@@ -3,7 +3,7 @@ name eve.vec/write-vec-header!
 source vendor/eve/src/eve/vec.cljc
 span sha256:c44c5ecf4f04d7a00b25ba8a65852afbe64defb4f79d2fab699a123fd10ee4bc 503
 module meta meta.wasm sha256:d455831e52d582dc72a2d265673e717dffdc816d48a981e1459c0fc18f0c1a2a 808 kind=0
-module fn fn.wasm sha256:d264328474e31ebc82ed58511bf577b77cb785ae5bf2a5a9756ad5aeaa31fd88 17112 kind=1 arity=70
+module fn fn.wasm sha256:07a553e94a93393d1f867da937b31a205de0fb9388e07440423cc39f305c1d34 17058 kind=1 arity=70
 leaf meta 0 "eve.vec/write-vec-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "eve.slab-io/domains"
 leaf fn 4 "deref"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/rt-nth-ix"
+leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/prog--nth--2"
 leaf fn 8 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/write-vec-header!" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :any "op do"]]]
 cost none :any 4
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

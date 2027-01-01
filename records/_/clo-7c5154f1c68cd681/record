@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7c5154f1c68cd681
+source src/java/util/UUID.vs
+span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+module clo-7c5154f1c68cd681 clo-7c5154f1c68cd681.wasm sha256:9b82becf6474e5e1b22debb9be68ffb3676ff53291915df84833e748954e9bbd 869 kind=1 cid=clo-7c5154f1c68cd681 capc=1 argc=2 arity=67
+leaf clo-7c5154f1c68cd681 0 "count"
+leaf clo-7c5154f1c68cd681 1 "nth"
+leaf clo-7c5154f1c68cd681 2 "reduced?"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

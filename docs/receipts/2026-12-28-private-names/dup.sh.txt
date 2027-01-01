@@ -1,0 +1,11 @@
+#!/bin/bash
+# dup.sh <tree> <label> <case>: one top-level line twice, then one of the two deleted; `vs run` as a user has it: installed HOME, no VS_* switch
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$1; W=/dev/shm/dup-$2-$3; O=$S/dup/$2-$3; mkdir -p $O; rm -rf "/dev/shm/dup-${2:?}-${3:?}"; mkdir -p $W/k
+cp ${LN:--a} ${HOMESRC:-$S/bench/home-installed} $W/home; cd $W
+plain='(swap! at conj (count @at))'; lf='(swap! at conj (letfn [(q [] (count @at))] (q)))'
+case $3 in clj-plain|vs-plain) L=$plain;; *) L=$lf;; esac
+put() { case $3 in clj-*) printf '(ns k.a)\n(def at (atom [:a]))\n%s(defn go [n] @at)\n' "$1" > k/a.clj; printf '(ns m (:require [k.a :as a]))\n(println (a/go 3))\n' > m.vs;; vs-*) printf '(ns m)\n(def at (atom [:a]))\n%s(println @at)\n' "$1" > m.vs;; esac; }
+go() { s=$(date +%s%N); timeout 900 env -i HOME=$W/home $EX PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt $T/bin/vs run m.vs > $O/out$1 2> $O/err$1 < /dev/null; r=$?; g=$(cat $O/out$1); [ "$g" = "$2" ] && [ $r = 0 ] && v=ok || v=FAIL; echo "$v $3: printed '$g', wanted '$2', exit $r, $(( ($(date +%s%N)-s)/1000000 )) ms"; }
+{ echo "$3 on $(git -C $T log -1 --format=%h), $(TZ=America/New_York date '+%-I:%M:%S %p ET')"
+put "$L"$'\n'"$L"$'\n' x $3; go 1 '[:a 1 2]' "twice"; put "$L"$'\n' x $3; go 2 '[:a 1]' "one deleted"; put "$L"$'\n'"$L"$'\n' x $3; go 3 '[:a 1 2]' "twice again"; echo END; } 2>&1 | tee $O/log
+rm -rf "/dev/shm/dup-${2:?}-${3:?}"

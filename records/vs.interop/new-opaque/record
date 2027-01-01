@@ -1,0 +1,14 @@
+vs-record 1
+name vs.interop/new-opaque
+source src/vs/interop.vs
+span sha256:2b535ac1eb3af8c61c97005e8a20a15e5c8f2525100c699ac7d8871c84c08f30 512
+module fn fn.wasm sha256:fbde9490900de3148be9325f4927e9e930a9dcbd71089701f3a6e4fefe94c91f 510 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "assoc"
+leaf fn 2 "vs.core/rt-typed"
+type 1 [:all [t0 t1 t2] [[:Assoc t1 [:key :vs-type] t0 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-typed"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/new-opaque" ["fqcn" "fields"] [1 :any "no-axiom vs.core/rt-typed"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

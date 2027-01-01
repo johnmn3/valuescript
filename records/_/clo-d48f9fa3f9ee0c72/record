@@ -2,7 +2,7 @@ vs-record 1
 name clo-d48f9fa3f9ee0c72
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:765c5e20d986b5b230a313f831ce11ec86bdb78de9d4df1f5b1773079d2d6691 1211
-module clo-d48f9fa3f9ee0c72 clo-d48f9fa3f9ee0c72.wasm sha256:64857cb716750e74bf6f24fbedc54222710c527e48176732b048cd47d20ad682 7027 kind=1 cid=clo-d48f9fa3f9ee0c72 capc=1 argc=0 arity=65
+module clo-d48f9fa3f9ee0c72 clo-d48f9fa3f9ee0c72.wasm sha256:e3299050911e16d43b8fdb88d82d6fcedffacd12c0b76ba36585aa0cc08437d8 6985 kind=1 cid=clo-d48f9fa3f9ee0c72 capc=1 argc=0 arity=65
 leaf clo-d48f9fa3f9ee0c72 0 "eve.thread-host/*self*"
 leaf clo-d48f9fa3f9ee0c72 1 "lookup-value"
 leaf clo-d48f9fa3f9ee0c72 2 "vs.base.thread/worker-id*"
@@ -35,7 +35,7 @@ leaf clo-d48f9fa3f9ee0c72 28 "vs.core/rt-count-raw"
 leaf clo-d48f9fa3f9ee0c72 29 "vs.core/char-count"
 leaf clo-d48f9fa3f9ee0c72 30 "vs.core/rt-kvec?"
 leaf clo-d48f9fa3f9ee0c72 31 "seq"
-leaf clo-d48f9fa3f9ee0c72 32 "vs.core/rt-nth-door"
+leaf clo-d48f9fa3f9ee0c72 32 "vs.core/rt-nth-ix"
 leaf clo-d48f9fa3f9ee0c72 33 "vs.core/prog--nth--2"
 leaf clo-d48f9fa3f9ee0c72 34 "eve.thread.cell/deregister-waiter!"
 leaf clo-d48f9fa3f9ee0c72 35 "\x02:id"
@@ -56,4 +56,4 @@ leaf clo-d48f9fa3f9ee0c72 49 "clo-fabf3d24bfd2edfa"
 leaf clo-d48f9fa3f9ee0c72 50 "rest"
 leaf clo-d48f9fa3f9ee0c72 51 "vs.core/num-equals"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

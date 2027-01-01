@@ -1,0 +1,8 @@
+vs-record 1
+name clo-dc6af755e1a7a608
+source src/java/lang/String.vs
+span sha256:d36b6a5a8cf86b110b1c9b2f1069fe0129b7d38af8c5e6b2dc7c1d2d3842ecdf 5391
+module clo-dc6af755e1a7a608 clo-dc6af755e1a7a608.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 cid=clo-dc6af755e1a7a608 capc=0 argc=1 arity=65
+leaf clo-dc6af755e1a7a608 0 "vs.core/char-count"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

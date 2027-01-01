@@ -1,0 +1,35 @@
+vs-record 1
+name eve.deftype-proto.serialize/register-stored-flat!
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:76c00bfe92587471855cd33f8b2575889c449a17fba25eb78daa60da46e62b36 310
+module meta meta.wasm sha256:062161bef348a598f88ab42f8fff16e4b50475b4f444d92933947d758b559faa 1062 kind=0
+module fn fn.wasm sha256:8d563c9bc74ac4ea7b81f674b0b8755db397251c814b0c33eee8a77139dc1c4c 637 kind=1 arity=66
+leaf meta 0 "eve.deftype-proto.serialize/register-stored-flat!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-stored-flat!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "handle-of: a stored flat value -> its flat handle, any other value -> nil.\x0a   bytes-of: a stored flat value or a flat handle -> the EVE bytes of its\x0a   content (its equal plain value's), any other value -> nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01handle-of"
+leaf meta 12 "\x01bytes-of"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/stored-flat"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-reset-door"
+leaf fn 4 "vs.core/prog--reset!--2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.deftype-proto.serialize/register-stored-flat!" ["handle-of" "bytes-of"] [1 :let "a__rdf1866110863_0" [2 :any "op var"] [3 :let "v__rdf1866110863_0" [4 :any "vector-items"] [5 :let "r__rdf1866110863_0" [6 :any "no-axiom vs.core/rt-reset-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--reset!--2"] [10 :var "r__rdf1866110863_0"]]]]]]
+cost none :any 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

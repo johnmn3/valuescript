@@ -258,6 +258,8 @@
      (wasm/global TALLY_TK_BIGN 1651074926)   ;; 'bign' (bytes 6e 67 69 62)
      (wasm/global TALLY_TK_RATO 1918989423)   ;; 'rato'
      (wasm/global TALLY_TK_BDEC 1650746723)   ;; 'bdec'
+     ;; the BIGF mark "UPA2big " a FLOAT64 box carries @+8 (program_runtime.vs bigfp): its BIGINT block @+24 is an edge
+     (wasm/global TALLY_BIGF_CID_HI :- :i64 2334950802285744213N)   ;; 0x2067696232415055
      (wasm/global TALLY_HOLD                 1)
      (wasm/global TALLY_DROP                 2)
      ;; THE SPIKE (U1_DERIVE OFF): a HOLD walk with 22f1b1c132^'s push filter — tl_push_ref / tl_push_leaf test
@@ -1127,7 +1129,7 @@
                sh :- :i32 0
                vlen :- :i32 0
                kind :- :i32 0]
-         ;; THE LEAF FIRST (P, 2026-12-09): a string leaf, an INT32 box and a FLOAT64 box — the blocks a toss frees most, one
+         ;; THE LEAF FIRST (P, 2026-12-09): a string leaf, an INT32 box and a FLOAT64 box (but THE BIGF, below) — the blocks a toss frees most, one
          ;; per string a loop builds and per boxed number it lets go — have no edge, and were told so only by the last arm
          ;; below ($rt_leaf_scalar) after every other kind's test: two 16-B CID compares ($tl_cid16), the root tag
          ;; ($rt_root_tag), the module buffer's ($tl_wbk), the FORM tests ($tl_formp, $tl_rawformp), each a call. No arm
@@ -1136,8 +1138,18 @@
          ;; nothing noted — $tl_freeable's first arm, test for test. MEASURED before (pair 220fc409133a1236, perf of the
          ;; scoreboard, /dev/shm/p-prof/Gsd.data, 2026-12-09): tl_edges 31 of str-concat's 340 samples, under every toss.
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get STRING_LEAF_CID_LO))
-                                 (wasm/bit-or (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO))
-                                              (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))))
+                                 (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO)))
+           (wasm/return w))
+         ;; THE BIGF'S ONE EDGE (2026-12-25): a FLOAT64 box is a leaf but for the BIGF, the compiler's reading of an integer
+         ;; token past a long (program_runtime.vs int_tok), which names its BIGINT block @+24; the mark @+8 tells it (every
+         ;; maker of a FLOAT64 box writes +8, so a mark is never a stale byte), and the DOUBLE and LONG marks' boxes hold
+         ;; numbers alone. The BIGINT is freeable since 2db3917f477 (2026-12-05), so an edge not read here freed it at the
+         ;; reading unit's toss under the literal. MEASURED before (pair 7e9b17a4afec7c58): `vs -e '9223372036854775808'`
+         ;; printed a piece of the program's text, (= 12345678901234567890 12345678901234567890N) was false, and
+         ;; (pr-str (+ 1 9223372036854775808)) trapped. The edge is held and dropped as any other is: one walk, both modes
+         (wasm/when (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))
+           (wasm/when (wasm/= (wasm/i64-load (wasm/+ b 8) :memory data) (wasm/global-get TALLY_BIGF_CID_HI))
+             (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b 24) :memory data))))
            (wasm/return w))
          ;; a slab struct: CID word 0, self-offset @+16, tag 0x1A @+256 (sstruct.vs); its REF fields (type 4) by shape — the
          ;; shape's count @+257 (SS_REC_N), field i's record @+265 + 16i (SS_REC_FIELDS, SS_FIELD_SIZE) with its type @+8 and
@@ -1338,7 +1350,7 @@
        (wasm/let [base :- :i32 (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_BASE_OFF))
                prev :- :i32 0]
          (wasm/when (wasm/not= base 0) (wasm/return base))
-         (wasm/set! base (claim_region))
+         (wasm/set! base (claim_low 1))
          (wasm/when (wasm/< base 0) (wasm/return -1))
          (wasm/set! prev (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_ZQ_BASE_OFF) 0 base))
          (wasm/if (wasm/= prev 0) base prev)))
@@ -2466,6 +2478,23 @@
            (wasm/when (wasm/>=u zp (wasm/select t 1 (wasm/> t 0))) (wasm/return 1)))
          (wasm/>=u (wasm/bit-and (wasm/atomic-load :i32 (wasm/global-get TALLY_ZQ_N_OFF)) (wasm/global-get TALLY_LOW31))
                    (wasm/shr-u (wasm/global-get TALLY_ZQ_CAP) 1))))
+     ;; THE GATE ASKED BY MEMORY (2026-12-26): alloc.vs coalesc_alloc_in_page hands out a block of `size` bytes, one of the
+     ;; class for blocks over 10,240 B. Each 8 MB of them this thread takes while it has a parked zero waiting, its next
+     ;; materialized toss flushes. The gate counts zeros and cannot see what they hold: a long array is parked as its small
+     ;; record, and the 983,040-B chunk behind it is reached only by the flush. MEASURED before (pair 0b0cd587efd67929): 200
+     ;; calls that each made one array of 122,877 longs and let it go took 3,216 of memory's 64-KiB pages, with
+     ;; VS_TALLY_FLUSH_T=1 none; asked at a fresh 1 MB page alone they took 304 and never settled (each such flush came one
+     ;; page later than the last). A flush sooner frees nothing early: its epoch gate judges each entry as before
+     (wasm/global ThreadUnsafe_TALLY_BIG {:mut :i32} 0)   ;; bytes of such blocks taken since the gate was last asked; at 8 MB it waits there for a zero
+     (wasm/defn- tl_big_made {:return :none} [size]
+       (wasm/let [n :- :i32 (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_BIG) size)]
+         (wasm/when (wasm/>=u n 8388608)
+           (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_ZPEND))
+             (wasm/set! n 8388608)
+             (wasm/do
+               (wasm/global-set ThreadUnsafe_TALLY_ZPEND 1073741824)   ;; past any T, and far from wrapping under the parks to come
+               (wasm/set! n 0))))
+         (wasm/global-set ThreadUnsafe_TALLY_BIG n)))
      (wasm/defn tally_flush_gated {:export true} [] (tl_flush_run 0))
 
      ;; D59: drain the pending stack into the queue — the shared stack (popped whole by one xchg: exactly one

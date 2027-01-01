@@ -3,7 +3,7 @@ name eve.tally/type-layout
 source vendor/eve/src/eve/tally.cljc
 span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
 module meta meta.wasm sha256:26c9693243ca3d758807e38fa4cb69d1ecbb358fd16ad689693ef540d94860ce 1025 kind=0
-module fn fn.wasm sha256:997f7be031983112f50ad3e99f361fa988598637dd23981e43f46c6daedfe152 7840 kind=1 arity=66
+module fn fn.wasm sha256:738123fdced7581ba5c0bb27465344f4cd602f92a7a7898dd7480874956cb332 7817 kind=1 arity=66
 leaf meta 0 "eve.tally/type-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,8 +34,9 @@ leaf fn 7 "deref"
 leaf fn 8 "vs.core/num-int"
 leaf fn 9 "vs.core/rt-get-door"
 leaf fn 10 "vs.core/prog--get--2"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "mmap/i32"
+leaf fn 11 "vs.core/rt-get-long"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "mmap/i32"
 inline eve.deftype-proto.serialize/type-refs
 inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any :ambiguous]]]]
@@ -43,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/type-layout" ["sio" "off"] [1 :call "eve.deftype-proto.serialize/type-refs" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "off"] [5 :const 0]] [6 :op "bit-or" ["box" "box" "box"] [7 :call "eve.slab-io/read-u8" [8 :var "sio"] [9 :var "off"] [10 :const 1]] [11 :any "no-axiom vs.core/num-shl"] [12 :any "no-axiom vs.core/num-shl"]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,7 +1,8 @@
 +
 <
 vs.core/prog-h-field-cell?
-vs.core/rt-items
+vs.core/rt-map-vals
 vs.core/rt-seqat
-vs.core/rt-state-fcount
+vs.core/rt-seqkind
+vs.core/rt-seqn
 vs.macros/defn-core

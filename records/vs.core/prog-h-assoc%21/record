@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-assoc!
 source src/vs/core.vs
-span sha256:9c3e8686d8ea6730479cd5abecdde20e07fca78ec6a43aac303cf319b4c68b42 521
-module fn fn.wasm sha256:40b767b13929bbdd7ea1ea2ba7e64f917967640391a5534951b42261563bea2e 1722 kind=1
+span sha256:0142fbe5614c1b080e6d8f74c50eb49303821362f738213a7b0c9b0954d8fe10 547
+module fn fn.wasm sha256:6aa6a6060800e04e23576f728ed5d164d66bac4964fa6e73844659908c254ef9 2138 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "vs.core/num-long"
@@ -11,24 +11,29 @@ leaf fn 4 "java.lang.IllegalAccessError"
 leaf fn 5 "Transient used after persistent! call"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/rt-int"
-leaf fn 9 "vs.core/rt-seqn"
-leaf fn 10 "vs.core/rt-store!"
-leaf fn 11 "vs.core/rt-acc-set"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-accpush"
-leaf fn 14 "java.lang.IndexOutOfBoundsException"
-leaf fn 15 "assoc!: index out of bounds"
-leaf fn 16 "vs.core/rt-transient?"
-leaf fn 17 "vs.core/rt-transient-assoc"
-leaf fn 18 "vs.core/rt-persisted?"
-leaf fn 19 "vs.core/prog-h-tr-check"
-leaf fn 20 "vs.core/prog--assoc--3"
+leaf fn 8 "vs.core/rt-int32?"
+leaf fn 9 "vs.core/rt-nkind"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.core/num-uint"
+leaf fn 12 "java.lang.IllegalArgumentException"
+leaf fn 13 "Key must be integer"
+leaf fn 14 "vs.core/rt-seqn"
+leaf fn 15 "vs.core/rt-store!"
+leaf fn 16 "vs.core/rt-acc-set"
+leaf fn 17 "vs.core/rt-accpush"
+leaf fn 18 "java.lang.IndexOutOfBoundsException"
+leaf fn 19 "assoc!: index out of bounds"
+leaf fn 20 "vs.core/rt-transient?"
+leaf fn 21 "vs.core/rt-transient-assoc"
+leaf fn 22 "vs.core/rt-persisted?"
+leaf fn 23 "vs.core/prog-h-tr-check"
+leaf fn 24 "vs.core/prog--assoc--3"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
+inline vs.core/prog-h-vkey
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-assoc!" ["t" "k" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

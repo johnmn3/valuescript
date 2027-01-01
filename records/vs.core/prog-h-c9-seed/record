@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-c9-seed
 source src/vs/core.vs
-span sha256:26f65a4a1b40c11c7ea2d782b97c580f446ab0bc97de5fead46eaf4866222b18 250
-module fn fn.wasm sha256:35654ec74ae194957e5f0d1023d568bb1aeca3bca12bae51ed477333e7814b48 987 kind=1
+span sha256:be4b8067cd14195ecba7bdaf02fcefc2e06d3bf97bf10b63b0d0906443efb6d2 215
+module fn fn.wasm sha256:c06d48e8fd9f4a8947803fd3b8d1954572a7b909b3f7dab6ce7534821ca463d2 881 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x02:vs.fold/none"
 leaf fn 2 "vs.core/rt-nil"
@@ -11,7 +11,7 @@ leaf fn 4 "vs.core/rt-vec0"
 inline vs.core/prog-h-coll-map0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-zipmap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-c9-seed" ["code"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :if [8 :any "no-axiom ="] [9 :const 1] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom vs.core/prog-h-coll-map0"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/rt-vec0"] [16 :if [17 :any "no-axiom ="] [18 :const 0] [19 :any "no-axiom vs.core/prog-h-coll-map0"]]]]]]]]
+cost cir [0 :defn "vs.core/prog-h-c9-seed" ["code"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :if [8 :any "no-axiom ="] [9 :const 1] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom vs.core/prog-h-coll-map0"] [13 :if [14 :any "no-axiom ="] [15 :const 0] [16 :any "no-axiom vs.core/rt-vec0"]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

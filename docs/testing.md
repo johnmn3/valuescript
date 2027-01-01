@@ -20,6 +20,14 @@ preopened as `/`. The compile is bounded by `VS_TEST_COMPILE_TIMEOUT` seconds (d
 has its own bound because its time follows the source it composes, not the test: `binary_abi_test.vs` composes 36
 `java.*` shim sources and compiles in 101 s alone on four CPUs (2026-12-04), and under `--jobs 3` each compile gets one.
 
+A test has no host: `(vs.host/served)` is empty and every `vs.host` op is refused by name, which the tests of a missing host
+rely on (`hi_net_refused_test.vs`, `host_check_world_test.vs`). A file that has to start programs says so in its first 20
+lines, `;; vs-test-host: native`, and runs on the native engine with the bridge on (`vs-aot --host`; `test_host_marker_test.vs`).
+`native` is the one value: a line that says another is `FAIL`, and names the line. A file that asks for a host without the
+line is `WALLED`, and its verdict says what to write; so is one in which no check passed and
+every failed one is a refused op (`is` catches the refusal and the file runs on). With another failed check, or one that
+passed, it is `FAIL`: each failed check is printed, and the line to write under them. Both are red, exit 1.
+
 | verdict  | when                                                                                                                                                                                                                                                |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PASS`   | the run exits 0 and its `N passed, M failed` summary has M = 0 (or it prints no summary)                                                                                                                                                            |

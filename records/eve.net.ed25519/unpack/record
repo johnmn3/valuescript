@@ -3,7 +3,7 @@ name eve.net.ed25519/unpack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:f324f779e17ed780d160ec4efb83d87171be5065bbc8d6408a836808e0aaa6f2 320
 module meta meta.wasm sha256:a4bef7fcb4d669c6d075fe937f1f15f7c39747709f455cbf0c2daff468278ba6 858 kind=0
-module fn fn.wasm sha256:c45bf0cc8742f7d56e2faa5cd1dd0290505c1254cdebee7a5bbf416129696ba3 2911 kind=1 arity=65
+module fn fn.wasm sha256:246b571b9a2c2d9ba5bd5d82bb0c435d8b0a68b5d64228f5a2c032a8343606f3 2861 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vec"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/rt-nth-ix"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/prog--nth--2"
 leaf fn 6 "vs.core/num-mod"
 leaf fn 7 "assoc"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/unpack" ["p"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :let "p'1" [4 :any "no-axiom vec"] [5 :let "yb" [6 :any "no-axiom assoc"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :let "when_let__0" [10 :call "eve.net.ed25519/unpack-neg" [11 :var "p'1"]] [12 :if [13 :var "when_let__0"] [14 :let "vec__0" [15 :var "when_let__0"] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "z" [21 :any "no-axiom clojure.core/nth"] [22 :let "t" [23 :any "no-axiom clojure.core/nth"] [24 :any "vector-items"]]]]]] [25 :const nil]]] [26 :const nil]]]] [27 :const nil]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

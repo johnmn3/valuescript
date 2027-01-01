@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-pay-fold-ns
+source src/vs/core.vs
+span sha256:fe7083eb5e7d1be158c3c25b6dd5675628c4ac1d22896c2630b50fcad23480bf 31
+module value value.wasm sha256:33f20f7636bb759f2c76c37646267501167141f7b5aa21a99f0587f4d588b5ba 320 kind=2
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-pay-fold-ns" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -120,6 +120,36 @@
      ;; construction, whatever the host's memory ceiling says.
      (wasm/global LAST_SOUND_REGION_SLOT 2046)
 
+     ;; THE LOW REGIONS (2026-12-25): a pair's data lies in region 16 (bake.vs interned-base), and its region counter
+     ;; starts at 17, so nothing wrote regions 0-15: 16 MiB of every program's memory. Regions 1-15 now hold bookkeeping
+     ;; (claim_low). Cell LOW_TOP_OFF is T: regions 1 .. T-1 are free. The bake writes 16 beside the region counter; 0 is a
+     ;; slab that gives none out (a standalone kernel, whose pages start low; a slab an older pair saved).
+     ;; NO VALUE LIES BELOW LOW_END: no page, and no data stack (thread_word.vs), whose bytes are leaves and number boxes.
+     ;; THE LINK finds the string a constant names by its address (boot.vs lk_leafp), so a leaf down there would make an
+     ;; ordinary number, 1114112 say, a string; lk_leafp takes no address below LOW_END, since a window's bytes may look
+     ;; like one. Region 0 is given to nobody: region 1 starts at 0x110000, past every code point.
+     (wasm/global LOW_TOP_OFF 188)
+     (wasm/global LOW_END 16842752)   ;; region 16's base: HEADER_SIZE + 16 MiB
+
+     ;; THE REGIONS THAT HOLD NO PAGE (2026-12-26). A run of whole regions is claimed for one large block, for the
+     ;; kernel's own tables or for a window (claim_regions, claim_low), and carries no page header: at the base of any of
+     ;; its regions lie the bytes its owner put there — a text's, a file's, a cipher's — and those may read like a header.
+     ;; So the run is ENTERED here before its first byte is written, and every reader that comes to a region by its index,
+     ;; or by an address it did not take from a block it holds, asks here before it believes a region's first word.
+     ;; One bit per region slot (bit k&31 of the i32 at NO_PAGE_OFF + 4 * (k>>5)); all LAST_SOUND_REGION_SLOT + 1 slots have
+     ;; one, so there is no full record and no run that could not be entered. In the slab's header, not in a region: a
+     ;; region would have to be claimed first, and could be refused.
+     ;; WINDOW_OFF is the same map for the runs among them an embedder may map a file over (region_foreign_mark, THE
+     ;; FOREIGN-REGION RECORD): their bytes are not read at all, and the mmap atomics are held to them.
+     ;; NO_PAGE_ANY_OFF is 0 until the first run that a value, a program's bytes or a window lies in: region_in_foreign_run,
+     ;; which every free, hold and slot read asks, answers from that one word in a slab that has none.
+     ;; A bit leaves the record (region_foreign_clear) only when the region holds a page whose header names its owner
+     ;; (eve.vs _pt_own_region) or comes off the region free list for a new one (claim_region_reuse); a large block's
+     ;; regions are never given back, so its bits stay.
+     (wasm/global NO_PAGE_OFF     8192)
+     (wasm/global WINDOW_OFF      8448)
+     (wasm/global NO_PAGE_ANY_OFF 8704)
+
      ;; ============================================================
      ;; Page header v2 (at the start of every region)
      ;;
@@ -801,7 +831,9 @@
      ;; slurping 68 MB files at once trapped every run (bench_files.vs 2w/4w, perf-1brc-revive §7), and every window had
      ;; to be reserved on main before a future existed. Answers the first region's offset; -1 at the memory ceiling or
      ;; when the run would pass the sound slot, the counter staying bumped (monotonic reserve, as claim_region). The
-     ;; trace records the run as one event of k regions (site 5, claim_region's). claim_regions(1) is claim_region.
+     ;; trace records the run as one event of k regions (site 5, claim_region's). Every region of the run is entered as
+     ;; holding no page (THE REGIONS THAT HOLD NO PAGE, NO_PAGE_OFF) before the caller has its address; claim_region's one
+     ;; region is not: it is claimed to become a page.
      (wasm/defn claim_regions [k]
        (wasm/let [slot :- :i32 (wasm/atomic-rmw-add :i32
                               (wasm/global-get REGION_CTR_OFF) k)
@@ -818,7 +850,68 @@
                         -1)
              (wasm/return -1)))
          (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace offset (wasm/* k (wasm/global-get REGION_SIZE)) 5))
+         (_no_page_mark slot k)
+         (wasm/atomic-store :i32 (wasm/global-get NO_PAGE_ANY_OFF) 1)
+         (wasm/atomic-fence)
          offset))
+
+     ;; _no_page_mark(slot, n) — the n regions from region slot `slot` on are entered as holding no page: one atomic OR a
+     ;; region, no lock; the caller fences before the run's first byte (a reader that sees such a byte sees the bit)
+     (wasm/defn- _no_page_mark {:return :none :raw-memory true} [slot n]
+       (wasm/let [end :- :i32 (wasm/+ slot n)]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u slot end))
+             (wasm/drop (wasm/atomic-rmw-or :i32 (wasm/+ (wasm/global-get NO_PAGE_OFF) (wasm/shl (wasm/shr-u slot 5) 2))
+                                            (wasm/shl 1 (wasm/bit-and slot 31))))
+             (wasm/set! slot (wasm/+ slot 1))
+             (wasm/br l)))))
+
+     ;; region_no_page_p(base) → 1 iff the region at region base `base` is entered as holding no page. For a walk over the
+     ;; claimed regions, whose bases are region bases below the counter: nothing else is checked, no byte of it is read.
+     (wasm/defn- region_no_page_p {:raw-memory true} [base]
+       (wasm/let [k :- :i32 (wasm/shr-u (wasm/- base (wasm/global-get HEADER_SIZE)) 20)]
+         (wasm/bit-and (wasm/shr-u (wasm/atomic-load :i32 (wasm/+ (wasm/global-get NO_PAGE_OFF) (wasm/shl (wasm/shr-u k 5) 2)))
+                                   (wasm/bit-and k 31))
+                       1)))
+
+     ;; region_head(base) → the first word of the region at region base `base` (PAGE_MAGIC, EH1_MAGIC, a foreign run's
+     ;; marker, or 0: fresh memory), and 0 for a region entered as holding no page: what a walk by region index reads
+     ;; instead of the word. Asked twice: before the load, since a window's byte may lie past its file's end; after it,
+     ;; since the run may have been claimed, entered and written between the two — the word is then the owner's byte, and
+     ;; the entry made before it is seen here.
+     (wasm/defn region_head {:raw-memory true} [base]
+       (wasm/let [m :- :i32 0]
+         (wasm/when (region_no_page_p base) (wasm/return 0))
+         (wasm/set! m (wasm/atomic-load :i32 (wasm/+ base (wasm/global-get PHV2_MAGIC))))
+         (wasm/when (region_no_page_p base) (wasm/return 0))
+         m))
+
+     ;; claim_low(k) — k CONSECUTIVE regions for BOOKKEEPING: from THE LOW REGIONS (LOW_TOP_OFF above) while k are free,
+     ;; else claim_regions(k), whose answers it shares (the first region's offset; -1 at the ceiling). For a region the
+     ;; kernel keeps its own tables in or an embedder maps a window over, never for a page, a block or a data stack
+     ;; (LOW_END's note).
+     ;; One CAS lowers T by k and the run is regions T-k .. T-1, so two threads never get one region; T only falls: a low
+     ;; region is never given back (eh1_free), so each is claimed once and is still the zero memory the program started
+     ;; with, as claim_region's is. The memory covers them: the data above them is there from the start. Each is entered as
+     ;; holding no page (NO_PAGE_OFF) first; NO_PAGE_ANY_OFF is left alone, since no value lies in one (crypto_stage, whose
+     ;; region takes a program's bytes, sets it).
+     (wasm/defn claim_low [k]
+       (wasm/let [t :- :i32 (wasm/atomic-load :i32 (wasm/global-get LOW_TOP_OFF))
+               w :- :i32 0]
+         (wasm/block none
+           (wasm/loop again
+             (wasm/br-if none (wasm/bit-or (wasm/<=u t k) (wasm/>u t 16)))
+             (wasm/set! w (wasm/atomic-rmw-cas :i32 (wasm/global-get LOW_TOP_OFF) t (wasm/- t k)))
+             (wasm/when (wasm/= w t)
+               (wasm/set! w (wasm/+ (wasm/global-get HEADER_SIZE) (wasm/* (wasm/- t k) (wasm/global-get REGION_SIZE))))
+               (wasm/when (wasm/i32-load (wasm/global-get W7DBG_EN) :memory data) (w7dbg_trace w (wasm/* k (wasm/global-get REGION_SIZE)) 5))
+               (_no_page_mark (wasm/- t k) k)
+               (wasm/atomic-fence)
+               (wasm/return w))
+             (wasm/set! t w)
+             (wasm/br again)))
+         (claim_regions k)))
 
      ;; ============================================================
      ;; THE REGION FREE LIST (L14 unit 7 — the working-set bound of plan C9 / C16 / C17; the coordinator's ruling of
@@ -859,8 +952,8 @@
      ;; page-table entry: a reload takes a stale entry over with a new base, and the region still held keeps its count.
      (wasm/global RFL_HOLDS      65536)
      (wasm/global RFL_HSTAT      73728)
-     ;; THE FOREIGN-REGION RECORD (ExtCID v3 Phase B, B0's build, K1 + K4): one bit per region slot (bit k&31 of the i32
-     ;; at RFL_FOREIGN + 4 * (k>>5), slots 0..LAST_SOUND_REGION_SLOT), set for every region of a FOREIGN RUN — each region
+     ;; THE FOREIGN-REGION RECORD (ExtCID v3 Phase B, B0's build, K1 + K4; in the slab's header beside THE REGIONS THAT HOLD
+     ;; NO PAGE since 2026-12-26): one bit per region slot in both maps, set for every region of a FOREIGN RUN — each region
      ;; (mmap/reserve! n) claims for a window an embedder maps a file over (program_runtime.vs mm_reserve), and the one
      ;; region eve.vs _pt_refuse marks — and cleared when claim_region_reuse hands a region out again or the page table takes
      ;; the region as an adopted page (region_foreign_clear: vs.tier's window-tier registers page files mapped over a run's
@@ -869,10 +962,8 @@
      ;; end that load is a SIGBUS
      ;; (K1: tier/page-ids over a .root window; K4: eve_slot_resolve over a writer's offset inside .slab0's window).
      ;; region_in_foreign_run answers from these bits alone. Out of band (rule 12): nothing is written into a foreign
-     ;; region; the words are this list region's own, written by _rfl_root before the list is published. A bitmap, not a
-     ;; run table: its 64 words fit the list's region beside the hold counts, a test is one atomic load on
-     ;; eve_slot_resolve's path, and a mark or a clear is one atomic OR / AND with no lock.
-     (wasm/global RFL_FOREIGN    73744)
+     ;; region. A bitmap, not a run table: a test is one atomic load on eve_slot_resolve's path, and a mark or a clear is
+     ;; one atomic OR / AND with no lock.
 
      ;; _rfl_root(create) → the list's region base, or 0 (none yet and !create; claim_region failed; a maker that died)
      (wasm/defn- _rfl_root [create]
@@ -888,7 +979,7 @@
              (wasm/when (wasm/>u w (wasm/global-get RFL_SPIN)) (wasm/return 0))
              (wasm/when (wasm/zero? t)
                (wasm/when (wasm/zero? (wasm/atomic-rmw-cas :i32 (wasm/global-get REGION_FL_OFF) 0 1))
-                 (wasm/set! r (claim_region))
+                 (wasm/set! r (claim_low 1))
                  (wasm/when (wasm/< r 0)
                    (wasm/atomic-store :i32 (wasm/global-get REGION_FL_OFF) 0)
                    (wasm/return 0))
@@ -907,15 +998,6 @@
                  (wasm/i32-store (wasm/+ r (wasm/global-get RFL_HSTAT)) 0 :memory data)
                  (wasm/i32-store (wasm/+ r (wasm/+ (wasm/global-get RFL_HSTAT) 4)) 0 :memory data)
                  (wasm/i32-store (wasm/+ r (wasm/+ (wasm/global-get RFL_HSTAT) 8)) 0 :memory data)
-                 ;; the foreign-region record, one word per 32 region slots: every live word written (the list region's
-                 ;; first initialization, as the hold counts' above — never a scrub of a reused region)
-                 (wasm/set! w 0)
-                 (wasm/block fz
-                   (wasm/loop fl
-                     (wasm/br-if fz (wasm/>u (wasm/shl w 5) (wasm/global-get LAST_SOUND_REGION_SLOT)))
-                     (wasm/i32-store (wasm/+ r (wasm/+ (wasm/global-get RFL_FOREIGN) (wasm/shl w 2))) 0 :memory data)
-                     (wasm/set! w (wasm/+ w 1))
-                     (wasm/br fl)))
                  (wasm/atomic-store :i32 (wasm/global-get REGION_FL_OFF) r)
                  (wasm/return r)))
              (wasm/br spin)))
@@ -1000,7 +1082,7 @@
          (wasm/set! b (wasm/i32-load e :memory data))
          ;; the region leaves the list as whatever its next owner makes it: a region _pt_refuse recorded foreign is
          ;; foreign no more (THE FOREIGN-REGION RECORD; a reserve!'s run never comes to this list)
-         (_rfl_foreign_clear r b)
+         (region_foreign_clear b)
          (wasm/set! j (wasm/+ i 1))
          (wasm/block shifted
            (wasm/loop shift
@@ -1032,64 +1114,73 @@
          k))
 
      ;; region_foreign_mark(base, n) → 1 when each of the n regions from the region base `base` is recorded foreign (THE
-     ;; FOREIGN-REGION RECORD above), 0 when nothing is recorded: base not a region base, n below 1, a run past
-     ;; LAST_SOUND_REGION_SLOT, or no list region (none could be made: claim_region at the ceiling). The writers:
+     ;; FOREIGN-REGION RECORD above), 0 when nothing is recorded: base not a region base, n below 1, or a run past
+     ;; LAST_SOUND_REGION_SLOT. The writers:
      ;; program_runtime.vs mm_reserve for every region of the run it claims (a 0 here and reserve! answers nil: no window is
      ;; handed out, so none is mapped), eve.vs _pt_refuse for its one region. Nothing in the regions is read or written.
      (wasm/defn region_foreign_mark [base n]
        (wasm/let [k :- :i32 (_rfl_slot base)
-               r :- :i32 0
                i :- :i32 0
                j :- :i32 0]
          (wasm/when (wasm/< k 0) (wasm/return 0))
          (wasm/when (wasm/< n 1) (wasm/return 0))
          (wasm/when (wasm/>u n (wasm/- (wasm/+ (wasm/global-get LAST_SOUND_REGION_SLOT) 1) k)) (wasm/return 0))
-         (wasm/set! r (_rfl_root 1))
-         (wasm/when (wasm/zero? r) (wasm/return 0))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
              (wasm/set! j (wasm/+ k i))
-             (wasm/drop (wasm/atomic-rmw-or :i32 (wasm/+ r (wasm/+ (wasm/global-get RFL_FOREIGN) (wasm/shl (wasm/shr-u j 5) 2)))
+             (wasm/drop (wasm/atomic-rmw-or :i32 (wasm/+ (wasm/global-get WINDOW_OFF) (wasm/shl (wasm/shr-u j 5) 2))
                                             (wasm/shl 1 (wasm/bit-and j 31))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
+         (_no_page_mark k n)
+         (wasm/atomic-store :i32 (wasm/global-get NO_PAGE_ANY_OFF) 1)
          1))
 
-     ;; region_in_foreign_run(off) → 1 iff the region slab offset off lies in is recorded foreign, else 0 (below the slab
-     ;; header, past the sound slots, no list region yet). The record ONLY: no byte of the region is read, so it is the
+     ;; region_in_foreign_run(off) → 1 iff the region slab offset off lies in is entered as holding no page — a foreign
+     ;; run's, a large block's or a table's — else 0 (below the slab header, past the sound slots, no run a value or a
+     ;; program's bytes lie in yet: NO_PAGE_ANY_OFF). The record ONLY: no byte of the region is read, so it is the
      ;; test every reader asks before a load at a region base it took from an arbitrary offset or a region index (eve.vs
      ;; eve_slot_check, eve_slot_resolve, eve_slot_resolve_held, _pt_in_adopted, _bp_gen; region_foreign_p and
-     ;; alloc_kstat_page_extent here; program_runtime.vs pm_cid_at). A region it names holds no page of this slab: its reader
-     ;; answers "not local / not a page", and resolution goes on to the page table and the fault as for any non-local CID.
-     (wasm/defn region_in_foreign_run [off]
-       (wasm/let [r :- :i32 (wasm/atomic-load :i32 (wasm/global-get REGION_FL_OFF))
-               k :- :i32 0]
-         (wasm/when (wasm/<=u r 1) (wasm/return 0))
+     ;; alloc_kstat_page_extent here; tally.vs tl_desc; ks.vs ks_class; program_runtime.vs pm_cid_at, $vnth_fast, $slot_fast).
+     ;; A region it names holds no page of this slab: its reader answers "not local / not a page", and resolution goes on to
+     ;; the page table and the fault as for any non-local CID. (A walk by region index asks region_head.)
+     (wasm/defn region_in_foreign_run {:raw-memory true} [off]
+       (wasm/let [k :- :i32 0]
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 (wasm/global-get NO_PAGE_ANY_OFF))) (wasm/return 0))
          (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-         (wasm/set! k (wasm/shr-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/i32-ctz (wasm/global-get REGION_SIZE))))
+         (wasm/set! k (wasm/shr-u (wasm/- off (wasm/global-get HEADER_SIZE)) 20))
          (wasm/when (wasm/>u k (wasm/global-get LAST_SOUND_REGION_SLOT)) (wasm/return 0))
-         (wasm/bit-and (wasm/shr-u (wasm/atomic-load :i32 (wasm/+ r (wasm/+ (wasm/global-get RFL_FOREIGN)
-                                                                          (wasm/shl (wasm/shr-u k 5) 2))))
+         (wasm/bit-and (wasm/shr-u (wasm/atomic-load :i32 (wasm/+ (wasm/global-get NO_PAGE_OFF) (wasm/shl (wasm/shr-u k 5) 2)))
                                    (wasm/bit-and k 31))
                        1)))
 
-     ;; region_foreign_clear(base) — region base's bit cleared (when a list region exists): the page table takes base as an
-     ;; ADOPTED page (eve.vs _pt_own_region, both eve_page_register paths). A reserve! run is not only a data window: vs.tier's
+     ;; region_window_p(off) → 1 iff off lies in a foreign run (the record's second map): what the mmap atomics are held to
+     ;; (program_runtime.vs $mm_aa, eve_core.vs ec_mm_aa). A large block's region answers 0: its bytes are a value's.
+     (wasm/defn region_window_p {:raw-memory true} [off]
+       (wasm/let [k :- :i32 0]
+         (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
+         (wasm/set! k (wasm/shr-u (wasm/- off (wasm/global-get HEADER_SIZE)) 20))
+         (wasm/when (wasm/>u k (wasm/global-get LAST_SOUND_REGION_SLOT)) (wasm/return 0))
+         (wasm/bit-and (wasm/shr-u (wasm/atomic-load :i32 (wasm/+ (wasm/global-get WINDOW_OFF) (wasm/shl (wasm/shr-u k 5) 2)))
+                                   (wasm/bit-and k 31))
+                       1)))
+
+     ;; region_foreign_clear(base) — region base's bit cleared in both maps (nothing when base is not a region base):
+     ;; claim_region_reuse hands the region out again, eh1_base takes a low region its walk must find, or the page table
+     ;; takes base as an ADOPTED page (eve.vs _pt_own_region, both eve_page_register paths). A reserve! run is not only a data window: vs.tier's
      ;; window-tier (vs.mmap page-window!, C12) maps page files over the run's slots and pm_serve registers each slot as the
      ;; page it now holds — from then on the region is a page every reader may load (the file is mapped whole over it), and
      ;; _pt_in_adopted, rt-page-cid-at and the rest must answer for it as for any adopted page.
      (wasm/defn region_foreign_clear {:return :none} [base]
-       (wasm/let [r :- :i32 (_rfl_root 0)]
-         (wasm/when r (_rfl_foreign_clear r base))))
-
-     ;; _rfl_foreign_clear(r, base) — region base's bit in list region r's foreign record cleared (claim_region_reuse:
-     ;; the region is handed out again; region_foreign_clear); nothing when base is not a region base
-     (wasm/defn- _rfl_foreign_clear {:return :none} [r base]
-       (wasm/let [k :- :i32 (_rfl_slot base)]
+       (wasm/let [k :- :i32 (_rfl_slot base)
+               w :- :i32 0
+               m :- :i32 0]
          (wasm/when (wasm/< k 0) (wasm/return))
-         (wasm/drop (wasm/atomic-rmw-and :i32 (wasm/+ r (wasm/+ (wasm/global-get RFL_FOREIGN) (wasm/shl (wasm/shr-u k 5) 2)))
-                                         (wasm/bit-xor (wasm/shl 1 (wasm/bit-and k 31)) -1)))))
+         (wasm/set! w (wasm/shl (wasm/shr-u k 5) 2))
+         (wasm/set! m (wasm/bit-xor (wasm/shl 1 (wasm/bit-and k 31)) -1))
+         (wasm/drop (wasm/atomic-rmw-and :i32 (wasm/+ (wasm/global-get WINDOW_OFF) w) m))
+         (wasm/drop (wasm/atomic-rmw-and :i32 (wasm/+ (wasm/global-get NO_PAGE_OFF) w) m))))
 
      ;; _rfl_hold_word(r, base) → the hold count of region base on list region r (0 when base is not a region base)
      (wasm/defn- _rfl_hold_word [r base]
@@ -1189,15 +1280,12 @@
      ;; 1313296966 and a run count >= 1 at +4: _pt_refuse writes 1, reserve! the run's length). An evicted region may be
      ;; reused for another page (THE REGION FREE LIST): a free, a retire mark or a sweep that wrote into it then would write
      ;; into that page. Literals, not globals (see FOREIGN above): this file is spliced alone into the standalone collators.
-     ;; THE FIRST WORD OF A REGION (the unit-7 audit's N1: "an own multi-region block whose payload at a region boundary
-     ;; equals 'EVCT'/'FRGN' is treated as foreign"): it is read here under the invariant every region walk of this file
-     ;; already relies on (scan_pages_for_free, alloc_census, foreign_skip …: 'FRGN' at a region base IS a foreign run) —
-     ;; a region base holds a page header, a foreign-run marker, or the start of a multi-region block (program_runtime.vs
-     ;; alloc_sized past 960 KB: consecutive claimed regions, no page header), whose first word is its TYPE TAG, never
-     ;; program bytes: the 16-B STRING_LEAF type CID (first word 0x9B9C9D32) or a mkblk tag — L14 unit 7 round 2 read all
-     ;; 33 mkblk tags in the kernel sources: none is 'PAGE' 1346455365, 'EVCT' or 'FRGN'. The checks below (EVCT with the
-     ;; adopted owner word, FRGN with a run count) narrow the rest; a false answer could only refuse a free (a leak, never
-     ;; a write into a reused region).
+     ;; THE FIRST WORD OF A REGION: a region base holds a page header, a foreign-run marker, or ANY BYTES AT ALL — a run of
+     ;; whole regions carries no header, and what lies at its bases is its owner's (the head of a work buffer, the second
+     ;; and every further MiB of a large text or binary; until 2026-12-26 this comment said a large block's first word was
+     ;; always its type tag, and the walks relied on it). Such a run is entered in THE REGIONS THAT HOLD NO PAGE, which is
+     ;; asked here before the word is read. The checks below (EVCT with the adopted owner word, FRGN with a run count)
+     ;; narrow the rest; a false answer could only refuse a free (a leak, never a write into a reused region).
      (wasm/defn- region_foreign_p [off]
        (wasm/let [b :- :i32 0
                m :- :i32 0]
@@ -1662,7 +1750,7 @@
                  (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE))
                                        (wasm/global-get WASM_PAGE_SIZE)))
                  (wasm/when (wasm/>=u (wasm/memory-size) need)
-                   (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+                   (wasm/set! magic (region_head page))
                    (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
                      (wasm/set! s (region_sub_size page))
                      (wasm/set! n_sub (wasm/div-u (wasm/global-get REGION_SIZE) s))
@@ -1724,7 +1812,7 @@
              (wasm/set! page (wasm/+ (wasm/global-get HEADER_SIZE) (wasm/* ri (wasm/global-get REGION_SIZE))))
              (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE)) (wasm/global-get WASM_PAGE_SIZE)))
              (wasm/when (wasm/>=u (wasm/memory-size) need)
-               (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+               (wasm/set! magic (region_head page))
                (wasm/when (wasm/= magic 1313296966)
                  (wasm/set! ri (wasm/+ ri (foreign_skip page))))
                (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
@@ -1811,7 +1899,7 @@
              (wasm/set! page (wasm/+ (wasm/global-get HEADER_SIZE) (wasm/* ri (wasm/global-get REGION_SIZE))))
              (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE)) (wasm/global-get WASM_PAGE_SIZE)))
              (wasm/when (wasm/>=u (wasm/memory-size) need)
-               (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+               (wasm/set! magic (region_head page))
                (wasm/when (wasm/= magic 1313296966)
                  (wasm/set! ri (wasm/+ ri (foreign_skip page))))
                (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
@@ -2655,23 +2743,28 @@
          (wasm/atomic-store :i32 b (wasm/global-get EH1_MAGIC))
          (wasm/global-set ThreadUnsafe_ALLOC_EH1 b)))
 
-     ;; eh1_base() → this instance's EH1 region, claimed (claim_region) and stamped on first use; 0 when no region can be
+     ;; eh1_base() → this instance's EH1 region, claimed (claim_low) and stamped on first use; 0 when no region can be
      ;; claimed — then every push drops, as a full structure's push always did (a page stays reachable by the region
      ;; walk, a freed block by its clear bit).
      (wasm/defn- eh1_base []
        (wasm/let [b :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_EH1)]
          (wasm/when b (wasm/return b))
-         (wasm/set! b (claim_region))
+         (wasm/set! b (claim_low 1))
          (wasm/when (wasm/< b 0) (wasm/return 0))
+         (region_foreign_clear b)   ;; its first word is its own (EH1_MAGIC), and rebuild_owner_state's walk looks for it
          (eh1_stamp b (alloc_current_thread_id))
          b))
 
      ;; eh1_free(b) — b is no instance's EH1 region any more: the tombstone first (no walk takes it back), then the region
      ;; free list, stamped two epochs behind the lowest pin — no reader was ever handed an address in it (EH1 rule 1), so
      ;; nothing is waited for (eve.vs _pt_release_refused's stamp). A push the list refuses leaves it claimed and
-     ;; tombstoned: nothing names it.
+     ;; tombstoned: nothing names it. A LOW REGION is never pushed: the list gives its regions to adopted pages, and no
+     ;; page lies below LOW_END. It stays tombstoned — at most the 15 MiB no program used before.
      (wasm/defn- eh1_free {:return :none} [b]
        (wasm/atomic-store :i32 b (wasm/global-get EH1_DEAD))
+       (wasm/when (wasm/bit-and (wasm/<u b (wasm/global-get LOW_END))
+                                (wasm/not= (wasm/atomic-load :i32 (wasm/global-get LOW_TOP_OFF)) 0))
+         (wasm/return))
        (wasm/drop (region_free_push b (wasm/- (retire_min_safe_epoch) 2))))
 
      ;; eh1_take(b, my) — the walk found b, an EH1 region stamped with my allocator id that is not my own: the region a
@@ -3291,6 +3384,7 @@
                        ;; temporary of a unit goes at its toss (the failure returns answer 0)
                        (wasm/let [r :- :i32 (wasm/+ (wasm/+ page data_off) off)]
                          (tl_log_note r)
+                         (tl_big_made size_a)   ;; the toss's flush gate asked by memory (tally.vs)
                          (wasm/return r))))
                    ;; Lost TOCTOU — unlock + continue.
                    (unlock_desc dt_abs max_desc i))))
@@ -3689,7 +3783,7 @@
                  (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE))
                                        (wasm/global-get WASM_PAGE_SIZE)))
                  (wasm/when (wasm/>=u (wasm/memory-size) need)
-                   (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+                   (wasm/set! magic (region_head page))
                    (wasm/when (wasm/= magic 1313296966)
                      (wasm/set! ri (wasm/+ ri (foreign_skip page))))
                    (wasm/when (wasm/bit-and (wasm/zero? pass) (wasm/= magic (wasm/global-get EH1_MAGIC)))
@@ -4197,8 +4291,7 @@
              (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE))
                                        (wasm/global-get WASM_PAGE_SIZE)))
              (wasm/when (wasm/>=u (wasm/memory-size) need)
-               (wasm/set! magic (wasm/atomic-load :i32
-                                  (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+               (wasm/set! magic (region_head page))
                (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
                    ;; A region whose base page is MINE is skipped
                    ;; whole: its spare sub-pages are my growth reserve
@@ -4484,7 +4577,7 @@
              (wasm/set! page (wasm/+ (wasm/global-get HEADER_SIZE) (wasm/* ri (wasm/global-get REGION_SIZE))))
              (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE)) (wasm/global-get WASM_PAGE_SIZE)))
              (wasm/when (wasm/>=u (wasm/memory-size) need)
-               (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+               (wasm/set! magic (region_head page))
                (wasm/when (wasm/= magic 1313296966)
                  (wasm/set! ri (wasm/+ ri (foreign_skip page))))
                (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
@@ -4653,17 +4746,14 @@
      ;;   are instance-fatal). Claiming under the lock needs no
      ;;   publish sentinel: the first holder claims, stores the
      ;;   base, and every later holder reads it.
-     ;;   size > REGION_SIZE: a run of consecutive claimed regions,
+     ;;   size > REGION_SIZE: a run of consecutive regions (claim_regions),
      ;;   this call's own (alloc_sized tier 1's pattern, no lock);
      ;;   release is then a no-op — claimed regions stay claimed,
      ;;   as tier 1's do.
      ;; Returns the staging base, or -1 when a claim was refused
      ;; (the caller turns it into its oom path).
      (wasm/defn crypto_stage [size]
-       (wasm/let [blk :- :i32 0
-               pr :- :i32 0
-               nx :- :i32 0
-               extra :- :i32 0]
+       (wasm/let [blk :- :i32 0]
          (wasm/when (wasm/<=u size (wasm/global-get REGION_SIZE))
            (wasm/block ldone
              (wasm/loop lspin
@@ -4672,27 +4762,14 @@
                (wasm/br lspin)))
            (wasm/set! blk (wasm/atomic-load :i32 (wasm/global-get CRYPTO_STAGE_OFF)))
            (wasm/when (wasm/zero? blk)
-             (wasm/set! blk (claim_region))
+             (wasm/set! blk (claim_low 1))
              (wasm/when (wasm/< blk 0)
                (wasm/atomic-store :i32 (wasm/global-get CRYPTO_STAGE_LOCK) 0)
                (wasm/return -1))
+             (wasm/atomic-store :i32 (wasm/global-get NO_PAGE_ANY_OFF) 1)   ;; a program's bytes lie in it
              (wasm/atomic-store :i32 (wasm/global-get CRYPTO_STAGE_OFF) blk))
            (wasm/return blk))
-         (wasm/set! blk (claim_region))
-         (wasm/when (wasm/< blk 0) (wasm/return -1))
-         (wasm/set! extra (wasm/- (wasm/shr-u (wasm/+ size 1048575) 20) 1))
-         (wasm/set! pr blk)
-         (wasm/block cd
-           (wasm/loop cl
-             (wasm/br-if cd (wasm/<= extra 0))
-             (wasm/set! nx (claim_region))
-             ;; a region another thread claimed in between breaks
-             ;; the run: refuse (alloc_sized tier 1's rule).
-             (wasm/when (wasm/not= nx (wasm/+ pr 1048576)) (wasm/return -1))
-             (wasm/set! pr nx)
-             (wasm/set! extra (wasm/- extra 1))
-             (wasm/br cl)))
-         blk))
+         (claim_regions (wasm/shr-u (wasm/+ size 1048575) 20))))
 
      ;; Release a crypto_stage staging: only the shared-region
      ;; path holds anything (the CRYPTO_STAGE_LOCK); a claimed
@@ -4795,7 +4872,7 @@
              (wasm/set! need (wasm/div-u (wasm/+ page (wasm/global-get REGION_SIZE))
                                    (wasm/global-get WASM_PAGE_SIZE)))
              (wasm/when (wasm/>=u (wasm/memory-size) need)
-               (wasm/set! magic (wasm/atomic-load :i32 (wasm/+ page (wasm/global-get PHV2_MAGIC))))
+               (wasm/set! magic (region_head page))
                (wasm/when (wasm/= magic (wasm/global-get PAGE_MAGIC))
                  (wasm/when (wasm/= (read_class_idx page) (wasm/global-get OVERFLOW_CLASS))
                    (wasm/when (wasm/= (wasm/atomic-load :i32

@@ -3,7 +3,7 @@ name eve.crypto-io/whole
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:61e0ee9f451e88f7f31ade7ee2f124bf8b7248172d007993e5bbe6cc6feb8917 442
 module meta meta.wasm sha256:d5f492e3dd857d9e01c8f57ec8f0922c1bb4bb2321a5adeab82b5c87bb7053d2 916 kind=0
-module fn fn.wasm sha256:80ca28878d64c9898d5244acba3831dc3b1c8c83f2b07fa065899920b1e72284 4335 kind=1 arity=66
+module fn fn.wasm sha256:a67d3bad4bbeaeb6746dac62a5b383480823efb8aa140f696f757e71750990b4 5088 kind=1 arity=66
 leaf meta 0 "eve.crypto-io/whole"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,8 +31,8 @@ leaf fn 5 "vs.core/rt-get-door"
 leaf fn 6 "vs.core/prog--get--2"
 leaf fn 7 "boolean"
 leaf fn 8 "\x02:run"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/rt-nth-ix"
+leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/prog--nth--2"
 leaf fn 12 "identity"
 leaf fn 13 "\x02:length"
@@ -57,13 +57,15 @@ leaf fn 31 "throw-error"
 leaf fn 32 "vs.core/num-zero?"
 leaf fn 33 "=="
 leaf fn 34 "byte-array"
-leaf fn 35 "vs.core/rt-scope-open-mark"
+leaf fn 35 "binary?"
 leaf fn 36 "vs.core/num-add"
-leaf fn 37 "vs.core/num-double"
-leaf fn 38 "aget"
-leaf fn 39 "aset"
-leaf fn 40 "vs.core/num-lt"
-leaf fn 41 "vs.core/rt-drop-own"
+leaf fn 37 "vs.core/rt-nth-door"
+leaf fn 38 "aset"
+leaf fn 39 "vs.core/num-lt"
+leaf fn 40 "vs.core/rt-scope-open-mark"
+leaf fn 41 "vs.core/num-double"
+leaf fn 42 "aget"
+leaf fn 43 "vs.core/rt-drop-own"
 inline eve.crypto-io/run
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
@@ -72,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto-io/whole" ["x" "where"] [1 :let "r" [2 :call "eve.crypto-io/run" [3 :var "x"] [4 :var "where"]] [5 :let "hb" [6 :let "v__gdf1741001681_0" [7 :var "r"] [8 :let "i__gdf1741001681_0" [9 :const 0] [10 :let "r__gdf1741001681_0" [11 :any "no-axiom vs.core/rt-nth-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--nth--2"] [15 :var "r__gdf1741001681_0"]]]]] [16 :let "off" [17 :let "v__gdf1741001681_1" [18 :var "r"] [19 :let "i__gdf1741001681_1" [20 :const 1] [21 :let "r__gdf1741001681_1" [22 :any "no-axiom vs.core/rt-nth-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--nth--2"] [26 :var "r__gdf1741001681_1"]]]]] [27 :let "n" [28 :let "v__gdf1741001681_2" [29 :var "r"] [30 :let "i__gdf1741001681_2" [31 :const 2] [32 :let "r__gdf1741001681_2" [33 :any "no-axiom vs.core/rt-nth-door"] [34 :if [35 :any "no-axiom vs.core/rt-same?"] [36 :any "no-axiom vs.core/prog--nth--2"] [37 :var "r__gdf1741001681_2"]]]]] [38 :if [39 :let "and__0" [40 :any "no-axiom vs.core/num-zero?"] [41 :if [42 :var "and__0"] [43 :any "no-axiom =="] [44 :var "and__0"]]] [45 :var "hb"] [46 :let "out" [47 :call "eve.encoding/make-bytes" [48 :var "n"]] [49 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

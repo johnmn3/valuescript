@@ -1,0 +1,42 @@
+vs-record 1
+name java.lang.String/last-index-of-ascii
+source src/java/lang/String.vs
+span sha256:208b91bc71fcc6d0ebdccf957b8eb58a074622ef05ed1c3236260607e26612fc 303
+module fn fn.wasm sha256:d7feaa31f15b790395a830878e02a275b5853c5670020b8bc69ecfadcc9d377a 2774 kind=1 arity=67
+leaf fn 0 "number?"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "char"
+leaf fn 4 "str"
+leaf fn 5 "char?"
+leaf fn 6 "string?"
+leaf fn 7 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf fn 8 "\" is null"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "map?"
+leaf fn 16 "get"
+leaf fn 17 "vs.core/rt-typed-kind"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "java.lang.CharSequence"
+leaf fn 20 "vs.interop/instance-of?"
+leaf fn 21 "toString"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "class "
+leaf fn 24 "vs.interop/class-name-of"
+leaf fn 25 " cannot be cast to class java.lang.String"
+leaf fn 26 "java.lang.ClassCastException"
+leaf fn 27 "count"
+leaf fn 28 ""
+leaf fn 29 "values-equal"
+leaf fn 30 "clojure.string/last-index-of"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t3] [:Join :long t2 t4]] [:fn [[t0 [:or :nil t1] t2] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.String/last-index-of-ascii" ["s" "x" "from"] [1 :let "t" [2 :call "java.lang.String/needle-text" [3 :var "x"] [4 :const :other]] [5 :let "n" [6 :any "no-axiom count"] [7 :if [8 :any "no-axiom nil?"] [9 :const -1] [10 :if [11 :any "no-axiom <"] [12 :const -1] [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom >"] [17 :var "n"] [18 :var "from"]] [19 :let "k" [20 :call "clojure.string/last-index-of" [21 :var "s"] [22 :var "t"] [23 :var "from"]] [24 :if [25 :any "no-axiom nil?"] [26 :const -1] [27 :var "k"]]]]]]]]]
+cost none :callee 2
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

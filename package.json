@@ -2,10 +2,9 @@
   "name": "valuescript",
   "version": "0.0.1",
   "type": "module",
-  "description": "ValueScript \u2014 Clojure s-expressions executed through the hostless wasm artifact (src/vs/kernel/wasm/valuescript.wasm); every `vs` verb routes through scripts/vs-wasm-leg",
+  "description": "ValueScript \u2014 Clojure s-expressions executed through the hostless wasm artifact (src/vs/kernel/wasm/valuescript.wasm); every `vs` verb runs on the native front, src/vs/main",
   "scripts": {
     "test": "bin/vs test",
-    "postinstall": "python3 scripts/vendor.py",
     "vendor": "python3 scripts/vendor.py"
   },
   "bin": {

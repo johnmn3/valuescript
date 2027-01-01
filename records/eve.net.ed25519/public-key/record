@@ -3,7 +3,7 @@ name eve.net.ed25519/public-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:dd4541630b4024bb72dccda03d15c9a7cfe887265131b1aebfe63e2c2ae2f506 144
 module meta meta.wasm sha256:256acb8b0002e883957983c3bceb2ef182bf88f5a273df1a4d266ac17216a92f 847 kind=0
-module fn fn.wasm sha256:8a8c8bf60c1ad08a2b90b7d7f7044cdd5a08563f8187baa4bd14f3e6817a392e 2353 kind=1 arity=65
+module fn fn.wasm sha256:d575e9811f6ac94cfb0eddb057db82f6314e6bcf0a449e91d4ed942990187a94 2271 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/public-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,7 +36,7 @@ leaf fn 11 "eve.net.sha512/H0"
 leaf fn 12 "lookup-value"
 leaf fn 13 "eve.net.sha512/digest"
 leaf fn 14 "subvec"
-leaf fn 15 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/rt-nth-ix"
 leaf fn 16 "vs.core/prog--nth--2"
 leaf fn 17 "vs.core/num-mod"
 leaf fn 18 "vs.core/num-sub"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/public-key" ["seed"] [1 :call "eve.net.ed25519/pack" [2 :call "eve.net.ed25519/scalarbase" [3 :any "no-axiom first"]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

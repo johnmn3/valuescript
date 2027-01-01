@@ -1,0 +1,27 @@
+vs-record 1
+name vs.thread/mesh-pool-size
+source src/vs/thread.vs
+span sha256:7bc56be31d4980d79615c111aae3097b49b55752ecdfdb25d4b188de37e49b83 43
+module meta meta.wasm sha256:a8119d6e50136268ca232c44ce9c6bf0b36af2451f17a3c412c86c06e82245d4 708 kind=0
+module fn fn.wasm sha256:14bfe0c567748a039205f8280e5e217a118fb3fe8c8bddca354206be7a16d74b 437 kind=1 arity=64
+leaf meta 0 "vs.thread/mesh-pool-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mesh-pool-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.base.thread/mesh-pool-size*"
+inline vs.base.thread/mesh-pool-size
+type 1 [:fn [[] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/mesh-pool-size" [] [1 :call "vs.base.thread/mesh-pool-size"]]
+cost none :callee 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

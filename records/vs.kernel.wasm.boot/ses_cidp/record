@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_cidp
 source src/vs/kernel/wasm/boot.vs
 span sha256:bdebb5c8fc12710f6a673b20215bc58e774a9cd01fb3f6d95c86ec912fb39daa 431
-module kbody k1.body sha256:69be14250b698368d27711534b71921b64f83255ade0eb1cd7a31c19428ebd21 135 mode=k1
+module kbody k1.body sha256:45f674f42a0073ed35c3032c14026ecee5a14d60c4bcd698caad17b2d9167b8c 135 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter dd42ecf8ac89735951be30c84dde965cdd5b16ad3f3507d60353e327f7118755

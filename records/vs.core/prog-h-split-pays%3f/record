@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-split-pays?
+source src/vs/core.vs
+span sha256:c2ac03f6f45438a2af92aa50764a6aeb3370a4e229e2cd9380a008e06d9692f3 426
+module fn fn.wasm sha256:22349039a4683bd3c7b61c4d0e39452a622941a5f6836bafca4dc103c60d8127 1963 kind=1
+module clo-74ca237a283b0d3a clo-74ca237a283b0d3a.wasm sha256:d5ca59eb55f2aa2fa5b522bc5b6b592d6eb615ed252f9090430970fef9b188af 372 kind=1 cid=clo-74ca237a283b0d3a capc=2 argc=0
+module clo-835b00b3c154f4f8 clo-835b00b3c154f4f8.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 cid=clo-835b00b3c154f4f8 capc=0 argc=1
+leaf fn 0 "vs.core/prog-h-pay-head"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "System/nanoTime"
+leaf fn 4 "clo-74ca237a283b0d3a"
+leaf fn 5 "clo-835b00b3c154f4f8"
+leaf fn 6 "try-runtime"
+leaf fn 7 "vs.core/rt-vec?"
+leaf fn 8 "vs.core/rt-vcount"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "vs.core/prog--available-processors--0"
+leaf fn 11 "vs.core/prog-h-pay-sample"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/rt-num"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/prog-h-div0"
+leaf fn 16 "vs.core/rt-trunc-div"
+leaf fn 17 "vs.core/prog-h-quot-finite"
+leaf fn 18 "vs.core/prog-h-pay-fold-ns"
+leaf fn 19 "vs.core/prog-h-pay-item-ns"
+leaf fn 20 "less-than"
+inline vs.core/prog-h-pay-count
+inline vs.core/prog-h-pay-rule
+type 1 [:all [t0] [] [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-nil"]]] t0]] [:any [:no-summary "vs.core/vector-nth2"]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-split-pays?" ["slice-fn" "coll"] [1 :let "hd" [2 :any "no-axiom vs.core/prog-h-pay-head"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :const :other] [6 :let "t0" [7 :call "System/nanoTime"] [8 :let "ok" [9 :any "op try"] [10 :if [11 :var "ok"] [12 :any "no-axiom vs.core/prog-h-pay-rule"] [13 :const :other]]]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

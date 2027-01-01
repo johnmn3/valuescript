@@ -18,8 +18,14 @@
    depth — `(print-str [\"a\" \\b])` is `[a b]`, as in a compiled program (UP1 C6, core.vs prog-h-pr-join) — each leaf
    through print-str; with all three bounds nil the text equals print-str's.
 
+   A record prints with its class's name, `#user.P{:x 1, :y 2}`, its fields first, as pr-str prints it. In a program
+   that gave print-method a method of its own, an unbounded render is pr-str's / print-str's text: the core's printer
+   asks the methods. MEASURED before (2026-12-25): `(pr-str (->P 1 2))` in a session answered {:x 1, :y 2}, and a
+   method for :type metadata was never asked.
+
    No IO, no session: the caller passes the bounds (vs.repl.session `print-opts` reads them from the session — the
-   seam a per-evaluation binding layer would fill instead)." {:vs/lang true})
+   seam a per-evaluation binding layer would fill instead)." {:vs/lang true}
+  (:require [clojure.string :as str]))
 
 ;; ── the output: pieces under a byte budget ──────────────────────────────────────────────────────────────────
 ;; The walk's state is a vector [parts used full limit] — atoms, not a map: building a small keyword map costs ~95 us
@@ -54,10 +60,17 @@
 
 (declare walk)
 
+(defn- shim?
+  "a value of a host class, which the runtime holds as a map with the class's name in :vs-type (an #inst, a Class, an
+   exception; a record's or a deftype's name has a `/`): pr-str knows its form. MEASURED before (2026-12-25): `#inst
+   \"2020-01-01\"` at the REPL answered {:vs-type \"java.util.Date\", :millis 1577836800000}"
+  [v]
+  (and (map? v) (not (sorted? v)) (let [t (get v :vs-type)] (and (string? t) (not (str/includes? t "/"))))))
+
 (defn printed-coll?
   "v is printed by the walk (a collection — possibly infinite); anything else is one pr-str"
   [v]
-  (or (map? v) (vector? v) (set? v) (seq? v)))
+  (or (and (map? v) (not (shim? v))) (vector? v) (set? v) (seq? v)))
 
 (defn- items!
   "a collection's items between open and close, sep between them, at most len of them (Clojure's rule: the items,
@@ -84,16 +97,20 @@
   (cond
     (full? st) nil
     (printed-coll? v)
-    (if (and lvl (<= lvl 0))
-      (emit! st "#")
+    (let [v (vs.core/flat-promote v)                                            ;; a record from its constructor is a struct: as its map
+          fs (vs.core/prog-h-rec-fields v)                                     ;; a record's declared fields, else nil
+          nm (if (nil? fs) "" (str "#" (vs.core/prog-h-rec-class v)))]
+     (if (and lvl (<= lvl 0))
+      (emit! st (str nm "#"))
       (let [l (if lvl (dec lvl) nil)
             one (fn [x] (walk st len l readably? x))]
         (cond
           ;; a map entry is a [k v] vector here (`key` / `val` are not in the core a program links over)
-          (map? v) (items! st len "{" ", " "}" v (fn [e] (one (nth e 0)) (emit! st " ") (one (nth e 1))))
+          (map? v) (items! st len (str nm "{") ", " "}" (if (nil? fs) v (vs.core/prog-h-rec-entries v fs))
+                           (fn [e] (one (nth e 0)) (emit! st " ") (one (nth e 1))))
           (vector? v) (items! st len "[" " " "]" v one)
           (set? v) (items! st len "#{" " " "}" v one)
-          :else (items! st len "(" " " ")" v one))))
+          :else (items! st len "(" " " ")" v one)))))
     :else (emit! st (if (false? readably?) (print-str v) (pr-str v)))))
 
 (defn render*
@@ -101,7 +118,7 @@
    budget (each nil: unbounded), readably? false for print's mode. truncated? is true when the budget stopped it. A
    value that is not a collection is one pr-str / print-str, cut to the budget — no walk, no state."
   [v len lvl limit readably?]
-  (if (printed-coll? v)
+  (if (and (printed-coll? v) (or len lvl limit (nil? (vs.core/prog-h-pm-user))))
     (let [st (state limit)]
       (walk st len lvl readably? v)
       [(apply bytes @(nth st 0)) (full? st)])

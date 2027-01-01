@@ -3,7 +3,7 @@ name eve.flat-io/buf-u16
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:ab95bac1c96fd586c1b8056a90c6474583f6c5a28e8050e2b3d46e418f02b3bf 66
 module meta meta.wasm sha256:3483e77f4948fb6c1a57dda958b0b61dd5823aa350fdae2bf91590df664d5304 726 kind=0
-module fn fn.wasm sha256:6c24ae9f87cf7f9edcf443d925f4b74be347e4cb25ce6727c6358ca073c39609 7548 kind=1 arity=66
+module fn fn.wasm sha256:6f4dc57041906943036f2db13c3a774b9f031a349f6029d259548483caeefa3b 10968 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,21 +30,24 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
-leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 11 "binary?"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
+leaf fn 13 "vs.core/rt-nth-ix"
+leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.core/rt-reset-door"
-leaf fn 19 "vs.core/prog--reset!--2"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/num-bnot"
+leaf fn 17 "vs.core/rt-scope-open-mark"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+leaf fn 23 "vs.core/num-ubyte"
+leaf fn 24 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :b] [:atom t1]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :p] [:atom :long]]] [:fn [[t0 :long] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat-io/buf-u16" ["w" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,14 @@
+vs-record 1
+name eve.compare/-order-key
+source vendor/eve/src/eve/compare.cljc
+span sha256:9376cb705088eb96df9a26429174a1f495659555fc1d8141d070a013ee53ea41 99
+order 1000000
+module fn fn.wasm sha256:7a42796ee19cad85c99e9287c29a01d8b634d5589a18d0cf32962861c3601961 495 kind=1 arity=65
+leaf fn 0 "eve.compare/IOrderKey--vs-t--order-key"
+leaf fn 1 "vs.core/rt-ptc-call1"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.compare/IOrderKey"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.compare/-order-key" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

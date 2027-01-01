@@ -1,10 +1,10 @@
 vs-record 1
 name clo-25c5ca6d012cafab
 source src/java/util/AbstractList.vs
-span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-25c5ca6d012cafab clo-25c5ca6d012cafab.wasm sha256:3f5d346c24fedefd2c54bc1f8c14ec24f8b9199688c06f663c4473e26703123d 1188 kind=1 cid=clo-25c5ca6d012cafab capc=0 argc=3 arity=67
+span sha256:254dff8d427455a266f639d3b55512b141467eca41b0ce4892b8dbccea41b4ef 4093
+module clo-25c5ca6d012cafab clo-25c5ca6d012cafab.wasm sha256:d1a6c13a293ad1c1a57d1f7bcd1e004bbcebfde09f530a1b9bcd18d888f9e631 1235 kind=1 cid=clo-25c5ca6d012cafab capc=0 argc=3 arity=67
 leaf clo-25c5ca6d012cafab 0 "\x02:state"
-leaf clo-25c5ca6d012cafab 1 "get"
+leaf clo-25c5ca6d012cafab 1 "vs.core/-c2-get3"
 leaf clo-25c5ca6d012cafab 2 "deref"
 leaf clo-25c5ca6d012cafab 3 "fromIndex = "
 leaf clo-25c5ca6d012cafab 4 "str"
@@ -25,5 +25,6 @@ leaf clo-25c5ca6d012cafab 18 "vec"
 leaf clo-25c5ca6d012cafab 19 "atom"
 leaf clo-25c5ca6d012cafab 20 "java.util.ArrayList"
 leaf clo-25c5ca6d012cafab 21 "assoc"
+leaf clo-25c5ca6d012cafab 22 "vs.core/rt-typed"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

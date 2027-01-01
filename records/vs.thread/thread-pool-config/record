@@ -1,0 +1,29 @@
+vs-record 1
+name vs.thread/thread-pool-config
+source src/vs/thread.vs
+span sha256:8adb4cfcaf28bb36c5ef7d72d57243bda57cdf4405b7bc8996a4c971649b5520 51
+module meta meta.wasm sha256:d352814ab2b22d7357e90543e088f64b2ab8daab57beb696ad2e3f7ea531ee56 716 kind=0
+module fn fn.wasm sha256:cc38c5118e232718133b89a070391c1597aa9d7b797c43ef365123064216f1c3 468 kind=1 arity=64
+leaf meta 0 "vs.thread/thread-pool-config"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-pool-config"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.base.thread/pool-config"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+inline vs.base.thread/thread-pool-config
+type 1 [:fn [[] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/thread-pool-config" [] [1 :call "vs.base.thread/thread-pool-config"]]
+cost none :callee 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,28 @@
+vs-record 1
+name clo-ff3ee283df39ef03
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
+module clo-ff3ee283df39ef03 clo-ff3ee283df39ef03.wasm sha256:7b46c4ecf229ef821fdd991b2e2d5369cb9e41d8c863d7a5ccd9841e9784202c 6145 kind=1 cid=clo-ff3ee283df39ef03 capc=4 argc=1 arity=69
+leaf clo-ff3ee283df39ef03 0 "\x02:ks"
+leaf clo-ff3ee283df39ef03 1 "vs.core/rt-get-door"
+leaf clo-ff3ee283df39ef03 2 "vs.core/prog--get--2"
+leaf clo-ff3ee283df39ef03 3 "vs.core/rt-nth-ix"
+leaf clo-ff3ee283df39ef03 4 "vs.core/rt-lng-bits"
+leaf clo-ff3ee283df39ef03 5 "vs.core/prog--nth--2"
+leaf clo-ff3ee283df39ef03 6 "identity"
+leaf clo-ff3ee283df39ef03 7 "eve.flat.chunk/read-value"
+leaf clo-ff3ee283df39ef03 8 "lookup-value"
+leaf clo-ff3ee283df39ef03 9 "\x02:vs-lay--1363630886"
+leaf clo-ff3ee283df39ef03 10 "vs.core/rt-slot-ref"
+leaf clo-ff3ee283df39ef03 11 "\x02:b"
+leaf clo-ff3ee283df39ef03 12 "vs.core/rt-field"
+leaf clo-ff3ee283df39ef03 13 "\x02:wide?"
+leaf clo-ff3ee283df39ef03 14 "binary-ubyte"
+leaf clo-ff3ee283df39ef03 15 "vs.core/num-bnot"
+leaf clo-ff3ee283df39ef03 16 "vs.core/rt-vec-lit"
+leaf clo-ff3ee283df39ef03 17 "vs.core/rt-nth-door"
+leaf clo-ff3ee283df39ef03 18 "vs.core/num-mul"
+leaf clo-ff3ee283df39ef03 19 "vs.core/num-add"
+leaf clo-ff3ee283df39ef03 20 "vs.core/num-long"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

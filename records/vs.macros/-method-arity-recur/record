@@ -1,0 +1,33 @@
+vs-record 1
+name vs.macros/-method-arity-recur
+source src/vs/macros.vs
+span sha256:a042e74989eaf70ecece79d33301fe52ca73f3babb271a60399032334ca4fe2c 505
+module fn fn.wasm sha256:e965bcdce31cb895f0dd378b26449481d281868a2909435cb330bcf443df689b 2822 kind=1
+module clo-b9abdde1ccd6f3d1 clo-b9abdde1ccd6f3d1.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-b9abdde1ccd6f3d1 capc=1 argc=1
+module clo-52a0259570b0ff6b clo-52a0259570b0ff6b.wasm sha256:f5272b7f1ef512bc3baa4ae16e2a6373dae0837fb4457cbec1651a639516d548 440 kind=1 cid=clo-52a0259570b0ff6b capc=1 argc=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "values-equal"
+leaf fn 4 "&"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "identity"
+leaf fn 7 "clo-b9abdde1ccd6f3d1"
+leaf fn 8 "vs.macros/-head-recur?"
+leaf fn 9 "Mismatched argument count to recur, expected: "
+leaf fn 10 " args, got: "
+leaf fn 11 " (a recur in a method leaves out its first parameter, the object)"
+leaf fn 12 "str"
+leaf fn 13 "clo-52a0259570b0ff6b"
+leaf fn 14 "vs.macros/-needs-head-loop?"
+leaf fn 15 "vs.macros/-head-loop"
+leaf clo-b9abdde1ccd6f3d1 0 "values-equal"
+leaf clo-52a0259570b0ff6b 0 "values-equal"
+inline vs.macros/-fixed-params?
+inline vs.macros/-head-recur-in?
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] [:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-method-arity-recur" ["ar" "cljs"] [1 :let "ps" [2 :call "vs.macros/-fnth" [3 :var "ar"] [4 :const 0]] [5 :let "n" [6 :if [7 :call "vs.macros/-fixed-params?" [8 :var "ps"]] [9 :call "vs.form-runtime/formCount" [10 :var "ps"]] [11 :const 0]] [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :if [16 :call "vs.macros/-head-recur-in?" [17 :var "ar"] [18 :const 1] [19 :fn []] [20 :const :other]] [21 :if [22 :var "cljs"] [23 :const nil] [24 :any "no-axiom str"]] [25 :if [26 :call "vs.macros/-needs-head-loop?" [27 :var "ar"] [28 :var "n"] [29 :fn []]] [30 :call "vs.macros/-head-loop" [31 :var "ar"] [32 :const 1]] [33 :const nil]]]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

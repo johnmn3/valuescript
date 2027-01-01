@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-coll-select-keys
 source src/vs/core.vs
-span sha256:94d3147fb72524ad64aa15c07e66e2733809e31a5bfcbb2e9b2c5363f851b36a 806
-module fn fn.wasm sha256:172e1b7b196b3cc1fe78c0f54d9f52475ceac22d0aeb346b92246204e4478a4b 2238 kind=1
+span sha256:20cbd6e37535f5ba04d53bbc442d5371861e080533ff93b7f6e6c25fbd4ed6f4 1102
+module fn fn.wasm sha256:360b79b6ad8ca06a1c23a682a2971184cfdda7aee5e229576552be5bb15da94c 2887 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-zipmap"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,16 +15,27 @@ leaf fn 8 "values-equal"
 leaf fn 9 "vs.core/rt-seqn"
 leaf fn 10 "vs.core/rt-map?"
 leaf fn 11 "vs.core/rt-set?"
-leaf fn 12 "vs.core/rt-seqat"
-leaf fn 13 "vs.core/rt-coll-map-has?"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/rt-passoc"
-leaf fn 16 "vs.core/prog--find--2"
+leaf fn 12 "vs.core/rt-typed-kind"
+leaf fn 13 "vs.core/rt-seqat"
+leaf fn 14 "vs.core/prog-h-lin-none"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-get-door"
+leaf fn 17 "vs.core/-c2-get3"
+leaf fn 18 "vs.core/rt-ident?"
+leaf fn 19 "vs.core/rt-passoc"
+leaf fn 20 "vs.core/prog-h-lin-put"
+leaf fn 21 "vs.core/rt-transient?"
+leaf fn 22 "vs.core/prog--persistent!--1"
+leaf fn 23 "vs.core/prog--meta--1"
+leaf fn 24 "vs.core/prog--with-meta--2"
+leaf fn 25 "vs.core/prog--find--2"
 inline vs.core/prog-h-coll-lzpath
 inline vs.core/prog-h-coll-map0
+inline vs.core/prog-h-lin-get
+inline vs.core/prog-h-lin-seal
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-zipmap"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-coll-select-keys" ["m" "ks0"] [1 :let "r0" [2 :any "no-axiom vs.core/prog-h-coll-map0"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "r0"] [6 :let "ks1" [7 :any "no-axiom vs.core/prog-h-coll-lzpath"] [8 :let "ks" [9 :if [10 :any "no-axiom ="] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :var "ks1"] [14 :any "no-axiom vs.core/prog--vec--1"]] [15 :var "ks1"]] [16 :let "kk" [17 :any "no-axiom vs.core/rt-seqkind"] [18 :let "n" [19 :if [20 :any "no-axiom ="] [21 :const 0] [22 :any "no-axiom vs.core/rt-seqn"]] [23 :if [24 :if [25 :any "no-axiom vs.core/rt-map?"] [26 :any "no-axiom not"] [27 :const :other]] [28 :loop [["i" [29 :const 0]] ["r" [30 :var "r0"]]] [31 :if [32 :any "no-axiom <"] [33 :let "k" [34 :any "no-axiom vs.core/rt-seqat"] [35 :recur [36 :any "no-axiom +"] [37 :if [38 :any "no-axiom vs.core/rt-coll-map-has?"] [39 :any "no-axiom vs.core/rt-passoc"] [40 :var "r"]]]] [41 :var "r"]]] [42 :loop [["i'1" [43 :const 0]] ["r'1" [44 :var "r0"]]] [45 :if [46 :any "no-axiom <"] [47 :let "e" [48 :any "no-axiom vs.core/prog--find--2"] [49 :recur [50 :any "no-axiom +"] [51 :if [52 :any "no-axiom vs.core/rt-nil?"] [53 :var "r'1"] [54 :any "no-axiom vs.core/rt-passoc"]]]] [55 :var "r'1"]]]]]]]]]]]
+cost cir [0 :defn "vs.core/prog-h-coll-select-keys" ["m" "ks0"] [1 :let "r0" [2 :any "no-axiom vs.core/prog-h-coll-map0"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "r0"] [6 :let "ks1" [7 :any "no-axiom vs.core/prog-h-coll-lzpath"] [8 :let "ks" [9 :if [10 :any "no-axiom ="] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :var "ks1"] [14 :any "no-axiom vs.core/prog--vec--1"]] [15 :var "ks1"]] [16 :let "kk" [17 :any "no-axiom vs.core/rt-seqkind"] [18 :let "n" [19 :if [20 :any "no-axiom ="] [21 :const 0] [22 :any "no-axiom vs.core/rt-seqn"]] [23 :if [24 :if [25 :any "no-axiom vs.core/rt-map?"] [26 :if [27 :any "no-axiom vs.core/rt-set?"] [28 :const :other] [29 :any "no-axiom not"]] [30 :const :other]] [31 :loop [["i" [32 :const 0]] ["r" [33 :var "r0"]]] [34 :if [35 :any "no-axiom <"] [36 :let "k" [37 :any "no-axiom vs.core/rt-seqat"] [38 :let "v" [39 :any "no-axiom vs.core/prog-h-lin-get"] [40 :recur [41 :any "no-axiom +"] [42 :if [43 :any "no-axiom vs.core/rt-ident?"] [44 :var "r"] [45 :if [46 :any "no-axiom <"] [47 :any "no-axiom vs.core/rt-passoc"] [48 :any "no-axiom vs.core/prog-h-lin-put"]]]]]] [49 :any "no-axiom vs.core/prog-h-lin-seal"]]] [50 :loop [["i'1" [51 :const 0]] ["r'1" [52 :var "r0"]]] [53 :if [54 :any "no-axiom <"] [55 :let "e" [56 :any "no-axiom vs.core/prog--find--2"] [57 :recur [58 :any "no-axiom +"] [59 :if [60 :any "no-axiom vs.core/rt-nil?"] [61 :var "r'1"] [62 :any "no-axiom vs.core/rt-passoc"]]]] [63 :var "r'1"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

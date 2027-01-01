@@ -10,7 +10,8 @@
                     allocations are what the axioms pin);
          closure    `name clo-<16 hex digits>` (records/_/): a closure is not a definition (R10 charges its creation to
                     the definition that makes it);
-         statement  `name <ns>/__form<digits>`: a top-level form that defines nothing, named after the mint by
+         statement  `name <ns>/__form<digits>` (`.<digits>` more: a later one of the same source form): a top-level form
+                    that defines nothing, named after the mint by
                     src/vs/toolchain/records.vs (:2209, :2236) — no definition of that name is ever compiled;
      · the root holds no definition record (MEASURED 2026-12-15: over a root `vs run` could not read, the gate listed
        0 records and read GREEN);
@@ -49,7 +50,7 @@
         nm (or (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) ls) "")]
     (cond (some (fn [l] (= l "layout kernel")) ls) :kernel
           (re-matches #"clo-[0-9a-f]{16}" nm) :closure
-          (re-matches #"[^/]+/__form[0-9]+" nm) :statement
+          (re-matches #"[^/]+/__form[0-9]+([.][0-9]+)?" nm) :statement
           :else :definition)))
 
 (defn- unarity [l]   ;; `cost bound@2 blocks …` -> `cost bound blocks …` (§2.6: a definition with several arities)

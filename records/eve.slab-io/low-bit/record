@@ -3,7 +3,7 @@ name eve.slab-io/low-bit
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:72520c19f59247ef7909b0e34f8284554ace45848462053985fbbd59a19a474d 494
 module meta meta.wasm sha256:87f803f04157f200f697a6744861efad2001d8a5c1bbf595183bfd65763d9bfe 873 kind=0
-module fn fn.wasm sha256:88c701bedc95700b90ecad2a314ad48d37ab5a9462b05b9b2d9bb3ca55fb7e41 2731 kind=1 arity=65
+module fn fn.wasm sha256:db16136975a413ac510b3e589efe2dee46210f8be31fcff6670481c7b280eba3 3643 kind=1 arity=65
 leaf meta 0 "eve.slab-io/low-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,10 +23,12 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-int?"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-bnot"
 type 1 [:all [t0 t1 t2 t3] [[:Join t0 :long t2] [:Join t1 :long :long] [:Join t2 :long t3] [:Join t3 :long t1]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/low-bit" ["m"] [1 :loop [["m'1" [2 :var "m"]] ["n" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :recur [7 :any "no-axiom vs.core/num-ushr"] [8 :op "+" ["raw" "raw"] [9 :var "n"] [10 :const 16]]] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :recur [14 :any "no-axiom vs.core/num-ushr"] [15 :op "+" ["raw" "raw"] [16 :var "n"] [17 :const 8]]] [18 :if [19 :any "no-axiom vs.core/num-zero?"] [20 :recur [21 :any "no-axiom vs.core/num-ushr"] [22 :op "+" ["raw" "raw"] [23 :var "n"] [24 :const 4]]] [25 :if [26 :any "no-axiom vs.core/num-zero?"] [27 :recur [28 :any "no-axiom vs.core/num-ushr"] [29 :op "+" ["raw" "raw"] [30 :var "n"] [31 :const 2]]] [32 :if [33 :any "no-axiom vs.core/num-zero?"] [34 :op "inc" ["raw"] [35 :var "n"]] [36 :var "n"]]]]]]]]
-cost none :any 5
+cost cir [0 :defn "eve.slab-io/low-bit" ["m"] [1 :if [2 :any "no-axiom vs.core/num-int?"] [3 :let "m'1" [4 :any "no-axiom vs.core/num-long"] [5 :loop [["m'2" [6 :var "m'1"]] ["n" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/num-zero?"] [10 :recur [11 :any "no-axiom vs.core/num-ushr"] [12 :op "+" ["raw" "raw"] [13 :var "n"] [14 :const 16]]] [15 :if [16 :any "no-axiom vs.core/num-zero?"] [17 :recur [18 :any "no-axiom vs.core/num-ushr"] [19 :op "+" ["raw" "raw"] [20 :var "n"] [21 :const 8]]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :recur [25 :any "no-axiom vs.core/num-ushr"] [26 :op "+" ["raw" "raw"] [27 :var "n"] [28 :const 4]]] [29 :if [30 :any "no-axiom vs.core/num-zero?"] [31 :recur [32 :any "no-axiom vs.core/num-ushr"] [33 :op "+" ["raw" "raw"] [34 :var "n"] [35 :const 2]]] [36 :if [37 :any "no-axiom vs.core/num-zero?"] [38 :op "inc" ["raw"] [39 :var "n"]] [40 :var "n"]]]]]]]] [41 :loop [["m'3" [42 :var "m"]] ["n'1" [43 :const 0]]] [44 :if [45 :any "no-axiom vs.core/num-zero?"] [46 :recur [47 :any "no-axiom vs.core/num-ushr"] [48 :op "+" ["raw" "raw"] [49 :var "n'1"] [50 :const 16]]] [51 :if [52 :any "no-axiom vs.core/num-zero?"] [53 :recur [54 :any "no-axiom vs.core/num-ushr"] [55 :op "+" ["raw" "raw"] [56 :var "n'1"] [57 :const 8]]] [58 :if [59 :any "no-axiom vs.core/num-zero?"] [60 :recur [61 :any "no-axiom vs.core/num-ushr"] [62 :op "+" ["raw" "raw"] [63 :var "n'1"] [64 :const 4]]] [65 :if [66 :any "no-axiom vs.core/num-zero?"] [67 :recur [68 :any "no-axiom vs.core/num-ushr"] [69 :op "+" ["raw" "raw"] [70 :var "n'1"] [71 :const 2]]] [72 :if [73 :any "no-axiom vs.core/num-zero?"] [74 :op "inc" ["raw"] [75 :var "n'1"]] [76 :var "n'1"]]]]]]]]]
+cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

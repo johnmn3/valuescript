@@ -36,10 +36,12 @@
 (def registry (atom {}))
 
 ;; the dispatch caches (atoms, slab-resident, one value for every thread): a class's linearization
-;; and a (class, method) pair's fn — a miss is cached too — each computed once; register-class! empties both, the
+;; and a (class, method) pair's fn — a miss is cached too — each computed once; register-class! empties them, the
 ;; only place a class's supers or methods change
 (def -chains (atom {}))
 (def -methods (atom {}))
+;; {class {method fn}} of Clojure's view of a Java object (-clojure-view), false where no class of the line has one
+(def -views (atom {}))
 ;; THE CALL CACHE (lane D2, 2026-11-23): {class {method {argument-count fn}}}, a registered method's fn once a call of
 ;; that count has run through -call-method (its arity proven) — read by `invoke`'s fixed arities with three map reads
 ;; and called with the arguments as they came: no "<class>#<method>" key string, no argument vector, no apply. Before
@@ -221,6 +223,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
           (nil? b) r
           :else (merge b r))))
 
+(defn- class-info-of
+  "`(get (class-info fqcn) k)`, the two entries not merged: every constructor call asks for :ctor"
+  [fqcn k]
+  (let [r (get (deref registry) fqcn)]
+    (if (contains? r k) (get r k) (get (get (builtin) fqcn) k))))
+
 (defn register-class!
   "declares class `fqcn` (info: {:super :interfaces :methods}); a second call merges into the first — its :methods
    into the methods already there, its :interfaces beside the ones already declared (a class file may add methods to
@@ -237,6 +245,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
                              :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
   (reset! -chains {})
   (reset! -methods {})
+  (reset! -views {})
   (reset! -calls {})
   {:vs-type "java.lang.Class" :name fqcn})
 
@@ -290,8 +299,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
     ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
     ;; java.lang.Number"; Clojure 1.12.0 answers false
+    ;; asked through the raw row, never `sorted?`: that asks a typed map (a record in its map form: one carrying a key
+    ;; beyond its fields) through " vs-implements?", which asks this fn again. MEASURED (2026-12-25, pair
+    ;; 7e9b17a4afec7c58): (class (assoc (->R 1 2) :c 3)) recursed class-name-of -> sorted? -> prog-h-implements? -> the
+    ;; hook -> class-name-of until the stack ran out; fin_u5_records, pkt_d5_printer and the two reitit tests ended in it
     (map? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeMap"
       (let [t (vs.core/-c2-get3 x :vs-type nil)]
         (cond
@@ -315,7 +328,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
     (vector? x) "clojure.lang.PersistentVector"
     (set? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeSet"
       "clojure.lang.PersistentHashSet")
     (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
@@ -436,10 +449,11 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   [parent child]
   (if (= parent child)
     true
-    (loop [cs (linearize child)]
-      (cond (empty? cs) false
-            (= (first cs) parent) true
-            :else (recur (rest cs))))))
+    (let [cs (linearize child) n (count cs)]   ;; a vector, read by index: `rest` makes a new one at each class
+      (loop [i 0]
+        (cond (= i n) false
+              (= (nth cs i) parent) true
+              :else (recur (+ i 1)))))))
 
 ;; the catch dispatch's view of the registry (UP1 A3): core.vs `prog-h-catch?` asks it whether a thrown throwable's
 ;; class is a clause's class or a subclass, past vs.core's own table of the JDK's throwables — the classes the shims
@@ -497,13 +511,40 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   [fqcn fields]
   (assoc fields :vs-type fqcn))
 
+(defn new-opaque
+  "new-object, marked as no Clojure map (vs.core/rt-typed, a deftype instance's own mark): what a program asks of it with
+   count, get, contains?, nth, = and seq is answered by its class (-clojure-view, below), never read off its fields. For
+   a class Clojure's functions know: a java.util collection, a java.lang.CharSequence. Its class file reads the fields with
+   `field`, for `get` of a java.util.Map is the Map's own get."
+  [fqcn fields]
+  (vs.core/rt-typed (new-object fqcn fields) 2))
+
+(defn field
+  "the field k of an instance, read off the instance itself (nil when it has none)"
+  [x k]
+  (vs.core/-c2-get3 x k nil))
+
+(defn class-key
+  "what a lookup of an instance marked as no map answers for a key k it does not hold: its class for :vs-type, which a
+   compiled `(.m x …)` of a method a string has too (.indexOf, .charAt, .replace) reads to tell an instance from a
+   string (analyzer.vs java-served-node); nf for any other key"
+  [x k nf]
+  (if (= k :vs-type) (field x :vs-type) nf))
+
+(defn java-object?
+  "is x an instance of a class file written in .vs: a map naming its class, or an instance marked as no map (new-opaque)"
+  [x]
+  (if (map? x)
+    (string? (get x :vs-type))
+    (and (-typed-host? x) (string? (field x :vs-type)))))
+
 (defn construct*
   "`(C. arg…)` / `(new C arg…)` of the class `fqcn`, the args as one collection: its registered :ctor applied to them
    (a multi-arity fn: one arity per Java overload); with none, a Throwable class takes Throwable's constructors —
    () · (message) · (cause) · (message cause), a cause's message being its toString; else
    java.lang.IllegalArgumentException. The form to apply: `(apply construct …)` is unreliable on this builder (below)."
   [fqcn args]
-  (let [ctor (get (class-info fqcn) :ctor)
+  (let [ctor (class-info-of fqcn :ctor)
         n    (count args)]
     (cond
       (not (nil? ctor)) (apply ctor args)
@@ -607,7 +648,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   [obj mname args]
   (cond
     (= mname "getClass") (fn [this] (class-of this))
-    (= mname "equals") (fn [this o] (= this o))
+    ;; an instance marked as no map (new-opaque, a deftype) is equal to itself alone, as the JDK's Object.equals has it; `=`
+    ;; of one asks its class, which asks here
+    (= mname "equals") (if (-typed-host? obj) (fn [this o] (identical? this o)) (fn [this o] (= this o)))
     (= mname "hashCode") (fn [this] (-java-hash this))
     (= mname "toString") (fn [this] (-java-to-string this))
     ;; java.lang.Throwable's readers, for a throwable whose own class file is not loaded (vs.core raises the JDK's
@@ -717,21 +760,50 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 (defn -own-method
   "the fn registered for method `mname` on class `cn` or a class it extends or implements — never java.lang.Object's"
   [cn mname]
-  (loop [cs (linearize cn)]
-    (if (empty? cs)
-      nil
-      (let [c (first cs)
-            f (if (= c "java.lang.Object") nil (get (get (class-info c) :methods) mname))]
-        (if (nil? f) (recur (rest cs)) f)))))
+  (let [cs (linearize cn) n (count cs)]
+    (loop [i 0]
+      (if (= i n)
+        nil
+        (let [c (nth cs i)
+              f (if (= c "java.lang.Object") nil (get (get (class-info c) :methods) mname))]
+          (if (nil? f) (recur (+ i 1)) f))))))
 
 ;; core.vs's `nth` rows (prog--nth--2 / prog--nth--3) of a deftype / record instance: Clojure's RT.nth on a clojure.lang.Indexed is
 ;; its .nth(i) / .nth(i, notFound). The fn the instance's class registers for `nth`, only when the class is an Indexed
 ;; (a class that registers an nth for another interface keeps nth's refusal), else nil — read by core.vs's
 ;; prog-h-nth-method under a var-registry key no program spells. -own-method is the registry's own "has this method"
 ;; (it never answers java.lang.Object's), the one `str` / `hash` read a registered toString / hashCode through.
+;; CLOJURE'S VIEW OF A JAVA OBJECT: what clojure.lang.RT does with a java.util.Map, a Collection or a CharSequence, which
+;; implement no clojure.lang interface — count its size, get and contains? a Map's own, nth a RandomAccess's get, seq its
+;; elements — held by the Java interface it goes by, under the name of the clojure.lang method it stands for. A class (or
+;; an interface) registers its fns as :clj {"count" f …} beside its :methods (java.util.AbstractCollection,
+;; java.lang.StringBuilder); instance? and the predicates (counted?, associative? …) read the declared interfaces alone, so
+;; they answer false, as Clojure's do. nil when no class of x's line has one
+(defn -clojure-view*
+  "-clojure-view, read off the registry"
+  [cn mname]
+  (loop [cs (linearize cn)]
+    (if (empty? cs)
+      nil
+      (let [f (get (get (class-info (first cs)) :clj) mname)]
+        (if (nil? f) (recur (rest cs)) f)))))
+
+(defn -clojure-view
+  "-clojure-view*, computed once per (class, method) — a miss too (the -views cache): = and hash of every deftype instance
+   ask here"
+  [cn mname]
+  (let [views (get (deref -views) cn)
+        hit (if (nil? views) nil (get views mname))]
+    (cond
+      (nil? hit) (let [f (-clojure-view* cn mname)]
+                   (swap! -views assoc-in [cn mname] (if (nil? f) false f))
+                   f)
+      (false? hit) nil
+      :else hit)))
+
 (defn -nth-method [x]
   (let [cn (class-name-of x)]
-    (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
+    (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") (-clojure-view cn "nth"))))
 (vs.core/rt-var-set! " vs-nth-method" -nth-method)
 ;; the same for every clojure.lang interface core.vs's rows read through (prog-h-iface-method): the fn x's class registers
 ;; for mname when the class implements iface (Counted / count, Seqable / seq, ILookup / valAt, IPersistentCollection /
@@ -741,7 +813,10 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; handles (eve.flat.chunk's FlatMap, FlatVec …) are such deftypes: eve flat1 stopped at (count f)
 (defn -iface-method [x iface mname]
   (let [cn (class-name-of x)]
-    (if (subclass? iface cn) (-own-method cn mname) nil)))
+    (cond
+      (subclass? iface cn) (-own-method cn mname)
+      (vs.core/rt-rec-struct? x) nil  ; a record is Counted, Associative, ILookup … itself, whatever Java interface it declares
+      :else (-clojure-view cn mname))))
 (vs.core/rt-var-set! " vs-iface-method" -iface-method)
 ;; the kernel's `count` (program-runtime $cnt, which a direct (count x) is lowered to — core.vs prog--count--1 serves only a
 ;; count in value position): a Counted deftype's own count, or nil when its class has none (the kernel then refuses
@@ -776,11 +851,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       (apply m f args))))
 (vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (-jinvoke f [a]))))
 (vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (-jinvoke f [a b]))))
+;; *out* bound to a java.io writer (program-runtime $vsprintx, core.vs prog--flush--0): every print writes to it, and a
+;; line flushes it, as Clojure's *flush-on-newline* does
+(vs.core/rt-var-set! " vs-out-write"
+  (fn [w s] (invoke w "write" s) (when (clojure.string/ends-with? s "\n") (invoke w "flush")) true))
+(vs.core/rt-var-set! " vs-out-flush" (fn [w] (invoke w "flush") nil))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
 ;; the kernel's map? of a deftype instance (program-runtime mapq): Clojure's (instance? IPersistentMap x)
-(vs.core/rt-var-set! " vs-jmap?" (fn [x] (subclass? "clojure.lang.IPersistentMap" (class-name-of x))))
+;; — a record always is one, whatever its class declares. MEASURED before (2026-12-25, the evaluator, which carries this
+;; namespace): (map? (->P 1 2)) answered false, where a program without it answers true
+(vs.core/rt-var-set! " vs-jmap?" (fn [x] (or (vs.core/rt-rec-struct? x)
+                                             (subclass? "clojure.lang.IPersistentMap" (class-name-of x)))))
 ;; the kernel's item reader of a deftype instance (program-runtime $pitems — sort, sort-by, frequencies, set, apply …):
 ;; its Seqable seq's items as a vector; nil when its class has no seq (the kernel then reads it as before). A type that is
 ;; its own seq ((seq [this] this): an ISeq) is walked by first / next — (vec s) of it would ask the kernel for its items
@@ -891,26 +974,49 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; comment here: the launcher's java_classes reads that spelling in every file it composes as a class the program
 ;; makes live — the UP1 final collation measured this comment's loading java/net/URI.vs into every program that
 ;; carries vs.interop and names a method a URI shim registers: the launcher self-test's cross-class registration.)
+(defn- -object-text
+  "#object[<class> 0x<hash> <s>], as Clojure's print-object writes x"
+  [x cn s]
+  (str "#object[" cn " 0x" (-hex (-java-hash x)) " " s "]"))
+
+(defn- -java-text
+  "x's own toString, or the JDK's for a class that registers none"
+  [x cn]
+  (let [f (-own-method cn "toString")]
+    (if (nil? f) (-java-to-string x) (str (f x)))))
+
+(defn- -print-items [x open close]
+  (str open (clojure.string/join " " (map pr-str ((-clojure-view (class-name-of x) "seq") x))) close))
+
 (defn -print-object
-  "how `pr` prints x, a map with a :vs-type that core's printer does not print itself: a Class its name (Clojure's
-   print-method for Class); a java.util.UUID #uuid \"…\"; an object of any other class a shim registers by its fqcn
-   #object[<class> 0x<hash> \"<toString>\"] (Clojure's print-method for Object). nil leaves x a map: a deftype /
-   reify instance (its :vs-type is <ns>/<T>; a defrecord instance core prints itself, #<ns>.<T>{…}, before asking
-   here), a value of no registered class, and a java.util collection or map (Clojure prints those as its own
-   collections, which a shim's state map is not)"
+  "how `pr` prints x, an instance with a :vs-type that core's printer does not print itself: a Class its name
+   (Clojure's print-method for Class); a java.util.UUID #uuid \"…\"; a java.util Map, Set or List as Clojure's own
+   collection of its elements ({…}, #{…}, […] of a RandomAccess, (…) of another List: print-method for those
+   interfaces); an object of any other class a shim registers by its fqcn #object[<class> 0x<hash> \"<toString>\"]
+   (Clojure's print-method for Object). nil leaves x a map: a deftype / reify instance (its :vs-type is <ns>/<T>; a
+   defrecord instance core prints itself, #<ns>.<T>{…}, before asking here) and a value of no registered class.
+   MEASURED before (2026-12-26, main 5febf4addbf): (pr-str (java.util.HashMap. {:a \"b\"})) printed its fields,
+   {:state #object[], :vs-type \"java.util.HashMap\"}"
   [x]
-  (let [t (get x :vs-type)
+  (let [t (field x :vs-type)
         cn (class-name-of x)]
     (cond
-      (= cn "java.lang.Class") (get x :name)
+      (= cn "java.lang.Class") (field x :name)
       (not (= t cn)) nil
       (nil? (get (deref registry) cn)) nil
-      (or (subclass? "java.util.Collection" cn) (subclass? "java.util.Map" cn)) nil
+      (subclass? "java.util.Map" cn)
+      (str "{" (clojure.string/join ", " (map (fn [e] (str (pr-str (key e)) " " (pr-str (val e)))) ((-clojure-view cn "seq") x))) "}")
+      (subclass? "java.util.Set" cn) (-print-items x "#{" "}")
+      (subclass? "java.util.RandomAccess" cn) (-print-items x "[" "]")
+      (subclass? "java.util.List" cn) (-print-items x "(" ")")
       (= cn "java.util.UUID") (str "#uuid " (pr-str (str (invoke x "toString"))))
-      :else (let [f (-own-method cn "toString")]
-              (str "#object[" cn " 0x" (-hex (-java-hash x)) " "
-                   (pr-str (if (nil? f) (-java-to-string x) (str (f x)))) "]")))))
+      :else (-object-text x cn (pr-str (-java-text x cn))))))
 (vs.core/rt-var-set! " vs-print-object" -print-object)
+;; how `print` shows an instance marked as no map (new-opaque): as Clojure's print-object does, its toString bare
+;; (*print-readably* is nil under print); nil for a deftype instance, whose class no class file registers
+(vs.core/rt-var-set! " vs-print-bare"
+  (fn [x] (let [cn (class-name-of x)]
+            (if (and (= (field x :vs-type) cn) (some? (get (deref registry) cn))) (-object-text x cn (-java-text x cn)) nil))))
 ;; and core.vs's printer of every non-instant object, which reaches this hook: a program carrying vs.interop can hold a
 ;; Java object, a Class or a Throwable of a shim's class (core.vs prog-h-pr-object0) — installed here, at this
 ;; namespace's load, as core.vs names it (" vs-pr-object", one of prog-h-pr-install!'s four sites). The call was skipped

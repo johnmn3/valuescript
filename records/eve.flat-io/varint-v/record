@@ -3,7 +3,7 @@ name eve.flat-io/varint-v
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:03f91efff596492eaf2c7dbc925959c8117afa3008f5b57a66dd5950317f5021 284
 module meta meta.wasm sha256:27179927313681f0299e369c393930203340f6e8e15fef957f7c84f6b69d0120 845 kind=0
-module fn fn.wasm sha256:17940e62a130cfc28412a71a8494dd6486d6e491497bd4fc1309e628a4ea9de5 1887 kind=1 arity=66
+module fn fn.wasm sha256:07182eb75383fe79a8bf9eeaa32ee510821aa1bbe0c7c2af43e2094c7f4ed768 5140 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-v"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,11 +26,15 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-float?"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/num-int?"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-inc"
 inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat-io/varint-v" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]] ["sh" [3 :const 0]] ["v" [4 :const 0]]] [5 :let "x" [6 :call "eve.flat-io/u8" [7 :var "c"] [8 :var "i'1"]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "x"] [12 :const 128]] [13 :op "bit-or" ["raw" "raw"] [14 :var "v"] [15 :any "no-axiom vs.core/num-shl"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "i'1"]] [19 :op "+" ["raw" "raw"] [20 :var "sh"] [21 :const 7]] [22 :op "bit-or" ["raw" "raw"] [23 :var "v"] [24 :any "no-axiom vs.core/num-shl"]]]]]]]
-cost none :callee 6
+cost cir [0 :defn "eve.flat-io/varint-v" ["c" "i"] [1 :if [2 :any "no-axiom vs.core/num-int?"] [3 :let "i'1" [4 :any "no-axiom vs.core/num-long"] [5 :loop [["i'2" [6 :var "i'1"]] ["sh" [7 :const 0]] ["v" [8 :const 0]]] [9 :let "x" [10 :call "eve.flat-io/u8" [11 :var "c"] [12 :var "i'2"]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "x"] [16 :const 128]] [17 :op "bit-or" ["raw" "raw"] [18 :var "v"] [19 :any "no-axiom vs.core/num-shl"]] [20 :recur [21 :op "inc" ["raw"] [22 :var "i'2"]] [23 :op "+" ["raw" "raw"] [24 :var "sh"] [25 :const 7]] [26 :op "bit-or" ["raw" "raw"] [27 :var "v"] [28 :any "no-axiom vs.core/num-shl"]]]]]]] [29 :if [30 :any "no-axiom vs.core/num-float?"] [31 :let "i'3" [32 :any "no-axiom clojure.core/double"] [33 :loop [["i'4" [34 :var "i'3"]] ["sh'1" [35 :const 0]] ["v'1" [36 :const 0]]] [37 :let "x'1" [38 :call "eve.flat-io/u8" [39 :var "c"] [40 :var "i'4"]] [41 :if [42 :op "<" ["raw" "raw"] [43 :var "x'1"] [44 :const 128]] [45 :op "bit-or" ["raw" "raw"] [46 :var "v'1"] [47 :any "no-axiom vs.core/num-shl"]] [48 :recur [49 :op "inc" ["raw"] [50 :var "i'4"]] [51 :op "+" ["raw" "raw"] [52 :var "sh'1"] [53 :const 7]] [54 :op "bit-or" ["raw" "raw"] [55 :var "v'1"] [56 :any "no-axiom vs.core/num-shl"]]]]]]] [57 :loop [["i'5" [58 :var "i"]] ["sh'2" [59 :const 0]] ["v'2" [60 :const 0]]] [61 :let "x'2" [62 :call "eve.flat-io/u8" [63 :var "c"] [64 :var "i'5"]] [65 :if [66 :op "<" ["raw" "raw"] [67 :var "x'2"] [68 :const 128]] [69 :op "bit-or" ["raw" "raw"] [70 :var "v'2"] [71 :any "no-axiom vs.core/num-shl"]] [72 :recur [73 :op "inc" ["raw"] [74 :var "i'5"]] [75 :op "+" ["raw" "raw"] [76 :var "sh'2"] [77 :const 7]] [78 :op "bit-or" ["raw" "raw"] [79 :var "v'2"] [80 :any "no-axiom vs.core/num-shl"]]]]]]]]]
+cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

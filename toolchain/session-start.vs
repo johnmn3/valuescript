@@ -282,7 +282,7 @@
         bad (filter (fn [sp] (contains? eve (second (spec-parts sp)))) specs)
         _ (when (seq bad)
             (die 1 "harvest: " (apply str (interpose ", " (map (fn [sp] (second (spec-parts sp))) bad)))
-                 " — eve-closure sources; mint them with toolchain/eve-mint (the whole closure, on the dev image), which"
+                 " — eve-closure sources; mint them with vs build eve-mint (the whole closure, on the dev image), which"
                  " writes the loader flavor the install needs"))
         ;; one partition with the closure serves both the closure's files and the start (session-start.py computed it
         ;; twice; nothing is written between, so the second is the first)

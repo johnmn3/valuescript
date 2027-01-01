@@ -2,7 +2,7 @@ vs-record 1
 name clo-b133f50fdf04949d
 source vendor/eve/src/eve/map.cljc
 span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
-module clo-b133f50fdf04949d clo-b133f50fdf04949d.wasm sha256:8fe9f1b47f8247512677f03ab84aa1cb564a7384f6541f15c1a3e6c5e35b5dca 6295 kind=1 cid=clo-b133f50fdf04949d capc=0 argc=3 arity=67
+module clo-b133f50fdf04949d clo-b133f50fdf04949d.wasm sha256:f6b5988c08ef4b12c5bf3c2085f7c442b1d28813f02bb0e6ce94534405f85efd 6296 kind=1 cid=clo-b133f50fdf04949d capc=0 argc=3 arity=67
 leaf clo-b133f50fdf04949d 0 "\x02:sio__"
 leaf clo-b133f50fdf04949d 1 "vs.core/prog-h-raw-get"
 leaf clo-b133f50fdf04949d 2 "\x02:offset__"
@@ -13,7 +13,7 @@ leaf clo-b133f50fdf04949d 6 "keyword?"
 leaf clo-b133f50fdf04949d 7 "eve.map/key-memo"
 leaf clo-b133f50fdf04949d 8 "lookup-value"
 leaf clo-b133f50fdf04949d 9 "deref"
-leaf clo-b133f50fdf04949d 10 "vs.core/rt-get-door"
+leaf clo-b133f50fdf04949d 10 "vs.core/rt-get-long"
 leaf clo-b133f50fdf04949d 11 "vs.core/prog--get--2"
 leaf clo-b133f50fdf04949d 12 "eve.codec/value->eve-bytes"
 leaf clo-b133f50fdf04949d 13 "eve.hamt-util/portable-hash-bytes"
@@ -41,7 +41,8 @@ leaf clo-b133f50fdf04949d 34 "vs.core/rt-field"
 leaf clo-b133f50fdf04949d 35 "some?"
 leaf clo-b133f50fdf04949d 36 "eve.map/hamt-get-view"
 leaf clo-b133f50fdf04949d 37 "eve.map/hamt-get-words"
-leaf clo-b133f50fdf04949d 38 "vs.core/num-neg?"
-leaf clo-b133f50fdf04949d 39 "vs.core/num-int"
+leaf clo-b133f50fdf04949d 38 "vs.core/rt-get-door"
+leaf clo-b133f50fdf04949d 39 "vs.core/num-neg?"
+leaf clo-b133f50fdf04949d 40 "vs.core/num-int"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

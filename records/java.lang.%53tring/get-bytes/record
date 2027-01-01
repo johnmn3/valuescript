@@ -2,11 +2,23 @@ vs-record 1
 name java.lang.String/get-bytes
 source src/java/lang/String.vs
 span sha256:3180bb5d70ddc0ebad8b909a9bacd60b5f11f893537e8968aff3dbbcddde1b70 341
-module fn fn.wasm sha256:bb58e13639f1a6a8e26351af67d2abd98fd569d355a74fb0edb333611e32aaad 520 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1a1567873ec0a2babb639023e897af7cb428a868a94288c52d8b324e71d28384 943 kind=1 arity=66
+module fn fn.wasm sha256:d14149d7cdac189f758592f4cb80b59bb2ebaadb7d8d39357353c58c948f2f99 1753 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:1603e5646b415eb8e91707602c59dd6613d5e0c55a75f352508f117ada87e403 2145 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "java.nio.charset.Charset/-encode"
-leaf fn 2 "java.nio.charset.Charset/-byte-array"
+leaf fn 2 "count"
+leaf fn 3 "vs.core/rt-acc-sized"
+leaf fn 4 "min"
+leaf fn 5 "values-equal"
+leaf fn 6 "subs"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "charCodeAt"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "vs.core/rt-accpush"
+leaf fn 14 "vs.core/rt-arr-kind!"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
 leaf fn.1 2 "\x02:message"
@@ -17,10 +29,22 @@ leaf fn.1 6 "throw-error"
 leaf fn.1 7 "java.io.UnsupportedEncodingException"
 leaf fn.1 8 "java.nio.charset.Charset/-canonical"
 leaf fn.1 9 "java.nio.charset.Charset/-encode"
-leaf fn.1 10 "java.nio.charset.Charset/-byte-array"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :name] t3] [:Get [:or :nil t2] [:key :vs-type] t4] [:Join t4 :boolean t5] [:Seqable t0 t6] [:Seqable t1 t7]] [:fn [[t0] [:array :long]] [[t1 [:or :nil t2]] [:array :long]]]]
+leaf fn.1 10 "count"
+leaf fn.1 11 "vs.core/rt-acc-sized"
+leaf fn.1 12 "min"
+leaf fn.1 13 "values-equal"
+leaf fn.1 14 "subs"
+leaf fn.1 15 "vs.core/rt-scope-open-mark"
+leaf fn.1 16 "vs.core/rt-map?"
+leaf fn.1 17 "get"
+leaf fn.1 18 "charCodeAt"
+leaf fn.1 19 "vs.interop/invoke"
+leaf fn.1 20 "vs.core/rt-accpush"
+leaf fn.1 21 "vs.core/rt-arr-kind!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :name] t3] [:Get [:or :nil t2] [:key :vs-type] t4] [:Join t4 :boolean t5] [:Seqable t0 t6] [:Seqable t1 t7]] [:fn [[t0] [:any [:no-summary "vs.core/rt-arr-kind!"]]] [[t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/get-bytes" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

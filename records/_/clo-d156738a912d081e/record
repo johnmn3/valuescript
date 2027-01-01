@@ -2,10 +2,10 @@ vs-record 1
 name clo-d156738a912d081e
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
-module clo-d156738a912d081e clo-d156738a912d081e.wasm sha256:ba3c5c59e4a8752f61bba0c0b79306c3a68625e4264fa76a65df71953a3258fd 1426 kind=1 cid=clo-d156738a912d081e capc=0 argc=2 arity=66
+module clo-d156738a912d081e clo-d156738a912d081e.wasm sha256:132505cb879a8263ed69318eb80089a5cf8c949503f8f0f350d062b74b82f9d5 1392 kind=1 cid=clo-d156738a912d081e capc=0 argc=2 arity=66
 leaf clo-d156738a912d081e 0 "transient"
-leaf clo-d156738a912d081e 1 "vs.core/rt-lng-bits"
-leaf clo-d156738a912d081e 2 "vs.core/rt-nth-door"
+leaf clo-d156738a912d081e 1 "vs.core/rt-nth-ix"
+leaf clo-d156738a912d081e 2 "vs.core/rt-lng-bits"
 leaf clo-d156738a912d081e 3 "vs.core/prog--nth--2"
 leaf clo-d156738a912d081e 4 "eve.net.ed25519/P"
 leaf clo-d156738a912d081e 5 "lookup-value"
@@ -21,4 +21,4 @@ leaf clo-d156738a912d081e 14 "vs.core/rt-vec-lit"
 leaf clo-d156738a912d081e 15 "nth"
 leaf clo-d156738a912d081e 16 "eve.net.ed25519/select"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

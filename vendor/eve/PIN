@@ -10,6 +10,9 @@
 # adapters/crypto/vs/src/eve/crypto.vs: xxh3-128 on the kernel's row, from eve 67a4d575 (E1; 2026-12-09)
 # adapters/types/vs/src/eve/types.vs: synced to eve b95a2f0c (vs-core-interfaces upstreamed, with clojure.lang.IAtom / IAtom2; 2026-12-08)
 # apps/network-atoms/src/eve/net/snapshot.cljc: a local edit, not upstream yet: frame sizes its binaries by b/bcount (count throws on an eve Bin; 2026-12-23)
+# src/eve/deftype_proto/alloc.cljc: a local edit, not upstream yet: node-bytes, node-u8 and node-i32 read a slab that is no JvmSlabCtx through eve.slab-io (on ValueScript a domain's slab I/O is a number, which the protocol call refused; 2026-12-29)
+# src/eve/flat/chunk.cljc: a local edit, not upstream yet: byte-len asks eve.flat-io/chunk-len for host bytes that are no byte array (a packed chunk is a binary on ValueScript; 2026-12-29)
+# adapters/encoding/vs/src/eve/encoding.vs: a local edit, not upstream yet: arraycopy reads a binary with nth, aget of one throws (2026-12-29)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
 commit 37213957073ff5ed79b3063ca8cee8b941f9eefb

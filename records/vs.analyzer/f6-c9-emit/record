@@ -1,50 +1,57 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:462629c57fae5fab0989e8e24745434010e1669d9742ca02273657fe87cef7c3 7256
-module fn fn.wasm sha256:18ac49eb0379cd09b3c1d6295208838bd7a7918b97718b8aee0035032f6765f2 6080 kind=1
-leaf fn 0 "i--vs-c9"
-leaf fn 1 "vs.reader-host/sym"
-leaf fn 2 "b--vs-c9"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "vs.analyzer/accumulator-3"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "number?"
-leaf fn 10 "vs.analyzer/accumulator-4"
-leaf fn 11 "vs.analyzer/f6-c9-walk-f1"
-leaf fn 12 "if"
-leaf fn 13 "vs.analyzer/reader-symbol"
-leaf fn 14 "prog-h-c9-loop-src?"
-leaf fn 15 "vs.core"
-leaf fn 16 "vs.analyzer/reader-accum-new"
-leaf fn 17 "vs.analyzer/f6-c9-locals-of"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/f6-c9-ident"
-leaf fn 20 "vs.analyzer/f6-c9-slice-form"
-leaf fn 21 "r--vs-c9"
-leaf fn 22 "rerun"
-leaf fn 23 "vs.fold"
-leaf fn 24 "vs.reader-host/keyword"
-leaf fn 25 "prog-h-c9-site"
-leaf fn 26 "vs.analyzer/f6-direct-walk"
-leaf fn 27 "none"
-leaf fn 28 "vs.analyzer/accumulator-6"
-leaf fn 29 "fn"
-leaf fn 30 "vs.analyzer/reader-accum-push"
-leaf fn 31 "let"
-leaf fn 32 "prog-h-c9-site-e"
-leaf fn 33 "identical?"
-leaf fn 34 "clojure.core"
-leaf fn 35 "rs--vs-c9"
-leaf fn 36 "prog-h-c9-vsum"
+span sha256:ecd626e1746370030c3892c506f9ca7b41f08d0c5dd78960e9aba52d24741de2 7756
+module fn fn.wasm sha256:b2f228ee2dcae98f5f227332358ce44d78db240e54873ba94be9e8b57e032b12 7509 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "conj"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "--vs-redef/"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "i--vs-c9"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "b--vs-c9"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.analyzer/accumulator-3"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "into"
+leaf fn 15 "clojure.core"
+leaf fn 16 "number?"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "vs.analyzer/f6-c9-walk-f1"
+leaf fn 19 "if"
+leaf fn 20 "vs.analyzer/reader-symbol"
+leaf fn 21 "prog-h-c9-loop-src?"
+leaf fn 22 "vs.core"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "vs.analyzer/f6-c9-locals-of"
+leaf fn 25 "vs.analyzer/make-vector"
+leaf fn 26 "vs.analyzer/f6-c9-ident"
+leaf fn 27 "vs.analyzer/f6-c9-slice-form"
+leaf fn 28 "r--vs-c9"
+leaf fn 29 "rerun"
+leaf fn 30 "vs.fold"
+leaf fn 31 "vs.reader-host/keyword"
+leaf fn 32 "prog-h-c9-site"
+leaf fn 33 "vs.analyzer/f6-direct-walk"
+leaf fn 34 "none"
+leaf fn 35 "vs.analyzer/accumulator-6"
+leaf fn 36 "fn"
+leaf fn 37 "vs.analyzer/reader-accum-push"
+leaf fn 38 "let"
+leaf fn 39 "prog-h-c9-site-e"
+leaf fn 40 "identical?"
+leaf fn 41 "rs--vs-c9"
+leaf fn 42 "prog-h-c9-vsum"
+inline vs.analyzer/f6-c9-conj?
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 type 1 [:all [t0] [] [:fn [[[:or :long :nil] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-c9-emit" ["code" "site" "rf" "init" "ch" "cx"] [1 :let "i" [2 :call "vs.reader-host/sym" [3 :const :other] [4 :const nil]] [5 :let "b" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const nil]] [9 :let "n" [10 :any "no-axiom form-count"] [11 :let "head" [12 :any "no-axiom form-nth"] [13 :let "rf0" [14 :if [15 :any "no-axiom reader-symbol?"] [16 :call "vs.reader-host/sym" [17 :any "no-axiom reader-symbol-name"] [18 :any "no-axiom reader-symbol-ns"]] [19 :var "rf"]] [20 :let "src" [21 :call "vs.analyzer/f6-c9-rebuild" [22 :any "no-axiom form-nth"] [23 :var "b"]] [24 :let "redo0" [25 :if [26 :any "no-axiom ="] [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-2" [29 :var "head"] [30 :var "src"]]] [31 :if [32 :any "no-axiom ="] [33 :call "vs.analyzer/make-list" [34 :call "vs.analyzer/accumulator-3" [35 :var "head"] [36 :var "rf0"] [37 :var "src"]]] [38 :if [39 :any "no-axiom ="] [40 :call "vs.analyzer/make-list" [41 :call "vs.analyzer/accumulator-2" [42 :var "head"] [43 :var "src"]]] [44 :if [45 :any "no-axiom nil?"] [46 :call "vs.analyzer/make-list" [47 :call "vs.analyzer/accumulator-3" [48 :var "head"] [49 :var "rf0"] [50 :var "src"]]] [51 :call "vs.analyzer/make-list" [52 :call "vs.analyzer/accumulator-4" [53 :var "head"] [54 :var "rf0"] [55 :if [56 :any "no-axiom number?"] [57 :var "init"] [58 :var "i"]] [59 :var "src"]]]]]]] [60 :let "redo1" [61 :if [62 :if [63 :any "no-axiom <"] [64 :any "no-axiom ="] [65 :const :other]] [66 :call "vs.analyzer/f6-c9-walk-f1" [67 :var "redo0"] [68 :var "cx"]] [69 :const nil]] [70 :let "redo" [71 :if [72 :any "no-axiom nil?"] [73 :var "redo0"] [74 :call "vs.analyzer/make-list" [75 :call "vs.analyzer/accumulator-4" [76 :call "vs.analyzer/reader-symbol" [77 :const :other]] [78 :call "vs.analyzer/make-list" [79 :call "vs.analyzer/accumulator-2" [80 :call "vs.reader-host/sym" [81 :const :other] [82 :const :other]] [83 :var "b"]]] [84 :var "redo1"] [85 :var "redo0"]]]] [86 :let "env" [87 :call "vs.analyzer/make-vector" [88 :call "vs.analyzer/f6-c9-locals-of" [89 :var "rf0"] [90 :any "no-axiom form-nth"] [91 :call "vs.analyzer/f6-c9-locals-of" [92 :any "no-axiom form-nth"] [93 :any "no-axiom form-nth"] [94 :call "vs.analyzer/reader-accum-new"]]]] [95 :let "sl" [96 :call "vs.analyzer/f6-c9-slice-form" [97 :var "code"] [98 :var "ch"] [99 :var "env"] [100 :var "rf0"] [101 :call "vs.analyzer/f6-c9-ident" [102 :var "code"] [103 :var "rf"] [104 :var "init"] [105 :var "cx"]]] [106 :let "rv" [107 :call "vs.reader-host/sym" [108 :const :other] [109 :const nil]] [110 :let "rk" [111 :call "vs.reader-host/keyword" [112 :const :other] [113 :const :other]] [114 :let "call" [115 :if [116 :any "no-axiom nil?"] [117 :call "vs.analyzer/make-list" [118 :call "vs.analyzer/reader-accum-push" [119 :call "vs.analyzer/accumulator-6" [120 :call "vs.reader-host/sym" [121 :const :other] [122 :const :other]] [123 :var "code"] [124 :if [125 :any "no-axiom nil?"] [126 :const nil] [127 :call "vs.analyzer/f6-c9-walked" [128 :var "rf"] [129 :var "cx"]]] [130 :any "no-axiom form-nth"] [131 :if [132 :any "no-axiom nil?"] [133 :call "vs.reader-host/keyword" [134 :const :other] [135 :const :other]] [136 :var "i"]] [137 :var "b"]] [138 :call "vs.analyzer/make-list" [139 :call "vs.analyzer/accumulator-3" [140 :call "vs.analyzer/reader-symbol" [141 :const :other]] [142 :call "vs.analyzer/make-vector" [143 :call "vs.analyzer/reader-accum-new"]] [144 :var "redo"]]]]] [145 :call "vs.analyzer/make-list" [146 :call "vs.analyzer/accumulator-3" [147 :call "vs.analyzer/reader-symbol" [148 :const :other]] [149 :call "vs.analyzer/make-vector" [150 :call "vs.analyzer/accumulator-2" [151 :var "rv"] [152 :call "vs.analyzer/make-list" [153 :call "vs.analyzer/reader-accum-push" [154 :call "vs.analyzer/reader-accum-push" [155 :call "vs.analyzer/accumulator-6" [156 :call "vs.reader-host/sym" [157 :const :other] [158 :const :other]] [159 :var "code"] [160 :if [161 :any "no-axiom nil?"] [162 :const nil] [163 :call "vs.analyzer/f6-c9-walked" [164 :var "rf"] [165 :var "cx"]]] [166 :if [167 :any "no-axiom >"] [168 :const nil] [169 :any "no-axiom form-nth"]] [170 :if [171 :any "no-axiom nil?"] [172 :call "vs.reader-host/keyword" [173 :const :other] [174 :const :other]] [175 :var "i"]] [176 :var "b"]] [177 :var "sl"]] [178 :call "vs.analyzer/make-vector" [179 :loop [["j" [180 :const 0]] ["a" [181 :call "vs.analyzer/reader-accum-new"]]] [182 :if [183 :any "no-axiom <"] [184 :recur [185 :any "no-axiom +"] [186 :call "vs.analyzer/reader-accum-push" [187 :var "a"] [188 :call "vs.reader-host/sym" [189 :any "no-axiom form-nth"] [190 :const nil]]]] [191 :var "a"]]]]]]]] [192 :call "vs.analyzer/make-list" [193 :call "vs.analyzer/accumulator-4" [194 :call "vs.analyzer/reader-symbol" [195 :const :other]] [196 :call "vs.analyzer/make-list" [197 :call "vs.analyzer/accumulator-3" [198 :call "vs.reader-host/sym" [199 :const :other] [200 :const :other]] [201 :var "rv"] [202 :var "rk"]]] [203 :var "redo"] [204 :var "rv"]]]]]] [205 :let "body" [206 :if [207 :if [208 :any "no-axiom ="] [209 :any "no-axiom ="] [210 :const :other]] [211 :let "rs" [212 :call "vs.reader-host/sym" [213 :const :other] [214 :const nil]] [215 :call "vs.analyzer/make-list" [216 :call "vs.analyzer/accumulator-3" [217 :call "vs.analyzer/reader-symbol" [218 :const :other]] [219 :call "vs.analyzer/make-vector" [220 :call "vs.analyzer/accumulator-2" [221 :var "rs"] [222 :call "vs.analyzer/make-list" [223 :call "vs.analyzer/accumulator-3" [224 :call "vs.reader-host/sym" [225 :const :other] [226 :const :other]] [227 :if [228 :any "no-axiom nil?"] [229 :const 0] [230 :var "i"]] [231 :var "b"]]]]] [232 :call "vs.analyzer/make-list" [233 :call "vs.analyzer/accumulator-4" [234 :call "vs.analyzer/reader-symbol" [235 :const :other]] [236 :call "vs.analyzer/make-list" [237 :call "vs.analyzer/accumulator-3" [238 :call "vs.reader-host/sym" [239 :const :other] [240 :const :other]] [241 :var "rs"] [242 :var "rk"]]] [243 :var "call"] [244 :var "rs"]]]]]] [245 :var "call"]] [246 :call "vs.analyzer/make-list" [247 :call "vs.analyzer/accumulator-3" [248 :call "vs.analyzer/reader-symbol" [249 :const :other]] [250 :call "vs.analyzer/make-vector" [251 :if [252 :any "no-axiom nil?"] [253 :call "vs.analyzer/accumulator-2" [254 :var "b"] [255 :call "vs.analyzer/f6-c9-walked" [256 :any "no-axiom form-nth"] [257 :var "cx"]]] [258 :call "vs.analyzer/accumulator-4" [259 :var "i"] [260 :call "vs.analyzer/f6-c9-walked" [261 :var "init"] [262 :var "cx"]] [263 :var "b"] [264 :call "vs.analyzer/f6-c9-walked" [265 :any "no-axiom form-nth"] [266 :var "cx"]]]]] [267 :var "body"]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
+cost cir [0 :defn "vs.analyzer/f6-c9-emit" ["code0" "site" "rf" "init" "ch" "cx"] [1 :let "code" [2 :if [3 :call "vs.analyzer/f6-c9-conj?" [4 :var "code0"] [5 :var "rf"] [6 :var "init"] [7 :var "cx"]] [8 :const 9] [9 :var "code0"]] [10 :let "i" [11 :call "vs.reader-host/sym" [12 :const :other] [13 :const nil]] [14 :let "b" [15 :call "vs.reader-host/sym" [16 :const :other] [17 :const nil]] [18 :let "n" [19 :any "no-axiom form-count"] [20 :let "head" [21 :any "no-axiom form-nth"] [22 :let "rf0" [23 :if [24 :any "no-axiom reader-symbol?"] [25 :call "vs.reader-host/sym" [26 :any "no-axiom reader-symbol-name"] [27 :any "no-axiom reader-symbol-ns"]] [28 :var "rf"]] [29 :let "src" [30 :call "vs.analyzer/f6-c9-rebuild" [31 :any "no-axiom form-nth"] [32 :var "b"]] [33 :let "redo0" [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/make-list" [37 :call "vs.analyzer/accumulator-2" [38 :var "head"] [39 :var "src"]]] [40 :if [41 :any "no-axiom ="] [42 :call "vs.analyzer/make-list" [43 :call "vs.analyzer/accumulator-3" [44 :var "head"] [45 :var "rf0"] [46 :var "src"]]] [47 :if [48 :any "no-axiom ="] [49 :call "vs.analyzer/make-list" [50 :call "vs.analyzer/accumulator-2" [51 :var "head"] [52 :var "src"]]] [53 :if [54 :any "no-axiom nil?"] [55 :call "vs.analyzer/make-list" [56 :call "vs.analyzer/accumulator-3" [57 :var "head"] [58 :var "rf0"] [59 :var "src"]]] [60 :if [61 :any "no-axiom ="] [62 :call "vs.analyzer/make-list" [63 :call "vs.analyzer/accumulator-3" [64 :call "vs.reader-host/sym" [65 :const :other] [66 :const :other]] [67 :if [68 :if [69 :any "no-axiom form-vector?"] [70 :any "no-axiom ="] [71 :const :other]] [72 :var "init"] [73 :var "i"]] [74 :var "src"]]] [75 :call "vs.analyzer/make-list" [76 :call "vs.analyzer/accumulator-4" [77 :var "head"] [78 :var "rf0"] [79 :if [80 :any "no-axiom number?"] [81 :var "init"] [82 :var "i"]] [83 :var "src"]]]]]]]] [84 :let "redo1" [85 :if [86 :if [87 :any "no-axiom <"] [88 :any "no-axiom ="] [89 :const :other]] [90 :call "vs.analyzer/f6-c9-walk-f1" [91 :var "redo0"] [92 :var "cx"]] [93 :const nil]] [94 :let "redo" [95 :if [96 :any "no-axiom nil?"] [97 :var "redo0"] [98 :call "vs.analyzer/make-list" [99 :call "vs.analyzer/accumulator-4" [100 :call "vs.analyzer/reader-symbol" [101 :const :other]] [102 :call "vs.analyzer/make-list" [103 :call "vs.analyzer/accumulator-2" [104 :call "vs.reader-host/sym" [105 :const :other] [106 :const :other]] [107 :var "b"]]] [108 :var "redo1"] [109 :var "redo0"]]]] [110 :let "env" [111 :call "vs.analyzer/make-vector" [112 :call "vs.analyzer/f6-c9-locals-of" [113 :var "rf0"] [114 :any "no-axiom form-nth"] [115 :call "vs.analyzer/f6-c9-locals-of" [116 :any "no-axiom form-nth"] [117 :any "no-axiom form-nth"] [118 :call "vs.analyzer/reader-accum-new"]]]] [119 :let "sl" [120 :call "vs.analyzer/f6-c9-slice-form" [121 :var "code"] [122 :var "ch"] [123 :var "env"] [124 :var "rf0"] [125 :call "vs.analyzer/f6-c9-ident" [126 :var "code"] [127 :var "rf"] [128 :var "init"] [129 :var "cx"]]] [130 :let "rv" [131 :call "vs.reader-host/sym" [132 :const :other] [133 :const nil]] [134 :let "rk" [135 :call "vs.reader-host/keyword" [136 :const :other] [137 :const :other]] [138 :let "call" [139 :if [140 :any "no-axiom nil?"] [141 :call "vs.analyzer/make-list" [142 :call "vs.analyzer/reader-accum-push" [143 :call "vs.analyzer/accumulator-6" [144 :call "vs.reader-host/sym" [145 :const :other] [146 :const :other]] [147 :var "code"] [148 :if [149 :any "no-axiom nil?"] [150 :const nil] [151 :call "vs.analyzer/f6-c9-walked" [152 :var "rf"] [153 :var "cx"]]] [154 :any "no-axiom form-nth"] [155 :if [156 :any "no-axiom nil?"] [157 :call "vs.reader-host/keyword" [158 :const :other] [159 :const :other]] [160 :var "i"]] [161 :var "b"]] [162 :call "vs.analyzer/make-list" [163 :call "vs.analyzer/accumulator-3" [164 :call "vs.analyzer/reader-symbol" [165 :const :other]] [166 :call "vs.analyzer/make-vector" [167 :call "vs.analyzer/reader-accum-new"]] [168 :var "redo"]]]]] [169 :call "vs.analyzer/make-list" [170 :call "vs.analyzer/accumulator-3" [171 :call "vs.analyzer/reader-symbol" [172 :const :other]] [173 :call "vs.analyzer/make-vector" [174 :call "vs.analyzer/accumulator-2" [175 :var "rv"] [176 :call "vs.analyzer/make-list" [177 :call "vs.analyzer/reader-accum-push" [178 :call "vs.analyzer/reader-accum-push" [179 :call "vs.analyzer/accumulator-6" [180 :call "vs.reader-host/sym" [181 :const :other] [182 :const :other]] [183 :var "code"] [184 :if [185 :any "no-axiom nil?"] [186 :const nil] [187 :call "vs.analyzer/f6-c9-walked" [188 :var "rf"] [189 :var "cx"]]] [190 :if [191 :any "no-axiom >"] [192 :const nil] [193 :any "no-axiom form-nth"]] [194 :if [195 :any "no-axiom nil?"] [196 :call "vs.reader-host/keyword" [197 :const :other] [198 :const :other]] [199 :var "i"]] [200 :var "b"]] [201 :var "sl"]] [202 :call "vs.analyzer/make-vector" [203 :loop [["j" [204 :const 0]] ["a" [205 :call "vs.analyzer/reader-accum-new"]]] [206 :if [207 :any "no-axiom <"] [208 :recur [209 :any "no-axiom +"] [210 :call "vs.analyzer/reader-accum-push" [211 :var "a"] [212 :call "vs.reader-host/sym" [213 :any "no-axiom form-nth"] [214 :const nil]]]] [215 :var "a"]]]]]]]] [216 :call "vs.analyzer/make-list" [217 :call "vs.analyzer/accumulator-4" [218 :call "vs.analyzer/reader-symbol" [219 :const :other]] [220 :call "vs.analyzer/make-list" [221 :call "vs.analyzer/accumulator-3" [222 :call "vs.reader-host/sym" [223 :const :other] [224 :const :other]] [225 :var "rv"] [226 :var "rk"]]] [227 :var "redo"] [228 :var "rv"]]]]]] [229 :let "body" [230 :if [231 :if [232 :any "no-axiom ="] [233 :any "no-axiom ="] [234 :const :other]] [235 :let "rs" [236 :call "vs.reader-host/sym" [237 :const :other] [238 :const nil]] [239 :call "vs.analyzer/make-list" [240 :call "vs.analyzer/accumulator-3" [241 :call "vs.analyzer/reader-symbol" [242 :const :other]] [243 :call "vs.analyzer/make-vector" [244 :call "vs.analyzer/accumulator-2" [245 :var "rs"] [246 :call "vs.analyzer/make-list" [247 :call "vs.analyzer/accumulator-3" [248 :call "vs.reader-host/sym" [249 :const :other] [250 :const :other]] [251 :if [252 :any "no-axiom nil?"] [253 :const 0] [254 :var "i"]] [255 :var "b"]]]]] [256 :call "vs.analyzer/make-list" [257 :call "vs.analyzer/accumulator-4" [258 :call "vs.analyzer/reader-symbol" [259 :const :other]] [260 :call "vs.analyzer/make-list" [261 :call "vs.analyzer/accumulator-3" [262 :call "vs.reader-host/sym" [263 :const :other] [264 :const :other]] [265 :var "rs"] [266 :var "rk"]]] [267 :var "call"] [268 :var "rs"]]]]]] [269 :var "call"]] [270 :call "vs.analyzer/make-list" [271 :call "vs.analyzer/accumulator-3" [272 :call "vs.analyzer/reader-symbol" [273 :const :other]] [274 :call "vs.analyzer/make-vector" [275 :if [276 :any "no-axiom nil?"] [277 :call "vs.analyzer/accumulator-2" [278 :var "b"] [279 :call "vs.analyzer/f6-c9-walked" [280 :any "no-axiom form-nth"] [281 :var "cx"]]] [282 :call "vs.analyzer/accumulator-4" [283 :var "i"] [284 :call "vs.analyzer/f6-c9-walked" [285 :var "init"] [286 :var "cx"]] [287 :var "b"] [288 :call "vs.analyzer/f6-c9-walked" [289 :any "no-axiom form-nth"] [290 :var "cx"]]]]] [291 :var "body"]]]]]]]]]]]]]]]]]]]]
+cost none :callee 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

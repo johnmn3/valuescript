@@ -7,6 +7,11 @@
   (:require [clojure.test :refer [deftest testing is]]))
 
 (defn build [n] (reduce (fn [m i] (assoc m i (* i 10))) {} (range n)))
+;; the same map with every version made: a map no other code can see is written in place (core.vs THE LINEAR ACCUMULATOR,
+;; 2026-11-24), so `build` leaves few intermediates to free. MEASURED (2026-12-25, pair 7e9b17a4afec7c58): `build` of 2,000
+;; entries makes 2,715 blocks, this one 9,163. Each write is a call of a fn read from an atom, which no compiler sees through
+(def step (atom (fn [m i] (assoc m i (* i 10)))))
+(defn build-versions [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (@step m i)) m)))
 (defn churn [] (loop [i 0 acc 0] (if (< i 50) (recur (inc i) (+ acc (count (build 200)))) acc)))
 (defn sums [s]
   (loop [i 0 a 0 f 0]
@@ -49,11 +54,12 @@
 
 (deftest r1b-i1-per-form-inside-a-running-form
   (testing "I-1 inside a nested let of a form that keeps running: the intermediates of a 2,000-entry build are freed before the form ends — the window's left-over by class equals the empty fn's (the harness's own blocks), 0 of the build's"
-    (let [warm (tracked (fn [] (count (build 2000))))
+    (let [warm (tracked (fn [] (count (build-versions 2000))))
           base (tracked-left (fn [] 1))
-          r (tracked (fn [] (count (build 2000))))
-          l (tracked-left (fn [] (count (build 2000))))]
-      (is (> (nth r 0) 30000) (str "allocated " (nth r 0)))
+          r (tracked (fn [] (count (build-versions 2000))))
+          l (tracked-left (fn [] (count (build-versions 2000))))]
+      ;; four blocks a write (4.6 measured). The bound was 30,000 over `build`, fifteen a write
+      (is (> (nth r 0) 8000) (str "allocated " (nth r 0)))
       (is (= base l) (str "left by class " l " vs the empty fn's " base)))))
 
 (deftest r1c-loop-of-10000-fresh-vectors-flat
@@ -223,8 +229,11 @@
 ;; the drain below left [[3 4] [4 6] [5 4] [7 98] [8 46] [9 20] [10 8]]; twelve left the base. So each window runs its repetitions, then
 ;; drains in a form of its own — twelve rounds of the existing entry points: the epoch moved (rt-epoch-inc), a unit's
 ;; toss (its advancing flush), the sweep (rt-sweep, the gated flush) — and closes after it. The drain's own allocations
-;; are the same in both windows ([3 12]: rt-epoch-inc's twelve answers, new epochs past 4095, each boxed once into the
-;; wide table), so the claim stays the base's equality, unchanged
+;; are the same in both windows, so the claim stays the base's equality, unchanged. rt-epoch-inc's twelve answers are numbers
+;; past 4,095, each boxed ONCE into the wide table (docs/maintenance.md): how many a window boxes first depended on which
+;; numbers the program had met before (MEASURED 2026-12-25: 11 and 10 of the 12), so the table is filled before both
+(def ^:private wide-sink (atom 0))
+(dotimes [i 61440] (reset! wide-sink (+ 4096 i)))
 (defn- drain! []
   (dotimes [_ 12]
     (vs.core/rt-epoch-inc)

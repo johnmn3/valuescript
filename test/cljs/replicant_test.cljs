@@ -1,11 +1,14 @@
 (ns replicant-test
     "CLJSJ Phase 4: vs.replicant (vs/src/vs/replicant.vs — replicant.core's reconciliation in .vs, its IRender over
-   vs.dom) rendering into the document a ClojureScript program sees (no page: the shadow document). Hiccup to string;
+   vs.dom) rendering into the document a ClojureScript program sees (no page: eve.dom's headless document, vs.dom/headless!). Hiccup to string;
    render, then re-render: keyed children move (the same nodes), an unchanged tree mutates nothing, a text change is one
    mutation; events as data through set-dispatch!, and as functions; life-cycle hooks (mount, render with
    remember / memory, unmount); aliases; a mounting transition (its attributes swapped after the next frame); unmount."
     (:require [clojure.test :refer [deftest is]]
+              [vs.dom :as dom]
               [vs.replicant :as r]))
+
+(dom/headless!)
 
 (defn el [id] (.getElementById js/document id))
 (def app (el "app"))
@@ -52,8 +55,8 @@
 (deftest contenteditable-keeps-minimal-diff
          ;; cjohansen/replicant#15 makes upstream replicant recreate a contenteditable
          ;; element's children on every change (a live DOM can be mangled outside
-         ;; replicant). vs.dom is a shadow document whose only writer is the renderer,
-         ;; so the port diffs children normally: a change inside contenteditable must
+         ;; replicant). The headless document's only writer is the renderer, so the
+         ;; port diffs children normally: a change inside contenteditable must
          ;; stay minimal, like anywhere else.
          (let [host (.createElement js/document "div")]
               (.appendChild (.-body js/document) host)
@@ -76,17 +79,21 @@
 
 (def dispatched (atom []))
 
+;; a listener runs after the op that reached it: on the headless document a click files the program's callback and
+;; dom/flush! runs it (3f6f334e179; vs.dom/flush!'s docstring)
 (deftest events-as-data
          (r/set-dispatch! (fn [event-data handler-data]
                               (swap! dispatched conj [handler-data (= (.-id (:replicant/node event-data)) "go")
                                                       (:replicant/trigger event-data)])))
          (r/render app [:div [:button#go {:on {:click [:action/greet "world"]}} "Hi"]])
          (.click (el "go"))
+         (dom/flush!)
          (is (= [[[:action/greet "world"] true :replicant.trigger/dom-event]] @dispatched))
          (let [clicks (atom 0)]
               (r/render app [:div [:button#go {:on {:click (fn [_e] (swap! clicks inc))}} "Hi"]])
               (.click (el "go"))
               (.click (el "go"))
+              (dom/flush!)
               (is (= 2 @clicks))
               (is (= 1 (count @dispatched)))))                     ; the data handler was replaced, not kept
 
@@ -121,11 +128,11 @@
          (r/render app [:div [:p#m {:style {:opacity 1} :replicant/mounting {:style {:opacity 0}}} "fade"]])
          (is (= "0" (.. (el "m") -style -opacity))))           ; the mounting attributes first
 
-;; clj-kondo/ignore reason: vs.dom is a ValueScript runtime namespace (implemented
-;; in .vs, loaded by the VS cljs test harness before this file); it is not a source
-;; namespace in this repo and cannot be required from here.
-#_{:clj-kondo/ignore [:unresolved-namespace]}
-(vs.dom/run!)                                           ; the next frame: the real attributes
+(dom/run!)
+;; the renderer's :next-frame is two animation frames, as replicant.dom's (vs.replicant dom-renderer): the first files
+;; the second, which writes the real attributes
+(dom/frame!)
+(dom/frame!)
 
 (deftest after-the-frame
          (is (= "1" (.. (el "m") -style -opacity)))

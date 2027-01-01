@@ -116,4 +116,4 @@
   (is (= (+ 4950 300) (proto-flip (T1. 3) 100)))
   (is (= 70000 (deref-flip (atom 7) 10000)))
   (is (thrown? NullPointerException (deref-flip (atom nil) 1)))
-  (is (thrown? ArithmeticException (vec-sum-flip [9223372036854775807 1] 2))))
+  (is (= (d1 -9223372036854775808) (omsg #(vec-sum-flip [9223372036854775807 1] 2)))))

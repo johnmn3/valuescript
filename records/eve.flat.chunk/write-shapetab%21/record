@@ -3,7 +3,7 @@ name eve.flat.chunk/write-shapetab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9858e533e9eadba1e07e6eeaf2b8cc0fabb5ad572f3b9bdb5a52d3a73ec629b6 689
 module meta meta.wasm sha256:bfae890fb90287531c16a52cda8d4dd4a8200e1c94348eaaef93f688adc5d9e1 825 kind=0
-module fn fn.wasm sha256:11f8776a40fc344553fc9b25aec7715efaab7a5ce6891bba7946d52ed2e71baf 3417 kind=1 arity=67
+module fn fn.wasm sha256:5f0f3be86671d7af7ce6507116b490b03e7f4c6dc92dc1e37d471442bc508a65 3367 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-shapetab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,7 +41,7 @@ leaf fn 15 "vs.core/num-add"
 leaf fn 16 "eve.flat-io/buf-seek"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "eve.flat-io/buf-off"
-leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 19 "vs.core/rt-nth-ix"
 leaf fn 20 "vs.core/prog--nth--2"
 leaf fn 21 "seq?"
 leaf fn 22 "seq-to-map-for-destructuring"
@@ -56,9 +56,9 @@ leaf fn 30 "\x02:sym"
 leaf fn 31 "next"
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47] [[:Arith :add t3 t4 t5] [:Arith :mul :long t2 t4] [:Arith :sub t6 t7 :long] [:Counted t8] [:Get t0 [:key :b] [:atom t11]] [:Get t0 [:key :b] [:atom t12]] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t18]] [:Get t0 [:key :b] [:atom t19]] [:Get t0 [:key :b] [:atom t20]] [:Get t0 [:key :b] [:atom t21]] [:Get t0 [:key :b] [:atom t22]] [:Get t0 [:key :b] [:atom t23]] [:Get t0 [:key :b] [:atom t24]] [:Get t0 [:key :b] [:atom t25]] [:Get t0 [:key :b] [:atom t26]] [:Get t0 [:key :b] [:atom t27]] [:Get t0 [:key :b] [:atom t28]] [:Get t0 [:key :b] [:atom t29]] [:Get t0 [:key :b] [:atom t30]] [:Get t0 [:key :b] [:atom t31]] [:Get t0 [:key :b] [:atom t32]] [:Get t0 [:key :b] [:atom t33]] [:Get t0 [:key :b] [:atom t34]] [:Get t0 [:key :b] [:atom t35]] [:Get t0 [:key :b] [:atom t36]] [:Get t0 [:key :b] [:atom t37]] [:Get t0 [:key :b] [:atom t38]] [:Get t0 [:key :b] [:atom t39]] [:Get t0 [:key :b] [:atom t40]] [:Get t0 [:key :b] [:atom t41]] [:Get t0 [:key :b] [:atom t42]] [:Get t0 [:key :b] [:atom t43]] [:Get t0 [:key :b] [:atom t44]] [:Get t0 [:key :b] [:atom t45]] [:Get t0 [:key :b] [:atom t46]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t3]] [:Get t0 [:key :p] [:atom t6]] [:Get t0 [:key :p] [:atom t7]] [:Get t0 [:key :width] t47] [:Get t1 [:key :shape-list] t8] [:Get t1 [:key :sym] t9] [:Get t9 [:any [:no-summary "vs.core/prog--nth--2"]] t10]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59] [[:Arith :add t3 t4 t5] [:Arith :mul :long t2 t4] [:Arith :sub t6 t7 :long] [:Counted t8] [:Get t0 [:key :b] [:atom t11]] [:Get t0 [:key :b] [:atom t12]] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t18]] [:Get t0 [:key :b] [:atom t19]] [:Get t0 [:key :b] [:atom t20]] [:Get t0 [:key :b] [:atom t21]] [:Get t0 [:key :b] [:atom t22]] [:Get t0 [:key :b] [:atom t23]] [:Get t0 [:key :b] [:atom t24]] [:Get t0 [:key :b] [:atom t25]] [:Get t0 [:key :b] [:atom t26]] [:Get t0 [:key :b] [:atom t27]] [:Get t0 [:key :b] [:atom t28]] [:Get t0 [:key :b] [:atom t29]] [:Get t0 [:key :b] [:atom t30]] [:Get t0 [:key :b] [:atom t31]] [:Get t0 [:key :b] [:atom t32]] [:Get t0 [:key :b] [:atom t33]] [:Get t0 [:key :b] [:atom t34]] [:Get t0 [:key :b] [:atom t35]] [:Get t0 [:key :b] [:atom t36]] [:Get t0 [:key :b] [:atom t37]] [:Get t0 [:key :b] [:atom t38]] [:Get t0 [:key :b] [:atom t39]] [:Get t0 [:key :b] [:atom t40]] [:Get t0 [:key :b] [:atom t41]] [:Get t0 [:key :b] [:atom t42]] [:Get t0 [:key :b] [:atom t43]] [:Get t0 [:key :b] [:atom t44]] [:Get t0 [:key :b] [:atom t45]] [:Get t0 [:key :b] [:atom t46]] [:Get t0 [:key :b] [:atom t47]] [:Get t0 [:key :b] [:atom t48]] [:Get t0 [:key :b] [:atom t49]] [:Get t0 [:key :b] [:atom t50]] [:Get t0 [:key :b] [:atom t51]] [:Get t0 [:key :b] [:atom t52]] [:Get t0 [:key :b] [:atom t53]] [:Get t0 [:key :b] [:atom t54]] [:Get t0 [:key :b] [:atom t55]] [:Get t0 [:key :b] [:atom t56]] [:Get t0 [:key :b] [:atom t57]] [:Get t0 [:key :b] [:atom t58]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t3]] [:Get t0 [:key :p] [:atom t6]] [:Get t0 [:key :p] [:atom t7]] [:Get t0 [:key :width] t59] [:Get t1 [:key :shape-list] t8] [:Get t1 [:key :sym] t9] [:Get t9 [:any [:no-summary "vs.core/prog--nth--2"]] t10]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/write-shapetab!" ["w" "cx" "width"] [1 :let "shapes" [2 :let "r__gdf1606087992_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1606087992_0"]]] [8 :let "n" [9 :any "count-receiver"] [10 :let "start" [11 :call "eve.flat-io/buf-pos" [12 :var "w"]] [13 :any "op do"]]]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,7 +3,7 @@ name eve.atom/try-free-retired!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ec9f2dc26e0e06452f77c8d8dae54488095a10f53e6bfbbdfc38b7db3e3ae83 385
 module meta meta.wasm sha256:1c37582d52e30adf632bade8935a98906e1024d84a01c8ddf070946e0abc4dc9 755 kind=0
-module fn fn.wasm sha256:151e79f33015e6de3f64121bb0a379199765379a8720ec58c56147246ead8de3 3249 kind=1 arity=66
+module fn fn.wasm sha256:9ac8c60db83da52a365292936e64ba23c3714f499c8a3a8992d37edd35290c03 3243 kind=1 arity=66
 leaf meta 0 "eve.atom/try-free-retired!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/try-free-retired!" ["env" "descriptor-idx"] [1 :let "if_let__0" [2 :let "c__gdf1992258162_0" [3 :any "no-axiom deref"] [4 :let "k__gdf1992258162_0" [5 :var "descriptor-idx"] [6 :let "r__gdf1992258162_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1992258162_0"]]]]] [12 :if [13 :var "if_let__0"] [14 :let "entry" [15 :var "if_let__0"] [16 :let "min-epoch" [17 :call "eve.atom/get-min-active-epoch" [18 :var "env"]] [19 :let "retired-epoch" [20 :let "r__gdf1992258162_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1992258162_1"]]] [26 :if [27 :let "or__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "op > on a non-number"]]] [33 :any "op do"] [34 :const :other]]]]] [35 :const :other]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

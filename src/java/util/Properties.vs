@@ -14,14 +14,14 @@
 (defn -get [this k]
   (let [v (am/-get this k)]
     (cond (string? v) v
-          (nil? (get this :defaults)) nil
-          :else (i/invoke (get this :defaults) "getProperty" k))))
+          (nil? (i/field this :defaults)) nil
+          :else (i/invoke (i/field this :defaults) "getProperty" k))))
 
 (defn -names
   "every key with a string value, the defaults' first"
   [this]
   (let [own (filter (fn [e] (and (string? (first e)) (string? (second e)))) (am/-entries (am/-st this)))
-        d   (get this :defaults)
+        d   (i/field this :defaults)
         base (if (nil? d) [] (i/invoke d "stringPropertyNames"))]
     (vec (distinct (concat base (map first own))))))
 
@@ -114,7 +114,7 @@
            ([] (am/-new "java.util.Properties" false nil))
            ([x] (if (number? x)
                   (am/-new "java.util.Properties" false nil)
-                  (assoc (am/-new "java.util.Properties" false nil) :defaults x))))
+                  (i/new-opaque "java.util.Properties" {:state (atom (am/-empty-state false nil)) :defaults x}))))
    :methods
    {"getProperty"         (fn ([this k] (-get this k))
                               ([this k default] (let [v (-get this k)] (if (nil? v) default v))))

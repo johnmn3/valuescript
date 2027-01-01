@@ -82,6 +82,9 @@ Still open on this lane:
 
 ## The JDK question
 
+(Closed 2026-12-25: the module compiler and the adapters' generator are ValueScript, carried in the engine as C
+(`src/engine/aot/vs-modc-seed.c`), so neither the build nor a run needs a JDK. What follows is the state before.)
+
 The native engine needs a JDK on the first run, independent of R8:
 
 - `aot/build.c` compiles the module compiler (`emit-c/spike/modc/*.java`) with `javac` and generates
@@ -227,10 +230,10 @@ Questions for John:
   GitHub's `macos-15` Apple-silicon runner (macos-14 was retired on 2026-11-02), with that runner's own Apple SDK.
   Does a GitHub-hosted Mac satisfy the 3:11 AM ET ruling, or must the build run on John's Mac?
 
-Also checked: no zig or third-party-compiler remnant (VERIFIED).
-`rg -il '\bzig\b' --glob '!docs/**' --glob '!records/**' .` matches two files, and neither is a remnant:
-- `test/vs/rules_vs_engine_static_test.vs`: its `no-zig-anywhere` deftest enforces the ruling;
-- `test/src-editing/coal-mine/problem_73.cljc:7352`: a local variable named `zig` in a puzzle fixture.
+Also checked: no remnant of the compiler ruled out on 2026-11-30, nor of any other third-party compiler (VERIFIED).
+A search of the tree for its name as a word, `docs/` and `records/` left out, matches two files, and neither is a remnant:
+- `test/vs/rules_vs_engine_static_test.vs`: its last deftest enforces the ruling, on the toolchain's files and on this page;
+- `test/src-editing/coal-mine/problem_73.cljc:7352`: a local variable of that name in a puzzle fixture.
 
 The macOS receipt for this gate is John's. From a fresh clone, `SEAT_CAP=600 bash docs/release/mac-seat.sh` writes
 `docs/release/receipts/mac-<stamp>.txt`. The 600 s cap lets `vs upgrade` finish so that its time is recorded.

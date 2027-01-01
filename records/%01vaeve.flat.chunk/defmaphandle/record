@@ -2,11 +2,12 @@ vs-record 1
 name vaeve.flat.chunk/defmaphandle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 1
 module meta meta.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
 module meta.1 meta.1.wasm sha256:c017a9d071ae5be0ad9bb4e2ca16688eb666451b78ba87d1fd56ff1b90c5fe85 2585 kind=0
 module meta.2 meta.2.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
 module meta.3 meta.3.wasm sha256:8668e6cbfc918915fc3720047846a712e5f0550f92eaafe86fe19de1e78bcc73 462 kind=0
-module fn fn.wasm sha256:38c95b847ef058130f526b23a46fd4648297fe9d120777e2c26638001761986d 15226 kind=1 arity=71
+module fn fn.wasm sha256:0f2d7eccc1822bc31174365aa5c6a8980fa3687886cfea4df0020766d7d7bd94 15220 kind=1 arity=71
 leaf meta 0 "\x01vaeve.flat.chunk/defmaphandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -241,4 +242,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/defmaphandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

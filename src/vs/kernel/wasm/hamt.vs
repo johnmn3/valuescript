@@ -3603,13 +3603,18 @@
                      (wasm/global-get EXTCID_F_ACTIVE)))
 
      ;; _cc_seal(w, b) → 0, CANON_SEAL when b's SHA (@EXTCID_SHA_OFF) is not the SHA-256 of its image at the size its header names
-     ;; (_blk_payload: H1's short seal reads as a stale one), CANON_LAYOUT when the header names no size
+     ;; (_blk_payload: H1's short seal reads as a stale one), CANON_LAYOUT when the header names no size. A digest that
+     ;; needs a child this slab does not hold (eve.vs THE SEAL MISS) can be neither made nor checked: _cc_missing's, as an
+     ;; absent child slot is.
      (wasm/defn- _cc_seal [w b]
        (wasm/let [pay :- :i32 (_blk_payload b)]
-         (coll_seal_pending b)   ;; THE PENDING COLLECTION SEAL (eve.vs, P5; U1 before it): a pending block is sealed before it is checked
-         (list_seal_pending b)   ;; THE PENDING LIST SEAL (eve.vs, P5, debc03671d): a pending list root; a no-op once sealed
          (wasm/when (wasm/< pay 0) (wasm/return (wasm/global-get CANON_LAYOUT)))
-         (_seal_sha0 b pay (wasm/+ w (wasm/global-get CW_HASH)))
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+         (coll_seal_pending b)   ;; THE PENDING COLLECTION SEAL (eve.vs, P5; U1 before it): a pending block is sealed before it is checked
+         (_seal_sha0 b pay (wasm/+ w (wasm/global-get CW_HASH)) 0)
+         (wasm/when (wasm/global-get ThreadUnsafe_EVE_SER_MISS)
+           (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+           (wasm/return (_cc_missing w)))
          (wasm/if (_sha32_eqx (wasm/+ w (wasm/global-get CW_HASH)) (wasm/+ b (wasm/global-get EXTCID_SHA_OFF)) 0N)
            0
            (wasm/global-get CANON_SEAL))))
@@ -3647,7 +3652,11 @@
                                 (wasm/bit-xor (wasm/global-get EXTCID_F_SLOT) -1))
          (wasm/return (wasm/global-get CANON_LAYOUT)))
        (wasm/when (_slot_sha_deferred s c) (wasm/return 0))
+       (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
        (_slot_image w c)
+       (wasm/when (wasm/global-get ThreadUnsafe_EVE_SER_MISS)   ;; no digest can be made of c here (eve.vs THE SEAL MISS)
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+         (wasm/return (_cc_missing w)))
        (wasm/if (_sha32_eqx (wasm/+ w (wasm/global-get EXTCID_SHA_OFF)) (wasm/+ s (wasm/global-get EXTCID_SHA_OFF)) 0N)
          0
          (wasm/global-get CANON_SLOT)))

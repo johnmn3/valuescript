@@ -59,12 +59,13 @@
   ;;   vs -V — the last block carries the help's closing lines, which name the exit codes' page (R1 G15)
   ;;   vs build, vs inspect — the front's only (G20: `vs build` is the front's verb; inspect was answered, unlisted)
   ;;   vs prove, vs recheck — the front's only (type-system unit 6: VsM's theorems and their Lean re-check)
+  ;;   vs bench — the front's only (the perf table in one command, 2026-12-09, fd96927fc5b)
   ;; and no mesh verb in either (operator 2026-11-27, 2026-11-30 "fix it"). Every other block is byte for byte the leg's.
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
         changed #{"vs eval" "vs -e" "vs compile" "vs -V"}
-        front-only #{"vs build" "vs inspect" "vs prove" "vs recheck"}]
+        front-only #{"vs bench" "vs build" "vs inspect" "vs prove" "vs recheck"}]
     (is (str/starts-with? usage "usage:\n"))
     (is (not (contains? leg "vs mesh")))
     (is (not (contains? front "vs mesh")))
@@ -210,6 +211,35 @@
     (is (= "  0: 0x1 - vs.core/inc\nfunction[9]::user/f and function[3]\n<wasm function 4>\nfunction[9]:: kept"
            (t/symbolize-names "  0: 0x1 - <wasm function 7>\nfunction[9] and function[3]\n<wasm function 4>\nfunction[9]:: kept"
                               "7\tvs.core/inc\n9\tuser/f\n"))))
+  (testing "marker-host: `;; vs-test-host: native` in the first 20 lines gives a file's run a host; it is the one value, and a
+            line that says another is named"
+    (is (= :native (t/marker-host ";; vs-test-timeout: 60\n;; vs-test-host: native\n(ns a)\n")))
+    (is (= :native (t/marker-host (str (apply str (repeat 19 "\n")) ";; vs-test-host: native"))))
+    (is (nil? (t/marker-host (str (apply str (repeat 20 "\n")) ";; vs-test-host: native"))))
+    (is (nil? (t/marker-host "(ns a \"`;; vs-test-host: native` is a comment's\")\n;; vs-test-hosts: all\n")))
+    (doseq [l [";; vs-test-host: jvm" ";; vs-test-host: native proc" ";; vs-test-host native" ";; vs-test-host:"]]
+      (is (= {:bad (str "line 2, `" l "`: the one value is `;; vs-test-host: native`")}
+             (t/marker-host (str "(ns a)\n" l "\n"))))))
+  (testing "checks-verdict: a file with no host in which nothing passed and every failed check is a refused op is walled and told
+            of the line, though `is` caught the throw and the run came to its end; one other failed check, or one that passed,
+            and it is FAIL"
+    (let [refused (fn [form op] (str "ERROR: " form " threw no host serves op family " op "\n"))
+          one (refused "(= 0 (:exit (h/proc-run [\"true\"])))" ":proc")
+          two (str one (refused "(some? (h/fetch u))" ":fetch"))
+          other "FAIL: (= 1 2)\n"
+          walled (fn [ops] (str "WALLED(run: " ops "; " t/ask-for-a-host ")"))
+          verdict (fn [host out summary] (t/checks-verdict host (str out summary "\n") summary))]
+      (is (= ["no host serves op family :proc" "no host serves op family :fetch"] (t/refused-ops two)))
+      (is (= (walled "no host serves op family :proc") (verdict nil one "0 passed, 1 failed")))
+      (is (= (walled "no host serves op family :proc") (verdict nil (str one one) "0 passed, 2 failed")))
+      (is (= (walled "no host serves op family :proc, no host serves op family :fetch") (verdict nil two "0 passed, 2 failed")))
+      (is (= "FAIL" (verdict nil two "7 passed, 2 failed")) "a check that passed says the file ran")
+      (is (= "FAIL" (verdict nil (str one other) "0 passed, 2 failed")))
+      (is (= "FAIL" (verdict nil other "0 passed, 1 failed")))
+      (is (= "FAIL" (verdict :native one "0 passed, 1 failed")) "a file that has its host")
+      (is (= "FAIL" (verdict nil "ERROR: (f) threw it said no host serves op family :proc today\n" "0 passed, 1 failed")))
+      (is (= "PASS" (verdict nil "" "3 passed, 0 failed")))
+      (is (= "PASS" (t/checks-verdict nil "" nil)))))
   (testing "the receipt's clock: `TZ=America/New_York date '+%Y-%m-%d %I:%M %p ET'` (EST and EDT, the DST edges)"
     (is (= "2026-11-24 12:25 AM ET" (t/et-stamp 1795497900000)))
     (is (= "2026-07-04 01:05 PM ET" (t/et-stamp 1783184700000)))
@@ -373,14 +403,24 @@
               ["lib.two" "../two" "v1"]
               ["io.github.someone.thing" "https://github.com/someone/thing" ""]]
              (c/git-deps cctx deps)))
-      (is (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] (c/alias-libs cctx deps)))
-      (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
-             (take 3 (c/default-libs cctx deps))))
-      (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
-      ;; 21: the bash's default_libs on this fixture, re-read 2026-11-25 after eve's re-vendor (97093d7f30) put
-      ;; eve/fsync.cljc and eve/fast_proto.cljc on vs.eve-disk's chain (19 before it)
-      (is (= 21 (count (c/default-libs cctx deps))))
-      (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
+      ;; js/fetch is vs.http/fetch since vs.fetch became vs.base.http behind vs.http (2026-11-26, f2f8c71fd9d), and
+      ;; vs.host's file roots came with vs.cap (2026-12): the bash's alias_libs on this fixture, re-read 2026-12-25
+      (is (= ["/src/vs/cljs/json.vs" "/src/vs/cap.vs" "/src/vs/host/err.vs" "/src/vs/host/lower.vs" "/src/vs/host/frame.vs"
+              "/src/vs/host/wasi.vs" "/src/vs/host/roots.vs" "/src/vs/host.vs" "/src/vs/base/http.vs" "/src/vs/base/thread.vs"
+              "/vendor/eve/adapters/core/vs/src/eve/host.vs" "/vendor/eve/src/eve/fast_proto.cljc"
+              "/vendor/eve/src/eve/deftype_proto/data.cljc" "/vendor/eve/adapters/process/vs/src/eve/process.vs"
+              "/vendor/eve/src/eve/deftype_proto/serialize.cljc" "/vendor/eve/adapters/http/vs/src/eve/http.vs"
+              "/src/vs/http.vs"]
+             (c/alias-libs cctx deps)))
+      ;; THE DEFAULT MODULES are the public names, vs.atom and vs.region, since 2026-11-26 (14aec19fca7; vs.eve-disk
+      ;; and vs.mmap have no source): the fixture spells vs.atom/named-atom, and the module composed is vs.atom's chain,
+      ;; then vs.atom. Held as that rule: the chain's length moves with every re-vendor of eve
+      (let [libs (c/default-libs cctx deps)]
+        (is (= "/src/vs/atom.vs" (last libs)))
+        (is (some #{"/vendor/eve/src/eve/atom.cljc"} libs))
+        (is (= (conj (vec (c/lib-chain cctx "/src/vs/atom.vs")) "/src/vs/atom.vs") (vec libs)))
+        (is (= (count libs) (count (distinct libs)))))
+      (is (= ["N" "R vs.atom" "M getName" (str "F java" ".io.File") "S Long parseLong"]
              (j/java-scan (fs/read-text deps))))
       (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"
               "/src/java/lang/Number.vs" "/src/java/lang/Double.vs" "/src/java/lang/Long.vs" "/src/clojure/lang/Symbol.vs"
@@ -420,12 +460,9 @@
   (is (= ["(ns a.b " "  \"doc;\\\"\" (:require [c]))"] (rd/ns-form-src t2)))
   (is (= ["(ns a)"] (rd/ns-form-src t3)))
   (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
-  (is (= ["c"] (rd/requires t2 "clj")))
-  ;; THE DEFAULT CORE (PLAN.md K6): the emitter's `$` helpers are not core.clj's
-  (is (= ["map" "x"] (rd/core-publics "(def map (fn [f] f)) (def is$clojure_lang_ISeq (fn [x] x)) (def x 1)")))
-  ;; a name's last def or defonce decides: core.clj's *loaded-libs* is declared public, then defonce'd private
-  (is (= ["x"] (rd/core-publics (str "(def ^{:dynamic true} *loaded-libs* nil) (def x 1)"
-                                     " (clojure.core/defonce ^{:private true :dynamic true} *loaded-libs* (ref nil))")))))
+  (is (= ["c"] (rd/requires t2 "clj"))))
+;; (rd/core-publics, THE DEFAULT CORE's reader, had two checks here. 83a067328da, 2026-12-11, took it out of the front with
+;; the rest of K6 and left them behind, so this file stopped at them: `vs.main.read/core-publics`. They come back with K6.)
 
 (deftest the-compile-cache-keeps-receipts
   (testing "R1 G17: a compile cache entry keeps the compile's receipts (stdout, stderr), which a hit prints

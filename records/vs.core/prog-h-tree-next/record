@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-tree-next
+source src/vs/core.vs
+span sha256:7fc12141c955d3e57dacb8f03b44cc78930a2d11e49f8cb21af96fa06ac9d28e 528
+module fn fn.wasm sha256:fc5bad2993d5b115882614b6c92da5eebda7d5e9fdff1a19fb27f0dbd2f48618 419 kind=1
+module clo-59ebff3886d527c6 clo-59ebff3886d527c6.wasm sha256:bb583851ee1ed584a6562f45c2c2e3d31d846f362fb664283df41d97f1c0d768 1301 kind=1 cid=clo-59ebff3886d527c6 capc=4 argc=0
+leaf fn 0 "clo-59ebff3886d527c6"
+leaf fn 1 "vs.core/lazy-seq*"
+leaf clo-59ebff3886d527c6 0 "vs.core/prog--seq"
+leaf clo-59ebff3886d527c6 1 "vs.core/rt-nil?"
+leaf clo-59ebff3886d527c6 2 "vs.core/rt-nil"
+leaf clo-59ebff3886d527c6 3 "vs.core/rt-seqat"
+leaf clo-59ebff3886d527c6 4 "vs.core/prog--first"
+leaf clo-59ebff3886d527c6 5 "vs.core/rt-call1"
+leaf clo-59ebff3886d527c6 6 "vs.core/rt-truthy?"
+leaf clo-59ebff3886d527c6 7 "vs.core/prog--rest"
+leaf clo-59ebff3886d527c6 8 "vs.core/rt-vec-lit"
+leaf clo-59ebff3886d527c6 9 "vs.core/prog-h-tree-next"
+leaf clo-59ebff3886d527c6 10 "vs.core/frame-create"
+inline vs.core/lazy-cell
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.core/rt-call1"]] [:tuple [:any :call-any] [:any :recursive-type]]] [:any [:no-summary "vs.core/frame-create"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-tree-next" ["br" "ch" "s0" "st0"] [1 :any "no-axiom vs.core/lazy-seq*"]]
+cost none :any 1
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

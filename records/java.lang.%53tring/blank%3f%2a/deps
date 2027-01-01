@@ -1,0 +1,13 @@
++
+=
+clojure.core/get
+count
+every?
+java.lang.Character/whitespace-cp?
+java.lang.String/all-ascii?
+java.lang.String/code-points
+java.lang.String/units
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/cond-core
+vs.macros/defn-core

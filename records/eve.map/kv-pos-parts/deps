@@ -1,11 +1,14 @@
 ==
+clojure.core/double
 clojure.core/list
 clojure.core/merge
 clojure.core/with-meta
 eve.deftype-proto.alloc/parts-i32
 eve.host/long
 vs.core/num-add
+vs.core/num-float?
 vs.core/num-inc
+vs.core/num-int?
 vs.core/num-long
 vs.core/num-ulong
 vs.core/prog-h-def-meta!

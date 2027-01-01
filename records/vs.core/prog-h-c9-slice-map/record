@@ -1,0 +1,52 @@
+vs-record 1
+name vs.core/prog-h-c9-slice-map
+source src/vs/core.vs
+span sha256:02e4596f1972865b59683907d4a1929f32d2d441f3b5db29d899c10245614a3a 477
+module fn fn.wasm sha256:3e2b6125ccf36011c7eb222631d06982c4ca99259bca8ef057900b46a09f0f75 2356 kind=1
+module clo-9516d48b7206361c clo-9516d48b7206361c.wasm sha256:6dba3b94a36919e4e597b2c8e92d86b59df8cc6e6650f0668f123054e04043b6 550 kind=1 cid=clo-9516d48b7206361c capc=1 argc=2
+module clo-a3bce81013eaf525 clo-a3bce81013eaf525.wasm sha256:ccc06c092b8232600256d30bfc27e4c7b6d782bc8ed00d898155e01ed90fc5ad 395 kind=1 cid=clo-a3bce81013eaf525 capc=4 argc=2
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-zipmap"
+leaf fn 2 "vs.core/rt-transient"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "values-equal"
+leaf fn 6 "clo-9516d48b7206361c"
+leaf fn 7 "clo-a3bce81013eaf525"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-call1"
+leaf fn 10 "vs.core/rt-vec?"
+leaf fn 11 "vs.core/rt-vcount"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/prog-h-tuple?"
+leaf fn 16 " vs-file-range?"
+leaf fn 17 "vs.core/rt-var-find"
+leaf fn 18 "vs.core/rt-truthy?"
+leaf fn 19 "vs.core/prog-h-file-slice-fold"
+leaf fn 20 "vs.core/prog-h-fold-reduce"
+leaf fn 21 "vs.core/rt-hof-len"
+leaf fn 22 "vs.core/rt-hof-at"
+leaf fn 23 "vs.core/rt-accvec"
+leaf fn 24 "vs.core/prog-h-assoc!"
+leaf fn 25 "vs.core/prog--persistent!--1"
+leaf fn 26 "vs.core/rt-vec0"
+leaf fn 27 "vs.core/rt-vconj-lin"
+leaf clo-9516d48b7206361c 0 "vs.core/rt-get-door"
+leaf clo-9516d48b7206361c 1 "vs.core/-c2-get3"
+leaf clo-9516d48b7206361c 2 "vs.core/rt-num"
+leaf clo-9516d48b7206361c 3 "vs.core/prog-h-assoc!"
+leaf clo-a3bce81013eaf525 0 "vs.core/rt-call1"
+leaf clo-a3bce81013eaf525 1 "vs.core/prog-h-group-step"
+inline vs.core/file-slice-desc?
+inline vs.core/prog--vector--1
+inline vs.core/prog-h-coll-map0
+inline vs.core/prog-h-freq-step
+inline vs.core/prog-h-group-done
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 [:any :recursive-type]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-c9-slice-map" ["code" "rf" "xf" "s"] [1 :let "t" [2 :any "no-axiom vs.core/rt-transient"] [3 :let "ks" [4 :any "no-axiom vs.core/rt-accnew"] [5 :let "gs" [6 :any "no-axiom vs.core/rt-accnew"] [7 :let "st" [8 :if [9 :any "no-axiom ="] [10 :fn []] [11 :fn []]] [12 :let "f" [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :var "st"] [16 :any "no-axiom vs.core/rt-call1"]] [17 :any "op do"]]]]]]]
+cost none :any 2
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

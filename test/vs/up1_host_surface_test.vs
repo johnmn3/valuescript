@@ -32,7 +32,7 @@
   ;; c3868: String.indexOf(int) / lastIndexOf(int) search a char (45 is \-)
   (is (= [1 "-b" true]
          ((fn [^String s] [(.indexOf s 45) (.substring s 1 3) (.endsWith s "-c")]) "a-b-c")))
-  (is (= 5 (.indexOf "a-b-c" 45 2)))
+  (is (= 3 (.indexOf "a-b-c" 45 2)))   ; the JVM's answer: the first - at or after index 2 (Clojure 1.12.0)
   (is (= 3 (.lastIndexOf "a-b-c" 45)))
   (is (= -1 (.indexOf "abc" 45))))
 
@@ -44,7 +44,7 @@
   (is (= -1 (.indexOf "abc" "c" 5)))
   (is (= -1 (.indexOf "abc" "x" 0)))
   (is (= 3 (.indexOf "abc" "" 5)))
-  (is (= 4 (.lastIndexOf "abcabc" "c" 4)))
+  (is (= 2 (.lastIndexOf "abcabc" "c" 4)))   ; the JVM's answer: the last c at or before index 4
   (is (= -1 (.lastIndexOf "abcabc" "c" -1))))
 
 (deftest string-index-of-two-arg-counts-chars

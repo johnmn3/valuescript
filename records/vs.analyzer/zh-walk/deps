@@ -13,6 +13,7 @@ vs.analyzer/auto-walk-skip-head?
 vs.analyzer/f1-form-locals
 vs.analyzer/f1-local?
 vs.analyzer/h8-loop-site
+vs.analyzer/le-loop-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head

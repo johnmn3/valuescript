@@ -3,7 +3,7 @@ name eve.codec/bytes->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2802c4d0c6e3289e88166ec40661bd3d4f3ef499963791b53f973ac7c3544194 498
 module meta meta.wasm sha256:a2b26ff1153141f35445610977a3aaa75dc99daf4bae332c938e71ccbd1e3f87 977 kind=0
-module fn fn.wasm sha256:7a7a232d0d4d55b8f3c8604b64b762730e3c73627455d0c245ea85de23b6c3ec 3696 kind=1 arity=65
+module fn fn.wasm sha256:69db57b99f80f933b3fbe5cf674cb669aeceea99be5f3ef42f75988ca8d11aea 4589 kind=1 arity=65
 leaf meta 0 "eve.codec/bytes->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,10 +40,13 @@ leaf fn 11 "eve.codec/TAG-BYTES"
 leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/num-ubyte"
 leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "vs.core/rt-scope-open-mark"
-leaf fn 16 "vs.core/num-double"
-leaf fn 17 "aget"
-leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 15 "binary?"
+leaf fn 16 "vs.core/rt-nth-ix"
+leaf fn 17 "vs.core/prog--nth--2"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "aget"
+leaf fn 21 "vs.core/rt-drop-own"
 inline eve.codec/varint-len
 inline eve.encoding/arraycopy
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
@@ -51,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/bytes->eve-bytes" ["v"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "k" [4 :call "eve.codec/varint-len" [5 :var "n"]] [6 :let "b" [7 :any "no-axiom clojure.core/byte-array"] [8 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

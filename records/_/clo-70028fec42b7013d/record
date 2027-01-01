@@ -1,0 +1,9 @@
+vs-record 1
+name clo-70028fec42b7013d
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:aed49cae5af1c7c623703591c5f5cfdc3225585a8deaffd3b27559280bb10dda 3479
+module clo-70028fec42b7013d clo-70028fec42b7013d.wasm sha256:b3cb2d29f3441270acd2663eb842520ddf7a7208a6979be646899d722fa1c029 535 kind=1 cid=clo-70028fec42b7013d capc=2 argc=0 arity=66
+leaf clo-70028fec42b7013d 0 "eve.flat.chunk/node-hasheq*"
+leaf clo-70028fec42b7013d 1 "lookup-value"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

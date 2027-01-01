@@ -1396,6 +1396,11 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    `h/proc-run` walled the file (`WALLED(run: form 953 … no host serves op family :proc)`), and no file in `test/vs`
    spawns. As recommended, the deftest reads the line the verb writes to `build/vsm/recheck.log` (gitignored); the line
    carries `export <sha256>`, and the deftest writes the tree's export itself and requires the same digest.
+   **Since 2026-12-26:** a test file whose first 20 lines hold `;; vs-test-host: native` is run with the host, its `proc`
+   family included (`docs/testing.md`); without the line nothing changed, and `vsm_recheck_test.vs` does not ask for one.
+   `vs run` serves no family (measured 2026-12-25 11:23 PM ET, main 5febf4addbf: `VS_HOST` and
+   `VS_HOST_OPS`, which vs.host reads, are both unset; under `vs-aot --host` they say `native` and
+   `proc,net,fetch,timer,sql`).
 9. **Peak live.** `vs.memstat` has no high-water counter (`memstat.vs:57-65`), and adding one is a kernel port change.
    **Recommend** not adding it in this unit: `Cost.peak` is proved about, and not gated until an instrument exists.
 10. **How large the checker is.** The size is unknown until step 1 measures it. The reference is ansatz's 9,339 lines

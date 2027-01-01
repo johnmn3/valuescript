@@ -7,7 +7,7 @@ module value value.wasm sha256:14c57392cc544f1d6cfcee8e49ede94c4da70d7f117e89d4f
 module meta.1 meta.1.wasm sha256:7bf3c6a6552b9196a1b85823e279499572f8f1774a4cd6e10e005ffc8aaaf5aa 686 kind=0
 module value.1 value.1.wasm sha256:14c57392cc544f1d6cfcee8e49ede94c4da70d7f117e89d4f3c0a67182d3bc3b 517 kind=2
 module meta.2 meta.2.wasm sha256:7bf3c6a6552b9196a1b85823e279499572f8f1774a4cd6e10e005ffc8aaaf5aa 686 kind=0
-module fn fn.wasm sha256:57af606ea1c91d0a317a8e5de4ddd32a2fd5bb3f13066b8dba54857932e5d1d9 1234 kind=1 arity=65
+module fn fn.wasm sha256:0f913dc506830a3e59719e2b0377fabedf4a1a0be04f7b38fb3c06272361c506 1232 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sha-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,4 +83,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/sha-vec" ["bs"] [1 :call "eve.crypto-io/ints" [2 :call "eve.crypto/sha256" [3 :var "bs"]] [4 :const :other]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

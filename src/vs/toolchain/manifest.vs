@@ -212,7 +212,7 @@
         customs (count (filter (fn [x] (= (first x) 0)) (:sections m)))]
     (concat
      (if (= 2 (bit-and flags 2)) [(str "the table is flagged " (st/flag-names flags) ": a probe surface is never shipped (§3.4)")] [])
-     (if (or (not (or (= nb 2) (= nb 5))) (not (some (fn [e] (= e ["memory" 2 0])) ex)) (not (some (fn [e] (and (= (first e) "_start") (= (second e) 0))) ex)))
+     (if (or (not= nb 2) (not (some (fn [e] (= e ["memory" 2 0])) ex)) (not (some (fn [e] (and (= (first e) "_start") (= (second e) 0))) ex)))
        [(str "exports " nb " (beside " (count pub) " published) — I1 wants exactly memory (memory 0) and _start (func)")] [])
      (publish-failures m pub)
      (if (> customs 0) [(str "custom sections " customs " — I2 wants none")] []))))

@@ -1,19 +1,20 @@
 vs-record 1
 name vs.core/prog-h-any-cell?
 source src/vs/core.vs
-span sha256:c102de536819fb7312f6aa875a0bf1bd3cad7e1be2829e91b06a612130e1577d 222
-module fn fn.wasm sha256:0469e5af76d7329a20ed31c40b705283267c78beda58a55266c2c14c0a2b05d3 950 kind=1
-leaf fn 0 "vs.core/rt-items"
-leaf fn 1 "vs.core/rt-state-fcount"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/-volatile?"
-leaf fn 4 "vs-field-cell"
-leaf fn 5 "vs.core/rt-atom-meta-get"
-leaf fn 6 "vs.core/rt-nil?"
+span sha256:711767a14cc67eb53138961ea2f4b1066f9e41fdab6fbfd44e890655d1bec4cb 233
+module fn fn.wasm sha256:b397b3747c370340745bae46d2fb7efe3ca7c720ac09892230f039b5676b3ac2 965 kind=1
+leaf fn 0 "vs.core/rt-map-vals"
+leaf fn 1 "vs.core/rt-seqkind"
+leaf fn 2 "vs.core/rt-seqn"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/-volatile?"
+leaf fn 5 "vs-field-cell"
+leaf fn 6 "vs.core/rt-atom-meta-get"
+leaf fn 7 "vs.core/rt-nil?"
 inline vs.core/prog-h-field-cell?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-any-cell?" ["x"] [1 :let "it" [2 :any "no-axiom vs.core/rt-items"] [3 :let "n" [4 :any "no-axiom vs.core/rt-state-fcount"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom vs.core/prog-h-field-cell?"] [11 :const :other] [12 :recur [13 :any "no-axiom +"]]] [14 :const :other]]]]]]
+cost cir [0 :defn "vs.core/prog-h-any-cell?" ["x"] [1 :let "vs" [2 :any "no-axiom vs.core/rt-map-vals"] [3 :let "kk" [4 :any "no-axiom vs.core/rt-seqkind"] [5 :let "n" [6 :any "no-axiom vs.core/rt-seqn"] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :any "no-axiom vs.core/prog-h-field-cell?"] [13 :const :other] [14 :recur [15 :any "no-axiom +"]]] [16 :const :other]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

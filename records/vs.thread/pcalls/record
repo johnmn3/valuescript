@@ -1,0 +1,19 @@
+vs-record 1
+name vs.thread/pcalls
+source src/vs/thread.vs
+span sha256:f068867977f070a2558a9245b6a4f9aeb3ad599bd7c3acc4433cbb3062dbbb0f 21
+module value value.wasm sha256:139faa2d529b37cb8effc63cb2a5a66bd1574f38f97aa95c6b2f6683aa17fcca 497 kind=2
+module meta meta.wasm sha256:52ff1c8a9e89222c77b5d0bdf9537b6adfb12929199bc66957353dd5c99edcfd 481 kind=0
+leaf value 0 "vs.thread/pcalls"
+leaf value 1 "eve.thread/pcalls"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.thread/pcalls"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/pcalls" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

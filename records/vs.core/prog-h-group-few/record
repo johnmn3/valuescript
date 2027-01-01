@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-group-few
+source src/vs/core.vs
+span sha256:df8056e5194cc1ee3f9aea65575decb49ae5ae19aa3b11da26c96e6ff4e675cc 361
+module fn fn.wasm sha256:37c8c43a3c533bd931aaa065bbabaed581122b9d50a98ec25c91c1e57d21c57d 908 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-zipmap"
+leaf fn 2 "vs.core/rt-hof-at"
+leaf fn 3 "vs.core/rt-call1"
+leaf fn 4 "vs.core/rt-coll-map-has?"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/rt-vconj"
+leaf fn 7 "vs.core/rt-vec0"
+leaf fn 8 "vs.core/rt-vconj-lin"
+leaf fn 9 "vs.core/rt-passoc"
+inline vs.core/prog--vector--1
+inline vs.core/prog-h-coll-map0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-group-few" ["f" "it" "n"] [1 :loop [["i" [2 :const 0]] ["m" [3 :any "no-axiom vs.core/prog-h-coll-map0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "x" [7 :any "no-axiom vs.core/rt-hof-at"] [8 :let "k" [9 :any "no-axiom vs.core/rt-call1"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-passoc"]]]] [13 :var "m"]]]]
+cost none :any 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

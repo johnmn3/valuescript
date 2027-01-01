@@ -1,0 +1,14 @@
+ok   k answers
+ok   k names
+ok   k a answers
+ok   k a names
+ok   a b answers
+ok   a b names
+ok   k m answers
+ok   k m names
+ok   k m a answers
+ok   k m a names
+ok   k a b answers
+ok   k a b names
+RESULT: PASS
+exit 0

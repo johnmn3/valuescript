@@ -5,8 +5,8 @@
 ;; itself; gcm.vs and hkdf.vs are written to splice beside them (they call only aes_* / sha256_stream_* fns).
 ;;
 ;; THE ONE STAND-IN. aes.vs builds its S-box (256 B, a constants table) in a region it claims from alloc.vs
-;; (claim_region) and publishes through header slot 476 (AES_SBOX_BASE_OFF). This module carries no allocator:
-;; its glue `claim_region` answers the fixed S-box area AEAD_SBOX_AREA in the module's own reserved page — the
+;; (claim_low) and publishes through header slot 476 (AES_SBOX_BASE_OFF). This module carries no allocator:
+;; its glue `claim_low` answers the fixed S-box area AEAD_SBOX_AREA in the module's own reserved page — the
 ;; regex_module.vs precedent (its `re_region_base` pins the engine's bands in the module's memory). aes_sbox_ready
 ;; still builds the table once and publishes it by CAS; a compiled program is single-threaded (vs/docs/abi.md), and
 ;; the atomics are valid on this unshared memory (merkle.wasm's crypto_consts_ensure links the same way).
@@ -29,11 +29,11 @@
             [vs.kernel.wasm.gcm :as gcm]
             [vs.kernel.wasm.hkdf :as kdf]))
 
-;; The standalone module's own glue (never spliced into the kernel, whose alloc.vs supplies claim_region and grows
+;; The standalone module's own glue (never spliced into the kernel, whose alloc.vs supplies claim_low and grows
 ;; its memory itself).
 (def module-glue
   '[(wasm/global AEAD_SBOX_AREA 1024)
-    (wasm/defn- claim_region {:raw-memory true} []
+    (wasm/defn- claim_low {:raw-memory true} [k]
       (wasm/global-get AEAD_SBOX_AREA))
     (wasm/defn aead_grow [delta_pages]
       (wasm/memory-grow delta_pages))])

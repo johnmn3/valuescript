@@ -100,7 +100,7 @@
        (wasm/let [base :- :i32 (wasm/atomic-load :i32 slot_off)
                prev :- :i32 0]
          (wasm/when (wasm/not= base 0) (wasm/return base))
-         (wasm/set! base (claim_region))
+         (wasm/set! base (claim_low 1))
          (wasm/when (wasm/< base 0) (wasm/return -1))
          (wasm/set! prev (wasm/atomic-rmw-cas :i32 slot_off 0 base))
          (wasm/if (wasm/= prev 0) base prev)))
@@ -148,7 +148,7 @@
              (wasm/br-if regions-done (wasm/>= r n))
              (wasm/set! base (wasm/+ (wasm/global-get KS_HEADER_SIZE)
                                   (wasm/shl r (wasm/global-get KS_REGION_SHIFT))))
-             (wasm/when (wasm/= (wasm/i32-load base :memory data) (wasm/global-get KS_PAGE_MAGIC))
+             (wasm/when (wasm/= (region_head base) (wasm/global-get KS_PAGE_MAGIC))
                (wasm/when (wasm/not= (wasm/i32-load (wasm/+ base (wasm/global-get KS_PHV2_OWNER)) :memory data)
                                 (wasm/global-get KS_ADOPTED_OWNER))
                  (wasm/set! doff (wasm/i32-load (wasm/+ base (wasm/global-get KS_PHV2_DATA_OFF)) :memory data))
@@ -252,6 +252,7 @@
          (wasm/when (wasm/not= base (wasm/global-get KS_LAST_BASE_G))
            (wasm/when (wasm/not= (wasm/i32-load base :memory data) (wasm/global-get KS_PAGE_MAGIC))
              (wasm/return 0))
+           (wasm/when (region_in_foreign_run ptr) (wasm/return 0))   ;; a run without a page whose bytes read like a header
            (wasm/global-set KS_LAST_DOFF_G
                          (wasm/i32-load (wasm/+ base (wasm/global-get KS_PHV2_DATA_OFF)) :memory data))
            (wasm/global-set KS_LAST_BASE_G base))

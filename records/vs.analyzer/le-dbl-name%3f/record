@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/le-dbl-name?
+source src/vs/analyzer.vs
+span sha256:41ba8261cd5e5db79c165644ade8cd1046e580cb9a1879f0df3bf16aa2be5364 88
+module fn fn.wasm sha256:79f3565bef0b9e61d4f2ec9424eb2c27a9ff1adaa00c4acfa98308f9725a22d0 780 kind=1
+leaf fn 0 "+"
+leaf fn 1 "values-equal"
+leaf fn 2 "-"
+leaf fn 3 "*"
+leaf fn 4 "inc"
+leaf fn 5 "dec"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-dbl-name?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "no-axiom ="]]]]]]]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,7 +3,7 @@ name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
 module meta meta.wasm sha256:b332d583304a1bf709c96ad0a6a7af6d3ff347bbee98905a3fccab1d2c18290c 859 kind=0
-module fn fn.wasm sha256:5d3b205ecaa1a0b906707e0e2f9d355179f74b03e75086a7c876c31f6602a643 1737 kind=1 arity=67
+module fn fn.wasm sha256:7aa3b28a6e279dcafe9d5cf15b612adbd5dc2c5ebd5a2925ddc2a17a80f9ac74 1717 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,8 +27,8 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/rt-nth-ix"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/prog--nth--2"
 leaf fn 6 "vs.core/rt-get-door"
 leaf fn 7 "vs.core/prog--get--2"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/assoc-in!" ["arr" "p__1" "v"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :any "op do"]]]]]
 cost none :any 4
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

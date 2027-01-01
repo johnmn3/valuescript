@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-hof-str?
+source src/vs/core.vs
+span sha256:647749490e0382ec41f43decb5414fe45ef63ff8267f1d1380d64995485811bd 116
+module fn fn.wasm sha256:269589d225df154a326b4c7ea42bd0eab806c6c0666144638b518327226a6830 635 kind=1
+leaf fn 0 "vs.core/rt-clo-name"
+leaf fn 1 "vs.core/rt-raw?"
+leaf fn 2 "vs.core/rt-str?"
+leaf fn 3 "str"
+leaf fn 4 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-hof-str?" ["f"] [1 :let "nm" [2 :any "no-axiom vs.core/rt-clo-name"] [3 :if [4 :if [5 :any "no-axiom vs.core/rt-raw?"] [6 :const :other] [7 :any "no-axiom vs.core/rt-str?"]] [8 :any "no-axiom ="] [9 :const :other]]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

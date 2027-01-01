@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/valueOf
 source src/java/lang/String.vs
 span sha256:929f1c0935a60d42b8dcc0dd1cc71be5665344fceb23d346fac4f0b5d4e9ec83 291
-module fn fn.wasm sha256:89ad65a015213762a6fadaad320dcc24e4fb2bc992726d3ba70dcaf3f94c0b69 2811 kind=1 arity=65
+module fn fn.wasm sha256:e455ff7d61937f26ee2d79cb92dac6f5a0efe7ee6e0b989f392ed451a6a48d68 2963 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:19da4ade6e95d102be32443c8c9bd99ed851605e5d2148796ea986af583e181a 1977 kind=1 arity=67
 leaf fn 0 "vector?"
 leaf fn 1 "char?"
@@ -30,9 +30,10 @@ leaf fn 22 "number?"
 leaf fn 23 "map?"
 leaf fn 24 "\x02:vs-type"
 leaf fn 25 "get"
-leaf fn 26 "some?"
-leaf fn 27 "toString"
-leaf fn 28 "vs.interop/invoke"
+leaf fn 26 "vs.core/rt-typed-kind"
+leaf fn 27 "vs.core/-c2-get3"
+leaf fn 28 "toString"
+leaf fn 29 "vs.interop/invoke"
 leaf fn.1 0 "int"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "vec"
@@ -55,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.String/valueOf" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

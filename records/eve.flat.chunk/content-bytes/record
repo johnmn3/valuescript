@@ -1,0 +1,52 @@
+vs-record 1
+name eve.flat.chunk/content-bytes
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:37a383d07b238056473c75ff4dbfc6569524ef5901b894c7c10e6ae25a207237 193
+module meta meta.wasm sha256:08fe119bb768981285d5a6012fec90f5ea7de452a1c385c2c4ea3346b518b5fb 867 kind=0
+module fn fn.wasm sha256:bdaa54a4302b420c1dcb1904e487b195b5d64edc9c20b7dab7dcfe0b84ebfea7 2990 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/content-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01content-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The flat (eve.codec) bytes of positioned handle h's content: its equal plain value's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:b"
+leaf fn 1 "byte-array"
+leaf fn 2 "atom"
+leaf fn 3 "\x02:p"
+leaf fn 4 "\x02:width"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "eve.flat.chunk/emit-flat-any!"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "deref"
+leaf fn 10 "binary?"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/rt-nth-ix"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "aget"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "binary"
+inline eve.flat-io/buf
+inline eve.flat.chunk/buf-bytes-out
+type 1 [:fn [[[:or :nil :ratio]] [:any [:no-summary "binary"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.flat.chunk/content-bytes" ["h"] [1 :let "out" [2 :call "eve.flat-io/buf" [3 :const 4]] [4 :any "op do"]]]
+cost none :callee 2
+layout value
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

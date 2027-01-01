@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-pay-sample
+source src/vs/core.vs
+span sha256:8df41de94196ab80d68429de1697b176a287e0c0e5ef81f05d490dd6182d3f0c 26
+module value value.wasm sha256:33ccaa671aca886c53b4e2bb5a966128366461bfaa7169ed48c0f7452ea68fe0 316 kind=2
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-pay-sample" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

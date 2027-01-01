@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 7 2 23 vs.analyzer/zl-long-lit?
+b0+293 2 2 3 2 77
+b0+300 2 2 33 2 46 vs.analyzer/zl-plain?
+b0+597 2 2 29 2 76
+b0+604 2 2 52 2 75 vs.analyzer/le-arith?
+b0+1140 2 2 29 2 76
+b0+1141 2 2 3 2 77
+b0+1142 0 0 0 0 0

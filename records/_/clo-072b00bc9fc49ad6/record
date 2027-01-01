@@ -1,0 +1,31 @@
+vs-record 1
+name clo-072b00bc9fc49ad6
+source src/java/util/Arrays.vs
+span sha256:c4e42c10010821b80d7e0b839eb764555ab4b0ec9eff58b403c123a1d8f39666 1586
+module clo-072b00bc9fc49ad6 clo-072b00bc9fc49ad6.wasm sha256:48de128a0646cb010a1e24814a0c376abf5ae79c77c688b0ad89d7b4aed4f8e4 1887 kind=1 cid=clo-072b00bc9fc49ad6 capc=0 argc=3 arity=67
+leaf clo-072b00bc9fc49ad6 0 "\x02:array"
+leaf clo-072b00bc9fc49ad6 1 "vs.core/-c2-get3"
+leaf clo-072b00bc9fc49ad6 2 "count"
+leaf clo-072b00bc9fc49ad6 3 "less-than"
+leaf clo-072b00bc9fc49ad6 4 "greater-or-equal"
+leaf clo-072b00bc9fc49ad6 5 "Index "
+leaf clo-072b00bc9fc49ad6 6 " out of bounds for length "
+leaf clo-072b00bc9fc49ad6 7 "str"
+leaf clo-072b00bc9fc49ad6 8 "\x02:vs-type"
+leaf clo-072b00bc9fc49ad6 9 "java.lang.ArrayIndexOutOfBoundsException"
+leaf clo-072b00bc9fc49ad6 10 "\x02:message"
+leaf clo-072b00bc9fc49ad6 11 "\x02:cause"
+leaf clo-072b00bc9fc49ad6 12 "vs.core/rt-kvmap-own"
+leaf clo-072b00bc9fc49ad6 13 "throw-error"
+leaf clo-072b00bc9fc49ad6 14 "vec"
+leaf clo-072b00bc9fc49ad6 15 "nth"
+leaf clo-072b00bc9fc49ad6 16 "java.lang.NullPointerException"
+leaf clo-072b00bc9fc49ad6 17 "vs.core/rt-acc?"
+leaf clo-072b00bc9fc49ad6 18 "true?"
+leaf clo-072b00bc9fc49ad6 19 "java.lang.UnsupportedOperationException"
+leaf clo-072b00bc9fc49ad6 20 "a ValueScript vector is immutable: make the array with int-array / long-array / double-array / make-array"
+leaf clo-072b00bc9fc49ad6 21 "vs.core/rt-store!"
+leaf clo-072b00bc9fc49ad6 22 "vs.core/rt-acc-set"
+leaf clo-072b00bc9fc49ad6 23 "aset"
+layout value collection
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

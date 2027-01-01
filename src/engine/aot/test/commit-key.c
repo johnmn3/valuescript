@@ -10,10 +10,16 @@
  *
  *   cc -Wno-format-truncation -o <aot>/out/commit-key-test <aot>/test/commit-key.c && <aot>/out/commit-key-test
  *
+ * The engine under test is <aot> without its prebuilt/: <aot>'s files linked into the scratch tree, and a copy of its
+ * launcher, which finds its own engine by its own path. MEASURED before (2026-12-25, 5febf4addbf): beside a pack's own
+ * front (<aot>/prebuilt/front) the first four checks failed, the first launch having installed that front, whose manifest
+ * is no fake tree's. The last check puts a pack's front beside it and expects it installed.
+ *
  * It needs <aot>/out/vs (aot/build.c) and git on PATH. It prints PASS or FAIL for each check and exits 0 only when all
  * pass.
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -29,6 +35,19 @@ static char T[PATH_MAX], VS[PATH_MAX], R[PATH_MAX], OUT[8192], ERR[8192];
 static void put(const char *path, const char *text) {
   FILE *f = fopen(path, "w");
   if (!f || fputs(text, f) < 0 || fclose(f) != 0) { perror(path); exit(2); }
+}
+/* every entry of `from` linked into `to`, but the one named `skip` */
+static void link_all(const char *from, const char *to, const char *skip) {
+  DIR *d = opendir(from);
+  if (!d) { perror(from); exit(2); }
+  for (struct dirent *e; (e = readdir(d));) {
+    char a[PATH_MAX * 2], b[PATH_MAX * 2];
+    if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..") || !strcmp(e->d_name, skip)) continue;
+    snprintf(a, sizeof a, "%s/%s", from, e->d_name);
+    snprintf(b, sizeof b, "%s/%s", to, e->d_name);
+    if (symlink(a, b) != 0) { perror(b); exit(2); }
+  }
+  closedir(d);
 }
 static void slurp(const char *path, char *buf, size_t n) {
   FILE *f = fopen(path, "r");
@@ -81,13 +100,25 @@ int main(int argc, char **argv) {
   if (r <= 0) { perror(argv[0]); return 2; }
   self[r] = 0;
   *strrchr(self, '/') = 0;
-  snprintf(VS, sizeof VS, "%s/vs", self);
-  if (access(VS, X_OK) != 0) { fprintf(stderr, "commit-key-test: no %s (aot/build.c)\n", VS); return 2; }
+  snprintf(p, sizeof p, "%s/vs", self);
+  if (access(p, X_OK) != 0) { fprintf(stderr, "commit-key-test: no %s (aot/build.c)\n", p); return 2; }
   const char *tmp = getenv("TMPDIR");
   snprintf(T, sizeof T, "%s/commit-key-test.XXXXXX", tmp && *tmp ? tmp : "/tmp");
   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
-  snprintf(p, sizeof p, "mkdir -p %s/stub/out %s/t/src/vs/main %s/cache %s/xdg", T, T, T, T);
+  snprintf(p, sizeof p, "mkdir -p %s/stub/out %s/t/src/vs/main %s/cache %s/xdg %s/aot/out && cp %s/vs %s/aot/out/vs", T, T, T, T, T, self, T);
   if (sh(p) != 0) return 2;
+  snprintf(VS, sizeof VS, "%s/aot/out/vs", T);
+  { char to[PATH_MAX * 2], from[PATH_MAX];
+    snprintf(to, sizeof to, "%s/aot/out", T);
+    link_all(self, to, "vs");
+    snprintf(from, sizeof from, "%s", self);
+    *strrchr(from, '/') = 0;
+    snprintf(to, sizeof to, "%s/aot", T);
+    snprintf(p, sizeof p, "%s/prebuilt", from);
+    int packed = access(p, F_OK) == 0;
+    link_all(from, to, "out");
+    snprintf(p, sizeof p, "%s/prebuilt", to);
+    if (packed && unlink(p) != 0) { perror(p); return 2; } }
   snprintf(p, sizeof p, "%s/stub/out/vs-aot", T);
   if (symlink("/bin/echo", p) != 0) { perror(p); return 2; }
   snprintf(R, sizeof R, "%s/t", T);
@@ -170,6 +201,18 @@ int main(int argc, char **argv) {
   rc = vs_e_with("VS_UPGRADE=1");
   snprintf(p, sizeof p, "rebuilding it with %s/cache/front/%s/front.wasm", T, mine);
   expect(rc == 75 && strstr(ERR, p), "VS_UPGRADE=1: the old cached front rebuilds it (stub: exit 75)");
+
+  /* 7. a pack's own front beside the engine and no front cached: it is installed, whatever tree it was packed from */
+  snprintf(p, sizeof p, "rm -rf %s/cache/front && mkdir -p %s/aot/prebuilt/front", T, T);
+  if (sh(p) != 0) return 2;
+  snprintf(p, sizeof p, "%s/aot/prebuilt/front/front.wasm", T); put(p, "pack");
+  snprintf(p, sizeof p, "%s/aot/prebuilt/front/front.names", T); put(p, "");
+  snprintf(p, sizeof p, "%s/aot/prebuilt/front/front.sources", T); put(p, "0 src/vs/main/front.vs\n");
+  rc = vs_e();
+  snprintf(p, sizeof p, "%s/cache/front/%s/front.wasm", T, mine);
+  slurp(p, saved, sizeof saved);
+  expect(rc == 0 && strstr(OUT, "--host") && strstr(ERR, "the front is this engine pack's own") && !strcmp(saved, "pack"),
+         "no front cached, a pack's front beside the engine: it is installed and runs");
 
   snprintf(p, sizeof p, "rm -rf %s", T);
   if (!FAILS && system(p) != 0) fprintf(stderr, "commit-key-test: %s left behind\n", T);

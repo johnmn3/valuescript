@@ -2,7 +2,7 @@ vs-record 1
 name clo-ef9bb973138e0c72
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
-module clo-ef9bb973138e0c72 clo-ef9bb973138e0c72.wasm sha256:b80e6303fa1d2aad1902694e2d95363d23337e68f0ca14ad0e360a3ee8705dc2 3650 kind=1 cid=clo-ef9bb973138e0c72 capc=1 argc=2 arity=67
+module clo-ef9bb973138e0c72 clo-ef9bb973138e0c72.wasm sha256:a9ae73cb09b9312221c5500745b2aa63c94948166ba5f917349f819c49b879d6 3552 kind=1 cid=clo-ef9bb973138e0c72 capc=1 argc=2 arity=67
 leaf clo-ef9bb973138e0c72 0 "nth"
 leaf clo-ef9bb973138e0c72 1 "eve.map/hamt-assoc"
 leaf clo-ef9bb973138e0c72 2 "eve.map/collect-tree-diff-offsets"
@@ -11,8 +11,8 @@ leaf clo-ef9bb973138e0c72 4 "vs.core/rt-count-raw"
 leaf clo-ef9bb973138e0c72 5 "vs.core/char-count"
 leaf clo-ef9bb973138e0c72 6 "seq"
 leaf clo-ef9bb973138e0c72 7 "first"
-leaf clo-ef9bb973138e0c72 8 "vs.core/rt-lng-bits"
-leaf clo-ef9bb973138e0c72 9 "vs.core/rt-nth-door"
+leaf clo-ef9bb973138e0c72 8 "vs.core/rt-nth-ix"
+leaf clo-ef9bb973138e0c72 9 "vs.core/rt-lng-bits"
 leaf clo-ef9bb973138e0c72 10 "vs.core/prog--nth--2"
 leaf clo-ef9bb973138e0c72 11 "number?"
 leaf clo-ef9bb973138e0c72 12 "eve.slab-io/domains"
@@ -24,4 +24,4 @@ leaf clo-ef9bb973138e0c72 17 "next"
 leaf clo-ef9bb973138e0c72 18 "vs.core/num-add"
 leaf clo-ef9bb973138e0c72 19 "mmap/i32"
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

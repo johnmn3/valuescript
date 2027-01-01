@@ -1,0 +1,9 @@
+vs.core/prog-h-assoc!
+vs.core/prog-h-lin-get
+vs.core/prog-h-lin-map?
+vs.core/prog-h-lin-none
+vs.core/rt-ident?
+vs.core/rt-passoc
+vs.core/rt-transient
+vs.core/rt-transient?
+vs.macros/defn-core

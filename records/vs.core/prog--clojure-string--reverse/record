@@ -2,24 +2,26 @@ vs-record 1
 name vs.core/prog--clojure-string--reverse
 source src/vs/core.vs
 span sha256:c4a3701deb4fef6134d607f5c10f481f75c7610a09cf426a54a37f8ece4190c0 435
-module fn fn.wasm sha256:23ec7f94ff138bd4fe9f927986a08036a493d82b79a32d7211afcf128edf7409 1388 kind=1
+module fn fn.wasm sha256:30435c8d80b20c844bad661feb7e6fdd3d920da0c31df6c1b2004f9b4f10326f 1698 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-accnew"
 leaf fn 3 "vs.core/rt-list0"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-first-char"
-leaf fn 6 "vs.core/prog--cons"
-leaf fn 7 "vs.core/prog--seq"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "values-equal"
-leaf fn 11 ""
-leaf fn 12 "vs.core/rt-seqn"
-leaf fn 13 "vs.core/rt-str-all"
-leaf fn 14 "vs.core/prog--first"
-leaf fn 15 "vs.core/rt-accpush"
-leaf fn 16 "vs.core/prog--next"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "vs.core/rt-char-of-code"
+leaf fn 6 "vs.core/rt-ssub"
+leaf fn 7 "vs.core/rt-first-char"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/prog--cons"
+leaf fn 10 "vs.core/prog--seq"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/rt-seqkind"
+leaf fn 13 ""
+leaf fn 14 "vs.core/rt-seqn"
+leaf fn 15 "vs.core/rt-str-all"
+leaf fn 16 "vs.core/prog--first"
+leaf fn 17 "vs.core/rt-accpush"
+leaf fn 18 "vs.core/prog--next"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
@@ -27,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-string--reverse" ["s"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-cs-text"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :let "o" [6 :any "no-axiom vs.core/rt-accnew"] [7 :loop [["i" [8 :const 0]] ["cs" [9 :any "no-axiom vs.core/rt-list0"]]] [10 :if [11 :any "no-axiom <"] [12 :let "c" [13 :any "no-axiom vs.core/prog-h-cs-char-at"] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom vs.core/prog--cons"]]] [17 :loop [["q" [18 :any "no-axiom vs.core/prog--seq"]]] [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :any "no-axiom vs.core/prog-h-cs-acc-str"] [22 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

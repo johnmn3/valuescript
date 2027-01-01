@@ -3,7 +3,7 @@ name eve.net.ed25519/fmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
 module meta meta.wasm sha256:93a6979771ea3e3a1e1656be712f368d6d4f320b88576d58ee5161d840686d92 879 kind=0
-module fn fn.wasm sha256:f01f9158845c5a576eb00c78e053c80747a59efeb32852ba41433853f734bd6d 1843 kind=1 arity=66
+module fn fn.wasm sha256:c7735a4f5dd52d6f484a86fc78067fb65a10995d0541f437f41f599f30bcccab 1777 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,8 @@ leaf fn 0 "clo-d71086cd9763efaa"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 leaf fn 3 "transient"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/rt-nth-ix"
+leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-mod"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/fmul" ["a" "b"] [1 :call "eve.net.ed25519/car" [2 :call "eve.net.ed25519/car" [3 :any "no-axiom mapv"]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

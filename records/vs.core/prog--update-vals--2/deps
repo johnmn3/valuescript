@@ -1,6 +1,8 @@
+vs.core/prog--persistent!--1
 vs.core/prog--reduce-kv
+vs.core/prog-h-assoc!
 vs.core/prog-h-keep-meta
 vs.core/rt-call1
 vs.core/rt-map0
-vs.core/rt-passoc
+vs.core/rt-transient
 vs.macros/defn-core

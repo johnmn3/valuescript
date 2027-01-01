@@ -3,7 +3,7 @@ name eve.thread.task/map->Tfn
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 order 1000000
-module fn fn.wasm sha256:59669c8d6f553a18bb7e928728d92edbf46d1240135cda5a1ef45104f68293cd 871 kind=1 arity=65
+module fn fn.wasm sha256:0a8256535349f5392a0ffb92c06a0e94b7fbe0d3d9b90c8cb6ae252ff5ea79e5 865 kind=1 arity=65
 leaf fn 0 "\x02:f"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/map->Tfn" ["m__0"] [1 :any "no-axiom clojure.core/merge"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

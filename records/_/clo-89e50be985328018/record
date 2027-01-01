@@ -1,0 +1,8 @@
+vs-record 1
+name clo-89e50be985328018
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:773787880a6e938314fc717c56d49f0c2a067d697da0531ae3c4082703730ce3 3433
+module clo-89e50be985328018 clo-89e50be985328018.wasm sha256:7e63a64a8cbe0faf754ae491852f195c53108cbcf513ae7ebc6b45c1a2cc9e2b 480 kind=1 cid=clo-89e50be985328018 capc=2 argc=0 arity=66
+leaf clo-89e50be985328018 0 "eve.flat-io/buf-varint"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

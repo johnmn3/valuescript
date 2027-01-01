@@ -171,24 +171,22 @@ core="$tree/src/vs/kernel/wasm/valuescript-core.wasm"
 # the pack's own front (vs.c THE PACK'S OWN FRONT): a fresh clone's installed front, so a front delta's hydrate runs on it
 mkdir -p "$aot/prebuilt/front" && cp -a "$front" "${front%.wasm}.names" "${front%.wasm}.sources" "$aot/prebuilt/front/"
 
-# The native module compiler (PIN.md): without it a new function needs Java, so a pack is not made without it.
-nstore="${XDG_CACHE_HOME:-$HOME/.cache}/vs/modc-native/store"
-for t in "modc-native/$("$aot/out/vs-aot" --law | head -1)/$host/modc" "modi-native/$("$aot/out/vs-aot" --translator-id)/$host/modi"; do
-  [ -x "$nstore/$t" ] || { echo "build-and-pack: $nstore/$t is missing: run toolchain/build-modc-native.vs into $nstore first" >&2; exit 1; }
-  mkdir -p "$aot/prebuilt/$(dirname "$t")" && cp -a "$nstore/$t" "$aot/prebuilt/$t"
-done
+# The module translator (PIN.md THE MODULE TRANSLATOR) is C in the engine, and that C is its ValueScript's: no pack is made
+# of an engine whose vs-modc-seed.c is not what the tree's sources compile to.
+(cd "$tree" && mkdir -p .work/modc-seed && bin/vs compile toolchain/modc-seed.vs -o .work/modc-seed/tool.wasm \
+  && src/engine/aot/out/vs-aot --host --inherit-env --dir "$PWD::/" .work/modc-seed/tool.wasm check) || { echo "build-and-pack: src/engine/aot/vs-modc-seed.c is not the C of src/engine/emit-c/modc-vs" >&2; exit 1; }
 for k in "$kernel" "${kernel%.wasm}-dev.wasm"; do if [ -f "$k" ]; then install_obj "$k" "$(basename "$k" .wasm)"; fi; done   # the dev image: `vs run` (THE INCREMENTAL RUN) loads it
 [ -f "$core" ] && install_obj "$core" core
 # THE PINNED RELEASE TOOL (toolchain/release.pin; docs/release/RELEASE-MODEL.md): bin/vs runs it from the release store
 # on vs-aot only when its object is here (VS_AOT_NO_COMPILE), else on wasmtime — John's M5 receipt
 # (docs/release/receipts/mac-20261206-1702.txt) compiled it, and the front with it, on first use. Its object is keyed by
 # the module's bytes alone (no .names beside a store blob), the key the client computes. The blob comes from the release
-# store branch (toolchain/release-store pull: $VS_RELEASE_REMOTE, else this checkout's origin), sha256-verified.
+# store branch (vs release pull: $VS_RELEASE_REMOTE, else this checkout's origin), sha256-verified.
 rpin="$tree/toolchain/release.pin"
 if [ -f "$rpin" ]; then
   rh=$(awk '$1 == "wasm" { print $2 }' "$rpin")
   rst="${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"
-  [ -f "$rst/sha256/$rh" ] || bash "$tree/toolchain/release-store" pull "$tree" "$rst" || true
+  [ -f "$rst/sha256/$rh" ] || "$tree/bin/vs" release pull || true
   rgot=""   # under set -e an absent blob made the bare $( [ -f … ] && … ) assignment end the pack (run 47827211020)
   if [ -f "$rst/sha256/$rh" ]; then rgot=$({ sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64); fi
   if [ "$rgot" = "$rh" ]; then
@@ -299,40 +297,31 @@ derive_core_variant rx+lib rx lib
 # (every front compile). Compiled once here and packed with their AOT objects so a fresh clone's first -e
 # never invokes clang.wasm.
 compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
-  local src=$1 outw=$2 label=$3 key="" kept x
+  local src=$1 outw=$2 label=$3 key="" kept="" x
   mkdir -p "$(dirname "$outw")" "$packc/pack-tools"
   # the tool as the last pack of these sources compiled it: <pstore>/pack-tools/<label>-<key>.{wasm,names,threads.wasm};
   # this run's go to $packc/pack-tools, the next pack's store once this one is through (the end of this script)
   if [ -n "$srckey" ]; then
     key="$label-$(printf 'pack-tool-v1\n%s\n%s\n%s\n' "$label" "${src#"$tree"/}" "$srckey" | sha16)"
     kept="$pstore/pack-tools/$key"
-    if [ -s "$kept.wasm" ]; then
-      echo "build-and-pack: $label from the last pack of these sources ($kept.wasm)"
-      for x in wasm names threads.wasm; do
-        if [ -f "$kept.$x" ]; then cp -a "$kept.$x" "${outw%.wasm}.$x"; cp -a "$kept.$x" "$packc/pack-tools/$key.$x"; fi
-      done
-      install_obj "$outw" "$label"
-      if [ -f "${outw%.wasm}.threads.wasm" ]; then install_obj "${outw%.wasm}.threads.wasm" "$label.threads"; fi
-      return 0
+  fi
+  if [ -n "$key" ] && [ -s "$kept.wasm" ]; then
+    echo "build-and-pack: $label from the last pack of these sources ($kept.wasm)"
+    for x in wasm names threads.wasm; do if [ -f "$kept.$x" ]; then cp -a "$kept.$x" "${outw%.wasm}.$x"; fi; done
+  else
+    echo "build-and-pack: vs compile $label ($src)"
+    if ! VS_E_SNAP=0 "$tree/bin/vs" compile "$src" -o "$outw" || [ ! -f "$outw" ]; then
+      echo "GAP: $label compile failed" | tee -a "$dest/GAPS-$host.txt"; return 1
     fi
   fi
-  echo "build-and-pack: vs compile $label ($src)"
-  if VS_E_SNAP=0 "$tree/bin/vs" compile "$src" -o "$outw"; then
-    [ -f "$outw" ] || { echo "build-and-pack: $label compile produced no wasm" >&2; return 1; }
-    if [ -n "$key" ]; then
-      for x in wasm names threads.wasm; do
-        if [ -f "${outw%.wasm}.$x" ]; then cp -a "${outw%.wasm}.$x" "$packc/pack-tools/$key.$x"; fi
-      done
-    fi
-    install_obj "$outw" "$label"
-    if [ -f "${outw%.wasm}.threads.wasm" ]; then
-      install_obj "${outw%.wasm}.threads.wasm" "$label.threads"
-    fi
-    return 0
+  if [ -n "$key" ]; then
+    for x in wasm names threads.wasm; do if [ -f "${outw%.wasm}.$x" ]; then cp -a "${outw%.wasm}.$x" "$packc/pack-tools/$key.$x"; fi; done
   fi
-  echo "build-and-pack: $label compile failed"
-  echo "GAP: $label compile failed" >> "$dest/GAPS-$host.txt"
-  return 1
+  # Every `vs -e` maps the evaluator, the first one on a fresh install in 50 ms: over this size no pack is made of it.
+  if [ "$label" = eval-any ] && [ "$(wc -c < "$outw")" -gt 24500000 ]; then echo "build-and-pack: eval-any.wasm is over 24,500,000 B: no pack" >&2; exit 1; fi
+  install_obj "$outw" "$label"
+  if [ -f "${outw%.wasm}.threads.wasm" ]; then install_obj "${outw%.wasm}.threads.wasm" "$label.threads"; fi
+  return 0
 }
 
 packc="${TMPDIR:-/tmp}/engine-prebuilt-compile-$$"
@@ -367,8 +356,11 @@ compile_tool "$tree/toolchain/eval-snap.vs" "$aot/prebuilt/eval-any/eval-snap.wa
 # trees, working directories and environments is the same bytes (MEASURED, sha256 83cf438d… twice), so their objects
 # are packed here under their content keys and the clone's snapshot build compiles nothing. The names are the
 # kick's: no .names beside instr.wasm or snap.wasm (the key of an unnamed build is the toolchain and the module).
+# which evaluator the two modules are of, written beside them: the launcher uses them with no other (vs.c snap_kick)
+snap_of() { { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi; } | cut -c1-64 > "$aot/prebuilt/eval-any/snap.of"; }
 snap_objects() {
   local d="$packc/snap-objects" ea="$aot/prebuilt/eval-any/eval-any.wasm" es="$aot/prebuilt/eval-any/eval-snap.wasm"
+  rm -f "$aot/prebuilt/eval-any/"{instr.wasm,snap.wasm,snap.dumplen,snap.of}   # an evaluator of before this pack's
   if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
     echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
   fi
@@ -386,6 +378,7 @@ snap_objects() {
       cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
       cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
       cp "$kept.dumplen" "$aot/prebuilt/eval-any/snap.dumplen"
+      snap_of "$ea"
       for x in instr.wasm snap.wasm dumplen; do cp -a "$kept.$x" "$packc/pack-tools/$skey.$x"; done
       echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
       return 0
@@ -410,6 +403,7 @@ snap_objects() {
   cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
   cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
   wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  snap_of "$ea"
   cp "$d/instr.wasm" "$packc/pack-tools/$skey.instr.wasm"
   cp "$d/snap.wasm" "$packc/pack-tools/$skey.snap.wasm"
   cp "$aot/prebuilt/eval-any/snap.dumplen" "$packc/pack-tools/$skey.dumplen"
@@ -417,6 +411,18 @@ snap_objects() {
   rm -f "$d/dump.bin"
 }
 snap_objects
+# THE EVALUATOR AS UNITS (B-25; src/engine/aot/vs-unit.c): a `vs -e` line's definitions are compiled alone and run beside it,
+# so what a clone compiles for a new function is that function. Two modules over the builder, their objects packed here.
+eval_units() {
+  local d="$packc/eval-unit"
+  rm -rf "$d" "$aot/prebuilt/eval-unit"
+  if "$out/vs-unit" pack "$tree" "$d" && install_obj "$d/evaluator.wasm" eval-unit && install_obj "$d/entry.wasm" eval-unit-entry; then
+    cp -a "$d" "$aot/prebuilt/eval-unit"
+  else
+    echo "GAP: the evaluator's units: a new function's first vs -e compiles a whole program" | tee -a "$dest/GAPS-$host.txt"
+  fi
+}
+eval_units
 # seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
 if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"
@@ -561,7 +567,10 @@ if [ -f "$hello" ]; then
   # its `vs upgrade`, no release deltas (VS_RELEASE_DELTAS=0). MEASURED 2026-12-10: the pack of cec0f2b7a38 was built
   # on a tree with both, and a fresh clone's run matched none of its objects.
   for rd in 1 0; do
-    VS_RELEASE_DELTAS=$rd VS_RUN_SESSION=0 VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" "$hello" >/dev/null || gap "fixture run (deltas $rd) failed"
+    # eve.vs, a program over eve: eve's stream and the machine code of eve's definitions are packed from what it leaves
+    for f in "$hello" "${hello%/*}/eve.vs"; do
+      VS_RELEASE_DELTAS=$rd VS_RUN_SESSION=0 VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" "$f" >/dev/null || gap "fixture run of $f (deltas $rd) failed"
+    done
     VS_RELEASE_DELTAS=$rd VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" eval "$hello" >/dev/null || gap "fixture eval (deltas $rd) failed"
   done
   set -e
@@ -672,6 +681,8 @@ harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
 harvest_dir vs-edit vs-edit
 harvest_dir vs-tools vs-tools
 harvest_dir vs-src vs-src
+mkdir -p "$aot/prebuilt/vs-hosts/eve-stream"   # the streams this run made; one half made is <key>.mint.<x>
+find "$packc/vs-hosts/eve-stream" -mindepth 1 -maxdepth 1 -type d ! -name '*.mint.*' -exec cp -a {} "$aot/prebuilt/vs-hosts/eve-stream/" \; || gap "no stream of eve's"
 # vs/compile and vs/run-fast are path-keyed (run-cache-key includes the tree path);
 # we still AOT content-keyed wasm (module.so may still match) but do not seed those
 # caches. Skip path-encoded names (%var%folders%…, %Users%…): they are not modules

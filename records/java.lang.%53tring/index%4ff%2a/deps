@@ -1,3 +1,5 @@
+java.lang.String/all-ascii?
+java.lang.String/index-of-ascii
 java.lang.String/index-of-units
 java.lang.String/needle-units
 java.lang.String/units

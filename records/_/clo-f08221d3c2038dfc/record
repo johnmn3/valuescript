@@ -1,0 +1,30 @@
+vs-record 1
+name clo-f08221d3c2038dfc
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
+module clo-f08221d3c2038dfc clo-f08221d3c2038dfc.wasm sha256:d329bba039c5a76fdaaa02e7000e8b657655b74df35b6aacc55847fe163af172 3599 kind=1 cid=clo-f08221d3c2038dfc capc=3 argc=0 arity=67
+leaf clo-f08221d3c2038dfc 0 "vs.core/rt-lng-bits"
+leaf clo-f08221d3c2038dfc 1 "seq"
+leaf clo-f08221d3c2038dfc 2 "chunked-seq?"
+leaf clo-f08221d3c2038dfc 3 "chunk-first"
+leaf clo-f08221d3c2038dfc 4 "vs.core/rt-count-raw"
+leaf clo-f08221d3c2038dfc 5 "vs.core/char-count"
+leaf clo-f08221d3c2038dfc 6 "chunk-buffer"
+leaf clo-f08221d3c2038dfc 7 "vs.core/rt-nth-ix"
+leaf clo-f08221d3c2038dfc 8 "vs.core/prog--nth--2"
+leaf clo-f08221d3c2038dfc 9 "vs.core/num-sub"
+leaf clo-f08221d3c2038dfc 10 "vs.core/num-quot"
+leaf clo-f08221d3c2038dfc 11 "vs.core/num-lt"
+leaf clo-f08221d3c2038dfc 12 "vs.core/rt-nth-door"
+leaf clo-f08221d3c2038dfc 13 "vs.core/num-even?"
+leaf clo-f08221d3c2038dfc 14 "vs.core/num-mod"
+leaf clo-f08221d3c2038dfc 15 "chunk-append"
+leaf clo-f08221d3c2038dfc 16 "chunk"
+leaf clo-f08221d3c2038dfc 17 "chunk-rest"
+leaf clo-f08221d3c2038dfc 18 "clo-a9c52edd95a5043e"
+leaf clo-f08221d3c2038dfc 19 "chunk-cons"
+leaf clo-f08221d3c2038dfc 20 "first"
+leaf clo-f08221d3c2038dfc 21 "rest"
+leaf clo-f08221d3c2038dfc 22 "cons"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

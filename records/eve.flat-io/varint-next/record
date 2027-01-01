@@ -3,7 +3,7 @@ name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d9dfe2cea4859ab13df2518288bfa0ce9c507951dec8cf477094c0f2181b2f9e 162
 module meta meta.wasm sha256:72d155047fbce960071f32096b7c2792c6ff860d37a66a65cad7ed4b9330aa25 854 kind=0
-module fn fn.wasm sha256:e5c6404397c8ad8312da5980a5d2c3dc15b414fc4bbf0ad1162c0b5a9733e1cc 1041 kind=1 arity=66
+module fn fn.wasm sha256:c1db8c274667423a5eb7fe48cf99824521c9b648f0eb68a414afb171f1a78446 2676 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,15 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-float?"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/num-int?"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-inc"
 inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat-io/varint-next" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :call "eve.flat-io/u8" [6 :var "c"] [7 :var "i'1"]] [8 :const 128]] [9 :op "inc" ["raw"] [10 :var "i'1"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i'1"]]]]]]
-cost none :callee 5
+cost cir [0 :defn "eve.flat-io/varint-next" ["c" "i"] [1 :if [2 :any "no-axiom vs.core/num-int?"] [3 :let "i'1" [4 :any "no-axiom vs.core/num-long"] [5 :loop [["i'2" [6 :var "i'1"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :call "eve.flat-io/u8" [10 :var "c"] [11 :var "i'2"]] [12 :const 128]] [13 :op "inc" ["raw"] [14 :var "i'2"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i'2"]]]]]] [18 :if [19 :any "no-axiom vs.core/num-float?"] [20 :let "i'3" [21 :any "no-axiom clojure.core/double"] [22 :loop [["i'4" [23 :var "i'3"]]] [24 :if [25 :op "<" ["raw" "raw"] [26 :call "eve.flat-io/u8" [27 :var "c"] [28 :var "i'4"]] [29 :const 128]] [30 :op "inc" ["raw"] [31 :var "i'4"]] [32 :recur [33 :op "inc" ["raw"] [34 :var "i'4"]]]]]] [35 :loop [["i'5" [36 :var "i"]]] [37 :if [38 :op "<" ["raw" "raw"] [39 :call "eve.flat-io/u8" [40 :var "c"] [41 :var "i'5"]] [42 :const 128]] [43 :op "inc" ["raw"] [44 :var "i'5"]] [45 :recur [46 :op "inc" ["raw"] [47 :var "i'5"]]]]]]]]
+cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

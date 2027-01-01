@@ -3865,7 +3865,12 @@
                       0xF3
                       -1))
                   -1)
-      (= op 77) (if (= argc 1) (if (w5-rung-type? (w5-rung-mt (call-arg node 0) env)) 0xF3 -1) -1)
+      ;; … and an x the rung does not class through THE DOUBLE DOOR, whose row is (double x)'s own (num-double): as (long x) of a
+      ;; boxed x is THE LONG BINDING EDGE. MEASURED before (pair 3d16cc8dca0cf592, one thread, a 20-round loop of (+ (* a 0.5) k), ns a
+      ;; call): a from (double x) 12,210, from a ^double parameter 13,473, from (* 1.0 x), which has the door, 920
+      (= op 77) (if (= argc 1)
+                  (if (or (w5-rung-type? (w5-rung-mt (call-arg node 0) env)) (w5-door-operand? (call-arg node 0) env)) 0xF3 -1)
+                  -1)
       (and (>= op 40) (<= op 45)) (if (= argc 1) 0xF2 -1)                  ;; a memory arm: its long, whatever its address
       (= op 46) (if (and (= argc 3) (= (w5-rung-mt (call-arg node 1) env) 0xF2) (= (w5-rung-mt (call-arg node 2) env) 0xF2)) 0xF2 -1)
       (= op 47) (if (and (= argc 2) (= (w5-rung-mt (call-arg node 1) env) 0xF2)) 0xF2 -1)
@@ -6014,8 +6019,10 @@
     (w5-op mb 0xa3)))
 (defn w5-emit-rung-todbl [mb node env]
   (let [a (call-arg node 0) c (w5-rung-mt a env)]
-    (w5-emit-rung mb a env c)
-    (if (= c 0xF2) (w5-op mb 0xb9) :ok)))
+    (if (< c 0)
+      (w5-emit-rung-dbl-door mb a env)   ;; an operand the rung does not class: THE DOUBLE DOOR
+      (do (w5-emit-rung mb a env c)
+          (if (= c 0xF2) (w5-op mb 0xb9) :ok)))))
 (defn w5-emit-rung-int-long [mb node env op]
   (w5-emit-rung mb (call-arg node 0) env 0xF2)
   (cond

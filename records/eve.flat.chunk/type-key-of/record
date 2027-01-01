@@ -2,8 +2,7 @@ vs-record 1
 name eve.flat.chunk/type-key-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-order 1
-module fn fn.wasm sha256:c9659f960e6b79f2eece6f1948250d40068789a1de1de882675564e38597befe 1305 kind=1 arity=65
+module fn fn.wasm sha256:67ac276514613f5c3c04eb030e950851f92fc7b51665c142036b513a018a9cc4 1303 kind=1 arity=65
 leaf fn 0 "getName"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "vs.core/rt-map?"
@@ -28,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/type-key-of" ["c"] [1 :let "n" [2 :call "vs.interop/invoke" [3 :var "c"] [4 :const :other]] [5 :let "i" [6 :if [7 :if [8 :any "no-axiom vs.core/rt-map?"] [9 :let "r__gdf1570656824_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1570656824_0"]]] [15 :const :other]] [16 :call "vs.interop/invoke" [17 :var "n"] [18 :const :other] [19 :const :other]] [20 :if [21 :any "no-axiom vs.core/prog--string?--1"] [22 :any "no-axiom vs.core/prog-h-jlast-index-of"] [23 :any "op interop"]]] [24 :if [25 :any "no-axiom vs.core/num-neg?"] [26 :var "n"] [27 :call "vs.interop/java-str" [28 :any "no-axiom vs.core/rt-text-subs3"] [29 :const :other] [30 :any "no-axiom vs.core/rt-text-subs2"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

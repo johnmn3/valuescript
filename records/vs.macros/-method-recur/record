@@ -1,0 +1,29 @@
+vs-record 1
+name vs.macros/-method-recur
+source src/vs/macros.vs
+span sha256:db77e2d4845ac416f635a290a89cbee7c61142085f2d9f68fabb07461786fc9e 330
+module fn fn.wasm sha256:64e24c1c4d5fe831e7f7e886ca54f327f07716018c2e31dcff0a7e0fc9a36642 1746 kind=1
+module clo-ad082202a45a9724 clo-ad082202a45a9724.wasm sha256:17e805cc54b9a8db0d5d6bdaaf6f9aecf3eab60256e58833fa6ffb150ce810ec 384 kind=1 cid=clo-ad082202a45a9724 capc=0 argc=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.form-runtime/makeList"
+leaf fn 7 "vs.macros/-method-arity-recur"
+leaf fn 8 "string?"
+leaf fn 9 "vs.macros/-list-cons"
+leaf fn 10 "clo-ad082202a45a9724"
+leaf fn 11 "make-fn-value"
+leaf fn 12 "vs.macros/-method-recur-items"
+leaf clo-ad082202a45a9724 0 "vs.macros/-fnth"
+leaf clo-ad082202a45a9724 1 "vs.form-runtime/isVector"
+inline vs.macros/-acc-from
+inline vs.macros/-make-list
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-method-recur" ["spec" "cljs"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :call "vs.macros/-fnth" [4 :var "spec"] [5 :const 1]]] [6 :let "r" [7 :call "vs.macros/-method-arity-recur" [8 :call "vs.macros/-make-list" [9 :call "vs.macros/-acc-from" [10 :var "spec"] [11 :const 1]]] [12 :var "cljs"]] [13 :if [14 :let "or__0" [15 :any "no-axiom nil?"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom string?"]]] [20 :var "r"] [21 :call "vs.macros/-list-cons" [22 :call "vs.macros/-fnth" [23 :var "spec"] [24 :const 0]] [25 :var "r"]]]] [26 :call "vs.macros/-method-recur-items" [27 :var "spec"] [28 :const 1] [29 :var "cljs"] [30 :fn []] [31 :any "op var"]]]]
+cost none :callee 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

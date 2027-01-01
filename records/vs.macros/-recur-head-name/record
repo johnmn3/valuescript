@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/-recur-head-name
+source src/vs/macros.vs
+span sha256:c3cb30f9be0e8396679eba2d362676edc13c9c5158b779d2ae4270e3fafc57fd 249
+module fn fn.wasm sha256:70013e5e07804826bafd0cdbdd57587d8deae8faf58ce12b66538ecebfe7fb88 2340 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "cljs.core"
+leaf fn 3 "vs.core"
+leaf fn 4 "go-loop"
+leaf fn 5 ""
+inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-recur-head-name" ["h"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "q" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :call "vs.macros/-val-eq" [15 :var "q"] [16 :const :other]] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :let "or__2" [21 :call "vs.macros/-val-eq" [22 :var "q"] [23 :const :other]] [24 :if [25 :var "or__2"] [26 :var "or__2"] [27 :let "or__3" [28 :call "vs.macros/-val-eq" [29 :var "q"] [30 :const :other]] [31 :if [32 :var "or__3"] [33 :var "or__3"] [34 :call "vs.macros/-val-eq" [35 :var "nm"] [36 :const :other]]]]]]]]]] [37 :var "nm"] [38 :const :other]]]] [39 :const :other]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

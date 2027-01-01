@@ -3,7 +3,7 @@ name eve.encoding/copy-of-range
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:51a450785f74d0ece137ab7499f8df52563868de72b6784f9af8d8345024619f 114
 module meta meta.wasm sha256:5603c87936e2ca2172c0240a61897b21b38a845ac30540b2429d032f20c5893f 756 kind=0
-module fn fn.wasm sha256:70ea09a59d0be0ce9fb01cadf9604e482c2446e70ca8c7e7d0f1e0077050d98c 2952 kind=1 arity=67
+module fn fn.wasm sha256:797dae122d1457ba3b81f4cdfd77351becec133442e5aed6f3df5f5adcf49043 4119 kind=1 arity=67
 leaf meta 0 "eve.encoding/copy-of-range"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,18 +22,22 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "byte-array"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "vs.core/num-double"
-leaf fn 4 "aget"
+leaf fn 2 "binary?"
+leaf fn 3 "vs.core/rt-nth-ix"
+leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "aset"
-leaf fn 6 "vs.core/rt-drop-own"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-scope-open-mark"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/rt-nth-door"
+leaf fn 13 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long :long] [:Arith :sub t2 t1 t3]] [:fn [[t0 t1 t2] [:array :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/copy-of-range" ["b" "from" "to"] [1 :let "n" [2 :op "-" ["raw" "raw"] [3 :var "to"] [4 :var "from"]] [5 :let "out" [6 :any "no-axiom clojure.core/byte-array"] [7 :any "op do"]]]]
 cost none :any 6
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

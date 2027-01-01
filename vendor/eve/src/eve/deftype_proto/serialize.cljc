@@ -549,6 +549,28 @@
   [f]
   (reset! flat-embed-fn f))
 
+;; A flat value stored in an atom reads, inside the atom, as eve.flat.freeze's
+;; frozen value: neither a flat handle nor a host collection. Two hooks,
+;; registered by eve.flat.freeze, say what it is: [handle-of bytes-of].
+(defonce ^:private stored-flat (atom nil))
+
+(defn register-stored-flat!
+  "handle-of: a stored flat value -> its flat handle, any other value -> nil.
+   bytes-of: a stored flat value or a flat handle -> the EVE bytes of its
+   content (its equal plain value's), any other value -> nil."
+  [handle-of bytes-of]
+  (reset! stored-flat [handle-of bytes-of]))
+
+(defn stored-handle
+  "The flat handle of stored flat value v; nil for any other value."
+  [v]
+  (when-let [fs @stored-flat] ((nth fs 0) v)))
+
+(defn flat-content-bytes
+  "The EVE bytes of flat value v's content; nil when v is not one."
+  [v]
+  (when-let [fs @stored-flat] ((nth fs 1) v)))
+
 ;; {:read (fn [sio block len] → the len EVE bytes of a value block)
 ;;  :write (fn [sio bytes] → a new value block's offset)}, registered by alloc
 (defonce ^:private value-block-io (atom nil))

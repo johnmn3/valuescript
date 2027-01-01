@@ -17,8 +17,13 @@
 (defn unsupported [msg] (ex-info msg {:eve/unsupported true}))
 (defn map-entry [k v] (first {k v}))
 
-(defn arraycopy [src soff dst doff len]
-  (loop [i 0] (when (< i len) (aset dst (+ doff i) (aget src (+ soff i))) (recur (inc i)))))
+(defn arraycopy
+  "The len elements of src from soff into the array dst from doff. src is an array, or a binary: a packed chunk's host
+   bytes are one here (eve.flat-io), and nth reads its byte as an array holds it, -128 to 127."
+  [src soff dst doff len]
+  (if (binary? src)
+    (loop [i 0] (when (< i len) (aset dst (+ doff i) (nth src (+ soff i))) (recur (inc i))))
+    (loop [i 0] (when (< i len) (aset dst (+ doff i) (aget src (+ soff i))) (recur (inc i))))))
 
 (defn copy-of-range [b from to]
   (let [n (- to from) out (byte-array n)]

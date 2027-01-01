@@ -1,8 +1,8 @@
 vs-record 1
 name java.util.Collections/__form5
 source src/java/util/Collections.vs
-span sha256:98f66942c07fcc593092862f2a1b778c55bdbe49b782f330f41e7924717821df 627
-module meta meta.wasm sha256:8f1479b317bf68defc92cb807123b983611e7cc7aa02bf2c3c8e98c99ce4b6d5 1512 kind=0
+span sha256:52fcba291e16f744e12bd63e3f341e090a0134bbd33e47453f96667776242b05 631
+module meta meta.wasm sha256:3fd76bae39e5fca1b7f59dac9dce7b739ada9fab8428b1fcefd5cca10a4c94ce 1512 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -43,11 +43,12 @@ leaf meta 36 "pollFirst"
 leaf meta 37 "pollLast"
 leaf meta 38 "java.util.Collections/-refuse"
 leaf meta 39 "iterator"
-leaf meta 40 "clo-2513f37b569771ce"
+leaf meta 40 "clo-9e4ab17c4ec911ba"
 leaf meta 41 "vs.core/rt-kvmap-own"
 leaf meta 42 "merge"
 leaf meta 43 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
+inline vs.interop/field
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/method-recur-form
+source src/vs/analyzer.vs
+span sha256:adcc3b31d769716e3667d5624f7e5de3f38c8598ee316a5101ffacb525400be7 154
+module fn fn.wasm sha256:26e3d9cbd924b067d83c489a93ee0cfa6e31b449cc724ef177e6600151b9a02e 546 kind=1
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "vs.macros/method-recurs"
+leaf fn 2 "string?"
+leaf fn 3 "vs.analyzer/vs-compile-error!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/method-recur-form" ["form" "start" "ns"] [1 :let "f" [2 :call "vs.macros/method-recurs" [3 :var "form"] [4 :var "start"] [5 :call "vs.analyzer/cljs-lowering?" [6 :var "ns"]]] [7 :if [8 :any "no-axiom string?"] [9 :call "vs.analyzer/vs-compile-error!" [10 :var "f"]] [11 :var "f"]]]]
+cost none :callee 5
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

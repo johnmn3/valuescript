@@ -15,6 +15,7 @@ vs.analyzer/h8-cand?
 vs.analyzer/h8-has?
 vs.analyzer/h8-kept?
 vs.analyzer/h8-no-enter?
+vs.analyzer/h8-reads-forms?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push
 vs.macros/cond-core

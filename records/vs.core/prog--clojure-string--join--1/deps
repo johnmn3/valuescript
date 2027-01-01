@@ -1,9 +1,9 @@
-vs.core/prog--first
-vs.core/prog--next
+=
 vs.core/prog--seq
+vs.core/prog--vec--1
 vs.core/prog-h-cs-acc-str
-vs.core/rt-accnew
-vs.core/rt-accpush
 vs.core/rt-nil?
-vs.core/rt-str1
+vs.core/rt-seqkind
+vs.core/rt-seqn
+vs.core/rt-str-all
 vs.macros/defn-core

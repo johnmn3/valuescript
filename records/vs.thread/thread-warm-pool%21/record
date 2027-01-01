@@ -1,0 +1,29 @@
+vs-record 1
+name vs.thread/thread-warm-pool!
+source src/vs/thread.vs
+span sha256:cb1950741af631a661f44406504405da8411a5e483fa866215b1ca51da7fa90b 81
+module meta meta.wasm sha256:ca4bf977e4b706c7d5aa04d2b528941a29c77c8b64dff2b2a332ac43772cc89d 731 kind=0
+module fn fn.wasm sha256:858e0fef800e4f2bca3b6f4b5f6f0d77870303d8c518ff64e861cbca140d038d 439 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:61aeb0c8a09bef02c0de6356f08d95b07da671a5f158b1857e7d210a91744e5d 461 kind=1 arity=65
+leaf meta 0 "vs.thread/thread-warm-pool!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-warm-pool!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.base.thread/thread-warm-pool!"
+leaf fn.1 0 "vs.base.thread/thread-warm-pool!"
+type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "delay*"]]] [[t0] [:any [:no-summary "delay*"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/thread-warm-pool!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

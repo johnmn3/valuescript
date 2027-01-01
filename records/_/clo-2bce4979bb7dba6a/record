@@ -1,0 +1,25 @@
+vs-record 1
+name clo-2bce4979bb7dba6a
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d001c848919f8887ea5779f89ae1771953c79e7eadcf4ebd3a82f0b7cc90cf54 1098
+module clo-2bce4979bb7dba6a clo-2bce4979bb7dba6a.wasm sha256:db26029682b35e11e85179e1532fe7acf8a37f62495eeb194a10c3a3b1f5c673 6048 kind=1 cid=clo-2bce4979bb7dba6a capc=4 argc=1 arity=69
+leaf clo-2bce4979bb7dba6a 0 "vs.core/rt-nth-ix"
+leaf clo-2bce4979bb7dba6a 1 "vs.core/prog--nth--2"
+leaf clo-2bce4979bb7dba6a 2 "identity"
+leaf clo-2bce4979bb7dba6a 3 "eve.flat.chunk/read-value"
+leaf clo-2bce4979bb7dba6a 4 "lookup-value"
+leaf clo-2bce4979bb7dba6a 5 "\x02:vs-lay--1363630886"
+leaf clo-2bce4979bb7dba6a 6 "vs.core/rt-slot-ref"
+leaf clo-2bce4979bb7dba6a 7 "\x02:b"
+leaf clo-2bce4979bb7dba6a 8 "vs.core/rt-field"
+leaf clo-2bce4979bb7dba6a 9 "\x02:wide?"
+leaf clo-2bce4979bb7dba6a 10 "vs.core/rt-lng-bits"
+leaf clo-2bce4979bb7dba6a 11 "binary-ubyte"
+leaf clo-2bce4979bb7dba6a 12 "vs.core/num-bnot"
+leaf clo-2bce4979bb7dba6a 13 "vs.core/rt-vec-lit"
+leaf clo-2bce4979bb7dba6a 14 "vs.core/rt-nth-door"
+leaf clo-2bce4979bb7dba6a 15 "vs.core/num-mul"
+leaf clo-2bce4979bb7dba6a 16 "vs.core/num-add"
+leaf clo-2bce4979bb7dba6a 17 "vs.core/num-long"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

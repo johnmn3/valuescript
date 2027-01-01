@@ -8,7 +8,7 @@
             [java.util.Iterator :as it]
             [java.util.NoSuchElementException]))
 
-(defn -st [this] (deref (get this :state)))
+(defn -st [this] (deref (i/field this :state)))
 (defn -cmp [st a b] (ac/-compare-with (get st :cmp) a b))
 
 (defn -sift-up
@@ -45,14 +45,14 @@
 
 (defn -offer! [this x]
   (when (nil? x) (i/throw! "java.lang.NullPointerException" nil))
-  (swap! (get this :state)
+  (swap! (i/field this :state)
          (fn [st] (let [q (get st :q) n (count q)] (assoc st :q (-sift-up st (conj q x) n x)))))
   true)
 
 (defn -remove-at!
   "removes slot k (the JDK's removeAt)"
   [this k]
-  (swap! (get this :state)
+  (swap! (i/field this :state)
          (fn [st]
            (let [q (get st :q) s (- (count q) 1)]
              (if (= s k)
@@ -77,7 +77,7 @@
 (defn -new [cmp xs]
   (doseq [x xs] (when (nil? x) (i/throw! "java.lang.NullPointerException" nil)))
   (let [st {:cmp cmp :q []}]
-    (i/new-object "java.util.PriorityQueue" {:state (atom (assoc st :q (-heapify st xs)))})))
+    (i/new-opaque "java.util.PriorityQueue" {:state (atom (assoc st :q (-heapify st xs)))})))
 
 (defn -comparator? [x]
   (or (fn? x) (and (ac/-shim? x) (ac/-has-method? x "compare") (not (ac/-has-method? x "toArray")))))
@@ -93,7 +93,7 @@
            ([] (-new nil []))
            ([x] (cond (number? x) (if (< x 1) (i/throw! "java.lang.IllegalArgumentException" nil) (-new nil []))
                       (-comparator? x) (-new x [])
-                      (= (get x :vs-type) "java.util.PriorityQueue") (-new (get (-st x) :cmp) (get (-st x) :q))
+                      (= (i/class-name-of x) "java.util.PriorityQueue") (-new (get (-st x) :cmp) (get (-st x) :q))
                       :else (-new nil (ac/-items x))))
            ([capacity cmp] (-new cmp [])))
    :methods
@@ -107,7 +107,7 @@
     "size"       (fn [this] (count (get (-st this) :q)))
     "isEmpty"    (fn [this] (empty? (get (-st this) :q)))
     "contains"   (fn [this x] (ac/-contains? (get (-st this) :q) x))
-    "clear"      (fn [this] (swap! (get this :state) (fn [st] (assoc st :q []))) nil)
+    "clear"      (fn [this] (swap! (i/field this :state) (fn [st] (assoc st :q []))) nil)
     "comparator" (fn [this] (get (-st this) :cmp))
     "toArray"    (fn ([this] (get (-st this) :q)) ([this a] (get (-st this) :q)))
     "iterator"   (fn [this] (it/-over (get (-st this) :q) (fn [x] (-remove-element! this x))))

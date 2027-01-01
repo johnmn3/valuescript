@@ -1,3 +1,4 @@
+clojure.core/double
 clojure.core/merge
 eve.host/unsigned-bit-shift-right
 eve.vec/MASK
@@ -7,7 +8,10 @@ eve.vec/read-value-block
 eve.vec/tail-offset-calc
 list
 vs.core/num-band
+vs.core/num-float?
 vs.core/num-ge
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-sub
 vs.core/num-ushr
 vs.core/num-zero?

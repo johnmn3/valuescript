@@ -1,0 +1,7 @@
+vs.analyzer/cljs-lowering?
+vs.analyzer/cljs-reify-form
+vs.analyzer/cljs-type-part
+vs.analyzer/java-reify-form
+vs.analyzer/method-recur-form
+vs.macros/and-core
+vs.macros/defn-core

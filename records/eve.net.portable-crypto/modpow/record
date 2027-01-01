@@ -3,7 +3,7 @@ name eve.net.portable-crypto/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:407d6d2631c465c61454ea870956408f2e9952130e5dd3db3c7263a6774fb15d 134
 module meta meta.wasm sha256:5cb36972a551e99bf886304b1efca92d72904c4c6d45e08bd226a1c2cf4b6774 879 kind=0
-module fn fn.wasm sha256:4769854a43ab3e5f71f9d1d9ee34b6448c414e2a0adca1150bdcf6e447c0d5cc 1739 kind=1 arity=67
+module fn fn.wasm sha256:8811981e72e9798dc1bef46cf621cde1f8b536ff36a520a41ac1d2936c4f99f6 1703 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,8 +31,8 @@ leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "vs.core/rt-count-raw"
 leaf fn 7 "vs.core/char-count"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/rt-nth-ix"
+leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/prog--nth--2"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-gt"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.portable-crypto/modpow" ["base" "exp" "n"] [1 :call "eve.net.bignum/modpow" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"] [4 :any "no-axiom vec"]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

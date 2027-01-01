@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
-span sha256:5ebb377fd918eaff9494e9bd59a538841103b35a90da992c90bfd958e7aa74a3 594
-module fn fn.wasm sha256:5c4e2e4a96b549b73673c74157ca2e1f19afb2e4872fa003795d7b72d61b7588 2666 kind=1
+span sha256:2216ad27c2a235d674ba6b4b8bdc631aef3f6d6a600d0919a0e162f7080c9880 669
+module fn fn.wasm sha256:9f3e6a96440d4f325dd3ea2022f45d7de5a6d47bb7a485d2bfe4534e2477d4c2 3086 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-str?"
@@ -27,16 +27,22 @@ leaf fn 20 "vs.core/prog-h-fmt-hex32"
 leaf fn 21 "vs.core/rt-scat"
 leaf fn 22 " {:status :ready, :val "
 leaf fn 23 "}]"
-leaf fn 24 "vs.core/rt-regex?"
-leaf fn 25 "#\""
-leaf fn 26 "\""
-leaf fn 27 "vs.core/vs-pr-str"
+leaf fn 24 "vs.core/rt-typed-kind"
+leaf fn 25 "values-equal"
+leaf fn 26 " vs-print-bare"
+leaf fn 27 "vs.core/rt-var-find"
+leaf fn 28 "vs.core/rt-call1"
+leaf fn 29 "vs.core/rt-regex?"
+leaf fn 30 "#\""
+leaf fn 31 "\""
+leaf fn 32 "vs.core/vs-pr-str"
 inline vs.core/prog-h-pr1
+inline vs.core/prog-h-print-bare
 inline vs.core/prog-h-print-reduced
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-str1"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-print1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-str?"] [6 :any "no-axiom vs.core/rt-str1"] [7 :if [8 :any "no-axiom vs.core/rt-char?"] [9 :any "no-axiom vs.core/rt-str1"] [10 :if [11 :any "no-axiom vs.core/flat-map?"] [12 :any "no-axiom vs.core/flat-map-pr"] [13 :if [14 :any "no-axiom vs.core/rt-rec-struct?"] [15 :call "vs.core/prog-h-print1" [16 :any "no-axiom vs.core/prog-h-rec-mat"]] [17 :if [18 :if [19 :any "no-axiom vs.core/prog-h-cpr-coll?"] [20 :any "no-axiom vs.core/prog-h-print-text?"] [21 :const :other]] [22 :any "no-axiom vs.core/prog-h-cpr"] [23 :if [24 :any "no-axiom vs.core/prog-h-reduced?"] [25 :any "no-axiom vs.core/prog-h-print-reduced"] [26 :any "no-axiom vs.core/prog-h-pr1"]]]]]]]]]
+cost cir [0 :defn "vs.core/prog-h-print1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-str?"] [6 :any "no-axiom vs.core/rt-str1"] [7 :if [8 :any "no-axiom vs.core/rt-char?"] [9 :any "no-axiom vs.core/rt-str1"] [10 :if [11 :any "no-axiom vs.core/flat-map?"] [12 :any "no-axiom vs.core/flat-map-pr"] [13 :if [14 :any "no-axiom vs.core/rt-rec-struct?"] [15 :call "vs.core/prog-h-print1" [16 :any "no-axiom vs.core/prog-h-rec-mat"]] [17 :if [18 :if [19 :any "no-axiom vs.core/prog-h-cpr-coll?"] [20 :any "no-axiom vs.core/prog-h-print-text?"] [21 :const :other]] [22 :any "no-axiom vs.core/prog-h-cpr"] [23 :if [24 :any "no-axiom vs.core/prog-h-reduced?"] [25 :any "no-axiom vs.core/prog-h-print-reduced"] [26 :let "b" [27 :any "no-axiom vs.core/prog-h-print-bare"] [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :any "no-axiom vs.core/prog-h-pr1"] [31 :var "b"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

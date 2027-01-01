@@ -67,10 +67,10 @@ The box was shared with other builds, so load1 is given with each figure.
 ## Requirements (fresh machine)
 
 1. A C compiler with static libc and sqlite. On Debian, `libc6-dev` and `libsqlite3-dev`.
-2. A JDK 21 or later, `javac` included, for the module compiler. Linux x86_64 or aarch64.
-3. For building the JVM shape, the Clojure CLI. Running the jar needs only `java`.
+2. Linux x86_64 or aarch64.
+3. For building the JVM shape only: a JDK 21 or later and the Clojure CLI. Running the jar needs only `java`.
 4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`.
-   This takes about 13 s. The Endive jar is fetched once and checked against its pin.
+   Nothing is fetched.
 
 Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.txt`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
 
@@ -93,19 +93,16 @@ before (an adopted front's manifest was absolute, a rebuilt one's relative, and 
 
 ## Memory: a build the kernel kills
 
-A cold first `vs dist` compiles about 1,300 C files, 8 at a time. Some of them take about 1.4 GB in `cc1`, and
-ModC's `java` takes up to about 2.9 GB. On a machine whose memory is shared with other builds, the kernel's OOM
+A cold first `vs dist` compiles about 1,300 C files, 8 at a time. Some of them take about 1.4 GB in `cc1`. On a machine whose memory is shared with other builds, the kernel's OOM
 killer can take one (walks 4 and 5). Since fdc0270c51, `vs-aot` handles this:
 
 * A `cc` that died, or whose `cc1` died (gcc's driver reports that as exit 1 with `Killed signal terminated
   program`), is compiled again alone, once, and the rest go on at half the parallelism.
-* A `javac` or ModC step that was killed runs again once. A build killed twice exits 72 and is not kept as
-  `<key>.failed`, so the next `vs` builds it again.
 * An error, or a second kill of the same file, still fails.
 * `VS_AOT_JOBS=2` lowers the parallelism up front.
 
 The test is `src/engine/aot/test/aot-retry.c`:
-`cc -Wno-format-truncation -o out/aot-retry-test test/aot-retry.c && out/aot-retry-test` (9/9 pass).
+`cc -Wno-format-truncation -o out/aot-retry-test test/aot-retry.c out/vs-modc.o && out/aot-retry-test` (6/6 pass).
 
 ## The records check
 

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.type/__form1
+source vendor/eve/src/eve/type.cljc
+span sha256:8b4a3c22a91e2a8491f97f6779a3b5101bf3b6df1a905dbc08bd181f6b27bb81 187
+order 1
+module meta meta.wasm sha256:62062f695f85dd5a3397fa5a1bf5cc5d8c5220b7444d592a350800f6faab1318 478 kind=0
+leaf meta 0 "eve.type/type-token"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

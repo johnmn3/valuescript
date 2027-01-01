@@ -28,7 +28,7 @@
  *   1. the image's native object: --so, else `vs-aot --build <image.wasm>` (vs-embed-native's rule); its sealed or
  *      unsealed symbol table: --symtab, else <image stem>.symtab
  *   2. THE BUILD: every manifest module's native object by vs-aot's cache law (vs-embed-native's rb_begin / rb_end:
- *      the resident emitter, then cc), at most --jobs cc processes at once (default 2); row `M build …`
+ *      vs-aot --build), at most --jobs of them at once (default 2); row `M build …`
  *   3. THE DLOPEN: every object opened and described; row `M dlopen …`
  *   4. --measure: every module instantiated against the image's instance, the image never started and no guest code
  *      run (no init, no form): each import resolved by vs-embed-native's §3 binder, its outcome tallied by class
@@ -40,9 +40,9 @@
  *      protocol served as vs-embed-native serves it. If the image ends before its first read point, row
  *      `B <exit> 0 0 0 0 0 before-first-read-point <trap>` and the image's exit code.
  *
- * Built beside vs-aot (it finds vs-aot, modc/ and jar.path there, as vs-embed-native does):
+ * Built beside vs-aot (it finds it there, as vs-embed-native does):
  *   cc -O2 -Wall -Wno-unused-function -Wno-unused-variable -Wno-format-truncation -rdynamic -I<aot> -I<aot>/out
- *      -I<jdk>/include -I<jdk>/include/linux -DVSEN_AOT_DIR=\"<aot>\" -o <aot>/out/vs-boot <aot>/vs-boot.c -ldl -lpthread -lm
+ *      <aot>/out/vs-modc.o -o <aot>/out/vs-boot <aot>/vs-boot.c -ldl -lpthread -lm
  * It includes vs-embed-native.c whole (its main renamed): every rule below that file's is its own, unchanged.
  */
 #define main vs_embed_native_main
@@ -172,7 +172,7 @@ static int build_all(int jobs) {
   int nin = 0, head = 0, hits = 0, built = 0, failed = 0;
   long long emit = 0, ccsum = 0, bytes = 0, t0 = now_ns();
   for (int i = 0; i <= nman; i++) {
-    /* the window is full (or the manifest done): wait for the oldest cc */
+    /* the window is full (or the manifest done): wait for the oldest build */
     while (nin == jobs || (i == nman && nin > 0)) {
       bjob_t *j = &win[head];
       char *w = rb_end(j);
@@ -346,7 +346,7 @@ static int boot_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import 
 
 int main(int argc, char **argv) {
   QUIET_TRAPS = 1;
-  if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
+
   if (argc >= 3 && !strcmp(argv[1], "--write-manifest")) return write_manifest(argv[2], argv + 3, argc - 3);
   const char *so = NULL, *symtab = NULL, *mf = NULL;
   const char *dirs[64];
@@ -373,7 +373,7 @@ int main(int argc, char **argv) {
   if (nman > MAXREC - 4096) { fprintf(stderr, "vs-boot: %d modules: past the loader's %d records\n", nman, MAXREC - 4096); return 64; }
   const char *image = argv[i];
   long long t0 = now_ns();
-  toolchain_init(argv[0]);
+  toolchain_init();
   char sop[4500];
   if (!so) {
     char *bav[] = {engine_path, "--build", (char *) image, NULL};
@@ -428,8 +428,6 @@ int main(int argc, char **argv) {
   dlopen_all();
   if (measure) {
     measure_all();
-    if (emitd_in) fclose(emitd_in);
-    if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
     return 0;
   }
   struct sigaction sa;
@@ -450,7 +448,5 @@ int main(int argc, char **argv) {
     free(t);
   }
   for (int t = 0; t < nworkers; t++) { job_t q = {.op = 3}; run_job(t + 1, &q); pthread_join(workers[t]->pt, NULL); }
-  if (emitd_in) fclose(emitd_in);
-  if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
   return image_exit < 0 ? 0 : image_exit;
 }

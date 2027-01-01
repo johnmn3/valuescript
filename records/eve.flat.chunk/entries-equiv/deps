@@ -2,6 +2,7 @@
 clojure.core/merge
 clojure.core/nth
 contains?
+eve.flat.chunk/compared
 eve.flat.chunk/equiv-any
 every?
 list

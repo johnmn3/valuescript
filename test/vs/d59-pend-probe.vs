@@ -54,4 +54,5 @@
 (let [fs (mapv (fn [k] (thread-future (fn [] (work k)))) (range w))
       cs (mapv thread-join fs)
       ok (= @ua {:n 0})]
-  (println "RESULT" "d59-pend" "ok=" ok "churn=" (reduce + 0 cs)))
+  (println "RESULT" "d59-pend" "ok=" ok "churn=" (reduce + 0 cs))
+  (when-not ok (System/exit 1)))   ; a lost or torn swap: `vs test` reads the exit code

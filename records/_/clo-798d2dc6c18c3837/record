@@ -2,7 +2,7 @@ vs-record 1
 name clo-798d2dc6c18c3837
 source src/java/util/HashMap.vs
 span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
-module clo-798d2dc6c18c3837 clo-798d2dc6c18c3837.wasm sha256:11995920300ebe1e4b0ab26b2dbeb3d66d22fcefd67b0e3869c5d3688ef60851 754 kind=1 cid=clo-798d2dc6c18c3837 capc=1 argc=0 arity=65
+module clo-798d2dc6c18c3837 clo-798d2dc6c18c3837.wasm sha256:4e79d86a196efaa4a8bc25c41c1dceb6c7da67f563508065dece28e9e47ffe74 784 kind=1 cid=clo-798d2dc6c18c3837 capc=1 argc=0 arity=65
 leaf clo-798d2dc6c18c3837 0 "\x02:state"
 leaf clo-798d2dc6c18c3837 1 "\x02:sorted"
 leaf clo-798d2dc6c18c3837 2 "\x02:cmp"
@@ -15,5 +15,6 @@ leaf clo-798d2dc6c18c3837 8 "identity"
 leaf clo-798d2dc6c18c3837 9 "atom"
 leaf clo-798d2dc6c18c3837 10 "\x02:vs-type"
 leaf clo-798d2dc6c18c3837 11 "assoc"
+leaf clo-798d2dc6c18c3837 12 "vs.core/rt-typed"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -3,7 +3,7 @@ name eve.thread-host/send!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ae79b1170d9828f204ff5c54f12a520550c2127946dfe7fb769c5af95e978712 179
 module meta meta.wasm sha256:dbcbd32345685fa3f2ad0065b8bf3cb558d03caa56fc0fc6595bda23b3525b8d 735 kind=0
-module fn fn.wasm sha256:52086519ef6d668c031ea79950fb3ac9128cd3c7fc3a59f22a9bb89832eab88e 1535 kind=1 arity=66
+module fn fn.wasm sha256:fd2302deacf40b21f55057088aa93d7c261707b2373ed513e388c948d9794eb4 1532 kind=1 arity=66
 leaf meta 0 "eve.thread-host/send!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,20 +22,21 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/rt-get-long"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "vs.core/rt-win-open"
 leaf fn 7 "vs.core/rt-win-q1"
 leaf fn 8 "vs.core/rt-win-q2"
 leaf fn 9 "\x02:queue"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 12 "eve.thread-host/window"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "mmap/add-i32!"
-leaf fn 15 "mmap/notify!"
-leaf fn 16 "vs.core/num-mul"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 13 "eve.thread-host/window"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "mmap/add-i32!"
+leaf fn 16 "mmap/notify!"
+leaf fn 17 "vs.core/num-mul"
 inline eve.thread-host/futex-of
 inline eve.thread-host/mailbox-of
 type 1 [:all [t0 t1 t2] [[:Arith :mul :long t0 t2]] [:fn [[t0 t1] :nil]]]
@@ -43,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/send!" ["addr" "msg"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -11,7 +11,8 @@
    (the wrapper suspends the program until the object answers). A WebSocket upgrade is the `ws` family's
    (upgrade-websocket, where the host announces it: a Durable Object, Node), and forward-do! hands a request to an
    object unchanged, so the object's 101 and socket reach the client through the Worker; where no host serves `ws`,
-   upgrade-websocket throws a 501.
+   upgrade-websocket throws a 501. forward-socket! answers an upgrade with another service's socket, one way, and
+   forward-url! a request with what a URL answers: a relay whose program decides and never holds the answer.
 
    SHAPES. A request is {:request-method :uri :query-string :headers {lower-case names} :body text :host/id …}; the
    Worker's bindings are not data — a handler reads a var or secret with System/getenv and a namespace through
@@ -190,6 +191,45 @@
   ([req do-binding name url headers]
    (host/forward! (:host/id req) do-binding name url headers)
    {:status 101 :headers {} :body nil}))
+
+(defn forward-socket!
+  "(forward-socket! req url headers) — answers `req`'s WebSocket upgrade with the socket `url` (http: or https:) answers an
+   upgrade with, ONE WAY: what `url` sends reaches the client; nothing of the client's — a message, a header, its query,
+   its close code — reaches `url`, and a message from the client closes the socket (1008). `headers` (a map) are the whole
+   of what the upgrade sent to `url` carries, so a credential among them is `url`'s alone: no answer and no log names it.
+   For a page that may watch what only its Worker may ask for. Returns {:status 101} — the request is answered: 101 and
+   the socket, or 502 when `url` refused or did not answer. Throws {:status 426} when req is not an upgrade, {:status 501}
+   where the host is not Cloudflare's (forward-do!'s family, :do)."
+  [req url headers]
+  (cond
+    (not (host/serves? :do))
+    (throw (ex-info "forward-socket!: no host serves it" {:status 501}))
+    (not (websocket-request? req))
+    (throw (ex-info "forward-socket!: the request is not a WebSocket upgrade" {:status 426}))
+    :else
+    (do (host/op! [:http :forward-socket (:host/id req) url headers])
+        (swap! host/-taken conj (:host/id req))
+        {:status 101 :headers {} :body nil})))
+
+(defn forward-url!
+  "(forward-url! req url opts) — answers `req` with what `url` answers a request of this method and body: the answer goes to
+   the client as it comes, none of it crossing the program, and the program is free for the next request at once — where
+   vs.host/fetch holds it until the whole answer is in, one request after another. opts:
+     :headers  a map, the whole of what the request to `url` carries (the client's own headers are not passed on), so a
+               credential among them is `url`'s alone; a redirect is not followed
+     :method   a string; the request's own when absent
+     :unset    names dropped from the answer's headers   :absent  a map set where the answer has none
+     :set      a map set over the answer's headers
+   Returns {:status 101} — the request is answered: `url`'s status and body, or 502 when it did not answer. Make it the
+   handler's last act: a platform call after it belongs to a request whose turn is over. Throws {:status 501} where the host is
+   not Cloudflare's (forward-do!'s family, :do)."
+  [req url opts]
+  (when-not (host/serves? :do)
+    (throw (ex-info "forward-url!: no host serves it" {:status 501})))
+  (host/op! [:http :forward-url (:host/id req) url (:method opts) (or (:headers opts) {})
+             {:unset (vec (:unset opts)) :absent (or (:absent opts) {}) :set (or (:set opts) {})}])
+  (swap! host/-taken conj (:host/id req))
+  {:status 101 :headers {} :body nil})
 
 ;; ── wrap-env ────────────────────────────────────────────────────────────
 

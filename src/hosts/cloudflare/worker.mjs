@@ -5,7 +5,9 @@
 // this file. Nothing is decided here (wasi.mjs): a bundle with a Durable Object is ONE program that answers as the Worker
 // (`VS_HOST` cloudflare-worker, deciding which object serves a request, forwarding with `host/do-fetch`, or handing the
 // request itself over with `host/forward!` — a WebSocket upgrade's 101 and socket come back through it unchanged) and as
-// the object. A Worker accepts no socket itself (`ws` is the object's: its sockets outlive a request and fan out by tag).
+// the object. A Worker's program is handed no socket (`ws` is the object's: its sockets outlive a request and fan out by tag); it can
+// answer an upgrade with another service's, one way (vs.cf.worker/forward-socket!, wasi.mjs relaySocket), as it can a request with
+// what a URL answers, the body never in the program (vs.cf.worker/forward-url!, relayUrl).
 import program from './program.wasm';
 import { Program, Live, bindOps, bindingOps, commonOps, envOf } from './wasi.mjs';
 export { ProgramDO } from './do.mjs';       // the Durable Object class a bundle's wrangler.toml binds, when it binds one

@@ -10,7 +10,6 @@ clojure.core/next
 clojure.core/nth
 clojure.core/seq
 first
-get
 java.util.AbstractCollection/-fn2
 java.util.AbstractCollection/-int32
 java.util.AbstractCollection/-java-equals
@@ -40,7 +39,8 @@ some
 true?
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
-vs.interop/new-object
+vs.interop/class-name-of
+vs.interop/new-opaque
 vs.interop/throw!
 vs.macros/and-core
 vs.macros/doseq-core

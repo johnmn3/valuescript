@@ -17,10 +17,11 @@
 #include <unistd.h>
 
 /* every source an output of aot/build.c is compiled from (its .c files, the .c files they #include whole, the headers,
- * the interpreter's signature list) and build.c itself; the module compiler's Java is vs-aot's own cache law's */
+ * the interpreter's signature list) and build.c itself. The module translator is here as its C, vs-modc-seed.c: its
+ * ValueScript (../emit-c/modc-vs) is that file's source, and toolchain/modc-seed.vs holds the two together */
 static const char *const ENGINE_SOURCES[] = {
   "build.c", "vs.c", "vs-aot.c", "vs-load.c", "vs-term.c", "vs-interp.c", "vs-interp.sigs", "vs-embed-native.c",
-  "vs-embed-native-mesh.c", "vs-boot.c", "sha256.h", "engine-sources.h", "vsmod.h", "vs-bridge.h", "vs-bridge-net.h",
+  "vs-embed-native-mesh.c", "vs-boot.c", "vs-unit.c", "vs-modc.c", "vs-modc.h", "vs-modc-seed.c", "sha256.h", "engine-sources.h", "vsmod.h", "vs-bridge.h", "vs-bridge-net.h",
   "vs-bridge-sql.h", "vs-term.h", "vs-module.h", "vs-caps.h",
 #ifdef _WIN32   /* the platform layer the Windows engine is also compiled from (win32/; WINDOWS-GATE.md) */
   "win32/vs_platform.h", "win32/vs_platform_win32.c", "win32/vsmod_win32_shim.c", "win32/vsmod.def",

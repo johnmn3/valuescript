@@ -3,7 +3,7 @@ name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
 module meta meta.wasm sha256:e0ce1848c13ec501d42ee07fc2a2e2babf8e5b0f6b09fee6ba021fe6d0c803b9 855 kind=0
-module fn fn.wasm sha256:b6eaf566b3dfc952d1903a77811910719fa26bb7936be46edba36f0a367d4ebf 2486 kind=1 arity=66
+module fn fn.wasm sha256:72ef6830443229d7b0b54f6a2a4bffb0217b8c822cdd54ada7ca9b5d81196bd9 3653 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,18 +27,21 @@ leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "deref"
 leaf fn 4 "byte-array"
-leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 5 "binary?"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
-leaf fn 8 "aget"
+leaf fn 7 "vs.core/rt-nth-ix"
+leaf fn 8 "vs.core/prog--nth--2"
 leaf fn 9 "aset"
-leaf fn 10 "vs.core/rt-drop-own"
-leaf fn 11 "binary"
-leaf fn 12 "vs.core/num-lt"
+leaf fn 10 "vs.core/rt-scope-open-mark"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "aget"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "binary"
+leaf fn 15 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :b] [:atom t2]]] [:fn [[t0 t1] [:any [:no-summary "binary"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat-io/buf-chunk" ["w" "n"] [1 :let "b" [2 :any "no-axiom deref"] [3 :let "out" [4 :any "no-axiom byte-array"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

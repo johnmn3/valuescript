@@ -1,0 +1,28 @@
+vs-record 1
+name eve.vec/__form69.2
+source vendor/eve/src/eve/vec.cljc
+span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 2
+module meta meta.wasm sha256:7cafc0c0da6d7a29a35d6dd9528afc42029e5e1a589d31cfaef5a3483b04306f 972 kind=0
+leaf meta 0 "eve.vec/jvm-sabvec-from-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.vec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jvm-sabvec-from-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reconstruct an EveVector from a header offset.\x0a        Backward-compat alias. coll-factory arg is ignored (registry-based)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01_coll-factory"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.vec/vec-from-header
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

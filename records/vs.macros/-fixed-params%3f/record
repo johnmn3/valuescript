@@ -1,0 +1,18 @@
+vs-record 1
+name vs.macros/-fixed-params?
+source src/vs/macros.vs
+span sha256:0dd51816f9387470ab949356f079c2c90a35d950df5feda6bceb4afb5e07c560 317
+module fn fn.wasm sha256:77478694b3a2ad1960e46ff7e7b904c24303f906b249eb80a880c1b764d6efaa 1648 kind=1
+leaf fn 0 "vs.form-runtime/isVector"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "&"
+leaf fn 5 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-fixed-params?" ["ps"] [1 :let "n" [2 :if [3 :call "vs.form-runtime/isVector" [4 :var "ps"]] [5 :call "vs.form-runtime/formCount" [6 :var "ps"]] [7 :const 0]] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :if [16 :if [17 :any "no-axiom reader-symbol?"] [18 :call "vs.macros/-val-eq" [19 :any "no-axiom reader-symbol-name"] [20 :const :other]] [21 :const :other]] [22 :const :other] [23 :recur [24 :any "no-axiom +"]]] [25 :const :other]]]]]]
+cost none :callee 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

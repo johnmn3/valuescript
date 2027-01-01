@@ -6,7 +6,7 @@ module meta meta.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b
 module meta.1 meta.1.wasm sha256:1c573ac4a5f2435bee827447322836dd136c503bcfdd4e53fa1879f27eadd5ce 1211 kind=0
 module meta.2 meta.2.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b20243ce51068f 551 kind=0
 module meta.3 meta.3.wasm sha256:ec743f8746f478132cdc2f32cb1b13e913f652e97f8d2862cc2b8035dd1d22aa 462 kind=0
-module fn fn.wasm sha256:d986890f7ed870bce4b02abe2de31efe2c89a7c345b4bce9fe34aff05bcec456 12202 kind=1 arity=71
+module fn fn.wasm sha256:3e25e57a19bf0b54e819565bfcfdecfe1ca4235b8631976d6ebd0974bd390a7c 12196 kind=1 arity=71
 leaf meta 0 "\x01vaeve.flat.chunk/defseqhandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -258,4 +258,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/defseqhandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

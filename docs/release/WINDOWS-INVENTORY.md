@@ -69,8 +69,8 @@ no execv), #10 (rename over existing).**
 ## What runs on the gate's path (`vs -e "(+ 1 2 3)"`)
 
 `vs.exe` (aot/vs.c: tree, front key, front cache, lock) → `vs-aot.exe --host … front.wasm` (cache law, tier 1/2/3) →
-`vs-load.exe module.dll` (guard window, the bridge, the guest thread). First run: tier 3 needs `java` (the Endive jar's
-emitter, ModC) and tier 2 needs `gcc`; or tier 1 is fetched from a `VS_AOT_STORE` with a `windows-x86_64.<recipe8>/module.dll`.
+`vs-load.exe module.dll` (guard window, the bridge, the guest thread). First run: tier 3 needs no other program
+(until 2026-12-25 it needed `java`: the Endive jar's emitter, ModC) and tier 2 needs `gcc`; or tier 1 is fetched from a `VS_AOT_STORE` with a `windows-x86_64.<recipe8>/module.dll`.
 Second run: tier 1, one LoadLibrary — the 50 ms target is a process spawn (vs → vs-aot → vs-load: two CreateProcess
 on Windows, where Linux has two execv) plus the front's own run.
 

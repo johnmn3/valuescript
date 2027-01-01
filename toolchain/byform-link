@@ -15,6 +15,7 @@ mkdir -p "$1" || { echo "byform-link: cannot make $1" >&2; exit 2; }
 WORK="$(cd "$1" && pwd)"; STREAM="$(cd "$2" && pwd)"
 [ -n "$WORK" ] && [ "$WORK" != / ] && [ -n "$STREAM" ] || { echo "byform-link: <work> / <stream> do not resolve" >&2; exit 2; }
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"; VS="$REPO/vs"
+[ "$VS" -ef "$HERE/.." ] || { echo "byform-link: $VS is not the checkout this script lies in: start it through one named vs (vs build makes .work/layout)" >&2; exit 2; }
 # THE TWO-TIMES STOP (prices.tsv): a `:redef` link (the macro image, probe images) is its own leg, `link-redef` — the
 # :direct pair link's `link` row stopped the CLI's own macro-image link after its VALID image (2026-11-19, receipt
 # specs/eve-surface/receipts/macro-image-links.txt)

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/le-dbl-feeds?
+source src/vs/analyzer.vs
+span sha256:4d406a6285f942c39d1c4ec7570bb29bf0a9f8ca254ff5ac4548ab43c541737d 561
+module fn fn.wasm sha256:c8ec1aceab7b48d7a9336b22510633609a211a1b78f4a53f5b6ab28da10057ef 2942 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "recur"
+leaf fn 4 "+"
+leaf fn 5 "-"
+leaf fn 6 "*"
+leaf fn 7 "inc"
+leaf fn 8 "dec"
+leaf fn 9 "vs.analyzer/le-dbl-feeds?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-double"
+inline vs.analyzer/le-dbl-name?
+inline vs.analyzer/zl-recur?
+type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[[:any [:no-summary "form-nth"]] :long t0] :long]]]
+typed 0 any,long,long>long fn$t0
+typed 1 any,long,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-dbl-feeds?" ["x" "from" "j"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/zl-recur?" [5 :var "x"]] [6 :const :other]] [7 :let "y" [8 :any "no-axiom form-nth"] [9 :if [10 :any "no-axiom form-list?"] [11 :if [12 :call "vs.analyzer/le-dbl-name?" [13 :any "no-axiom reader-symbol-name"]] [14 :const 1] [15 :const -1]] [16 :const 0]]] [17 :let "n" [18 :if [19 :let "or__0" [20 :any "no-axiom form-list?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom form-vector?"]]] [25 :any "no-axiom form-count"] [26 :const 0]] [27 :loop [["i" [28 :var "from"]] ["r" [29 :const 0]]] [30 :if [31 :any "no-axiom <"] [32 :let "c" [33 :call "vs.analyzer/le-dbl-feeds?" [34 :any "no-axiom form-nth"] [35 :const 0] [36 :var "j"]] [37 :if [38 :any "no-axiom <"] [39 :var "c"] [40 :recur [41 :any "no-axiom +"] [42 :if [43 :any "no-axiom >"] [44 :const 1] [45 :var "r"]]]]] [46 :var "r"]]]]]]
+cost none :any 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,42 @@
+vs-record 1
+name java.util.AbstractCollection/__form23
+source src/java/util/AbstractCollection.vs
+span sha256:108df869698db0e31921b3aff26dc014b6ee20b0827b9e26f5f95d26ce5e061f 1363
+module meta meta.wasm sha256:04e9597b70018dc8c94c51d625d6d73067c44e59013e786b42803167ad8a788a 1497 kind=0
+leaf meta 0 "java.util.Collection"
+leaf meta 1 "\x02:clj"
+leaf meta 2 "count"
+leaf meta 3 "clo-ca1528333b0133f2"
+leaf meta 4 "seq"
+leaf meta 5 "clo-6bb0040f02cbf490"
+leaf meta 6 "valAt"
+leaf meta 7 "clo-e0b384f1f4f7b049"
+leaf meta 8 "clo-b4fc959b6c121d78"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "containsKey"
+leaf meta 12 "clo-c4ad173e73925c46"
+leaf meta 13 "nth"
+leaf meta 14 "clo-8d2e2253e34122cc"
+leaf meta 15 "clo-46e6c8659b72d025"
+leaf meta 16 "entryAt"
+leaf meta 17 "clo-6f4e47688c4bd3fd"
+leaf meta 18 "equiv"
+leaf meta 19 "java.util.AbstractCollection/-clj-equiv"
+leaf meta 20 "make-fn-value"
+leaf meta 21 "java.util.AbstractCollection/-clj-writes"
+leaf meta 22 "lookup-value"
+leaf meta 23 "get"
+leaf meta 24 "assoc"
+leaf meta 25 "without"
+leaf meta 26 "vs.core/rt-ds-lit"
+leaf meta 27 "vs.core/rt-ds-put"
+leaf meta 28 "vs.core/rt-kvmap-ds"
+leaf meta 29 "zipmap"
+leaf meta 30 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-clj-refuse
+inline java.util.AbstractCollection/-items
+inline vs.interop/class-key
+inline vs.interop/throw!
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

@@ -1,0 +1,30 @@
+vs-record 1
+name clo-f38b4e15d45c1318
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:3ea9ce6327382a1dcd71c61727bd485e3c7e38f1144fa3ea03b4862415b0a41a 2186
+module clo-f38b4e15d45c1318 clo-f38b4e15d45c1318.wasm sha256:6dfd7dd08d1288f27ec3414ac3ff0f0f828d57730548d46414d0165e736d33a7 3139 kind=1 cid=clo-f38b4e15d45c1318 capc=2 argc=1 arity=67
+leaf clo-f38b4e15d45c1318 0 "\x02:b"
+leaf clo-f38b4e15d45c1318 1 "byte-array"
+leaf clo-f38b4e15d45c1318 2 "atom"
+leaf clo-f38b4e15d45c1318 3 "\x02:p"
+leaf clo-f38b4e15d45c1318 4 "\x02:width"
+leaf clo-f38b4e15d45c1318 5 "vs.core/rt-kvmap-own"
+leaf clo-f38b4e15d45c1318 6 "eve.flat.chunk/emit-flat-value!"
+leaf clo-f38b4e15d45c1318 7 "lookup-value"
+leaf clo-f38b4e15d45c1318 8 "eve.flat.chunk/elem-at"
+leaf clo-f38b4e15d45c1318 9 "vs.core/rt-get-door"
+leaf clo-f38b4e15d45c1318 10 "vs.core/prog--get--2"
+leaf clo-f38b4e15d45c1318 11 "deref"
+leaf clo-f38b4e15d45c1318 12 "binary?"
+leaf clo-f38b4e15d45c1318 13 "vs.core/rt-lng-bits"
+leaf clo-f38b4e15d45c1318 14 "vs.core/rt-nth-ix"
+leaf clo-f38b4e15d45c1318 15 "vs.core/prog--nth--2"
+leaf clo-f38b4e15d45c1318 16 "aset"
+leaf clo-f38b4e15d45c1318 17 "vs.core/num-lt"
+leaf clo-f38b4e15d45c1318 18 "vs.core/rt-scope-open-mark"
+leaf clo-f38b4e15d45c1318 19 "vs.core/num-double"
+leaf clo-f38b4e15d45c1318 20 "aget"
+leaf clo-f38b4e15d45c1318 21 "vs.core/rt-drop-own"
+leaf clo-f38b4e15d45c1318 22 "binary"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

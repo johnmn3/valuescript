@@ -152,6 +152,17 @@
 
 (defn starts-with? "s holds x at 0" [s x] (and (>= (count s) (count x)) (= (subs s 0 (count x)) x)))
 
+(defn checkout-of
+  "the directory whose src/, toolchain/ and records/ a build tool started for `tree` reads: `tree` itself when it holds the
+   language (`exists?` of <tree>/src/vs/core.vs), else the `vs` beside it (the atom.broker nesting: tree is <repo>/vs or a
+   directory next to it). Never the neighbour of a tree that is one itself: MEASURED 2026-12-26, a mint of a
+   tree beside another checkout named vs stamped its records against that one's sources, and its check read stale 37"
+  [tree exists?]
+  (if (exists? (str tree "/src/vs/core.vs"))
+    tree
+    (let [i (loop [i (dec (count tree))] (cond (< i 0) -1 (= (subs tree i (inc i)) "/") i :else (recur (dec i))))]
+      (str (if (<= i 0) "" (subs tree 0 i)) "/vs"))))
+
 (defn restamp-skip?
   "THE RE-STAMP's skip (vs build --land, toolchain/vs-build.vs restamp!): `check` is the records check's output, `pair16`
    the installed pair's first 16 hex -> true only when the check reads stale 0 · doubled 0 AND its RECORDS-CHECK line

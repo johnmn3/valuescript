@@ -1,33 +1,20 @@
 vs-record 1
 name vs.core/prog-h-tree-walk
 source src/vs/core.vs
-span sha256:10b84321d1767a309a03a078b037caa38b618b3adc4f0d436493e8cfa790879a 291
-module fn fn.wasm sha256:a63d37580847db47ebd97d1056d73520fa786aba85f5c8708d1e841603743de6 417 kind=1
-module clo-2e95d62c4c7b6027 clo-2e95d62c4c7b6027.wasm sha256:13272c9cb93bb0f0b63295cee73ab52c8ddf409186f56630c514e112f7392c16 1407 kind=1 cid=clo-2e95d62c4c7b6027 capc=3 argc=0
-module clo-1d4647c78601e86f clo-1d4647c78601e86f.wasm sha256:a07be81da764ec812edb15962c6234629a4ea2244b0775e5c2ddcbccd3254f4a 359 kind=1 cid=clo-1d4647c78601e86f capc=2 argc=1
-leaf fn 0 "clo-2e95d62c4c7b6027"
+span sha256:ee4bc12e33aa248a2d21db8acda50ddc68832a4b65430e0d2610651b3208fc73 215
+module fn fn.wasm sha256:091033d1dbbfb95d771f8a92811aed8b8e1042752170ec5725e9b9392ee52bc7 417 kind=1
+module clo-68ba07dd858cb086 clo-68ba07dd858cb086.wasm sha256:df33dda7396c6b53412a508393ff053fe6418312807df41b93723b05872bbbc4 793 kind=1 cid=clo-68ba07dd858cb086 capc=3 argc=0
+leaf fn 0 "clo-68ba07dd858cb086"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-2e95d62c4c7b6027 0 "vs.core/rt-call1"
-leaf clo-2e95d62c4c7b6027 1 "vs.core/rt-truthy?"
-leaf clo-2e95d62c4c7b6027 2 "clo-1d4647c78601e86f"
-leaf clo-2e95d62c4c7b6027 3 "vs.core/rt-map?"
-leaf clo-2e95d62c4c7b6027 4 "vs.core/rt-sorted?"
-leaf clo-2e95d62c4c7b6027 5 "\x02:vs-type"
-leaf clo-2e95d62c4c7b6027 6 "vs.core/rt-nil"
-leaf clo-2e95d62c4c7b6027 7 "vs.core/-c2-get3"
-leaf clo-2e95d62c4c7b6027 8 "vs.thread/AsyncIterable"
-leaf clo-2e95d62c4c7b6027 9 "values-equal"
-leaf clo-2e95d62c4c7b6027 10 "vs.core/prog-h-map-async-wasm"
-leaf clo-2e95d62c4c7b6027 11 "vs.core/prog-h-jview"
-leaf clo-2e95d62c4c7b6027 12 "vs.core/prog-h-lzhof"
-leaf clo-2e95d62c4c7b6027 13 "vs.core/prog-h-lzapplycat"
-leaf clo-2e95d62c4c7b6027 14 "vs.core/frame-create"
-leaf clo-1d4647c78601e86f 0 "vs.core/prog-h-tree-walk"
+leaf clo-68ba07dd858cb086 0 "vs.core/rt-call1"
+leaf clo-68ba07dd858cb086 1 "vs.core/rt-truthy?"
+leaf clo-68ba07dd858cb086 2 "vs.core/rt-nil"
+leaf clo-68ba07dd858cb086 3 "vs.core/prog-h-tree-next"
+leaf clo-68ba07dd858cb086 4 "vs.core/frame-create"
 inline vs.core/lazy-cell
-inline vs.core/prog--mapcat--2
-type 1 [:all [t0 t1 t2] [[:Counted t2]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-vec0"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-tree-walk" ["br" "ch" "node"] [1 :any "no-axiom vs.core/lazy-seq*"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

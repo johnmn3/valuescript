@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/le-feeds-ok?
+source src/vs/analyzer.vs
+span sha256:e8c9902549d5f78735dd207edb40de66ecdf3fb5cb08caebe06422a307ae6b86 416
+module fn fn.wasm sha256:f877ca04ba41fae5b53d7807061fa906a32c26bc7721619a8e49e08595ffc3bf 2384 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "recur"
+leaf fn 4 "vs.analyzer/le-feed-ok?"
+leaf fn 5 "vs.analyzer/le-feeds-ok?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
+inline vs.analyzer/zl-recur?
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t3]] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
+typed 0 any,long,long,any,any>any fn$t0
+typed 1 any,long,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-feeds-ok?" ["x" "from" "j" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/zl-recur?" [5 :var "x"]] [6 :const :other]] [7 :if [8 :any "no-axiom >"] [9 :call "vs.analyzer/le-feed-ok?" [10 :any "no-axiom form-nth"] [11 :var "locals"] [12 :var "ns"]] [13 :const :other]] [14 :if [15 :let "or__0" [16 :any "no-axiom form-list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom form-vector?"]]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :loop [["i" [24 :var "from"]]] [25 :if [26 :any "no-axiom <"] [27 :if [28 :call "vs.analyzer/le-feeds-ok?" [29 :any "no-axiom form-nth"] [30 :const 0] [31 :var "j"] [32 :var "locals"] [33 :var "ns"]] [34 :recur [35 :any "no-axiom +"]] [36 :const :other]] [37 :const :other]]]] [38 :const :other]]]]
+cost none :any 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

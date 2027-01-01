@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/-sort-list
 source src/java/util/Collections.vs
 span sha256:33bb88cbb42f1b9f81cd11b560622f3287be5037e3535372d57ff33c5279a2d5 170
-module fn fn.wasm sha256:e80b90f5dcd6e628da0728069e956d4877207320165c6c833a92b1a703b607e7 1887 kind=1 arity=66
+module fn fn.wasm sha256:ba555f61023238c715e600f2014d4b113dd252383e0a884318f4815d01736083 2065 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -12,26 +12,29 @@ leaf fn 5 "throw-error"
 leaf fn 6 "map?"
 leaf fn 7 "get"
 leaf fn 8 "string?"
-leaf fn 9 "vs.interop/class-name-of"
-leaf fn 10 "#"
-leaf fn 11 "set"
-leaf fn 12 "str"
-leaf fn 13 "vs.interop/-methods"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.interop/find-method*"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 23 "java.lang.UnsupportedOperationException"
-leaf fn 24 "sort"
-leaf fn 25 "vs.interop/invoke"
+leaf fn 9 "vs.core/rt-typed-kind"
+leaf fn 10 "less-than"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 "#"
+leaf fn 14 "set"
+leaf fn 15 "str"
+leaf fn 16 "vs.interop/-methods"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "contains?"
+leaf fn 20 "vs.interop/find-method*"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 26 "java.lang.UnsupportedOperationException"
+leaf fn 27 "sort"
+leaf fn 28 "vs.interop/invoke"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/-sort-list" ["l" "c"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

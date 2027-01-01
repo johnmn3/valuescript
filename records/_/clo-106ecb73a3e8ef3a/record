@@ -1,0 +1,18 @@
+vs-record 1
+name clo-106ecb73a3e8ef3a
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+module clo-106ecb73a3e8ef3a clo-106ecb73a3e8ef3a.wasm sha256:790a03350405df50aad6374e19af7c33fda7da2d94aad5760c8f6cb749d5d9c5 3501 kind=1 cid=clo-106ecb73a3e8ef3a capc=1 argc=3 arity=68
+leaf clo-106ecb73a3e8ef3a 0 "vector?"
+leaf clo-106ecb73a3e8ef3a 1 "map?"
+leaf clo-106ecb73a3e8ef3a 2 "record?"
+leaf clo-106ecb73a3e8ef3a 3 "meta"
+leaf clo-106ecb73a3e8ef3a 4 "transient"
+leaf clo-106ecb73a3e8ef3a 5 "vs.core/rt-lng-bits"
+leaf clo-106ecb73a3e8ef3a 6 "eve.deftype-proto.alloc/node-i32"
+leaf clo-106ecb73a3e8ef3a 7 "conj!"
+leaf clo-106ecb73a3e8ef3a 8 "persistent!"
+leaf clo-106ecb73a3e8ef3a 9 "conj"
+leaf clo-106ecb73a3e8ef3a 10 "vs.core/num-lt"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/MAGIC
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ea69c42d6a9ef76e5a7932b71680ae99f60154dc5db11e59a310a368bc0431f4 449
-module value value.wasm sha256:5ba0aafac649c566a2fedbad03b9bbb463558f92b7c58a14756898520c12209e 4633 kind=2
+module value value.wasm sha256:a5990035aa3b4b7d6424adf615edd12a86ec5ddad35b452a99cf0fc1fc23eb11 6616 kind=2
 module meta meta.wasm sha256:519367a83dc2e3208f7bf863d15dcee578c7049362f80c193586cc912f8656ed 969 kind=0
 leaf value 0 "eve.flat.chunk/MAGIC"
 leaf value 1 "\x02:b"
@@ -19,19 +19,22 @@ leaf value 11 "alength"
 leaf value 12 "vs.core/num-gt"
 leaf value 13 "vs.core/num-mul"
 leaf value 14 "vs.core/num-max"
-leaf value 15 "vs.core/rt-scope-open-mark"
+leaf value 15 "binary?"
 leaf value 16 "vs.core/rt-lng-bits"
-leaf value 17 "vs.core/num-double"
-leaf value 18 "aget"
+leaf value 17 "vs.core/rt-nth-ix"
+leaf value 18 "vs.core/prog--nth--2"
 leaf value 19 "aset"
 leaf value 20 "vs.core/num-lt"
-leaf value 21 "vs.core/rt-drop-own"
-leaf value 22 "vs.core/rt-reset-door"
-leaf value 23 "vs.core/prog--reset!--2"
-leaf value 24 "vs.core/num-ubyte"
-leaf value 25 "binary"
-leaf value 26 "identity"
-leaf value 27 "vs.core/rt-def-set!"
+leaf value 21 "vs.core/rt-scope-open-mark"
+leaf value 22 "vs.core/num-double"
+leaf value 23 "aget"
+leaf value 24 "vs.core/rt-drop-own"
+leaf value 25 "vs.core/rt-reset-door"
+leaf value 26 "vs.core/prog--reset!--2"
+leaf value 27 "vs.core/num-ubyte"
+leaf value 28 "binary"
+leaf value 29 "identity"
+leaf value 30 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/MAGIC"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -55,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/MAGIC" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

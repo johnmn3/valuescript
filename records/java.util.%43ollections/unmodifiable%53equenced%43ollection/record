@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/unmodifiableSequencedCollection
 source src/java/util/Collections.vs
 span sha256:acca56ef8b10acd36e612f742b5016c7be3e89a7dc9f001feab0a16fb89fc264 93
-module fn fn.wasm sha256:11db9360acf8f26102af4aa843a9d245074201721ad9dc6e02cf972c5ae5f7d4 1038 kind=1 arity=65
+module fn fn.wasm sha256:cef74a67a88a00d4e716236e3a035b49411dcb7669abe73ca1ded6cae23cf46e 1246 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -12,12 +12,16 @@ leaf fn 5 "throw-error"
 leaf fn 6 "map?"
 leaf fn 7 "get"
 leaf fn 8 "string?"
-leaf fn 9 "\x02:backing"
-leaf fn 10 "java.util.Collections$UnmodifiableList"
-leaf fn 11 "assoc"
-type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+leaf fn 9 "vs.core/rt-typed-kind"
+leaf fn 10 "less-than"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "\x02:backing"
+leaf fn 13 "java.util.Collections$UnmodifiableList"
+leaf fn 14 "assoc"
+leaf fn 15 "vs.core/rt-typed"
+type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-typed"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/unmodifiableSequencedCollection" ["c"] [1 :call "java.util.Collections/-view" [2 :const :other] [3 :var "c"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

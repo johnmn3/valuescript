@@ -264,7 +264,7 @@
      (wasm/defn ec_mm_i32 [a] (ec_box_i32 (wasm/i32-load (ec_mm_a a))))
      (wasm/defn ec_mm_i32_set [a v] (wasm/i32-store (ec_mm_a a) (wasm/i32-wrap-i64 (ec_lng v))) (ec_box_nil 0))
      ;; ec_mm_aa: the address of the one ATOMIC leg (D9, model-migration Phase 0), held to what program_runtime.vs $mm_aa
-     ;; holds the prog:mmap atomics to — a region of a foreign run (region_in_foreign_run: the run's record, no byte of the
+     ;; holds the prog:mmap atomics to — a region of a foreign run (region_window_p: the run's record, no byte of the
      ;; region read) or a page past the slab's last region (the embedder's: the doorbell is the last wasm page). Below that
      ;; and outside every run is the slab itself — the header band, a value block — and the leg traps, as eve-core's other
      ;; runtime errors do (the kernel writes no message). An aligned i32 lies in one region, so its address decides.
@@ -277,7 +277,7 @@
                       (wasm/<u a (wasm/+ (wasm/global-get HEADER_SIZE)
                                          (wasm/* (wasm/+ (wasm/global-get LAST_SOUND_REGION_SLOT) 1)
                                                  (wasm/global-get REGION_SIZE))))
-                      (wasm/zero? (region_in_foreign_run a)))
+                      (wasm/zero? (region_window_p a)))
            (wasm/unreachable))
          a))
      (wasm/defn ec_mm_store_i32 [a v] (wasm/atomic-store :i32 (ec_mm_aa a) (wasm/i32-wrap-i64 (ec_lng v))) (ec_box_nil 0))

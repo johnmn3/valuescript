@@ -1,0 +1,7 @@
+ok   both
+ok   a sibling more
+ok   the siblings the other way round
+ok   a sibling less
+ok   as it was
+RESULT: PASS
+exit 0

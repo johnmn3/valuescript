@@ -1,0 +1,8 @@
+-
+System/nanoTime
+vs.core/prog--available-processors--0
+vs.core/prog-h-pay-count
+vs.core/prog-h-pay-head
+vs.core/prog-h-pay-rule
+vs.core/rt-nil?
+vs.macros/defn-core

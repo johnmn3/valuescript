@@ -75,8 +75,8 @@
 (defn -clear [st] (-empty-state (true? (get st :sorted)) (get st :cmp)))
 
 ;; ── instances ─────────────────────────────────────────────────────────────────────────────────────────────────
-(defn -st [this] (deref (get this :state)))
-(defn -update! [this f] (swap! (get this :state) f) nil)
+(defn -st [this] (deref (i/field this :state)))
+(defn -update! [this f] (swap! (i/field this :state) f) nil)
 
 (defn -as-entries
   "the entries [k v] of a map value (a map shim, or a ValueScript map), or nil when o is no map"
@@ -89,14 +89,14 @@
 (defn -new
   "a new, empty map of class fqcn (sorted? with comparator cmp, nil for natural order)"
   [fqcn sorted? cmp]
-  (i/new-object fqcn {:state (atom (-empty-state sorted? cmp))}))
+  (i/new-opaque fqcn {:state (atom (-empty-state sorted? cmp))}))
 
 (defn -from
   "a map of class fqcn holding the entries of the map m (NullPointerException for nil)"
   [fqcn sorted? cmp m]
   (let [es (-as-entries m)]
     (when (nil? es) (i/throw! "java.lang.NullPointerException" nil))
-    (i/new-object fqcn {:state (atom (reduce (fn [st e] (-put st (first e) (second e))) (-empty-state sorted? cmp) es))})))
+    (i/new-opaque fqcn {:state (atom (reduce (fn [st e] (-put st (first e) (second e))) (-empty-state sorted? cmp) es))})))
 
 (defn -lookup
   "a map value's entry for k: a shim's containsKey / get, a ValueScript map's"
@@ -200,7 +200,7 @@
                      (reduce (fn [h e] (ac/-int32 (+ h (bit-xor (ac/-java-hash (first e)) (ac/-java-hash (second e))))))
                              0 (-entries (-st this))))
    "toString"      (fn [this] (-to-string this))
-   "clone"         (fn [this] (i/new-object (get this :vs-type) {:state (atom (-st this))}))})
+   "clone"         (fn [this] (i/new-opaque (i/class-name-of this) {:state (atom (-st this))}))})
 
 (i/register-class! "java.util.AbstractMap"
   {:super "java.lang.Object"

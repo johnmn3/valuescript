@@ -3,7 +3,7 @@ name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:33279c30db8b21f7e9da34c6e6f5817cb8fa16a47d17d94d3b7911ce9f65fff5 176
 module meta meta.wasm sha256:283877654a9817364734b409ebc65a6f73d3a907b4f322013c0aebbdc8585479 852 kind=0
-module fn fn.wasm sha256:d6742c756d4912759f19101c65d915cdf55a6092588311f9935bd4ce2cefa286 4832 kind=1 arity=65
+module fn fn.wasm sha256:c7db7345919dba3482464c253ccb789135134a623729d7abfedd394e9f8acec9 4817 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,7 +34,7 @@ leaf fn 9 "vs.core/num-double"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "aget"
 leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 13 "vs.core/rt-nth-ix"
 leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "vs.core/rt-conj-door"
 leaf fn 16 "vs.core/prog--conj!--2"
@@ -65,7 +65,8 @@ leaf fn 40 "\x02:where"
 leaf fn 41 "vs.core/rt-kvmap-own"
 leaf fn 42 "\x02:ubyte"
 leaf fn 43 "eve.net.bytes/HEX2"
-leaf fn 44 "conj!"
+leaf fn 44 "vs.core/rt-nth-door"
+leaf fn 45 "conj!"
 inline eve.encoding/bytes->hex
 inline eve.net.bytes/hex-portable
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
@@ -73,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/hex" ["b"] [1 :if [2 :any "op var"] [3 :call "eve.encoding/bytes->hex" [4 :call "eve.net.bytes/host-bytes" [5 :var "b"]]] [6 :call "eve.net.bytes/hex-portable" [7 :var "b"]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

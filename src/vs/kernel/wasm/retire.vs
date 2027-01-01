@@ -900,14 +900,14 @@
          (wasm/when (wasm/> base 0) (wasm/return base))
          ;; THE FAILED RING is sticky: no later pin retries the claim
          (wasm/when (wasm/= base (wasm/global-get RT_RING_FAILED)) (wasm/return -1))
-         (wasm/set! base (claim_region))
+         (wasm/set! base (claim_low 1))
          (wasm/when (wasm/< base 0)
            ;; publish the failure (the gate stops); a racing claimer that published a ring first wins
            (wasm/set! prev (wasm/atomic-rmw-cas :i32 (wasm/global-get RETIRE_RING_BASE_OFF) 0 (wasm/global-get RT_RING_FAILED)))
            (wasm/return (wasm/if (wasm/> prev 0) prev -1)))
          ;; publish once; a racing claimer keeps the first and drops its own
          ;; region's claim (a claimed region is never returned — the loser's
-         ;; region stays claimed and idle; claim_region has no un-claim, and
+         ;; region stays claimed and idle; claim_low has no un-claim, and
          ;; this path runs once per slab lifetime in practice). A failure
          ;; published meanwhile stands (the gate has stopped): no pin then.
          (wasm/set! prev (wasm/atomic-rmw-cas :i32 (wasm/global-get RETIRE_RING_BASE_OFF) 0 base))

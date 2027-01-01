@@ -2,5 +2,7 @@
 System/getenv
 deref
 reset!
+true?
 vs.analyzer/ksr-mode
 vs.macros/defn-core
+vs.wasm.backend/__vs-session-exec?

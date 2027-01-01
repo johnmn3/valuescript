@@ -414,7 +414,6 @@ ssize_t vs_getrandom(void *buf, size_t n);
 #define VS_CP_SEP ";"
 #define VS_DEFAULT_CC "gcc"
 #define VS_PATH_LIST_SEP ';'
-#define VS_LIBJVM "bin/server/jvm.dll"
 #define getentropy(b, n) (vs_getentropy(b, n) == (ssize_t) (n) ? 0 : -1)
 ssize_t vs_getentropy(void *buf, size_t n);
 typedef struct { const char *dli_fname; void *dli_fbase; const char *dli_sname; void *dli_saddr; } Dl_info;

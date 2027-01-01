@@ -1,8 +1,11 @@
 +
 <
 vs.core/prog-h-bin-piece
+vs.core/rt-accnew
+vs.core/rt-accpush
 vs.core/rt-bin-of
-vs.core/rt-bytes
+vs.core/rt-bytes-all
 vs.core/rt-seqat
+vs.core/rt-seqkind
 vs.core/rt-vcount
 vs.macros/defn-core

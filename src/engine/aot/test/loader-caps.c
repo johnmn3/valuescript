@@ -18,8 +18,8 @@
  * "UNRESOLVED!" — so a check tells the rule's refusal ("CAP REFUSED: …") from the binder's own.
  * Before (main 3298335813): rec_bind had no rule; checks 2, 3, 4 and 5 FAIL (UNRESOLVED!, not CAP REFUSED).
  *
- *   cc -Wno-format-truncation -I<aot> -I<aot>/out -I<jdk>/include -I<jdk>/include/linux -o <aot>/out/loader-caps-test \
- *      <aot>/test/loader-caps.c -ldl -lpthread -lm -lsqlite3 && <aot>/out/loader-caps-test
+ *   cc -Wno-format-truncation -I<aot> -I<aot>/out -o <aot>/out/loader-caps-test \
+ *      <aot>/test/loader-caps.c <aot>/out/vs-modc.o -ldl -lpthread -lm -lsqlite3 && <aot>/out/loader-caps-test
  * It prints PASS or FAIL for each check and exits 0 only when all pass.
  */
 #define main vs_embed_native_main

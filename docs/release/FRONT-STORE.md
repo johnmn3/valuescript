@@ -20,6 +20,10 @@ Gate: with java off PATH and the store populated, the first `vs -e "(+ 1 2 3)"` 
 
 ## 2. The key and the layout (vs-aot.c, quoted)
 
+(2026-12-25: the translator is VS's own, in the engine, and no step here starts Java. The toolchain id is
+`sha256("modc <VS_MODC_ID of aot/vs-modc-seed.c>\nvsmod.h <sha256 aot/vsmod.h>\nsplit 8 from 16384\n")`; the rest of the layout is as
+below.)
+
 - Module key — vs-aot.c:993–995:
   `key = sha256("toolchain:<tid>\nmodule:<sha256 front.wasm>\nnames:<sha256 front.names>\n")`
   (the `names:` line only when `<module>.names` sits beside the module — it does for the front).

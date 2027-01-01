@@ -1,5 +1,9 @@
 # A never-seen program still needs java (ModC): routing it through Track B, or the exact blocker
 
+(2026-12-25: superseded. The translator is ValueScript's own, `src/engine/emit-c/modc-vs`, carried in the engine as C; the native
+copies of the Java one this document builds, their patches and `build-modc-native.vs` are gone from the tree. They are at
+`5febf4addbf`.)
+
 Lane `bazel-grok/compiled-hosts-no-java-newprog` (compiled-hosts), cut from main `756ea9355250b4f4f73d3d0f9091dce6c3bd06a4`
 (Track B + front-store landing; `git ls-remote origin refs/heads/main` at 10:10 PM ET Nov 30 gave the same sha).
 Coordinator order, 9:57 PM ET: make the first `vs run` / `vs -e` of a NEW program on a no-JDK box reach native without

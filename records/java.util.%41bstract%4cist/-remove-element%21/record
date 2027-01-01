@@ -2,9 +2,9 @@ vs-record 1
 name java.util.AbstractList/-remove-element!
 source src/java/util/AbstractList.vs
 span sha256:69725835b9fa5a65d3e87fd77cb4c4b12e52a54b1b773144b6682fa198e37658 138
-module fn fn.wasm sha256:c0e31f60ff8d36f2c95052a3d9f3dfdd54f231dbdaa588ce3c35bb69a95b70d0 2074 kind=1 arity=66
+module fn fn.wasm sha256:edecc3909a1ffee17ca94409f8498b0f273c4dc020c9650d9f5df0454ba6299c 2104 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
+leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "deref"
 leaf fn 3 "count"
 leaf fn 4 "nth"
@@ -15,22 +15,23 @@ leaf fn 8 "str"
 leaf fn 9 "vs.interop/-methods"
 leaf fn 10 "lookup-value"
 leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "values-equal"
-leaf fn 19 "true?"
-leaf fn 20 "subvec"
-leaf fn 21 "concat"
-leaf fn 22 "vec"
-leaf fn 23 "reset!"
-leaf fn 24 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom [:vec t2]]]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+leaf fn 12 "get"
+leaf fn 13 "vs.interop/find-method*"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "values-equal"
+leaf fn 20 "true?"
+leaf fn 21 "subvec"
+leaf fn 22 "concat"
+leaf fn 23 "vec"
+leaf fn 24 "reset!"
+leaf fn 25 "vs.core/rt-drop-own"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractList/-remove-element!" ["this" "x"] [1 :let "v" [2 :call "java.util.AbstractList/-v" [3 :var "this"]] [4 :let "k" [5 :call "java.util.AbstractCollection/-index-of" [6 :var "v"] [7 :var "x"]] [8 :if [9 :any "no-axiom <"] [10 :const :other] [11 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

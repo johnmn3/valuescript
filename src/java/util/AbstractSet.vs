@@ -9,19 +9,19 @@
             [java.util.AbstractMap :as am]
             [java.util.Iterator :as it]))
 
-(defn -st [this] (deref (get this :state)))
+(defn -st [this] (deref (i/field this :state)))
 (defn -elems [this] (mapv first (am/-entries (-st this))))
 (defn -has? [this x] (not (nil? (am/-find (-st this) x))))
 
 (defn -add! [this x]
-  (if (-has? this x) false (do (swap! (get this :state) (fn [st] (am/-put st x true))) true)))
+  (if (-has? this x) false (do (swap! (i/field this :state) (fn [st] (am/-put st x true))) true)))
 (defn -remove! [this x]
-  (if (-has? this x) (do (swap! (get this :state) (fn [st] (am/-del st x))) true) false))
+  (if (-has? this x) (do (swap! (i/field this :state) (fn [st] (am/-del st x))) true) false))
 
 (defn -new
   "an empty set of class fqcn (sorted? with comparator cmp, nil for natural order)"
   [fqcn sorted? cmp]
-  (i/new-object fqcn {:state (atom (am/-empty-state sorted? cmp))}))
+  (i/new-opaque fqcn {:state (atom (am/-empty-state sorted? cmp))}))
 
 (defn -from
   "a set of class fqcn holding the elements of the collection c (NullPointerException for nil)"
@@ -50,7 +50,7 @@
    "contains"    (fn [this x] (-has? this x))
    "add"         (fn [this x] (-add! this x))
    "remove"      (fn [this x] (-remove! this x))
-   "clear"       (fn [this] (swap! (get this :state) am/-clear) nil)
+   "clear"       (fn [this] (swap! (i/field this :state) am/-clear) nil)
    "addAll"      (fn [this c] (reduce (fn [changed x] (or (-add! this x) changed)) false (ac/-items c)))
    "removeAll"   (fn [this c] (reduce (fn [changed x] (or (-remove! this x) changed)) false (ac/-items c)))
    "retainAll"   (fn [this c] (let [keep (ac/-items c)]
@@ -65,7 +65,7 @@
    "equals"      (fn [this o] (-equals this o))
    "hashCode"    (fn [this] (ac/-set-hash (-elems this)))
    "toString"    (fn [this] (ac/-to-string this (-elems this)))
-   "clone"       (fn [this] (i/new-object (get this :vs-type) {:state (atom (-st this))}))})
+   "clone"       (fn [this] (i/new-opaque (i/class-name-of this) {:state (atom (-st this))}))})
 
 (i/register-class! "java.util.AbstractSet"
   {:super "java.util.AbstractCollection"

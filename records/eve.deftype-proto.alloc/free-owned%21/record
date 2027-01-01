@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/free-owned!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0175f15d4511fe94267d213940b38dd31f5cb91e0185809b1e2519322f9b32f4 600
 module meta meta.wasm sha256:f4c1834154afdc4aadcecfb0322b10ce900c9c3dc104bf0dea1cbfed35ab51cb 1127 kind=0
-module fn fn.wasm sha256:424e4329eea8f8fdbfbacc528a9a9dc3580f48765503ba79998f6d8e1f3dec60 5305 kind=1 arity=66
+module fn fn.wasm sha256:be27e0bb6162e17b4a357b917fb836dd563f8af4e66926bf83fdf78a6e1a3fb7 5207 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/free-owned!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,8 +38,8 @@ leaf fn 12 "vs.core/rt-count-raw"
 leaf fn 13 "vs.core/char-count"
 leaf fn 14 "seq"
 leaf fn 15 "first"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/rt-nth-ix"
+leaf fn 17 "vs.core/rt-lng-bits"
 leaf fn 18 "vs.core/prog--nth--2"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "contains?"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/free-owned!" ["sio" "offs"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "log" [9 :any "no-axiom vs.core/rt-field"] [10 :any "op do"]] [11 :const nil]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

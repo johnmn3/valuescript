@@ -1,5 +1,10 @@
+alength
 java.lang.String/npe!
+java.lang.String/sioobe!
 java.nio.charset.Charset/-canonical
 java.nio.charset.Charset/-decode
+java.nio.charset.arraybytes/-array-bytes
 nil?
+str
 vs.macros/defn-core
+vs.macros/or-core

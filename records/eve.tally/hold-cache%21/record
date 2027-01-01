@@ -3,7 +3,7 @@ name eve.tally/hold-cache!
 source vendor/eve/src/eve/tally.cljc
 span sha256:62afcd08308fbd695dbc7a137f714030cae676c6bfd180c450d929015a63e4a4 750
 module meta meta.wasm sha256:4d256cc8a539cda402da38d62117a45ee8a8dd32a649649f0e82b277e4c2322f 1379 kind=0
-module fn fn.wasm sha256:1573fc67ba8ebfee6475f46ddd02599127a8f50ca733104cecbc05d39d674c14 5862 kind=1 arity=67
+module fn fn.wasm sha256:c2612d09fb821fe6ea8570505a6e2f9c7b8b372d995e9f5e640e7751c3890170 5796 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-cache!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/desc-row"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 1 "vs.core/rt-nth-ix"
+leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "number?"
 leaf fn 5 "vs.core/num-add"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/hold-cache!" ["sio" "hdr" "cache-off"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom not"] [11 :call "eve.tally/hold!" [12 :var "sio"] [13 :var "cache-off"] [14 :const :other]] [15 :const nil]]] [16 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

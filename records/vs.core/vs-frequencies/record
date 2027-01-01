@@ -4,9 +4,9 @@ source src/vs/core.vs
 span sha256:27fd8d8d937f78d1a00b952cc8d2d3b8499570367a96edcc6e8267d73ad081f4 138
 module fn fn.wasm sha256:506e08ea1cf56d3a7137d75631f4cda6d8a5531276633d043e5be60b4cb6bbdc 359 kind=1
 leaf fn 0 "vs.core/prog--frequencies--1"
-type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-frequencies" ["coll"] [1 :any "no-axiom vs.core/prog--frequencies--1"]]
 cost none :any 1
 layout none
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

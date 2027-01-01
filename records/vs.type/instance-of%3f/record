@@ -1,0 +1,19 @@
+vs-record 1
+name vs.type/instance-of?
+source src/vs/type.vs
+span sha256:97191ee3c369ca3ea9f55ea5486e44027a7ee5a35738a6a6a5e2d905a88f973c 33
+module value value.wasm sha256:1eb41b26d9ee19729737e855fe9b67cd1228261a12f9ee8f1ea7bc256a9ecf4e 506 kind=2
+module meta meta.wasm sha256:4d877fcc9976dcac2026650a94f153e5e5a5b450bb1e9966582b9a206f80aeea 488 kind=0
+leaf value 0 "vs.type/instance-of?"
+leaf value 1 "eve.type/instance-of?"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.type/instance-of?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.type/instance-of?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

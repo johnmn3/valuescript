@@ -27,9 +27,11 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    (`toolchain/vs-build.vs`, run by `bin/vs build`); no Python or bash records tool is a step of this procedure. Take
    **the dev image** — the `:redef` link of the tree's records, its `.symtab` beside it — from the landing:
    `vs build --land` ships it beside the pair (`valuescript-dev.wasm`, `.symtab`, and `.key` naming the pair and the
-   records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. Every
-   cross-form call goes through the callee's Var, so a redefinition reaches every caller. It is made once per landing and
-   shared by every lane on the box, never per change. The shipped pair stays `:direct`.
+   records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. The
+   key names the whole records tree, so run that verb again once eve's records are committed after the landing: with the
+   key of an older tree, every box links the image itself on the first program that defines a macro. Every cross-form call
+   goes through the callee's Var, so a redefinition reaches every caller. It is made once per landing and shared by every
+   lane on the box, never per change. The shipped pair stays `:direct`.
 2. **Start THE SESSION in the dev image, once:** `src/term/hosts/c/vs-embed --exec-load abi --dir <w>::/ <dev-image.wasm>
    session exec lazy session.vs` — `exec`: THE INLINER off and every fn definition's module exports `invoke.d0–d3`;
    `lazy`: the loaded-record registry names each definition's record; `--exec-load abi`: each request's records are loaded
@@ -56,7 +58,12 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    The file mint is not a lane's harvest; it is the landing's re-mint (core / universe / a family) [price:mint-file]:
    `vs build mint <vs-tree> <cwd> <work> <out-root> [--builder <wasm>] [--into-existing] [--serial] core|universe|<path>=<logical>`
    (the default builder is the shipped pair), and the eve family's is `vs build eve-mint <vs-tree>
-   toolchain/eve-closure.txt <out-root> [<work>]` on the dev image. The records tree is the shipped pair's own lineage:
+   toolchain/eve-closure.txt <out-root> [<work>]` on the dev image. **All of eve no longer fits one session**: a session
+   has 2 GB (32,768 pages), and on 2026-12-27 the one session, at 27,793 pages after its last request, ended with code
+   120 while it wrote its result; nothing in the tree was touched. Split it: `vs build eve-mint-par <vs-tree> <cwd>
+   toolchain/eve-closure.txt records <work> --root <vs-tree> --minter <sha> --groups 2 --jobs 2 [--weights <the work
+   folder of an earlier eve-mint>]`, first with `--sessions-only` [price:eve-mint-sessions], both side by side, then with `--write-only`
+   over the same work folder [price:eve-mint-write], about 900 MB of free disk. The records tree is the shipped pair's own lineage:
    every record in `records/` names its minter (its `minter` line); the tree's builder of record is the one the records
    check prints, and the pair in `src/vs/kernel/wasm/` was linked from those records. A mint into a copy is diffed
    against `records/` and exactly what changed is copied: the edited def's record, the record of any def that inlines

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/sync-jvm-touched-classes!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:329d89bb2d61052b9b759517d303bc1c7012cba63ebf20eb902b8bf66bc344b7 1037
 module meta meta.wasm sha256:9bba5c2dabedc98a020e4b3661e1a2daf12e8073aee68f4eb066c6d0467b2cf5 1266 kind=0
-module fn fn.wasm sha256:edd892d95e3d400ac3013fc8847b955305520767f96f060b435fcba7af6f8db4 13327 kind=1 arity=66
+module fn fn.wasm sha256:8e6ab863776f9befef5f5bc2b2b87c88d558c69e0ccbee453f913eb4d0b05bf6 13197 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/sync-jvm-touched-classes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,8 @@ leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/rt-nth-ix"
+leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "eve.deftype-proto.alloc/ctx-file-paths"
 leaf fn 8 "seq"
@@ -94,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/sync-jvm-touched-classes!" ["sio" "classes"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :var "sio"]] [4 :let "paths" [5 :call "eve.deftype-proto.alloc/ctx-file-paths" [6 :var "ctx"] [7 :var "classes"]] [8 :if [9 :any "no-axiom not"] [10 :any "op do"] [11 :const nil]]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

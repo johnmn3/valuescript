@@ -41,11 +41,12 @@
   (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs})
                       (if (nil? claimed) ents (assoc ents "META-INF/vs/caps.edn" (caps-edn claimed))))))
 
-;; mini.core/f -> mini.core/g -> System/getenv; mini.core/out names wasi/fd-write
+;; mini.core/f -> mini.core/g -> System/getenv; mini.core/out writes to stdout and to a file (vs.core/rt-write, spit). It
+;; named wasi/fd-write, which the kernel does not export and the host-name table refuses (u4_labels_test.vs, release_test.vs)
 (def v1-ents
   (merge (rec-ents "mini.core/g" ["System/getenv"] ["System/getenv"])
          (rec-ents "mini.core/f" ["mini.core/g"] ["mini.core/g"])
-         (rec-ents "mini.core/out" ["wasi/fd-write"] ["wasi/fd-write"])))
+         (rec-ents "mini.core/out" ["vs.core/rt-write" "spit"] ["vs.core/rt-write" "spit"])))
 (def v1-reach
   #{"wasi:cli/environment" "wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
     "wasi:cli/stdout" "wasi:cli/stderr"})

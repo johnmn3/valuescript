@@ -203,8 +203,9 @@ One 1 MiB region a thread claims on first use (`src/vs/kernel/wasm/thread_word.v
   it did before. `(vs.core/rt-ds-hits)` and `(vs.core/rt-ds-misses)` count the two on the calling thread.
 - **An address that escapes traps.** The region's first word says `FRGN`, as a scratch run's does, so a counted store,
   hold or region bind that meets one of its addresses reaches the scratch backstop (`eve.vs`). It is never freed under a
-  holder. The region is not in the allocator's foreign-region record: that record is for regions whose first word may be a
-  mapped file's byte, and this one's never is. Recording it was the first build's mistake. It put the record's test on
+  holder. The region is in neither of the allocator's records, the regions that hold no page and the foreign runs
+  among them: those are for regions whose first word may be any byte (a large text's, a work buffer's, a mapped file's), and
+  this one's never is. Recording it was the first build's mistake. It put the record's test on
   every hold and release, and closed the in-place reads of `nth` and `get` for the whole process (the receipt, §7).
 
 Who takes runs:
@@ -212,7 +213,9 @@ Who takes runs:
 - **A literal's items.** A map literal of 4 to 32 pairs, a set literal of 1 to 64 items and a vector literal of 7 to 64
   put their evaluated items in a run and build the collection from it (`rt-ds-lit`, `rt-ds-put`, then `rt-kvmap-ds`,
   `rt-setof-ds` or `rt-vec-ds`). The items were a vector no program ever saw. The run is taken after the last item is
-  evaluated, so no program code runs while it is held.
+  evaluated. Program code runs while it is held only where a key, or a set's item, is a lazy sequence: its items are
+  realized when its key is made. That code's own literals take runs above this one, and a run that a throw leaves behind is
+  given back with the next one below it.
 - **A key's leaf — the persistent scratch beyond the stats table (John, 2026-11-05).** `assoc`, `dissoc`, `get`,
   `contains?`, `conj` and `disj` need a key's canonical bytes laid out as a string leaf. The leaf is written in a run, in
   eve's shape; the map that keeps the key copies those bytes into its own node, which is the copy on escape. A key that
@@ -235,6 +238,33 @@ it. `analyzer.vs` (ac-\*) turns two or more such writes into one transient, writ
 (`core.vs` prog-h-ac-open / -step / -last), as THE LINEAR ACCUMULATOR does for a loop. The transient is an ordinary block of the open
 scope's log; its edits, its seal and what a throw leaves behind are the transients' own rules, and the tally sees nothing
 new. `m` itself is never written. An answer the program binds to a name ends the chain.
+
+### THE LOW REGIONS — bookkeeping below the data (2026-12-25)
+
+A pair's data lies in region 16 (`src/vs/toolchain/bake.vs` `interned-base`, kept from the frozen pair) and its region
+counter starts at 17, so until this change nothing wrote regions 0–15: 16 MiB of every program's memory, counted by a host
+that counts linear memory and used by nobody. Regions 1–15 now hold what the kernel claims for itself, before the memory
+grows (`src/vs/kernel/wasm/alloc.vs` `claim_low`):
+
+- **Who takes them:** each instance's EH1 region, the region free list, the readers' ring, the zero queue, the page and
+  SHA tables, the key ring, the keystream's two regions, the AES table, the crypto stage (one region), and a window
+  (`(mmap/reserve! n)`). A claim that does not fit goes on above, as before.
+- **Header cell 188 is the top T:** regions 1 to T−1 are free. The bake writes 16; a claim of k lowers T by k in one CAS
+  and takes regions T−k to T−1. T never rises, so each region is given out once and is zero when it is, as a fresh one is.
+  0 means none: a standalone kernel, whose pages start low, and a slab an older pair saved.
+- **No value lies there:** no page, no block, and not the data stack, whose bytes are leaves and number boxes. A region
+  that holds one goes above the data. THE LINK finds the string a constant names by the bytes at its address
+  (`boot.vs` `lk_leafp`), so it takes no address below region 16; region 0 is given to nobody, so that no code point is
+  an address in use.
+- **None is given back.** The region free list hands its regions to adopted pages, so a thread's EH1 region below the
+  data is marked dead at the thread's end and stays (`eh1_free`): at most the 15 MiB no program used before.
+
+**Not done: the allocator's own pages in what is left of them.** It would save another 3 MiB of a program with twelve
+of the regions in use, ten of one with five. A block there has an address between 1,114,112 and 16,842,751, which are
+ordinary numbers, and two readers judge a word by what lies at that address: the link's leaf test, and the unboxing of an
+index (`program_runtime.vs` `uzp` and the emitter's inline copy). Both are safe today for the numbers a program is likely
+to hold because nothing of that shape lies so low. It needs a link that knows its leaves by record rather than by value,
+and a proof that no raw number past 65,535 reaches an unboxing, before any page goes there.
 
 ## Operator ruling, 2026-11-21 (ET) — allocate nothing, reclaim nothing, on every pathway
 
@@ -311,7 +341,10 @@ block it logged that no holder took, so every holder that keeps a block past its
   unit's wire encode / decode made was refused and noted unknown: 29,102 blocks and ~2.5 regions a unit kept for the
   run, MEASURED on a 300-entry map's round trip), and the exact numbers (numtower.vs `nt_lit`: BIGINT, RATIO, BIGDEC,
   read by their typekey word alone, `tl_exact_num` — before, a claim gate's signature arithmetic kept ~85,000 blocks a
-  committed write, MEASURED on chat01's recorded Durable Object turns).
+  committed write, MEASURED on chat01's recorded Durable Object turns). One number box has an edge: the BIGF, the
+  compiler's reading of an integer token past a long (program_runtime.vs `int_tok`), names its BIGINT @+24, and the
+  tally reads it by the box's mark (`TALLY_BIGF_CID_HI`, 2026-12-25 — before, the reading unit's toss freed the BIGINT
+  under the literal, and `9223372036854775808` read whatever took the block).
 - **The toss frees only a kind it reads.** It never frees a raw table, an atom, a keyword, a char, a BOOL, a NIL, a var
   or a namespace: those live for the run or are kept. Leak over use-after-free (rule 12).
 - **A raw keeper counts.** An intern or cache that hands a block out again holds it for the run (`tally_permanent`: the
@@ -338,9 +371,21 @@ block it logged that no holder took, so every holder that keeps a block past its
 - **A growth that lets go of a large block runs the flush.** `rt-arr-resize!` and `rt-lmap-grow!`
   (`program_runtime.vs` `arr_big_flush`, 2026-12-19) let the old block go by the store rule, and when it was past the
   bitmap classes (over 10,240 B, class 15) they run the advancing flush, the toss's own. Nothing is freed differently:
-  the block is parked at zero and a flush two epochs on frees it. The batched toss counts parked blocks, not bytes
-  (1,024 before it flushes), and a doubling array parks few blocks and megabytes: without the flush 300 calls of a
+  the block is parked at zero and a flush two epochs on frees it. The batched toss then counted parked blocks, not
+  bytes (1,024 before it flushes), and a doubling array parks few blocks and megabytes: without the flush 300 calls of a
   100,000-element loop took 114 fresh regions (MEASURED, pair 3f989171cb966781).
+- **Large blocks ask for the flush by their bytes** (2026-12-26, `tally.vs` `tl_big_made`, called where `alloc.vs`
+  `coalesc_alloc_in_page` hands out a block). The batched gate counts parked zeros and cannot see what they hold: a long
+  array is parked as its small record, and its 983,040-B chunk is reached only by the flush. So each 8 MB of blocks over
+  10,240 B a thread takes while it has a zero waiting, its next materialized toss flushes. Nothing is freed early: each
+  entry still waits for its epoch.
+- **KNOWN LIMIT: a block over 983,040 B is never freed.** `alloc_sized` (`program_runtime.vs`) takes such a block as
+  whole regions in one claim, with no page header and so no descriptor (its regions are entered as holding no page,
+  `alloc.vs` NO_PAGE_OFF: the bytes at their bases are the block's own): no holder can be counted on it, the tally
+  answers "no block" for it, `free_sized` returns at once, and its regions stay claimed until the process ends. Long
+  arrays do not reach it (they are cut into chunks of 983,040 B). A string or a byte text over that size does, once per
+  value made. A fix needs a header for a run of regions, a descriptor in it, a free list of runs behind the epoch gate,
+  and every walk over the regions stepping over a run: work on the allocator itself, not done.
 - **A value kept under a block's identity is a side row.** With-meta's map, a promise's cell, a multimethod's state and
   a binding frame's boxes are entries of the count table under the block's key (`tally_side_put` / `tally_side_get`).
   They live exactly as long as the block: its free drops them. ML-13's registry rows remain only for a non-block key.

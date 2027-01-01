@@ -2,12 +2,32 @@ vs-record 1
 name clo-ed595d1ed32781c2
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9a71472da758ad24866bb89dcec4b7bafbaf62b8249b0f686c04d788be5ac993 972
-module clo-ed595d1ed32781c2 clo-ed595d1ed32781c2.wasm sha256:2dc072d9f0608ff0f538633fd507ba3f9707d81f74a414fddbceb007655e74f2 718 kind=1 cid=clo-ed595d1ed32781c2 capc=2 argc=0 arity=66
-leaf clo-ed595d1ed32781c2 0 "eve.flat.chunk/grown-buf"
-leaf clo-ed595d1ed32781c2 1 "identity"
-leaf clo-ed595d1ed32781c2 2 "clo-8bda8ccd4608391a"
-leaf clo-ed595d1ed32781c2 3 "subvec"
-leaf clo-ed595d1ed32781c2 4 "eve.flat.chunk/write-offsets-node!"
-leaf clo-ed595d1ed32781c2 5 "eve.flat.chunk/finish-append"
-layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+module clo-ed595d1ed32781c2 clo-ed595d1ed32781c2.wasm sha256:38a64f90baddd69b927c7fe8f01661f397facb8e9765fe3462ef724f80430493 1759 kind=1 cid=clo-ed595d1ed32781c2 capc=2 argc=0 arity=66
+leaf clo-ed595d1ed32781c2 0 "\x02:vs-lay--1363630886"
+leaf clo-ed595d1ed32781c2 1 "vs.core/rt-slot-ref"
+leaf clo-ed595d1ed32781c2 2 "\x02:vs-lay-910311519"
+leaf clo-ed595d1ed32781c2 3 "\x02:bs"
+leaf clo-ed595d1ed32781c2 4 "vs.core/rt-field2"
+leaf clo-ed595d1ed32781c2 5 "\x02:wide?"
+leaf clo-ed595d1ed32781c2 6 "vs.core/rt-field"
+leaf clo-ed595d1ed32781c2 7 "\x02:b"
+leaf clo-ed595d1ed32781c2 8 "byte-array"
+leaf clo-ed595d1ed32781c2 9 "atom"
+leaf clo-ed595d1ed32781c2 10 "\x02:p"
+leaf clo-ed595d1ed32781c2 11 "\x02:width"
+leaf clo-ed595d1ed32781c2 12 "vs.core/rt-lng-bits"
+leaf clo-ed595d1ed32781c2 13 "vs.core/rt-kvmap-own"
+leaf clo-ed595d1ed32781c2 14 "[B"
+leaf clo-ed595d1ed32781c2 15 "vs.interop/for-name"
+leaf clo-ed595d1ed32781c2 16 "vs.interop/instance-of?"
+leaf clo-ed595d1ed32781c2 17 "alength"
+leaf clo-ed595d1ed32781c2 18 "vs.core/char-count"
+leaf clo-ed595d1ed32781c2 19 "vs.core/num-ulong"
+leaf clo-ed595d1ed32781c2 20 "eve.flat-io/buf-bytes"
+leaf clo-ed595d1ed32781c2 21 "identity"
+leaf clo-ed595d1ed32781c2 22 "clo-8bda8ccd4608391a"
+leaf clo-ed595d1ed32781c2 23 "subvec"
+leaf clo-ed595d1ed32781c2 24 "eve.flat.chunk/write-offsets-node!"
+leaf clo-ed595d1ed32781c2 25 "eve.flat.chunk/finish-append"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

@@ -10,7 +10,8 @@
  *   fetch.sh:  in a dev tree (.git) with a stale pin -> says the prebuilt engine is STALE, with the hint, and downloads
  *              nothing (no cache directory is made); with the tree's key -> quiet, goes on to the download (which fails
  *              here, offline: "could not download"); a RELEASE INSTALL (the same tree without .git) -> never checks,
- *              goes on to the download.
+ *              goes on to the download; `check` with another pack pinned and no download to be had -> the engine that
+ *              stands stays (until 2026-12-26 it was removed first).
  *
  *   cc -o /tmp/pin-engine-key <aot>/test/pin-engine-key.c && /tmp/pin-engine-key <tree-root>   (exit 0 = PASS)
  * Needs git, bash and the host's own sha256 tool; no network (the download target is a closed local port).
@@ -141,6 +142,12 @@ int main(int argc, char **argv) {
   st = shr("cd %s-rel && %s bash toolchain/engine-prebuilt/fetch.sh %s-rel > %s 2>&1", dir, e, dir, out);
   o = slurp(out);
   check(rc(st) == 1 && !strstr(o, "STALE") && strstr(o, "could not download"), "fetch.sh: a release install (no .git) -> never checks, goes on to the download", o);
+
+  sh("mkdir -p %s-rel/src/engine/aot/out && cd %s-rel/src/engine/aot/out && printf '#!/bin/sh\\n' > vs && chmod +x vs && echo 02 > pin.unpacked", dir, dir);
+  st = shr("cd %s-rel && %s bash toolchain/engine-prebuilt/fetch.sh %s-rel check > %s 2>&1", dir, e, dir, out);
+  o = slurp(out);
+  check(rc(st) == 1 && strstr(o, "names a new") && strstr(o, "could not download") && shr("test -x %s-rel/src/engine/aot/out/vs", dir) == 0,
+        "fetch.sh check: another pack is pinned and cannot be downloaded -> the engine that stands stays", o);
 
   shr("rm -rf %s %s-rel %s", dir, dir, out);
   printf("pin-engine-key: %s\n", fails ? "FAIL" : "PASS");

@@ -8,9 +8,8 @@
          build <vs> <app.vs> <out-dir> [--lib <lib.jar>]…
          the app's directory is the working directory (its deps.edn, when present, resolved by `clojure -Spath` into
          VS_CLJ_ROOTS); <out-dir> absent or empty. Writes <out-dir>/app/<name>.wasm and .names (vs compile), the
-         module's universal C <out-dir>/cache/<key>/c (vs-aot --build: emitted once on this machine, where the JVM
-         toolchain is), the launcher <out-dir>/bin/<name> (vs-aot, its INSTALLED APP mode) and bin/vs-load, the
-         toolchain id's inputs <out-dir>/toolchain/ (vsmod.h, ModC.java, the Endive patch, pins.sha256),
+         module's universal C <out-dir>/cache/<key>/c (vs-aot --build: emitted once on this machine), the launcher <out-dir>/bin/<name> (vs-aot, its INSTALLED APP mode) and bin/vs-load, the
+         toolchain id's input <out-dir>/toolchain/ (vsmod.h),
          app/META-INF/vs/caps.edn (build-proof/prove-module!), lib/<jar>, INSTALL.edn, then <out-dir>.tar.gz. The
          native object built here ships too, at <out-dir>/toolchain/aot/prebuilt/<key>/<host>/module.so (the
          launcher's in-place prebuilt, vs.toolchain.install-objs), so the first run on this host and toolchain
@@ -25,7 +24,7 @@
          re-proves (release/prove-jar) to INSTALL.edn's caps for it, within the module's proven caps.
 
    On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
-   (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
+   (vs-aot tier 2) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
    prove-module!, release/prove-jar (a lib jar is re-proven, never taken on its caps.edn: release-model G8),
    sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
@@ -68,11 +67,9 @@
 
 (defn- aot-dir [vs] (str vs "/src/engine/aot"))
 
-;; the toolchain id's inputs (vs-aot.c toolchain_id, pin_of, encoding_patch), relative to the spike directory: the
-;; installer keeps the same layout under toolchain/, so VS_AOT_DIR=<I>/toolchain/aot gives the same id
-(def ^:private tc-inputs
-  ["aot/vsmod.h" "emit-c/spike/modc/ModC.java" "endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java"
-   "pins.sha256"])
+;; the toolchain id's inputs that are files (vs-aot.c toolchain_id; the translator's id is vs-aot's own), relative to the
+;; engine's directory: the installer keeps the same layout under toolchain/, so VS_AOT_DIR=<I>/toolchain/aot gives the same id
+(def ^:private tc-inputs ["aot/vsmod.h"])
 
 (defn- edn-set [s] (str "#{" (str/join " " (map pr-str (sort s))) "}"))
 

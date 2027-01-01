@@ -3,7 +3,7 @@ name eve.net.bignum/modinv-odd
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:d3e77b14b17d5011d2528ae4a09074255747e570f86815d328e851c1dc282d19 594
 module meta meta.wasm sha256:19b2d3b51bbc9a2c74dd79de0022b64a48afd086907457ec3a02812c397ade1a 848 kind=0
-module fn fn.wasm sha256:ed68c68f0a0514b53c6840cef1da628d18a39036c0965b9ec5752419bcbc747c 19468 kind=1 arity=66
+module fn fn.wasm sha256:b351af5ce456f322de229b3e57fa67a2e4611981e390bccf009df540c148f08f 19042 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-odd"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/rt-nth-ix"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/rt-same?"
 leaf fn 6 "vs.core/num-lt"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/modinv-odd" ["a" "p"] [1 :let "a'1" [2 :call "eve.net.bignum/mod-limbs" [3 :var "a"] [4 :var "p"]] [5 :if [6 :any "no-axiom empty?"] [7 :const nil] [8 :loop [["u" [9 :var "a'1"]] ["v" [10 :var "p"]] ["x1" [11 :any "vector-items"]] ["x2" [12 :op "vector" []]]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :var "x1"] [16 :if [17 :any "no-axiom vs.core/num-equals"] [18 :var "x2"] [19 :if [20 :call "eve.net.bignum/odd?*" [21 :var "u"]] [22 :if [23 :call "eve.net.bignum/odd?*" [24 :var "v"]] [25 :if [26 :any "no-axiom vs.core/num-neg?"] [27 :recur [28 :var "u"] [29 :call "eve.net.bignum/sub" [30 :var "v"] [31 :var "u"]] [32 :var "x1"] [33 :call "eve.net.bignum/sub-mod" [34 :var "x2"] [35 :var "x1"] [36 :var "p"]]] [37 :recur [38 :call "eve.net.bignum/sub" [39 :var "u"] [40 :var "v"]] [41 :var "v"] [42 :call "eve.net.bignum/sub-mod" [43 :var "x1"] [44 :var "x2"] [45 :var "p"]] [46 :var "x2"]]] [47 :recur [48 :var "u"] [49 :call "eve.net.bignum/shr1" [50 :var "v"]] [51 :var "x1"] [52 :call "eve.net.bignum/half-mod" [53 :var "x2"] [54 :var "p"]]]] [55 :recur [56 :call "eve.net.bignum/shr1" [57 :var "u"]] [58 :var "v"] [59 :call "eve.net.bignum/half-mod" [60 :var "x1"] [61 :var "p"]] [62 :var "x2"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-33a9dfb006bf23c7
+source src/java/util/AbstractSet.vs
+span sha256:1b83e321a9d6359a43c8cd3ae6c8b115349a449a4905213173ae4cee1ec34511 1570
+module clo-33a9dfb006bf23c7 clo-33a9dfb006bf23c7.wasm sha256:6ebccc33b44ba98c3f8e3aa354a17bd3495bbf9a84f4580fac5a5f205482da9c 647 kind=1 cid=clo-33a9dfb006bf23c7 capc=0 argc=1 arity=65
+leaf clo-33a9dfb006bf23c7 0 "vs.interop/class-name-of"
+leaf clo-33a9dfb006bf23c7 1 "\x02:state"
+leaf clo-33a9dfb006bf23c7 2 "vs.core/-c2-get3"
+leaf clo-33a9dfb006bf23c7 3 "deref"
+leaf clo-33a9dfb006bf23c7 4 "atom"
+leaf clo-33a9dfb006bf23c7 5 "vs.core/rt-kvmap-own"
+leaf clo-33a9dfb006bf23c7 6 "\x02:vs-type"
+leaf clo-33a9dfb006bf23c7 7 "assoc"
+leaf clo-33a9dfb006bf23c7 8 "vs.core/rt-typed"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

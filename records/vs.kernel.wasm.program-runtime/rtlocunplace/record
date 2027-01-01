@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtlocunplace
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:be4a652c7f9eabeafa1c469500c15cf288396a1b3d095fd007c5f8a1366e3b0e 163
-module kbody k1.body sha256:979a721d724ad9bcf32708f8195c2dbdc8244a7c9198932cf57145990362a834 21 mode=k1
+module kbody k1.body sha256:42b15a5d97b3cee09ac7c2e9a136c078b97ca6a8f413f1a407ea464ca3576ce6 21 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.analyzer/rt-loc-unplace"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

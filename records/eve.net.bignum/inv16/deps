@@ -3,6 +3,8 @@ eve.net.bignum/BASE
 list
 vs.core/num-equals
 vs.core/num-inc
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-mod
 vs.core/num-mul
 vs.core/num-sub

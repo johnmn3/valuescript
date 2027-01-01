@@ -234,6 +234,61 @@ export async function toEvent(id, request, keep) {
   return ev;
 }
 
+// `http forward-socket`: a client's WebSocket upgrade answered by one this Worker makes to `url`, ONE WAY: what `url` sends
+// reaches the client, and nothing of the client's reaches `url`. The upgrade sent there carries `headers`, the program's
+// word, and no header, query or body of the client's request. A message from the client closes both ends (1008), so a
+// public page can hold a socket its Worker opened with a credential without its visitors speaking on it. The close of
+// either end closes the other; a client's close code and reason stay here (`url` sees 1000). Anything but an accepted
+// upgrade is an error answer of ours, never `url`'s own response: 426 the client asked for no upgrade, 502 `url` did not
+// answer, or answered another status (named; its body and headers are not passed on).
+const plainAnswer = (status, why) => new Response(why + '\n', { status, headers: { 'content-type': 'text/plain' } });
+async function relaySocket(request, url, headers) {
+  if (!request || (request.headers.get('upgrade') || '').toLowerCase() !== 'websocket') return plainAnswer(426, 'forward-socket: the request is not a WebSocket upgrade');
+  let h, up;                                                         // no answer and no log names a header's value
+  try { h = new Headers(headers || {}); h.set('upgrade', 'websocket'); } catch (_) { return plainAnswer(500, 'forward-socket: a header is not one'); }
+  try {
+    const r = await fetch(url, { headers: h, redirect: 'manual' });  // followed, a redirect would carry the headers elsewhere
+    up = r.webSocket;
+    if (!up) { if (r.body) r.body.cancel().catch(() => {}); return plainAnswer(502, `forward-socket: the upgrade was answered ${r.status}`); }
+  } catch (_) { return plainAnswer(502, 'forward-socket: no answer'); }
+  const [theirs, ours] = Object.values(new WebSocketPair());
+  let open = true;
+  const shut = (ws, code, reason) => { try { ws.close(code, reason); } catch (_) {} };
+  const end = (code, reason) => {
+    if (!open) return;
+    open = false;
+    shut(ours, code >= 1000 && ![1005, 1006, 1015].includes(code) ? code : 1011, reason);   // those three are read, never sent
+    shut(up, 1000, '');
+  };
+  if ('binaryType' in up) up.binaryType = 'arraybuffer';             // a binary message goes on as its bytes
+  up.addEventListener('message', (m) => { try { ours.send(m.data); } catch (_) { end(1011, ''); } });
+  up.addEventListener('close', (c) => end(c.code, c.reason));
+  up.addEventListener('error', () => end(1011, ''));
+  ours.addEventListener('message', () => end(1008, 'this socket takes no messages'));
+  ours.addEventListener('close', () => end(1000, ''));
+  ours.addEventListener('error', () => end(1011, ''));
+  ours.accept(); up.accept();
+  return new Response(null, { status: 101, webSocket: theirs });
+}
+
+// `http forward-url`: a client's request answered by what `url` answers a request the program describes. `headers` are the
+// whole of what that request carries, so a credential among them goes to `url` alone; the body is the client's, as the bytes
+// it sent; a redirect is not followed. The answer goes to the client as it comes, its body never read here: `change` is what
+// the program wants of its headers — {unset: [name …], absent: {name: value} set where the answer has none, set: {name: value}}.
+// No answer from `url` is a 502 of ours, with the same headers set.
+async function relayUrl(bytes, url, method, headers, change) {
+  const { unset = [], absent = {}, set = {} } = change || {}, hasBody = !['GET', 'HEAD'].includes(method);
+  const dress = (r) => {
+    const h = new Headers(r.headers);
+    for (const k of unset) h.delete(k);
+    for (const [k, v] of Object.entries(absent)) if (!h.has(k)) h.set(k, v);
+    for (const [k, v] of Object.entries(set)) h.set(k, v);
+    return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  };
+  try { return dress(await fetch(url, { method, headers: headers || {}, body: hasBody ? bytes : undefined, redirect: 'manual' })); }
+  catch (_) { return dress(plainAnswer(502, 'forward-url: no answer')); }   // no answer and no log names a header's value
+}
+
 // One live program behind a `fetch`: a request becomes an `http` event for it, its `respond` op answers the request. A
 // program that traps or exits is dropped: the requests waiting on it are answered 500 with a body naming why, and the
 // next request starts a fresh one. `make(env, ops)` builds a Program (not started) whose op table includes `ops`.
@@ -293,6 +348,20 @@ export class Live {
           req = new Request(url || r.url, { method: r.method, headers: h, body: hasBody ? e.bytes : undefined });
         } else if (url) req = new Request(url, r);
         e.resolve(ns.get(ns.idFromName(name)).fetch(req).catch((err) => new Response(`forward: ${err && err.message || err}\n`, { status: 502 })));
+      },
+      // `http forward-socket id url headers` (vs.cf.worker/forward-socket!): the WebSocket upgrade `id` answered by the
+      // socket `url` answers an upgrade with, one way (relaySocket)
+      'forward-socket'(rid, id, url, headers) {
+        const e = pending.get(id); if (!e) return;
+        pending.delete(id);
+        e.resolve(relaySocket(e.request, url, headers));
+      },
+      // `http forward-url id url method headers change` (vs.cf.worker/forward-url!): the request `id` answered by what
+      // `url` answers (relayUrl). The program's turn ends here, not when `url` answers: nothing waits in line behind it
+      'forward-url'(rid, id, url, method, headers, change) {
+        const e = pending.get(id); if (!e) return;
+        pending.delete(id);
+        e.resolve({ later: relayUrl(e.bytes, url, method || (e.request && e.request.method) || 'GET', headers, change) });
       } } });
     p.pending = pending; this.instantiations++;
     p.start().then((code) => {
@@ -308,7 +377,9 @@ export class Live {
   // belongs to the request whose turn starts it, and workerd cancels it once that request's response is done; the program
   // answers one event after another, so with two requests in flight the second's call was started in the first's turn and
   // cancelled with it — MEASURED in local workerd: the chat page's parallel jspi.js / dom.js, one 200, the other "the
-  // Worker's code had hung" 500. The order of delivery is all this changes: the program decides every answer.
+  // Worker's code had hung" 500. The order of delivery is all this changes: the program decides every answer. A request
+  // the program forwards to a URL (`http forward-url`) leaves the program at once: its call was started in its own turn, and
+  // the wrapper alone awaits it, so any number of them overlap.
   fetch(request, env, ctx) {
     const turn = this.take(request, env);
     if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(turn.catch(() => {}));   // THE TURN'S LIFE, above
@@ -316,7 +387,8 @@ export class Live {
   }
   async take(request, env) {
     const id = ++this.nextId, keep = {}, event = await toEvent(id, request, keep);
-    return this.turnOf(id, event, env, { request, bytes: keep.bytes });
+    const r = await this.turnOf(id, event, env, { request, bytes: keep.bytes });
+    return r.later ? this.shown(await r.later, env, r.program) : r;   // the turn is over; the answer comes when `url` gives it (http forward-url)
   }
   // a platform event that is not a request — a socket's message or close (do.mjs) — as ONE turn like a request's: the
   // event carries the turn's id, and the program ends the turn with a respond of that id (vs.host next-request does).
@@ -385,6 +457,10 @@ export class Live {
     const p = this.program, response = new Promise((resolve) => p.pending.set(id, { resolve, request: src && src.request, bytes: src && src.bytes }));
     p.deliver(event);
     const r = await response;
+    if (r.later) return { later: r.later, program: p };
+    return this.shown(r, env, p);
+  }
+  shown(r, env, p) {
     if (r.status === 101 || r.webSocket) return r;                // an accepted socket (ws accept, an object's forwarded 101): as it is
     const out = new Response(r.body, r);
     if (env && env.VS_HOST_DEBUG === '1') {

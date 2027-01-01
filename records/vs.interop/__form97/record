@@ -1,0 +1,13 @@
+vs-record 1
+name vs.interop/__form97
+source src/vs/interop.vs
+span sha256:d8c8df15547ef0bb51046674f34f9cf5e246dc11fec9977cfcb53992ea9765a0 203
+module meta meta.wasm sha256:f23090260185ab090aa519fead3e3e5f9aecbf335e941cea6b1063fc1e6192e9 551 kind=0
+leaf meta 0 " vs-print-bare"
+leaf meta 1 "clo-0c1d8f1c91df0b13"
+leaf meta 2 "vs.core/rt-var-set!"
+inline vs.interop/-java-text
+inline vs.interop/-object-text
+inline vs.interop/field
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

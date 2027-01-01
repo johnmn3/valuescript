@@ -2,7 +2,6 @@ vs-record 1
 name eve.flat.chunk/class-satisfies?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6ee6b80f9dbae9f6082e0aecbd17b6efb7bc82b3f2674c19c96e304d524fc18a 619
-order 1
 module fn fn.wasm sha256:86f1f5e8367af4b5826c8c963742822a60bb102ec7b2933fdc3f330ef4123a62 2020 kind=1 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
@@ -37,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/class-satisfies?" ["k" "p" "x"] [1 :let "c" [2 :call "vs.interop/class-of" [3 :var "x"]] [4 :let "key" [5 :any "vector-items"] [6 :let "hit" [7 :let "c__gdf1669296072_1" [8 :any "no-axiom deref"] [9 :let "k__gdf1669296072_1" [10 :var "key"] [11 :let "r__gdf1669296072_1" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--3"] [16 :var "r__gdf1669296072_1"]]]]] [17 :if [18 :any "no-axiom identical?"] [19 :let "r" [20 :any "no-axiom boolean"] [21 :any "op do"]] [22 :var "hit"]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068 cutoff=779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068 cutoff=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

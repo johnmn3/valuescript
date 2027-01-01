@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.AbstractCollection/-no-clj
+source src/java/util/AbstractCollection.vs
+span sha256:e8edeb1ded60a254c31320d8f423dae9cc1d3a33e69d81b7d3781a65c9755aaf 278
+module fn fn.wasm sha256:ac524619960ca3bbe0a28cfcd037737b304646017f0991d6decf959b6da07dc0 538 kind=1 arity=65
+leaf fn 0 "clo-5d0d34de7672da18"
+leaf fn 1 "make-variadic-fn"
+type 1 [:all [t0 t1] [] [:fn [[:string] [:fn [[[:or :nil t0] & t1] :none]]]]]
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.AbstractCollection/-no-clj" ["iface"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

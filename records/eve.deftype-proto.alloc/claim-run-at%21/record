@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/claim-run-at!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3397cfa9c614678bd9305810a97c2b61449a3b8b97259e062b76415b01fc1c36 829
 module meta meta.wasm sha256:b5f31c86aaa04cfe68d7ac95bec8f8860a1d70bf93de89d95e87f244cbad0c7a 1270 kind=0
-module fn fn.wasm sha256:d087fd2c27f55ad4a9319ee83b6934e5e876de8457935ba3e8d951c8678a5e6c 7943 kind=1 arity=68
+module fn fn.wasm sha256:bd723aa6045884615c6ef547052b0438708e19c88987d8f88d15458d48c6b98b 7909 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/claim-run-at!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,7 +43,7 @@ leaf fn 11 "vs.core/rt-count-raw"
 leaf fn 12 "vs.core/char-count"
 leaf fn 13 "seq"
 leaf fn 14 "first"
-leaf fn 15 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/rt-nth-ix"
 leaf fn 16 "vs.core/prog--nth--2"
 leaf fn 17 "vs.core/num-mul"
 leaf fn 18 "vs.core/num-add"
@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/claim-run-at!" ["bm-rgn" "bm-off" "s" "n"] [1 :loop [["bm-rgn'1" [2 :var "bm-rgn"]] ["bm-off'1" [3 :any "no-axiom vs.core/num-long"]] ["s'1" [4 :any "no-axiom vs.core/num-long"]] ["n'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "e" [7 :op "+" ["raw" "raw"] [8 :var "s'1"] [9 :var "n'1"]] [10 :let "w0" [11 :any "no-axiom vs.core/num-ushr"] [12 :let "w1" [13 :any "no-axiom vs.core/num-ushr"] [14 :loop [["wi" [15 :var "w0"]] ["claimed" [16 :op "vector" []]]] [17 :if [18 :op ">" ["raw" "raw"] [19 :var "wi"] [20 :var "w1"]] [21 :const :other] [22 :let "mask" [23 :call "eve.deftype-proto.alloc/run-mask" [24 :var "s'1"] [25 :var "e"] [26 :op "*" ["box" "box"] [27 :var "wi"] [28 :const 32]]] [29 :if [30 :call "eve.deftype-proto.alloc/claim-mask!" [31 :var "bm-rgn'1"] [32 :op "+" ["box" "box"] [33 :var "bm-off'1"] [34 :op "*" ["box" "box"] [35 :const 4] [36 :var "wi"]]] [37 :var "mask"]] [38 :recur [39 :op "inc" ["raw"] [40 :var "wi"]] [41 :op "conj" ["any" "box"] [42 :var "claimed"] [43 :var "wi"]]] [44 :any "op do"]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

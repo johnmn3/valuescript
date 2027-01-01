@@ -3,7 +3,7 @@ name eve.net.bignum/mod-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:6e29aff6b5b9ca453993dfdcd5abc3fe405041e49762eac5ff1ce3cdb741bf5f 78
 module meta meta.wasm sha256:72b14f165a42b9af47e6dc4fe17ddca70d32ce2641dcc3a8c824a6853d5be3a6 793 kind=0
-module fn fn.wasm sha256:50b82a37c690c73840e6c0fc21796f3421deef9ce8eba11268d6e46d1deb9578 1407 kind=1 arity=66
+module fn fn.wasm sha256:bd9dd60c4ed74884498bcb7df4704c16ea096144a8224caa6ec21b057d0a6788 1373 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/mod-limbs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/rt-nth-ix"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-gt"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/mod-limbs" ["a" "n"] [1 :if [2 :any "no-axiom vs.core/num-neg?"] [3 :var "a"] [4 :any "no-axiom second"]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

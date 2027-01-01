@@ -1,0 +1,9 @@
+vs-record 1
+name clo-5e7ea8b35f779592
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-5e7ea8b35f779592 clo-5e7ea8b35f779592.wasm sha256:58e2b888eb20c60b8609dc0373e35ca6c4cf51c772c733ce072ee9a8742f5496 541 kind=1 cid=clo-5e7ea8b35f779592 capc=0 argc=1 arity=65
+leaf clo-5e7ea8b35f779592 0 "clo-2659b285b83c1101"
+leaf clo-5e7ea8b35f779592 1 "lazy-seq*"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

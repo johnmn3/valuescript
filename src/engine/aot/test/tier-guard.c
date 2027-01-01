@@ -7,7 +7,7 @@
  *     covers compiles nothing and passes a cap of 1.
  * Before (main 4c3a4ad633) the cap was not read and the pack was not looked in: checks 1, 3 and 4 FAIL.
  *
- *   cc -Wno-format-truncation -o <aot>/out/tier-guard-test <aot>/test/tier-guard.c && <aot>/out/tier-guard-test
+ *   cc -Wno-format-truncation -o <aot>/out/tier-guard-test <aot>/test/tier-guard.c <aot>/out/vs-modc.o && <aot>/out/tier-guard-test
  *
  * Its cc is itself under the name fake-cc: it appends a line to $FAKE_CC_LOG for every compile, fails every compile
  * when FAKE_CC_FAIL=1, and otherwise execs the real cc. It prints PASS or FAIL for each check and exits 0 only when
@@ -79,7 +79,7 @@ static int build(const char *name, const char *objcache) {
   fflush(stderr);
   pid_t c = fork();
   if (c == 0) {
-    compile_native(cdir, host, obj, oc, 0);
+    compile_native(cdir, host, obj, oc);
     _exit(access(obj, F_OK) == 0 ? 0 : 99);
   }
   int st;

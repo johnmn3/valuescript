@@ -1,0 +1,22 @@
+vs-record 1
+name vs.macros/-needs-head-loop?
+source src/vs/macros.vs
+span sha256:456b8b8aaa6a43abb5873bf398e7945748747a52550e4f16740982ad0f46dd4a 132
+module fn fn.wasm sha256:681daa1562152cf070a2b006d080966851fcd4cab55a3a94a800e6b62b16b38b 1202 kind=1
+module clo-33802fea038e84e0 clo-33802fea038e84e0.wasm sha256:4c6f5b4212b47dd0cc348fe19060a27c8363ff8113ad47add5556c4a5c024696 424 kind=1 cid=clo-33802fea038e84e0 capc=1 argc=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-head-recur?"
+leaf fn 3 "clo-33802fea038e84e0"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+leaf clo-33802fea038e84e0 0 "values-equal"
+inline vs.macros/-head-recur-in?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t0 :long t2] [:Join t1 :boolean t3] [:Join t3 :boolean t4]] [:fn [[[:any [:interop "undefined"]] t0 [:fn [[[:any [:no-summary "vs.form-runtime/formCount"]]] t1]]] :boolean]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-needs-head-loop?" ["ar" "n" "of?"] [1 :if [2 :call "vs.macros/-head-recur-in?" [3 :var "ar"] [4 :const 1] [5 :var "of?"] [6 :const :other]] [7 :const :other] [8 :call "vs.macros/-head-recur-in?" [9 :var "ar"] [10 :const 1] [11 :fn []] [12 :const :other]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

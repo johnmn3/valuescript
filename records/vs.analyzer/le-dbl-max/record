@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/le-dbl-max
+source src/vs/analyzer.vs
+span sha256:d49ea27a30bc186a77cae75e00b82f08fc14dcef872c42e0be67255cb6f2f0fe 23
+module fn fn.wasm sha256:132a9f26178c499937c98cadaf52ed7a3ad0407db603c7f8baf31f485b76daea 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/le-dbl-max" [] [1 :const 60]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+layout none
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

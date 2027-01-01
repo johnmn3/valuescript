@@ -2,31 +2,34 @@ vs-record 1
 name java.util.AbstractMap/-as-entries
 source src/java/util/AbstractMap.vs
 span sha256:5134d3255d08b9ddcf1ad0e4df017519bcb64e7d389c35cf810790332e0566c9 320
-module fn fn.wasm sha256:756c0a764142edad2bcd0492ef9596df7de755fed96b2fec6901660426374b38 1878 kind=1 arity=65
+module fn fn.wasm sha256:455f34f69b8976940ef5d6f9fed3f657c820194c42a541d1d2ce96973e0b0f2e 2056 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "string?"
-leaf fn 4 "vs.interop/class-name-of"
-leaf fn 5 "#"
-leaf fn 6 "entrySet"
-leaf fn 7 "str"
-leaf fn 8 "vs.interop/-methods"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "vs.interop/invoke"
-leaf fn 19 "vec"
-leaf fn 20 "seq"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/-c2-get3"
+leaf fn 7 "vs.interop/class-name-of"
+leaf fn 8 "#"
+leaf fn 9 "entrySet"
+leaf fn 10 "str"
+leaf fn 11 "vs.interop/-methods"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "contains?"
+leaf fn 15 "vs.interop/find-method*"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "vec"
+leaf fn 23 "seq"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join :nil t3 t1] [:Join [:vec [:any :apply-unknown]] t5 t3] [:Join [:vec t4] :nil t5] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-as-entries" ["o"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :let "and__0" [6 :call "java.util.AbstractCollection/-shim?" [7 :var "o"]] [8 :if [9 :var "and__0"] [10 :call "java.util.AbstractCollection/-has-method?" [11 :var "o"] [12 :const :other]] [13 :var "and__0"]]] [14 :any "no-axiom vec"] [15 :if [16 :let "and__0'1" [17 :any "no-axiom map?"] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom not"] [21 :var "and__0'1"]]] [22 :any "no-axiom vec"] [23 :const nil]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

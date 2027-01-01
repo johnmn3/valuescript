@@ -36,7 +36,9 @@
     (is (= 7/2 (+ 1/2 1 2))))
   (testing "the exceptions, where the left fold raises them"
     (let [m 9223372036854775807]
-      (is (throws? #(+ m 1 -1)))
+      ;; docs/semantics.md D1 (the 2026-12-11 ruling): + on longs wraps, and the wrapped sum comes back to m; only a
+      ;; program compiled with --long-overflow throw stops at the fold's first step, as Clojure does
+      (is (= (if (= :throw (vs.core/long-overflow-mode)) :threw m) (try (+ m 1 -1) (catch ArithmeticException _e :threw))))
       (is (= m (+' m 1 -1)))
       (is (throws? #(+ 1 2 "a")))
       (is (throws? #(/ 1 0 2)))))

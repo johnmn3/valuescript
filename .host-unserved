@@ -38,6 +38,8 @@ http/*@browser-page                    # FAMILY  a page receives no HTTP request
 http/*@native                          # FAMILY  H6: vs-aot --host serves no incoming request (vs-bridge.h bridge_frame: proc net fetch timer sql); a server program listens with net
 http/*@wasmtime                        # FAMILY  H6: vs-term --bridge serves no incoming request (no http server, no http event); the relay runs a program per request because of it
 http/forward@node                      # VERB    H2: the request handed to a Durable Object unchanged (wasi.mjs Live http.forward); Node has no object to forward to
+http/forward-socket@node               # VERB    H2, one way: an upgrade answered with another service's socket (wasi.mjs relaySocket), for a Worker, which holds no socket of its own to a program; not written for Node, whose program accepts sockets (ws)
+http/forward-url@node                  # VERB    H2, to a URL: a request answered with what a URL answers, streamed past the program (wasi.mjs relayUrl), so that a Worker's one program at a time does not wait for it; not written for Node, whose program answers with vs.host/fetch
 http/handle@*                          # CARRIER W4: a host hands the program its requests (vs.http-server/serve); no op handles one for it
 idb/*@cloudflare-worker                # FAMILY  idb is served over an object's own storage (wasi.mjs bindingOps, storage.kv); a Worker has no storage of its own
 idb/*@native                           # FAMILY  the browser's IndexedDB (dom.js) and a Durable Object's storage serve it; no wrapper here keeps a store
@@ -112,6 +114,6 @@ worker/*@node                          # FAMILY  a page's Web Workers (dom.js sp
 worker/*@wasmtime                      # FAMILY  a page's Web Workers (dom.js spawnChild); off the page a program's threads are the mesh's (future, spawn), not a worker family
 worker/post@browser-page               # VERB    a child's post to its page: dom.js serves it in the child's cutter (spawnChild); a page program has no parent
 ws/*@browser-page                      # FAMILY  a page accepts no incoming WebSocket; it is the client
-ws/*@cloudflare-worker                 # FAMILY  by design (worker.mjs): a Worker accepts no socket; it forwards the upgrade to the object (http forward), whose sockets outlive a request
+ws/*@cloudflare-worker                 # FAMILY  by design (worker.mjs): a Worker accepts no socket; it forwards the upgrade to the object (http forward), whose sockets outlive a request, or answers it with another service's (http forward-socket)
 ws/*@native                            # FAMILY  H1: served by Node and the Durable Object; vs-term --bridge and vs-aot --host serve no http event to upgrade (H6)
 ws/*@wasmtime                          # FAMILY  H1: served by Node and the Durable Object; vs-term --bridge and vs-aot --host serve no http event to upgrade (H6)

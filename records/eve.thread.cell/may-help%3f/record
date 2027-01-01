@@ -3,7 +3,7 @@ name eve.thread.cell/may-help?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d2778b99ce6baa2d7004cc439a92543031672f9796f0164d4c7ce67a3526bfe8 562
 module meta meta.wasm sha256:a5cf80adc43ecb551796e41edce3c674156ef4420fd9156c898b55a864fc9184 1100 kind=0
-module fn fn.wasm sha256:f2d0690fe4d8531097452f93e0007f6e55d72f19fcd1ef6e66ad968fa0290dc5 2157 kind=1 arity=66
+module fn fn.wasm sha256:c7a1663c47afb955574fb4c8a9e003af91988452e818b84bf3249609bd7dc859 2147 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/may-help?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/may-help?" ["dd" "timed?"] [1 :let "p" [2 :call "eve.thread.cell/find-pool" [3 :let "r__gdf727118662_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf727118662_0"]]]] [9 :let "threadless?" [10 :let "and__0" [11 :any "no-axiom some?"] [12 :if [13 :var "and__0"] [14 :call "eve.thread.cell/-threadless?" [15 :var "p"]] [16 :var "and__0"]]] [17 :let "and__0'1" [18 :let "or__0" [19 :any "no-axiom nil?"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom vs.core/num-ge"]]] [24 :if [25 :var "and__0'1"] [26 :let "and__1" [27 :let "or__0'1" [28 :any "no-axiom not"] [29 :if [30 :var "or__0'1"] [31 :var "or__0'1"] [32 :var "threadless?"]]] [33 :if [34 :var "and__1"] [35 :let "or__0'2" [36 :var "threadless?"] [37 :if [38 :var "or__0'2"] [39 :var "or__0'2"] [40 :let "or__1" [41 :any "no-axiom nil?"] [42 :if [43 :var "or__1"] [44 :var "or__1"] [45 :let "or__2" [46 :op "identical?" ["any" "any"] [47 :const :other] [48 :call "eve.thread.cell/-help" [49 :var "p"]]] [50 :if [51 :var "or__2"] [52 :var "or__2"] [53 :any "no-axiom vs.core/num-equals"]]]]]]] [54 :var "and__1"]]] [55 :var "and__0'1"]]]]]]
 cost none :any 4
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

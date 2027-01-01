@@ -691,6 +691,17 @@
                (every? (fn [i] (let [c (.charCodeAt l i)] (or (<= 48 c 57) (<= 97 c 102)))) (range (- n 17) (dec n))))
       (subs l (- n 21) (dec n)))))
 
+;; A LISTED SOURCE HAS ITS RECORDS (2026-12-25): a source on toolchain/eve-closure.txt that no record names stops
+;; `evestream` ("no records for N closure sources"), and with it every program that takes the served stream. The rules
+;; below judge the records that exist, so a tree whose list ran ahead of its mint read stale 0; its missing sources are
+;; stale lines now, each under its own name, and `vs build` counts them to the eve family (toolchain/vs-build.vs plan).
+(def ^:private unminted "is on toolchain/eve-closure.txt and no record is of it: every program over the served stream stops; mint it (vs build eve-mint)")
+
+(defn sources-without-records
+  "the sources of the list `order` that are not in the set `sources` (every record's source), in the list's order"
+  [order sources]
+  (filterv (fn [x] (not (contains? sources x))) order))
+
 (defn- check*
   "records.py cmd_check: the provenance rule over the tree at root, its report printed -> 1 when a record is stale or
    doubled, else 0; quiet (records.py quiet=True): nothing printed -> the set of the stale records' names"
@@ -802,6 +813,12 @@
                                     (conj why [(get named c) (cat* "names the lifted closure " c ", which no record carries (a re-mint of its carrier's source"
                                                                    " alone dropped it): re-mint the closure's sources together")])))
                     why (sort-strs named-order))
+        ;; A LISTED SOURCE HAS ITS RECORDS: the tree's own records, read against its served list
+        why (if (= root (join-path vsdir "records"))
+              (reduce (fn [why src] (conj why [src unminted])) why
+                      (sources-without-records (name-lines (or (read-bytes (join-path vsdir "toolchain/eve-closure.txt")) ""))
+                                               (set (map (fn [[_ r]] (:source r)) defs))))
+              why)
         _ (pm :c-evidence+closures)
         members (vec (cons bor-s (sort-strs (vec equiv))))
         ;; the stamps: each built/<dep>@<digest12> against the dependency's current record
@@ -1866,7 +1883,13 @@
                                    (swap! u assoc :inline (get js (:r0 @u) []))
                                    (unit-facts! u facts)
                                    (let [first-i (first (idxs-of u))
-                                         key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
+                                         ;; a `--forms` request is one source form, whatever form numbers the session's unroll
+                                         ;; of a top-level `do` gave its records: ranked there among the units that run
+                                         ;; something (a value, a statement), a unit of functions alone 0 (records.py units_of)
+                                         key (cond (not (and (<= lo first-i) (< first-i hi))) [:late]
+                                                   (not every) [:own (:form (rec first-i))]
+                                                   (some (fn [i] (contains? #{0 2} (:kind (rec i)))) (idxs-of u)) [:own]
+                                                   :else [:fn])]
                                      (om-add o key [first-i u])))
                                  (om) units)]
                  (doseq [[key us] (om-entries grp)]
@@ -1874,7 +1897,7 @@
                               (b/sort-by-index (fn [x y] (< (first x) (first y))) us)
                               (b/sort-by-index (fn [x y] (< (b/cmp-bytes (or (:name @(second x)) "") (or (:name @(second y)) "")) 0)) us))]
                      (doseq [[rank [_ u]] (map-indexed vector us)]
-                       (swap! u assoc :seq (if (= (first key) :own) rank 1000000)))))
+                       (swap! u assoc :seq (case (first key) :own rank :fn 0 1000000)))))
                  (om-put result src (into (om-get result src []) units))))
              (om) targets)]
         [(if every (units-every result recs kinfo reqsrc rows facts) result) recs clos]))))
@@ -2225,10 +2248,21 @@
             (let [e (loop [e (+ i 2)] (if (and (< e n) (<= 48 (.charCodeAt sf e) 57)) (recur (inc e)) e))]
               (if (and (> e (+ i 2)) (< e n) (= (.charCodeAt sf e) 95)) (parse-int (subs sf (+ i 2) e)) (recur (inc i)))))))))
 
+(defn statement-name
+  "records.py statement_name: the record of the k-th statement (from 0) of a source's j-th top-level form —
+   `<ns>/__form<j>`, then `<ns>/__form<j>.<k>`. A macro's `(do (defn …) (register-…! …) (defn …) (register-…! …))` is
+   unrolled (boot.vs, ses-top-unroll), so each statement between two definitions is its own unit. MEASURED before
+   (2026-12-25, the tree of pair 7e9b17a4afec7c58): all took one name, each write replaced the last, and only a form's
+   last statement had a record: eve's map, vector, set and list had no reader, disposer or builder in any program
+   (`mmap-atom: unknown root value type-id 237` at the first deref of an atom holding a map)"
+  [nsn j k]
+  (cat* nsn "/__form" (str j) (if (> k 0) (cat* "." (str k)) "")))
+
 (defn- stmt-form-spans! [ctx src us reqsrc reqbytes]
   (when-not (contains? compiler-corpus src)
     (let [mine (vec (keep (fn [[rid [s2 _]]] (when (and (= s2 src) (contains? reqbytes rid)) rid)) (om-entries reqsrc)))
-          whole (set (map (fn [rid] (sha (get reqbytes rid))) mine))]
+          whole (set (map (fn [rid] (sha (get reqbytes rid))) mine))
+          nth-of (atom {})]   ;; request -> the statements named so far
       (doseq [u us]
         (let [m @u]
           (cond
@@ -2252,7 +2286,9 @@
                       j (form-number sf)]
                   (when-not (and (nil? (:name m)) (nil? j))
                     (when (nil? (:name m))
-                      (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str j))))
+                      (let [k (get @nth-of (:req m) 0)]
+                        (swap! nth-of assoc (:req m) (inc k))
+                        (swap! u assoc :name (statement-name (get @(:stmt-ns ctx) src (basename-noext src)) j k))))
                     (swap! u assoc :s 0 :e (count rb))))))))))))
 
 (defn- stmt-named! [src us recs reqbytes]
@@ -2838,6 +2874,10 @@
 
 (defn- edn-ws? [c] (or (= c 32) (= c 9) (= c 13) (= c 10) (= c 44)))
 
+(defn- int-text? "a decimal integer's text, as Python's int() takes a data def's: digits after an optional `-`" [s]
+  (let [n (count s) a (if (starts? s "-") 1 0)]
+    (and (> n a) (every? (fn [i] (<= 48 (.charCodeAt s i) 57)) (range a n)))))
+
 (defn- edn-read
   "toolchain/kernel-records `edn`: the EDN subset the port's data defs use at t[i:] -> [value end]; a string is
    [:str bytes] (each `\\\\x` read as x), a vector [:vec items], a map [:map [[k v] …]], an integer a number, nil nil,
@@ -2868,6 +2908,7 @@
             tok (subs t i j)]
         (cond (= tok "nil") [nil j]
               (starts? tok ":") [[:str tok] j]
+              (not (int-text? tok)) (die 1 (cat* "kernel-records: a data value is no string, keyword, nil or integer: " tok))
               :else [(to-int tok) j])))))
 
 (defn- edn-str "Python's '%s' of a data value" [v]
@@ -2894,7 +2935,21 @@
 
 (defn- why-comment [w] (if (and (some? w) (> (count (edn-str w)) 0)) (cat* "  # " (edn-str w)) ""))
 
-(defn- table-lines [t]
+(defn- need-items
+  "the items of data value v, exactly n of them where n is given; anything else is refused, naming `what`"
+  [v n what]
+  (let [xs (if (and (vector? v) (contains? #{:vec :map} (first v))) (second v) nil)]
+    (when (or (nil? xs) (and (some? n) (not= (count xs) n)))
+      (die 1 (cat* "kernel-records: " what (if (nil? n) " is absent" (cat* " is not " (str n) " values")))))
+    xs))
+
+(defn- need-int [v what] (if (number? v) (str v) (die 1 (cat* "kernel-records: " what " is no integer"))))
+
+(defn- table-lines
+  "the data lines of a port that defines `ground-rows`: its ground rows, its named guards and its leg names. A table that is
+   there in part is refused, never written without the part: ground-guards, leg-names and leg-names' three keys go with
+   ground-rows; a row's symbols and guards are single record tokens, so none is empty or holds a `#` or a newline"
+  [t]
   (let [rows (data-def t "ground-rows")]
     (if (nil? rows)
       []
@@ -2902,13 +2957,19 @@
                                 (cat* "link ground " (edn-str (nth r 0)) " " (edn-str (nth r 1)) " " (edn-str (nth r 2))
                                       (if (nil? g) "" (cat* " " (guard-token g))) (why-comment (when (> (count r) 4) (nth r 4))))))
                       (edn-items rows))
-            out (into out (map (fn [x] (let [[nm spec w] (edn-items x)] (cat* "link guard " (edn-str nm) " " (guard-token spec) (why-comment w))))
-                               (edn-items (data-def t "ground-guards"))))
-            legs (into {} (map (fn [p] (let [[k v] (kv p)] [(edn-str k) v])) (edn-items (data-def t "leg-names"))))
-            out (into out (map (fn [p] (let [[k v] (kv p)] (cat* "link leg " (edn-str k) " " (edn-str v)))) (edn-items (get legs ":legs"))))
-            out (into out (map (fn [p] (let [[k v] (kv p)] (cat* "link leg " (edn-str k) " " (edn-str v) " byname"))) (edn-items (get legs ":byname"))))
-            out (into out (map (fn [p] (let [[k v] (kv p)] (cat* "link leg " (edn-str k) " " (edn-str v) " direct"))) (edn-items (get legs ":direct"))))]
-        (doseq [l out] (when (contains-bytes? l "\n") (die 1 "kernel-records: a data line carries a newline")))
+            out (into out (map (fn [x] (let [[nm spec w] (need-items x 3 "a row of (def ground-guards …)")] (cat* "link guard " (edn-str nm) " " (guard-token spec) (why-comment w))))
+                               (need-items (data-def t "ground-guards") nil "(def ground-guards …) beside ground-rows")))
+            legs (into {} (map (fn [p] (let [[k v] (kv p)] [(edn-str k) v])) (need-items (data-def t "leg-names") nil "(def leg-names …) beside ground-rows")))
+            of (fn [k] (map kv (need-items (get legs k) nil (cat* "leg-names' " k))))
+            out (into out (map (fn [[k v]] (cat* "link leg " (edn-str k) " " (edn-str v))) (of ":legs")))
+            out (into out (map (fn [[k v]] (cat* "link leg " (edn-str k) " " (need-int v (cat* "leg-names' :byname " (edn-str k))) " byname")) (of ":byname")))
+            out (into out (map (fn [[k v]] (cat* "link leg " (edn-str k) " " (need-int v (cat* "leg-names' :direct " (edn-str k))) " direct")) (of ":direct")))]
+        (doseq [l out]
+          (when (contains-bytes? l "\n") (die 1 "kernel-records: a data line carries a newline"))
+          ;; the line up to its `  # why` comment: space-separated tokens, each read back by the bake as one name
+          (let [c (find-bytes l "  # " 0) l* (if (< c 0) l (subs l 0 c)) n (count l*)]
+            (when (or (contains-bytes? l* "#") (contains-bytes? l* "  ") (= (.charCodeAt l* (dec n)) 32))
+              (die 1 (cat* "kernel-records: a data line's token is empty or carries a `#`: " l)))))
         out))))
 
 (defn- str-end "toolchain/kernel-records string_end: the offset after the string whose quote is at p, or -1" [s p]
@@ -2945,7 +3006,13 @@
                    (map (fn [x] (cat* "link roster " x " band")) bs)
                    (map (fn [x] (cat* "link roster " x)) rest))))))
 
-(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexv (.charCodeAt h (* 2 i)))) (hexv (.charCodeAt h (inc (* 2 i))))))) (range (quot (count h) 2)))))
+(defn- unhex
+  "the bytes of a body's hex; an odd number of digits or a digit that is no hex is refused (bytes.fromhex's rule): a body
+   cut short by half a byte was written as the whole bytes before it"
+  [h]
+  (when (odd? (count h)) (die 1 (cat* "kernel-records: a body is no hex (" (str (count h)) " digits)")))
+  (let [v (fn [i] (let [x (hexv (.charCodeAt h i))] (if (< x 0) (die 1 "kernel-records: a body is no hex") x)))]
+    (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (v (* 2 i))) (v (inc (* 2 i)))))) (range (quot (count h) 2))))))
 
 (defn- export-of
   "the `:export \"x\"` of a defn's text (records.py's `\\(wasm/defn-? [^\\s{]+\\s+\\{[^{}]*?:export \"([^\"\\\\]+)\"`), or nil"

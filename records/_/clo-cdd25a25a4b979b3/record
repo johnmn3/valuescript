@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cdd25a25a4b979b3
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-cdd25a25a4b979b3 clo-cdd25a25a4b979b3.wasm sha256:86d925da35e2d6bb23b4435094362d340e0f5a01127a8ef65d8228b78c016258 529 kind=1 cid=clo-cdd25a25a4b979b3 capc=3 argc=0 arity=67
+leaf clo-cdd25a25a4b979b3 0 "rest"
+leaf clo-cdd25a25a4b979b3 1 "clo-72a4dadbc05af9c8"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

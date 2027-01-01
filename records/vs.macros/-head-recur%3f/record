@@ -1,0 +1,22 @@
+vs-record 1
+name vs.macros/-head-recur?
+source src/vs/macros.vs
+span sha256:4b6fd0bafebf22aca7977575faf0e543a8edd6abc1896f20f68506a804e53bcf 392
+module fn fn.wasm sha256:2ceed97f68dfe3817c42ecac06b39f1d7dd376a6fb3c86fa07712ac11a8b0938 1680 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.macros/-recur-head-name"
+leaf fn 5 "recur"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "vs.macros/-own-recur-head?"
+leaf fn 8 "vs.macros/-tail-head?"
+leaf fn 9 "vs.macros/-head-recur-in?"
+inline vs.macros/-val-eq
+type 1 [:all [t0 t1 t2 t3] [[:Join t0 :boolean t3] [:Join t3 :boolean t2]] [:fn [[[:any [:interop "undefined"]] [:fn [[[:any [:no-summary "vs.form-runtime/formCount"]]] t0]] [:or :nil t1]] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-head-recur?" ["x" "of?" "sure"] [1 :if [2 :if [3 :call "vs.form-runtime/isList" [4 :var "x"]] [5 :any "no-axiom >"] [6 :const :other]] [7 :let "nm" [8 :call "vs.macros/-recur-head-name" [9 :call "vs.macros/-fnth" [10 :var "x"] [11 :const 0]]] [12 :if [13 :call "vs.macros/-val-eq" [14 :var "nm"] [15 :const :other]] [16 :any "op call"] [17 :if [18 :call "vs.macros/-own-recur-head?" [19 :var "nm"]] [20 :const :other] [21 :if [22 :if [23 :var "sure"] [24 :any "no-axiom not"] [25 :const :other]] [26 :const :other] [27 :call "vs.macros/-head-recur-in?" [28 :var "x"] [29 :const 0] [30 :var "of?"] [31 :var "sure"]]]]]] [32 :const :other]]]
+cost none :callee 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

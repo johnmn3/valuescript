@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog--dissoc!--&
+source src/vs/core.vs
+span sha256:d73b4c919802e61ba1fc109adf6070a2976550b487ed2f17aa2d9bc5f3b66a8b 146
+module fn fn.wasm sha256:bc5ee96b8dd2dbc0fdce082c44f75eee013b8f9d96b5ad5eb0bc38bb6f3cd287 1306 kind=1
+leaf fn 0 "vs.core/rt-seqat"
+leaf fn 1 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/rt-transient?"
+leaf fn 3 "vs.core/rt-set?"
+leaf fn 4 "java.lang.ClassCastException"
+leaf fn 5 "class clojure.lang.PersistentHashSet$TransientHashSet cannot be cast to class clojure.lang.ITransientMap"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/rt-transient-dissoc"
+leaf fn 9 "vs.core/rt-persisted?"
+leaf fn 10 "java.lang.IllegalAccessError"
+leaf fn 11 "Transient used after persistent! call"
+leaf fn 12 "vs.core/prog--dissoc--2"
+inline vs.core/prog--dissoc!--2
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog--dissoc!--&" ["v"] [1 :loop [["i" [2 :const 1]] ["t" [3 :any "no-axiom vs.core/rt-seqat"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom vs.core/prog--dissoc!--2"]] [9 :var "t"]]]]
+cost none :any 3
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -67,7 +67,13 @@ WHAT IT DOES NOT READ (each printed or counted; none can fail the check):
 Prints `SURFACE ok|FAIL <ns>/<name> · emitted call/<n>[+] [value] at <file>:<lines> · declared: <rows / members>` per live
 name (vs.ThreadUnsafePscr first), `SURFACE-DEAD …` per dead name, `SURFACE-DYN` / `SURFACE-UNREAD` notes, and
 `LOWERING-SURFACE RESULT: PASS|FAIL · …`. Exit 0 PASS · 1 FAIL (each failing name printed) · 2 usage, a missing input file,
-an unreadable revision or a form the reader cannot parse. A plain check: no baseline, no allowlist.
+an unreadable revision or a form the reader cannot parse. A plain check: no baseline.
+
+THE EVALUATOR'S VOCABULARY (2026-12-25). `vs -e` and the REPL run what the lowerings write without THE LINK: a name resolves
+in src/vs/repl/vocab.vs, which a generator writes. Rows added to the lowerings from 2026-12-09 to 12-23 were not added
+there, and 33 of 69 everyday lines fell to a whole-program compile of minutes. So every live vs.core name must also be a key
+of vocab.vs `fns`, a name eval.vs or session.vs handles itself, or a line of .vocab-unserved with its reason (EVALUATOR FAIL
+otherwise); a line there that is served, or that neither emitter writes, is STALE.
 """
 import bisect, os, re, subprocess, sys, threading, time
 
@@ -2049,7 +2055,7 @@ class GitTree:
     def read_many(self, rels):
         need = [r for r in rels if r not in self._cache]
         if need:
-            inp = ''.join('%s:%s%s\n' % (self.sha, self.prefix, r) for r in need).encode()
+            inp = ''.join('%s:%s\n' % (self.sha, os.path.normpath(self.prefix + r)) for r in need).encode()
             out = subprocess.run(['git', '-C', self.top, 'cat-file', '--batch'], input=inp, capture_output=True).stdout
             i = 0
             for r in need:
@@ -2063,6 +2069,30 @@ class GitTree:
         return [self._cache[r] for r in rels]
     def read(self, rel):
         return self.read_many([rel])[0]
+
+# ── the evaluator's vocabulary against the live names ───────────────────────────────────────────────────────────────
+VOCAB, OWN, UNSERVED = 'repl/vocab.vs', ('repl/eval.vs', 'repl/session.vs'), '../../.vocab-unserved'
+def evaluator_gaps(live, vocab, own, listed, emitters):
+    """the live vs.core names the evaluator does not serve, and the list's bad lines"""
+    served = set(re.findall(r'^\s+\{?"(?:vs\.core/)?([^"]+)" ', vocab.split('(def by-arity')[0], re.M))
+    for t in own:
+        served |= set(re.findall(r'"vs\.core/([^"]+)"', re.sub(r'(?m)^\s*;.*$', '', t)))
+    out, rows = [], {}
+    for n, l in enumerate(listed.split('\n'), 1):
+        if l.strip() and l[0] not in ';#':
+            name, _, why = l.partition('\t')
+            rows[name] = why
+            if not why.strip():
+                out.append('%s (.vocab-unserved:%d) has no reason' % (name, n))
+            elif name in served:
+                out.append('%s (.vocab-unserved:%d) is STALE: the evaluator serves it' % (name, n))
+            elif not any('"%s"' % name in t for t in emitters):
+                out.append('%s (.vocab-unserved:%d) is STALE: no lowering writes it' % (name, n))
+    for name in sorted(live):
+        if name not in served and name not in rows:
+            out.append('vs.core/%s is written by a lowering and not served: add it to src/repl/gen-vocab.py ANALYZER_EMITTED and run '
+                       'that, or to .vocab-unserved with the reason no line of `vs -e` meets it' % name)
+    return out
 
 # ── the check ──────────────────────────────────────────────────────────────────────────────────────────────────────
 def own_refs(fi):
@@ -2310,6 +2340,16 @@ def analyze(tree, out, quiet=False, verbose=False):
                 q, fmt_emitted(e), fmt_sites(e['sites']), ptext, (' · ' + '; '.join(notes)) if notes else ''), file=out)
         if notes and any(n.startswith('open call') for n in notes):
             nopen += 1
+    if VOCAB in corpus:      # (the self-test's planted trees have none)
+        texts_of = lambda ps: [texts[p] for p in ps if p in texts]
+        try:
+            listed = tree.read(UNSERVED)
+        except (OSError, ReadError):
+            listed = ''          # a tree with no list declares nothing: every gap is named
+        for g in evaluator_gaps([n for (ns, n) in live if ns == 'vs.core' and not n.startswith('*')], texts[VOCAB], texts_of(OWN),
+                                listed, texts_of(emit_paths)):
+            nfail += 1
+            print('EVALUATOR FAIL %s' % g, file=out)
     ndead_bad, ndead_ok = 0, 0
     for (ns, name) in sorted(dead, key=lambda k: (TARGETS.index(k[0]) if k[0] in TARGETS else 9, k[1])):
         e = dead[(ns, name)]

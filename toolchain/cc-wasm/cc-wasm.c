@@ -89,13 +89,13 @@ static int spawn_to(char *const argv[], const char *out) {
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
 
-/* one pinned file into `out`: $VS_CC_WASM_URL/<name> when set; else, the repository being private, GitHub's contents
- * API with $GH_TOKEN / $GITHUB_TOKEN, else through `gh api` (its own login); else the raw URL. sha256-checked after */
-static int get_file(const char *name, const char *out) {
+/* one file of the pinned commit into `out`: $VS_CC_WASM_URL/<name> when set; else, the repository being private, GitHub's
+ * contents API with $GH_TOKEN / $GITHUB_TOKEN, else through `gh api` (its own login); else the raw URL. sha256-checked after */
+static int get_file_at(const char *commit, const char *name, const char *out) {
   char url[PATH_MAX + 256], hdr[512], api[PATH_MAX];
   const char *base = getenv("VS_CC_WASM_URL"), *tok = getenv("GH_TOKEN");
   if (!tok || !*tok) tok = getenv("GITHUB_TOKEN");
-  snprintf(api, sizeof api, "/repos/" CC_WASM_PIN_REPO "/contents/%s?ref=" CC_WASM_PIN_COMMIT, name);
+  snprintf(api, sizeof api, "/repos/" CC_WASM_PIN_REPO "/contents/%s?ref=%s", name, commit);
   if (base && *base) {
     snprintf(url, sizeof url, "%s/%s", base, name);
     char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
@@ -111,12 +111,13 @@ static int get_file(const char *name, const char *out) {
     char *a[] = {"gh", "api", "-H", "Accept: application/vnd.github.raw", api, 0};
     if (spawn_to(a, out)) return 1;
   }
-  snprintf(url, sizeof url, "%s/%s", CC_WASM_PIN_BASE, name);
+  snprintf(url, sizeof url, "https://raw.githubusercontent.com/" CC_WASM_PIN_REPO "/%s/%s", commit, name);
   {
     char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
     return spawn_wait(a);
   }
 }
+static int get_file(const char *name, const char *out) { return get_file_at(CC_WASM_PIN_COMMIT, name, out); }
 
 static int sha_is(const char *path, const char *want) {
   char hex[65];
@@ -145,19 +146,31 @@ static int on_path(const char *name) {
   return 0;
 }
 
-/* the pinned module into dir (CC_WASM_PIN_MOD, resource/, bin/): 1 when it is there */
-static int fetch_module(const char *dir) {
-  char mod[PATH_MAX + 64], lock[PATH_MAX + 64], pidf[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64],
-      res[PATH_MAX + 64], tar[PATH_MAX + 64], b[PATH_MAX + 64], t[PATH_MAX + 128];
-  int ok = 0;
-  snprintf(mod, sizeof mod, "%s/" CC_WASM_PIN_MOD, dir);
+/* warm wasmtime's code cache once, under the fetch's lock, with the driver's flags: a cold cache makes every parallel compile
+ * JIT the ~100 MB module at once (~3 GB each; MEASURED 2026-12-01: 4 at a time ran the box out of memory). The direct driver
+ * (cc-wasm-boot.c) compiles the module for this wasmtime itself, into a file it maps, and never reads that cache: it turns this
+ * off, else a fresh install compiled clang twice (MEASURED 2026-12-25: 39 s of a first build's 78, twice the same). */
+static int WARM_AFTER_FETCH = 1;
+static void warm_wasmtime(const char *mod) {
+  const char *wt = getenv("WASMTIME"), *eng = getenv("VS_CC_WASM_ENGINE");
+  if (eng && !strcmp(eng, "native")) return;
+  char *a[] = {(char *) (wt && *wt ? wt : "wasmtime"), "run", "-C", "cache=y", "-W", "max-wasm-stack=8388608",
+               "--argv0", "clang", (char *) mod, "--version", 0};
+  fprintf(stderr, "cc-wasm: compiling the module for wasmtime's cache (once)\n");
+  if (!spawn_to(a, "/dev/null")) fprintf(stderr, "cc-wasm: wasmtime warm-up failed (each run compiles instead)\n");
+}
+
+/* one fetch into dir at a time; a dead holder's lock is taken. 1: this process has it (fetch_unlock); 2: `have` is there
+ * already; 0: neither */
+static int fetch_lock(const char *dir, const char *have) {
+  char lock[PATH_MAX + 64], pidf[PATH_MAX + 64];
   snprintf(lock, sizeof lock, "%s/.fetch", dir);
   snprintf(pidf, sizeof pidf, "%s/.fetch/pid", dir);
   if (!mkdirs(dir)) { perror(dir); return 0; }
-  for (int waited = 0; mkdir(lock, 0777) != 0; waited++) {   /* one fetch at a time; a dead holder's lock is taken */
+  for (int waited = 0; mkdir(lock, 0777) != 0; waited++) {
     FILE *f = fopen(pidf, "r");
     long hp = 0;
-    if (access(mod, F_OK) == 0) return 1;
+    if (access(have, F_OK) == 0) return 2;
     if (f) { if (fscanf(f, "%ld", &hp) != 1) hp = 0; fclose(f); }
     if (hp > 0 && kill((pid_t) hp, 0) != 0 && errno == ESRCH) { unlink(pidf); rmdir(lock); continue; }
     if (waited == 0) fprintf(stderr, "cc-wasm: waiting for the module fetch (%s)\n", lock);
@@ -165,6 +178,23 @@ static int fetch_module(const char *dir) {
     sleep(1);
   }
   { FILE *f = fopen(pidf, "w"); if (f) { fprintf(f, "%ld\n", (long) getpid()); fclose(f); } }
+  return 1;
+}
+static void fetch_unlock(const char *dir) {
+  char p[PATH_MAX + 64];
+  snprintf(p, sizeof p, "%s/.fetch/pid", dir);
+  unlink(p);
+  snprintf(p, sizeof p, "%s/.fetch", dir);
+  rmdir(p);
+}
+/* the pinned module into dir (CC_WASM_PIN_MOD, resource/, bin/): 1 when it is there */
+static int fetch_module(const char *dir) {
+  char mod[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64], res[PATH_MAX + 64], tar[PATH_MAX + 64], b[PATH_MAX + 64],
+      t[PATH_MAX + 128];
+  int ok = 0;
+  snprintf(mod, sizeof mod, "%s/" CC_WASM_PIN_MOD, dir);
+  switch (fetch_lock(dir, mod)) { case 0: return 0; case 2: return 1; }
+  zst[0] = res[0] = tar[0] = part[0] = 0;
   if (access(mod, F_OK) == 0) { ok = 1; goto out; }
   fprintf(stderr, "cc-wasm: first run: fetching clang+lld (" CC_WASM_PIN_MOD " %.12s…) into %s\n", CC_WASM_PIN_SHA256, dir);
   snprintf(zst, sizeof zst, "%s/" CC_WASM_PIN_ZST, dir);
@@ -189,24 +219,13 @@ static int fetch_module(const char *dir) {
     const char *ls[] = {"ld.lld", "ld64.lld", "lld-link", "wasm-ld"};
     for (int i = 0; i < 4; i++) { snprintf(t, sizeof t, "%s/%s", b, ls[i]); unlink(t); if (symlink("../" CC_WASM_PIN_MOD, t) != 0) { perror(t); goto out; } }
   }
-  {
-    /* warm wasmtime's code cache once, under the lock, with the driver's flags: a cold cache makes every parallel
-     * compile JIT the ~100 MB module at once (~3 GB each; MEASURED 2026-12-01: 4 at a time ran the box out of memory) */
-    const char *wt = getenv("WASMTIME"), *eng = getenv("VS_CC_WASM_ENGINE");
-    if (!eng || strcmp(eng, "native")) {
-      char *a[] = {(char *) (wt && *wt ? wt : "wasmtime"), "run", "-C", "cache=y", "-W", "max-wasm-stack=8388608",
-                   "--argv0", "clang", part, "--version", 0};
-      fprintf(stderr, "cc-wasm: compiling the module for wasmtime's cache (once)\n");
-      if (!spawn_to(a, "/dev/null")) fprintf(stderr, "cc-wasm: wasmtime warm-up failed (each run compiles instead)\n");
-    }
-  }
+  if (WARM_AFTER_FETCH) warm_wasmtime(part);
   if (rename(part, mod) != 0) { perror(mod); goto out; }
   ok = 1;
   fprintf(stderr, "cc-wasm: " CC_WASM_PIN_MOD " %s in %s\n", CC_WASM_PIN_SHA256, dir);
 out:
   unlink(zst); unlink(res); unlink(tar); unlink(part);
-  unlink(pidf);
-  rmdir(lock);
+  fetch_unlock(dir);
   return ok;
 }
 

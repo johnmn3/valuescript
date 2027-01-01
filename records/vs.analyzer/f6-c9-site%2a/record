@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-site*
 source src/vs/analyzer.vs
-span sha256:cb50a84ad224843887fd0a5d4c39459930214223696cf63ef36332555ec73691 1660
-module fn fn.wasm sha256:daca8c6806043b8ee4c42a30515d764a0a1a719ca6f8815931fe03d9c5397d1f 7303 kind=1
+span sha256:ca18b56afa59af8e05a79ffd2b1a71fb6fa4b88a085ea34175aa4170f93128c0 1899
+module fn fn.wasm sha256:dbd333cde216e2ffb14a106f219ebd828604c217833256653fa587fb123901da 8207 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 " c9-off"
@@ -16,24 +16,26 @@ leaf fn 9 "vs.macros/f6-hint"
 leaf fn 10 "vs.analyzer/f6-c9-rf-code"
 leaf fn 11 "vs.macros/f6-reduced-scan"
 leaf fn 12 "vs.analyzer/f6-c9-chain"
-leaf fn 13 "vs.analyzer/f6-c9-eduction-form"
-leaf fn 14 "vs.analyzer/f6-c9-refused-stage?"
-leaf fn 15 "vs.analyzer/f6-c9-emit"
-leaf fn 16 "vs.analyzer/f6-c9-xsum-form"
-leaf fn 17 "frequencies"
-leaf fn 18 "group-by"
-leaf fn 19 "fn"
-leaf fn 20 "fn*"
-leaf fn 21 "vs.analyzer/f1-purity"
-leaf fn 22 "pure"
-leaf fn 23 "vs.analyzer/f1-arg-purity"
-leaf fn 24 "count"
+leaf fn 13 "conj"
+leaf fn 14 "vs.analyzer/f6-c9-eduction-form"
+leaf fn 15 "vs.analyzer/f6-c9-refused-stage?"
+leaf fn 16 "vs.analyzer/f6-c9-emit"
+leaf fn 17 "vs.analyzer/f6-c9-xsum-form"
+leaf fn 18 "frequencies"
+leaf fn 19 "group-by"
+leaf fn 20 "fn"
+leaf fn 21 "fn*"
+leaf fn 22 "vs.analyzer/f1-purity"
+leaf fn 23 "pure"
+leaf fn 24 "vs.analyzer/f1-arg-purity"
+leaf fn 25 "count"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-step-pure?
+inline vs.analyzer/f6-c9-conj?
 inline vs.analyzer/f6-c9-core?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:or :nil t0]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-c9-site*" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom not"] [7 :const :other]] [8 :const :other]] [9 :let "h" [10 :any "no-axiom form-nth"] [11 :let "n" [12 :any "no-axiom form-count"] [13 :if [14 :if [15 :call "vs.analyzer/f6-c9-core?" [16 :var "h"] [17 :const :other] [18 :var "cx"]] [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :const :other]] [26 :let "rf" [27 :any "no-axiom form-nth"] [28 :let "code" [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.analyzer/f6-c9-rf-code" [32 :var "rf"] [33 :var "cx"]] [34 :const nil]] [35 :let "ch" [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :if [40 :call "vs.macros/f6-reduced-scan" [41 :var "rf"] [42 :const 0]] [43 :const nil] [44 :call "vs.analyzer/f6-c9-chain" [45 :any "no-axiom form-nth"] [46 :var "cx"]]]] [47 :if [48 :any "no-axiom nil?"] [49 :const nil] [50 :if [51 :if [52 :any "no-axiom ="] [53 :any "no-axiom ="] [54 :const :other]] [55 :const nil] [56 :let "init" [57 :if [58 :any "no-axiom ="] [59 :any "no-axiom form-nth"] [60 :const nil]] [61 :let "ed" [62 :call "vs.analyzer/f6-c9-eduction-form" [63 :var "code"] [64 :var "x"] [65 :var "rf"] [66 :var "init"] [67 :var "ch"]] [68 :if [69 :any "no-axiom nil?"] [70 :if [71 :call "vs.analyzer/f6-c9-refused-stage?" [72 :var "ch"] [73 :var "cx"]] [74 :const nil] [75 :call "vs.analyzer/f6-c9-emit" [76 :var "code"] [77 :var "x"] [78 :var "rf"] [79 :var "init"] [80 :var "ch"] [81 :var "cx"]]] [82 :call "vs.analyzer/f6-c9-xsum-form" [83 :var "code"] [84 :var "init"] [85 :var "ch"] [86 :var "ed"] [87 :var "cx"]]]]]]]]]] [88 :if [89 :if [90 :call "vs.analyzer/f6-c9-core?" [91 :var "h"] [92 :const :other] [93 :var "cx"]] [94 :any "no-axiom ="] [95 :const :other]] [96 :let "ch'1" [97 :call "vs.analyzer/f6-c9-chain" [98 :any "no-axiom form-nth"] [99 :var "cx"]] [100 :if [101 :any "no-axiom nil?"] [102 :const nil] [103 :call "vs.analyzer/f6-c9-emit" [104 :const 6] [105 :var "x"] [106 :const nil] [107 :const nil] [108 :var "ch'1"] [109 :var "cx"]]]] [110 :if [111 :if [112 :call "vs.analyzer/f6-c9-core?" [113 :var "h"] [114 :const :other] [115 :var "cx"]] [116 :any "no-axiom ="] [117 :const :other]] [118 :let "f" [119 :any "no-axiom form-nth"] [120 :let "ch'2" [121 :if [122 :if [123 :call "vs.analyzer/f1-step-pure?" [124 :var "f"] [125 :any "no-axiom form-nth"] [126 :any "no-axiom form-nth"]] [127 :any "no-axiom not"] [128 :const :other]] [129 :call "vs.analyzer/f6-c9-chain" [130 :any "no-axiom form-nth"] [131 :var "cx"]] [132 :const nil]] [133 :if [134 :any "no-axiom nil?"] [135 :const nil] [136 :call "vs.analyzer/f6-c9-emit" [137 :const 7] [138 :var "x"] [139 :var "f"] [140 :const nil] [141 :var "ch'2"] [142 :var "cx"]]]]] [143 :if [144 :if [145 :call "vs.analyzer/f6-c9-core?" [146 :var "h"] [147 :const :other] [148 :var "cx"]] [149 :any "no-axiom ="] [150 :const :other]] [151 :let "ch'3" [152 :call "vs.analyzer/f6-c9-chain" [153 :any "no-axiom form-nth"] [154 :var "cx"]] [155 :if [156 :if [157 :any "no-axiom nil?"] [158 :const :other] [159 :any "no-axiom ="]] [160 :const nil] [161 :call "vs.analyzer/f6-c9-emit" [162 :const 8] [163 :var "x"] [164 :const nil] [165 :const nil] [166 :var "ch'3"] [167 :var "cx"]]]] [168 :const nil]]]]]]] [169 :const nil]]]
+cost cir [0 :defn "vs.analyzer/f6-c9-site*" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom not"] [7 :const :other]] [8 :const :other]] [9 :let "h" [10 :any "no-axiom form-nth"] [11 :let "n" [12 :any "no-axiom form-count"] [13 :if [14 :if [15 :call "vs.analyzer/f6-c9-core?" [16 :var "h"] [17 :const :other] [18 :var "cx"]] [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :const :other]] [26 :let "rf" [27 :any "no-axiom form-nth"] [28 :let "code" [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.analyzer/f6-c9-rf-code" [32 :var "rf"] [33 :var "cx"]] [34 :const nil]] [35 :let "ch" [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :if [40 :call "vs.macros/f6-reduced-scan" [41 :var "rf"] [42 :const 0]] [43 :const nil] [44 :call "vs.analyzer/f6-c9-chain" [45 :any "no-axiom form-nth"] [46 :var "cx"]]]] [47 :if [48 :any "no-axiom nil?"] [49 :const nil] [50 :if [51 :if [52 :any "no-axiom ="] [53 :any "no-axiom ="] [54 :const :other]] [55 :const nil] [56 :let "init" [57 :if [58 :any "no-axiom ="] [59 :any "no-axiom form-nth"] [60 :const nil]] [61 :let "ed" [62 :if [63 :call "vs.analyzer/f6-c9-conj?" [64 :var "code"] [65 :var "rf"] [66 :var "init"] [67 :var "cx"]] [68 :const nil] [69 :call "vs.analyzer/f6-c9-eduction-form" [70 :var "code"] [71 :var "x"] [72 :var "rf"] [73 :var "init"] [74 :var "ch"]]] [75 :if [76 :any "no-axiom nil?"] [77 :if [78 :call "vs.analyzer/f6-c9-refused-stage?" [79 :var "ch"] [80 :var "cx"]] [81 :const nil] [82 :call "vs.analyzer/f6-c9-emit" [83 :var "code"] [84 :var "x"] [85 :var "rf"] [86 :var "init"] [87 :var "ch"] [88 :var "cx"]]] [89 :call "vs.analyzer/f6-c9-xsum-form" [90 :var "code"] [91 :var "init"] [92 :var "ch"] [93 :var "ed"] [94 :var "cx"]]]]]]]]]] [95 :if [96 :if [97 :call "vs.analyzer/f6-c9-core?" [98 :var "h"] [99 :const :other] [100 :var "cx"]] [101 :any "no-axiom ="] [102 :const :other]] [103 :let "ch'1" [104 :call "vs.analyzer/f6-c9-chain" [105 :any "no-axiom form-nth"] [106 :var "cx"]] [107 :if [108 :any "no-axiom nil?"] [109 :const nil] [110 :call "vs.analyzer/f6-c9-emit" [111 :const 6] [112 :var "x"] [113 :const nil] [114 :const nil] [115 :var "ch'1"] [116 :var "cx"]]]] [117 :if [118 :if [119 :call "vs.analyzer/f6-c9-core?" [120 :var "h"] [121 :const :other] [122 :var "cx"]] [123 :any "no-axiom ="] [124 :const :other]] [125 :let "f" [126 :any "no-axiom form-nth"] [127 :let "ch'2" [128 :if [129 :if [130 :call "vs.analyzer/f1-step-pure?" [131 :var "f"] [132 :any "no-axiom form-nth"] [133 :any "no-axiom form-nth"]] [134 :any "no-axiom not"] [135 :const :other]] [136 :call "vs.analyzer/f6-c9-chain" [137 :any "no-axiom form-nth"] [138 :var "cx"]] [139 :const nil]] [140 :if [141 :any "no-axiom nil?"] [142 :const nil] [143 :call "vs.analyzer/f6-c9-emit" [144 :const 7] [145 :var "x"] [146 :var "f"] [147 :const nil] [148 :var "ch'2"] [149 :var "cx"]]]]] [150 :if [151 :if [152 :call "vs.analyzer/f6-c9-core?" [153 :var "h"] [154 :const :other] [155 :var "cx"]] [156 :any "no-axiom ="] [157 :const :other]] [158 :let "ch'3" [159 :call "vs.analyzer/f6-c9-chain" [160 :any "no-axiom form-nth"] [161 :var "cx"]] [162 :if [163 :if [164 :any "no-axiom nil?"] [165 :const :other] [166 :any "no-axiom ="]] [167 :const nil] [168 :call "vs.analyzer/f6-c9-emit" [169 :const 8] [170 :var "x"] [171 :const nil] [172 :const nil] [173 :var "ch'3"] [174 :var "cx"]]]] [175 :const nil]]]]]]] [176 :const nil]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

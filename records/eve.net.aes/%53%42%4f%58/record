@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.aes/SBOX
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:493512ee42a473094482a19b7a311f023059ce9ab855547efbe4fd17baf55a23 557
-module value value.wasm sha256:9cd00b957286b8f176420d2d5cc2a16553fa822dc56ae7965cbb10c7a127c9a1 4093 kind=2
+module value value.wasm sha256:83c1bc5233560f891f23e2b306ccd34187b36f2a8ec19d717d2763d4de0bec71 3963 kind=2
 module meta meta.wasm sha256:3b8169e8a2cd1a02b951dbd14f81a592684df488eb7cd6867f773252df768967 670 kind=0
 leaf value 0 "eve.net.aes/SBOX"
 leaf value 1 "repeat"
@@ -13,7 +13,7 @@ leaf value 5 "vs.core/num-mod"
 leaf value 6 "vs.core/rt-ds-lit"
 leaf value 7 "vs.core/rt-ds-put"
 leaf value 8 "vs.core/rt-vec-ds"
-leaf value 9 "vs.core/rt-nth-door"
+leaf value 9 "vs.core/rt-nth-ix"
 leaf value 10 "vs.core/prog--nth--2"
 leaf value 11 "vs.core/num-mul"
 leaf value 12 "vs.core/num-quot"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.aes/SBOX" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

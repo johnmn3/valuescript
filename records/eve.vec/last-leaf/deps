@@ -1,3 +1,4 @@
+clojure.core/double
 clojure.core/merge
 eve.deftype-proto.alloc/NIL_OFFSET
 eve.host/unsigned-bit-shift-right
@@ -7,6 +8,9 @@ eve.vec/node-get
 list
 vs.core/num-band
 vs.core/num-dec
+vs.core/num-float?
+vs.core/num-int?
+vs.core/num-long
 vs.core/num-pos?
 vs.core/num-sub
 vs.core/num-ushr

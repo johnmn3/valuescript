@@ -1,0 +1,32 @@
+vs-record 1
+name eve.flat.chunk/__form54.2
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
+order 2
+module meta meta.wasm sha256:bf8043d152bd663cc8ca256d3cc6d1a51c9ff7f6a3976d814b7de64612d3ef05 1004 kind=0
+leaf meta 0 "eve.flat.chunk/scan!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scan!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rep"
+leaf meta 10 "\x01counts"
+leaf meta 11 "\x02:tag"
+leaf meta 12 "\x01HashMap"
+leaf meta 13 "zipmap"
+leaf meta 14 "with-meta"
+leaf meta 15 "\x01shapes"
+leaf meta 16 "\x01types"
+leaf meta 17 "\x01key?"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline eve.flat.chunk/scan-map!
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

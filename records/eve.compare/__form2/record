@@ -1,0 +1,11 @@
+vs-record 1
+name eve.compare/__form2
+source vendor/eve/src/eve/compare.cljc
+span sha256:4156c373e62602878f7c87585b64246b517063342fc7b3e9ed0d898540d8d9e7 257
+order 1
+module meta meta.wasm sha256:ccfe932669761c1864fbbda79c0a82eb8b873772fef8623c92724cc5f4b8d33c 475 kind=0
+leaf meta 0 "eve.compare/rank"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

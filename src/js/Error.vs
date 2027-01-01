@@ -17,18 +17,22 @@
                                   (if (or (nil? m) (= m "")) (j/to-str nm) (str nm ": " m))))}
    :getters {"stack" (fn [e] (str (j/get-prop e "name") ": " (j/get-prop e "message")))}})
 
-(defn- define! [cname]
+;; the class cname, registered, and its constructor
+(defn- ctor [cname]
   (when (not (= cname "js.Error")) (j/register-class! cname {:super "js.Error"}))
-  (j/register-global! (subs cname 3)
-    (j/make-ctor cname
-                 (fn [& a] (make-error cname (arg a 0) (arg a 1)))
-                 (fn [& a] (make-error cname (arg a 0) (arg a 1)))
-                 [])))
+  (j/make-ctor cname
+               (fn [& a] (make-error cname (arg a 0) (arg a 1)))
+               (fn [& a] (make-error cname (arg a 0) (arg a 1)))
+               []))
 
-(define! "js.Error")
-(define! "js.TypeError")
-(define! "js.RangeError")
-(define! "js.SyntaxError")
-(define! "js.ReferenceError")
-(define! "js.URIError")
-(define! "js.EvalError")
+;; each global's name written out: THE CLJS PRELUDE gives a program that names js/ReferenceError the file that holds the
+;; text (j/register-global! "ReferenceError" (src/vs/main/java.vs cljs-libs, scripts/vs-wasm-leg cljs_libs). MEASURED
+;; 2026-12-29, registered through a helper: a program that names js/ReferenceError and not js/Error was not given this
+;; file, and (instance? js/ReferenceError e) threw "ReferenceError is not defined" (test/cljs/dom_no_page_test.cljs)
+(j/register-global! "Error" (ctor "js.Error"))
+(j/register-global! "TypeError" (ctor "js.TypeError"))
+(j/register-global! "RangeError" (ctor "js.RangeError"))
+(j/register-global! "SyntaxError" (ctor "js.SyntaxError"))
+(j/register-global! "ReferenceError" (ctor "js.ReferenceError"))
+(j/register-global! "URIError" (ctor "js.URIError"))
+(j/register-global! "EvalError" (ctor "js.EvalError"))

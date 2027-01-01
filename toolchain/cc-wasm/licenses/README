@@ -1,0 +1,8 @@
+What the C compiler an install fetches is made of (toolchain/cc-wasm/PIN.md, "The kit"); kit.vs puts this folder in every
+archive it makes. All of it may be redistributed with these notices.
+
+  clang.cwasm   clang and lld 22.1.6, libc++ (LLVM.txt: Apache-2.0 WITH LLVM-exception), linked with wasi-libc
+                (wasi-libc.txt: the same, MIT, BSD-2-Clause, BSD-3-Clause, CC0)
+  wasmtime      wasmtime-min of the wasmtime 45.0.1 release, unchanged, with the licence that release carries
+                (wasmtime.txt: Apache-2.0 WITH LLVM-exception)
+  resource/     clang's own headers, each with its notice in its first lines (LLVM.txt; some of the intrinsics headers MIT)

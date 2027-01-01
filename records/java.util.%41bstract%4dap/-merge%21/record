@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-merge!
 source src/java/util/AbstractMap.vs
 span sha256:8c98529c582260d6be8c38f8a2989e9f2d10623fac15a21b5eda922f00346758 265
-module fn fn.wasm sha256:d155a30148033937ee792f151110a5cf81c317c94511fe0027dde576bbaaa929 3255 kind=1 arity=68
+module fn fn.wasm sha256:9e2308600b994afe1ad7efdad2d389240ec84607051ec40ccb820707fc88fa88 3281 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,30 +10,31 @@ leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "\x02:state"
-leaf fn 7 "get"
+leaf fn 7 "vs.core/-c2-get3"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sorted"
-leaf fn 10 "true?"
-leaf fn 11 "\x02:es"
-leaf fn 12 "\x02:cmp"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "apply"
-leaf fn 26 "java.util.AbstractMap/-remove!"
-leaf fn 27 "java.util.AbstractMap/-put!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40] [[:Counted t5] [:Counted t6] [:Counted t7] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t12]] [:Get t0 [:key :state] [:atom t14]] [:Get t10 [:key :cmp] [:or :nil [:fn [[[:any :ambiguous] [:any :ambiguous]] t11]]]] [:Get t10 [:key :es] t6] [:Get t10 [:key :m] t8] [:Get t10 [:key :sorted] t19] [:Get t12 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t13]]]] [:Get t12 [:key :es] t5] [:Get t12 [:key :m] t16] [:Get t12 [:key :sorted] t18] [:Get t14 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t15]]]] [:Get t14 [:key :es] t7] [:Get t14 [:key :m] t17] [:Get t14 [:key :sorted] t20] [:Get t16 [:or :nil t1] t21] [:Get t17 [:or :nil t1] t22] [:Get t8 [:any :ambiguous] t9] [:Join :long t11 t26] [:Join :long t13 t23] [:Join :long t15 t24] [:Join :long t23 t25] [:Join :long t24 t27] [:Join :long t26 t28] [:Join [:tuple [:any :ambiguous] t9] :nil t39] [:Join [:tuple [:or :nil t1] t21] :nil t35] [:Join [:tuple [:or :nil t1] t22] :nil t37] [:Join t29 :nil t30] [:Join t30 t35 t36] [:Join t31 :nil t32] [:Join t32 t37 t38] [:Join t33 :nil t34] [:Join t34 t39 t40] [:Seqable t29 t1] [:Seqable t31 t1] [:Seqable t33 [:any :ambiguous]] [:Seqable t5 t29] [:Seqable t6 t33] [:Seqable t7 t31]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:fn [[t3 [:or :nil t2]] t4]]] [:any :ambiguous]]]]
+leaf fn 10 "get"
+leaf fn 11 "true?"
+leaf fn 12 "\x02:es"
+leaf fn 13 "\x02:cmp"
+leaf fn 14 "count"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "quot"
+leaf fn 17 "nth"
+leaf fn 18 "first"
+leaf fn 19 "compare"
+leaf fn 20 "fn?"
+leaf fn 21 "false?"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "second"
+leaf fn 24 "\x02:m"
+leaf fn 25 "contains?"
+leaf fn 26 "apply"
+leaf fn 27 "java.util.AbstractMap/-remove!"
+leaf fn 28 "java.util.AbstractMap/-put!"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:any :ambiguous] [:or :nil t1] [:fn [[t2 [:or :nil t1]] t3]]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-merge!" ["this" "k" "v" "f"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

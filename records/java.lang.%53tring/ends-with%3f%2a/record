@@ -1,44 +1,43 @@
 vs-record 1
 name java.lang.String/ends-with?*
 source src/java/lang/String.vs
-span sha256:97256845a33420dd35d17fbd1cbd1a71ee2b9550ea5c85c5a865951fea475af4 172
-module fn fn.wasm sha256:d9d6616f84ed232cac37708854f091559a416fe81bcff717014411475bf28c12 3045 kind=1 arity=66
-leaf fn 0 "java.lang.String/units"
-leaf fn 1 "string?"
-leaf fn 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
-leaf fn 3 "suffix"
-leaf fn 4 "\" is null"
-leaf fn 5 "str"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "java.lang.NullPointerException"
-leaf fn 8 "\x02:message"
-leaf fn 9 "\x02:cause"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "throw-error"
-leaf fn 12 "map?"
-leaf fn 13 "get"
-leaf fn 14 "some?"
-leaf fn 15 "java.lang.CharSequence"
-leaf fn 16 "java.lang.Class"
-leaf fn 17 "values-equal"
-leaf fn 18 "\x02:name"
-leaf fn 19 "vs.interop/class-name-of"
-leaf fn 20 "vs.interop/linearize"
-leaf fn 21 "empty?"
-leaf fn 22 "first"
-leaf fn 23 "rest"
-leaf fn 24 "toString"
-leaf fn 25 "vs.interop/invoke"
-leaf fn 26 "class "
-leaf fn 27 " cannot be cast to class java.lang.String"
-leaf fn 28 "java.lang.ClassCastException"
-leaf fn 29 "count"
-leaf fn 30 "less-or-equal"
-leaf fn 31 "nth"
-leaf fn 32 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t2] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Seqable t0 t3] [:Seqable t5 t4]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+span sha256:c52f9f191f2b44d3aa7c7b3670bfd900124a1bdb056492f836b7ca1a984b8848 256
+module fn fn.wasm sha256:11c3b57825371a702018c46d6c5692d9fe284dde37ae8bc229d56847ea8c641d 2581 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf fn 2 "suffix"
+leaf fn 3 "\" is null"
+leaf fn 4 "str"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "map?"
+leaf fn 12 "get"
+leaf fn 13 "vs.core/rt-typed-kind"
+leaf fn 14 "less-than"
+leaf fn 15 "vs.core/-c2-get3"
+leaf fn 16 "java.lang.CharSequence"
+leaf fn 17 "vs.interop/instance-of?"
+leaf fn 18 "toString"
+leaf fn 19 "vs.interop/invoke"
+leaf fn 20 "class "
+leaf fn 21 "vs.interop/class-name-of"
+leaf fn 22 " cannot be cast to class java.lang.String"
+leaf fn 23 "java.lang.ClassCastException"
+leaf fn 24 "count"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "values-equal"
+leaf fn 27 "clojure.string/ends-with?"
+leaf fn 28 "java.lang.String/units"
+leaf fn 29 "less-or-equal"
+leaf fn 30 "nth"
+leaf fn 31 "values-not-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t2] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Seqable t0 t3] [:Seqable t5 t4]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "clojure.string/ends-with?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "ps" [5 :call "java.lang.String/units" [6 :call "java.lang.String/cs-arg!" [7 :var "suffix"] [8 :const :other]]] [9 :let "and__0" [10 :any "no-axiom <="] [11 :if [12 :var "and__0"] [13 :call "java.lang.String/match-at?" [14 :var "us"] [15 :var "ps"] [16 :any "no-axiom -"]] [17 :var "and__0"]]]]]]
+cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "p" [2 :call "java.lang.String/cs-arg!" [3 :var "suffix"] [4 :const :other]] [5 :if [6 :call "java.lang.String/all-ascii?" [7 :var "s"]] [8 :call "clojure.string/ends-with?" [9 :var "s"] [10 :var "p"]] [11 :let "us" [12 :call "java.lang.String/units" [13 :var "s"]] [14 :let "ps" [15 :call "java.lang.String/units" [16 :var "p"]] [17 :let "and__0" [18 :any "no-axiom <="] [19 :if [20 :var "and__0"] [21 :call "java.lang.String/match-at?" [22 :var "us"] [23 :var "ps"] [24 :any "no-axiom -"]] [25 :var "and__0"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

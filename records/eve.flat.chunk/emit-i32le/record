@@ -5,7 +5,7 @@ span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
 module meta meta.wasm sha256:dabe138b41dc60844950ed260e16004c5bccb9aaaf989702746eac3b984a2701 800 kind=0
 module value value.wasm sha256:aa8fb81c127a57cdf771d70e226cb14693909306cf642bc80a44c3e60df87fbf 520 kind=2
 module meta.1 meta.1.wasm sha256:7c194e63bd6db72705fb86b262ceedfe556566e7eaa46e4f11ac5b479c9bcbee 692 kind=0
-module fn fn.wasm sha256:9d9db3d5b13af802b3af8586ab98ff10f03b38eb36d89995f4273207979f0114 15606 kind=1 arity=66
+module fn fn.wasm sha256:4d7177486bad44b4a76719f90648271296de8131b37fd84f3bb0fa416b0bbcd5 22880 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-i32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,21 +50,24 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
-leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 11 "binary?"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
+leaf fn 13 "vs.core/rt-nth-ix"
+leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.core/rt-reset-door"
-leaf fn 19 "vs.core/prog--reset!--2"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/num-bnot"
+leaf fn 17 "vs.core/rt-scope-open-mark"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+leaf fn 23 "vs.core/num-ubyte"
+leaf fn 24 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :b] [:atom t1]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :p] [:atom :long]]] [:fn [[t0 :long] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/emit-i32le" ["out" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

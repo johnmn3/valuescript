@@ -1,7 +1,7 @@
++
 =
-empty?
-first
-rest
+count
+nth
 vs.interop/linearize
 vs.macros/cond-core
 vs.macros/defn-core

@@ -27,3 +27,10 @@
          (is (= "a" \a "a"))
          (is (not= "/" (first "users")))
          (is (not (not= "/" (first "/users")))))
+
+;; JavaScript's replace: a string target names its first occurrence, `$&` in the replacement is the match. A program of the
+;; language has Java's, every occurrence and literal (test/vs/host_interop_g3_test.vs)
+(deftest replace-is-javascripts
+         #_{:splint/disable [style/prefer-clj-string]}
+         (is (= "cba" (.replace "aba" "a" "c")))
+         (is (= "[a]ba" (.replace "aba" "a" "[$&]"))))

@@ -1,9 +1,12 @@
 =
+contains?
 get
 java.nio.charset.Charset/-lookup
+java.nio.charset.Charset/-names
 map?
 nil?
 str
+string?
 vs.interop/throw!
 vs.macros/and-core
 vs.macros/cond-core

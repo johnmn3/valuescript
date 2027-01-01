@@ -35,8 +35,8 @@ with mingw-w64 headers and lld)
     common : -O2 -I$A -I$A/win32 -include vs_platform.h
     link   : $A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm
     vs-load.exe : $CC common -o $A/out/vs-load.exe $A/vs-load.c link
-    vs-aot.exe  : $CC common -DVS_AOT_DIR="\"<A, as C:/…>\"" -o $A/out/vs-aot.exe $A/vs-aot.c link
-    vs.exe      : $CC common -I$A/out -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/win32" -DVS_AOT_DIR="\"<A>\"" -DVSEN_AOT_DIR="\"<A>\""
+    vs-aot.exe  : $CC common -DVS_AOT_DIR="\"<A, as C:/…>\"" -o $A/out/vs-aot.exe $A/vs-aot.c $A/vs-modc.c link
+    vs.exe      : $CC common -I$A/out -DVS_AOT_DIR="\"<A>\""
                   -DVS_ROOT="\"<tree>\"" -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c link -lwinmm
                   (after the adapters: vs.exe runs a warm -e's mesh in-process, win32/vs_inproc_mesh.c)
     vs-embed.exe (src/term/hosts/c, wasmtime 45.0.1 x86_64-mingw C API, released zip sha256 5d4a18aa9fc216f1…ff547):

@@ -213,11 +213,12 @@
         ;; which the corpus harvest refuses)
         cohost (cohost-closure tree)
         stale (stale-names check-text py?)
-        ;; per source, its distinct names
+        ;; per source, its distinct names. A source of the served list that has no record is a stale line under its own name
+        ;; (records.vs A LISTED SOURCE HAS ITS RECORDS): the eve family's, like a stale record of it
         by (loop [i 0 acc {}]
              (if (< i (mp/buf-n stale))
                (let [nm (mp/buf-get stale i) q (mp/name-pos tab nm)
-                     src (if (< q 0) "None" (let [s (mp/buf-get srcs q)] (if (nil? s) "None" s)))]
+                     src (if (< q 0) (if (member? eve nm) nm "None") (let [s (mp/buf-get srcs q)] (if (nil? s) "None" s)))]
                  (recur (inc i) (assoc acc src (conj (get acc src #{}) nm))))
                acc))
         ;; and each corpus file's definitions no record names yet (unrecorded): its file is harvested whole
@@ -559,11 +560,10 @@
    relative paths are taken against. --partition: plan2 with its probes, run2, merge2, verify"
   [tree cwd args]
   (let [t-all (System/currentTimeMillis)
-        repo (let [i (last-byte-of tree "/")] (if (<= i 0) "/" (.slice tree 0 i)))
         ;; the checkout: tree itself when it holds the language (this repository's layout since 2026-11-17), else REPO/vs (the
         ;; atom.broker nesting). MEASURED before (2026-12-15, the re-stamp of pair 9a1914f9 from a worktree named pin-wt):
         ;; `no builder at …/scratchpad/vs/src/vs/kernel/wasm/valuescript.wasm` — the mint worked only from a tree named vs
-        root (if (exists? (str tree "/src/vs/core.vs")) tree (str repo "/vs"))
+        root (mp/checkout-of tree exists?)
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
         (loop [i 2 builder (str root "/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
@@ -598,7 +598,7 @@
     (mp/mkdir! work)
     (let [files (resolve-files root cwd specs)
           bsha (sha-file builder)
-          vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
+          vsdir root   ;; what the records tool resolves a source path against: this checkout, never a `vs` beside it
           rs (str work "/root-serial")
           wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
       (println (str "MINT-RECORDS: builder " builder " sha256 " (.slice bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
@@ -1784,7 +1784,7 @@
             cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")]
         (say (.slice cl 0 (min 80 (.-length cl))))
         (when (not (contains-text? chk "stale 0 · doubled 0"))
-          (when (seq (of "eve")) (say "the eve family is stale (" (count (of "eve")) " files): toolchain/eve-mint toolchain/eve-closure.txt records, on the dev image"))
+          (when (seq (of "eve")) (say "the eve family is stale (" (count (of "eve")) " files): vs build eve-mint <tree> toolchain/eve-closure.txt records <work>, on the dev image"))
           (System/exit 1)))
       (when (nil? link) (System/exit 0))
       (let [k (str tree "/src/vs/kernel/wasm")]

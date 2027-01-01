@@ -1,20 +1,21 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-todbl
 source src/vs/jit_wasm.vs
-span sha256:0d04faf76b37c3d814ace5b656c2f8f77e866f84850d38504abf387c6d6e9e79 160
-module fn fn.wasm sha256:3b8eecfa4c219a98647d88ba5d0a0663d3931dc8be683e5a9801f71db999ef57 663 kind=1
+span sha256:2e1cd254054147894e4ceee6f18f61bfe6f2c68873ba91e16429efd682d5c0de 286
+module fn fn.wasm sha256:a14a67c1855287f7bee7d487deadd4bc504df71752656a9361f76f53c80b5772 764 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "\x02:ok"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung-dbl-door"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "\x02:ok"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-todbl" ["mb" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "c" [6 :call "vs.jit-wasm/w5-rung-mt" [7 :var "a"] [8 :var "env"]] [9 :any "op do"]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-todbl" ["mb" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "c" [6 :call "vs.jit-wasm/w5-rung-mt" [7 :var "a"] [8 :var "env"]] [9 :if [10 :any "no-axiom <"] [11 :call "vs.jit-wasm/w5-emit-rung-dbl-door" [12 :var "mb"] [13 :var "a"] [14 :var "env"]] [15 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

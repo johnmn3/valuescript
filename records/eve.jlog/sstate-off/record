@@ -3,7 +3,7 @@ name eve.jlog/sstate-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:22f91a5b7b96c0434abe3626f5a5a356b1257227b0d56d7c5a676bc44d68f944 71
 module meta meta.wasm sha256:a5c21ae2784d88f2711543af5941f31bf3fd57efce2f9f50fd76cdecedad9e09 847 kind=0
-module fn fn.wasm sha256:a1f6d0dd640c078c9043e518f5b165497a43493b4af8c000d893d7b3e4ba0f4d 872 kind=1 arity=67
+module fn fn.wasm sha256:fae0dd4ed6205ef345863c075f080716fc001af5fdee9bc87322084a7691c079 870 kind=1 arity=67
 leaf meta 0 "eve.jlog/sstate-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/sstate-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :let "r__gdf999880957_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf999880957_0"]]] [15 :op "+" ["raw" "raw"] [16 :any "op var"] [17 :op "*" ["raw" "raw"] [18 :const 4] [19 :op "+" ["raw" "raw"] [20 :op "*" ["raw" "raw"] [21 :var "k"] [22 :var "n"]] [23 :var "i"]]]]]]]]
 cost none :any 5
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,11 @@
+vs.core/file-slice-desc?
+vs.core/prog--conj!--2
+vs.core/prog--persistent!--1
+vs.core/prog--transient--1
+vs.core/prog--vector--1
+vs.core/prog-h-file-slice-fold
+vs.core/prog-h-fold-reduce
+vs.core/rt-call1
+vs.core/rt-nil?
+vs.core/rt-vec0
+vs.macros/defn-core

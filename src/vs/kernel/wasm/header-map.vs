@@ -34,6 +34,11 @@
 ;;             vs/hosts/eve-mmap/build runs — never kept by hand. A run-scoped cell is 4-aligned and a multiple of 4
 ;;             wide (the host clears it a 32-bit word at a time).
 ;;
+;; A row's NOTE names the readers OUTSIDE the kernel's sources, which the gate does not read ("Read by its number outside
+;; the kernel: <file> <definition>"; the list was made by a search of src/ on 2026-12-26). A change of what a cell says
+;; changes those definitions in the same commit: 2026-12-26 the windows' record moved out of the region list, cell 176 no
+;; longer said "a window exists", and two readers in core.vs still took it so.
+;;
 ;; The registry is the SLAB's region 0. A module's second memory (core.vs imports env/scratch) has no rows here: a cell
 ;; addressed only with `:memory scratch` is not a slab cell (the gate's R11; CORE_HAMT_OUT_VLEN below).
 ;;
@@ -47,7 +52,7 @@
 
 (def header-map-rows
   '[;; name                            off    w     kind      owner                 note
-    ["REGION_CTR_OFF"                   0      4     "cell"    "alloc.vs"            "atomic i32 region counter"]
+    ["REGION_CTR_OFF"                   0      4     "cell"    "alloc.vs"            "atomic i32 region counter. Read by its number outside the kernel: src/vs/base/region.vs claimed-regions"]
     ["CUR_PAGE_OFF"                     64     64    "cell"    "alloc.vs"            "16x i32 cur-page table (64..127)"]
     ["PAGE_CID_CTR_OFF"                 128    4     "cell"    "alloc.vs"            "atomic i32 CID sequence"]
     ["PR_REDEF_CELLS_OFF"               132    8     "cell"    "program_runtime.vs"  "LITERAL: (A) the :redef cell region: +0 its base, +4 FI0 (the first image fi with a cell; cell of fi = base + 4(fi - FI0)); THE LINK writes both as image data when it lays the region out (U2.3 A-LINK 2b), program_runtime's publication (redef_arm) reads them; 0 base = no region (a :direct link). Not run-scoped: link constants, valid from the first instruction. The region's words (0 = never redefined, else the name's permanent Var) live and persist with the var registry they point into (D4-74 (b), U2.2 iv)"]
@@ -58,8 +63,9 @@
     ["PR_TIER_POLICY_OFF"               164    4     "cell"    "program_runtime.vs"  "LITERAL: set-once handle (S3) to the program atom holding the working-set policy fn (model-migration P1, census R16): $policy_atom publishes it by one CAS from 0; rt-tier-policy! is the atom's $kwrite, pm_tick reads through $policy_now; RUN-SCOPED: vs-eve-host writes 0 when it adopts a slab (L14 unit 7, M3)"]
     ["PR_TIER_TICK_OFF"                 168    4     "cell"    "program_runtime.vs"  "LITERAL: L14 C9 the read rows' tick counter (atomic add): the policy runs one entry in 4,096; RUN-SCOPED: vs-eve-host writes 0 when it adopts a slab (L14 unit 7, M3)"]
     ["PR_TIER_BUSY_OFF"                 172    4     "cell"    "program_runtime.vs"  "LITERAL: L14 C9 1 while a policy run is in progress (CAS), so it never re-enters itself; RUN-SCOPED: vs-eve-host writes 0 when it adopts a slab (L14 unit 7, M3)"]
-    ["REGION_FL_OFF"                    176    4     "cell"    "alloc.vs"            "L14 unit 7 the region free list's region base: 0 none, 1 being made, else the region (alloc.vs _rfl_root; evicted regions reused under retire.vs's epoch gate)"]
+    ["REGION_FL_OFF"                    176    4     "cell"    "alloc.vs"            "L14 unit 7 the region free list's region base: 0 none, 1 being made, else the region (alloc.vs _rfl_root; evicted regions reused under retire.vs's epoch gate). Read by its number outside the kernel: src/vs/core.vs prog-h-vd-run, prog-h-ld-sum"]
     ["SHA_TABLE_ROOT_OFF"               180    4     "cell"    "eve.vs"              "P8 (eve/doc/network-atoms) the SHA table's region base: 0 none, 1 being initialized, else the region (sha-256 -> the block adopted under it; eve_block_adopt / eve_block_lookup / _st_resolve)"]
+    ["LOW_TOP_OFF"                      188    4     "cell"    "alloc.vs"            "THE LOW REGIONS' top T (alloc.vs claim_low): regions 1 .. T-1 are free for bookkeeping, below the data in region 16; the bake writes 16 (bake.vs data-segments); 0 = this slab gives none out (a standalone kernel, a slab an older pair saved). The count belongs to the slab, not to a run"]
     ;; EVE_ZERO_EXTCID_OFF (196, 256 B) is defined in eve.vs, has no use and no row: a dead global (its name is not
     ;; a header-cell suffix, so the gate's dead-global rule does not see it). eve.vs is L14's; it deletes it.
     ["EVE_REGISTRY_ATOM_OFF"            192    4     "cell"    "eve.vs"              "registry atom slot"]
@@ -220,6 +226,9 @@
     ["EVE_VERIFY_NAME_BUF"              7796   68    "scratch" "eve.vs"              "verify name (7796..7864)"]
     ["EVE_VERIFY_VAL_BUF"               7864   64    "scratch" "eve.vs"              "verify value (est.)"]
     ["COMPILE_DT_FIELDS_BUF"            7928   2048  "retired" "-"                   "deleted by model-migration P0 (the kernel interpreter retired, lane claude/mm-p0-interp-retire): was compile.vs's scratch, per-field canonical bytes"]
+    ["NO_PAGE_OFF"                      8192  256   "cell"    "alloc.vs"            "THE REGIONS THAT HOLD NO PAGE: one bit a region slot (0..2046), set by claim_regions, claim_low and region_foreign_mark before the run's first byte; asked by every walk over regions by index (alloc.vs region_head) and by region_in_foreign_run. Read by its number outside the kernel: src/vs/core.vs prog-h-vd-run, prog-h-ld-sum"]
+    ["WINDOW_OFF"                       8448  256   "cell"    "alloc.vs"            "the regions of a foreign run among them, one bit a slot (region_foreign_mark): what the mmap atomics are held to (region_window_p). Read by its number outside the kernel: src/vs/core.vs prog-h-vd-run, prog-h-ld-sum"]
+    ["NO_PAGE_ANY_OFF"                  8704  4     "cell"    "alloc.vs"            "0 until the first run in NO_PAGE_OFF that a value, a program's bytes or a window lies in; then 1 (region_in_foreign_run's first question; program_runtime.vs $vnth_fast and $slot_fast load it by its literal). Read by its number outside the kernel: src/vs/core.vs prog-h-vd-run, prog-h-ld-sum"]
     ["XXH_SECRET_BASE"                  13312  192   "scratch" "xxhash.vs"           "xxhash3 secret (13312..13504)"]
     ["XXH_INIT_FLAG"                    13592  4     "cell"    "xxhash.vs"           "secret init-once CAS flag"]
     ["EVE_FIELD_HAMT_ROOT"              14000  4     "retired" "-"                   "deleted by model-migration P0 (the kernel interpreter retired, lane claude/mm-p0-interp-retire): was eve.vs's cell, field intern HAMT root (was collided by COMPILE_NS_QUALIFY_BUF)"]

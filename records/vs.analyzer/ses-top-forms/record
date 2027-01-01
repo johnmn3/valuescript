@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-top-forms
 source src/vs/analyzer.vs
-span sha256:b86ec70e6a61fe467ede550c2bacdcd289ffe527f3ad40d67d617ab27bd04584 852
-module fn fn.wasm sha256:0d15538d6bf08aecb272c7003d77a4fde95687e03831ea2d5bcddfd1e92a8fc0 3459 kind=1
+span sha256:7161b1802b4fea2e9a6248623b73f8636fd9397d3ab1f8b36fe638929fc43ef7 1679
+module fn fn.wasm sha256:7d557147c65e4ae03aa599f08b5612b6d5bc109e4bb7d5949ce1fffdbf83b737 3684 kind=1
 leaf fn 0 "f"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
 leaf fn 2 "vs.core/rt-str-hash32"
@@ -14,23 +14,26 @@ leaf fn 7 "reset!"
 leaf fn 8 "vs.analyzer/mx-gensym-tag"
 leaf fn 9 "r"
 leaf fn 10 "vs.core/prog-h-gensym-form!"
-leaf fn 11 "form-count"
-leaf fn 12 "greater-than"
-leaf fn 13 "js-nth"
-leaf fn 14 "do"
-leaf fn 15 "values-equal"
-leaf fn 16 "clojure.core"
-leaf fn 17 "cljs.core"
-leaf fn 18 "vs.analyzer/reader-accum-new"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "defn"
-leaf fn 22 "defn-"
-leaf fn 23 "vs.analyzer/ses-defn-store"
-leaf fn 24 "vs.analyzer/mx-macro-ref-for-head"
-leaf fn 25 "vs.analyzer/auto-kw-normalize"
-leaf fn 26 "vs.analyzer/mx-expand"
-leaf fn 27 "vs.analyzer/rt-loc-macro"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+leaf fn 12 "vs."
+leaf fn 13 "vs.analyzer/ksr-note-def!"
+leaf fn 14 "form-count"
+leaf fn 15 "greater-than"
+leaf fn 16 "js-nth"
+leaf fn 17 "do"
+leaf fn 18 "values-equal"
+leaf fn 19 "clojure.core"
+leaf fn 20 "cljs.core"
+leaf fn 21 "vs.analyzer/reader-accum-new"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "defn"
+leaf fn 25 "defn-"
+leaf fn 26 "vs.analyzer/ses-defn-store"
+leaf fn 27 "vs.analyzer/mx-macro-ref-for-head"
+leaf fn 28 "vs.analyzer/auto-kw-normalize"
+leaf fn 29 "vs.analyzer/mx-expand"
+leaf fn 30 "vs.analyzer/rt-loc-macro"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-gensym-form!
@@ -40,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ses-top-forms" ["form" "scope" "ns"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

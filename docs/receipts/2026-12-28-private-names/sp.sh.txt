@@ -1,0 +1,8 @@
+# sp.sh: the shipped session image with the naming fix's functions in place of the shipped ones, native
+S=/tmp/claude-0/s/034846819771/scratchpad; source /home/user/k6logs/env; cd /dev/shm/em; s=$SECONDS; A=$S/bench/after
+q(){ echo $1.wasm,$1.wat,$2.wasm,$2.wat; }
+export FIX='$ses_cond:107525,$ses_held:107526,$ses_heldp:107527,$ses_mark:107528,$lk_members:107524,$lk_thr_begin:107529,$lk_mesh_imgbody:107530,$calln_spread:107514,$unboundp:107521,$ld_byname:107519,$bynamep:107520,$ld_memo:107518'
+python3 -I splice2.py $A/src/vs/kernel/wasm/valuescript-dev.wasm fixdev.wasm $(q b4-closures b4-closures) $(q b4-program_runtime f4-program_runtime) $(q b4-vars b4-vars) $(q b4-boot f4-boot) 2>&1 | cut -c1-1200; [ ${PIPESTATUS[0]} = 0 ] || exit 1
+wasm-validate --enable-threads --enable-exceptions fixdev.wasm && echo "IMAGE VALID $((SECONDS-s)) s" || exit 1
+for x in names symtab; do cp $A/src/vs/kernel/wasm/valuescript-dev.$x fixdev.$x; done; ls -la fixdev.*
+echo SP-END

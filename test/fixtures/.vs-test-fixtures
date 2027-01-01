@@ -1,7 +1,8 @@
-;; the fixture trees the build, caps and migration tests read — inputs, not tests (w2c-mini stays a test)
+;; the fixture trees the build, caps and migration tests read — and what the test runner's own test runs: inputs, not tests (w2c-mini stays a test)
 build
 caps-drift
 eve-migration
 glj-grant
 lpy-grant
 lpy-narrow
+test-host

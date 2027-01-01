@@ -1,0 +1,80 @@
+Subject: [PATCH 14/14] A host whose slab I/O is a number, and whose host bytes are a binary, reads eve's nodes and packed chunks
+
+On ValueScript a domain's slab I/O is a number and a packed chunk is a binary.
+
+- eve.deftype-proto.alloc node-bytes, node-u8 and node-i32 called the ISlabIO protocol on whatever is no JvmSlabCtx, and the
+  number is no ISlabIO. They ask eve.slab-io now, as the rest of the file does.
+- eve.flat.chunk/byte-len took alength of every host byte value. A value that is no byte array is asked through
+  eve.flat-io/chunk-len.
+- The ValueScript adapter of eve.encoding: arraycopy reads a binary with nth. aget of one throws there.
+
+What was run is in the README. Written against 068d85e. Not run on the JVM, babashka or nbb: run the suites before taking it.
+---
+diff --git a/adapters/encoding/vs/src/eve/encoding.vs b/adapters/encoding/vs/src/eve/encoding.vs
+--- a/adapters/encoding/vs/src/eve/encoding.vs
++++ b/adapters/encoding/vs/src/eve/encoding.vs
+@@ -17,8 +17,13 @@
+ (defn unsupported [msg] (ex-info msg {:eve/unsupported true}))
+ (defn map-entry [k v] (first {k v}))
+ 
+-(defn arraycopy [src soff dst doff len]
+-  (loop [i 0] (when (< i len) (aset dst (+ doff i) (aget src (+ soff i))) (recur (inc i)))))
++(defn arraycopy
++  "The len elements of src from soff into the array dst from doff. src is an array, or a binary: a packed chunk's host
++   bytes are one here (eve.flat-io), and nth reads its byte as an array holds it, -128 to 127."
++  [src soff dst doff len]
++  (if (binary? src)
++    (loop [i 0] (when (< i len) (aset dst (+ doff i) (nth src (+ soff i))) (recur (inc i))))
++    (loop [i 0] (when (< i len) (aset dst (+ doff i) (aget src (+ soff i))) (recur (inc i))))))
+ 
+ (defn copy-of-range [b from to]
+   (let [n (- to from) out (byte-array n)]
+diff --git a/src/eve/deftype_proto/alloc.cljc b/src/eve/deftype_proto/alloc.cljc
+--- a/src/eve/deftype_proto/alloc.cljc
++++ b/src/eve/deftype_proto/alloc.cljc
+@@ -1959,7 +1959,8 @@
+   [sio ^long slab-off ^long field-off ^long len]
+   (let [ctx (if (instance? JvmSlabCtx sio) sio (node-ctx* sio))]
+     (if (nil? ctx)
+-      (-sio-read-bytes sio slab-off field-off len)
++      ;; through eve.slab-io, as node-u8 and node-i32 below: on ValueScript a domain's slab I/O is a number
++      (slab/read-bytes sio slab-off field-off len)
+       (mem/-read-bytes (node-region ctx slab-off) (node-at ctx slab-off field-off) len))))
+ 
+ (defn- class-region
+@@ -1972,7 +1973,7 @@
+    ^long [sio ^long slab-off ^long field-off]
+   (let [ctx (if (instance? JvmSlabCtx sio) sio (node-ctx* sio))]
+     (if (nil? ctx)
+-      (long (-sio-read-u8 sio slab-off field-off))
++      (long (slab/read-u8 sio slab-off field-off))
+       ;; a heap array: an aget; no heap array (a mapped region, another backing): a PLAIN load of the region
+       ;; (eve.mem/IPlainLoad) — the node's bytes are published and never change; the atomic -sio-read-u8 path cost
+       ;; ~100x per step on the JVM seat (cleanup-sweep item 9b). A class grown in place: the part holding the block.
+@@ -2000,7 +2001,7 @@
+      :default
+      (let [ctx (if (instance? JvmSlabCtx sio) sio (node-ctx* sio))]
+        (if (nil? ctx)
+-         (long (-sio-read-i32 sio slab-off field-off))
++         (long (slab/read-i32 sio slab-off field-off))
+          (let [r (class-region ctx slab-off)
+                o (+ (node-block-off ctx slab-off) field-off)]
+            (if (part-resolved? r slab-off)
+diff --git a/src/eve/flat/chunk.cljc b/src/eve/flat/chunk.cljc
+--- a/src/eve/flat/chunk.cljc
++++ b/src/eve/flat/chunk.cljc
+@@ -127,9 +127,12 @@
+    (RT.alength(byte[]) has no GraalVM registration there —
+    MissingReflectionRegistrationError, measured in the
+    cohost-media demo, 2026-11-16). atom.cljc's digest loop hints
+-   the same way."
++   the same way. Host bytes that are no byte array are a chunk's own (on
++   ValueScript a packed chunk is a binary): eve.flat-io answers for those."
+   ^long [bs]
+-  (alength #?(:clje bs :default ^bytes bs)))
++  (if (host-bytes? bs)
++    (alength #?(:clje bs :default ^bytes bs))
++    (fio/chunk-len bs)))
+ 
+ (defn- bytes-range
+   "bs[start..end) as a fresh host byte array."

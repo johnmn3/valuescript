@@ -166,18 +166,26 @@
 
 (defn- alnum? [c] (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))))
 
-(def ^:private run-stops
-  "The bytes that end a run of token bytes: a newline, `;`, `\"`, a blank, a comma, a bracket."
-  #{10 59 34 32 9 13 44 40 91 123 41 93 125})
+(defn- run-end
+  "The end of the token bytes from i: a newline, `;`, `\"`, a blank, a comma or a bracket ends them."
+  [s i n]
+  (loop [j i]
+    (if (>= j n)
+      n
+      (let [c (.charCodeAt s j)]
+        (if (or (and (> c 93) (< c 123)) (and (> c 44) (< c 59))
+                (not (or (= c 32) (= c 10) (= c 41) (= c 40) (= c 93) (= c 91) (= c 34) (= c 125) (= c 123) (= c 59) (= c 44)
+                         (= c 9) (= c 13))))
+          (recur (inc j))
+          j)))))
 
-(defn- run-end [s i n]
-  (loop [j i] (if (and (< j n) (not (contains? run-stops (.charCodeAt s j)))) (recur (inc j)) j)))
-
-(defn- string-run-end [s i n]
+(defn- string-run-end
+  "The end of the bytes of a string from i that are neither its quote, a backslash nor a newline."
+  [s i n]
   (loop [j i] (if (and (< j n) (let [c (.charCodeAt s j)] (not (or (= c 10) (= c 34) (= c 92))))) (recur (inc j)) j)))
 
 (defn- newline-at [s i n]
-  (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt s j))) (recur (inc j)) j)))
+  (loop [j i] (if (< j n) (if (= 10 (.charCodeAt s j)) j (recur (inc j))) j)))
 
 (defn- count-operand
   "mc[depth]++ when the form at `depth` is a member form (mk[depth] set)."
@@ -218,8 +226,66 @@
         st (if (and (>= (:qd st) 0) (<= depth (:qd st))) (assoc st :qd -1) st)]
     (assoc st :pre "")))
 
-(defn- end-of-line [st]
-  (if (:ins st) (update st :sbuf str "\n") (flush-tok st)))
+(def ^:private start
+  "java_scan's state before the first byte. :calm and :lim are settle's."
+  {:depth 0 :imp -1 :tok "" :pre "" :head false :qd -1 :after "" :fd -1 :fw -1 :ep -1 :bd -1 :bh false :isrc false :mh -1
+   :mk {} :mc {} :gpkg {} :gq {} :out [] :calm true :lim -1})
+
+(defn- at [st depth head pre] (assoc st :depth depth :head head :pre pre))
+
+(defn- settle
+  "`st` with :calm — no import spec, no deftype name or fields awaited, no member form (`.`, `..`, memfn) open, nothing
+   waiting for its operand — and :lim: at a depth over it no token, bracket or end of a form meets a depth the state
+   holds (an open extend-protocol, deftype body, quote, field vector, member head); -1 when it holds none."
+  [st]
+  (let [m (max (:ep st) (:bd st) (if (>= (:qd st) 0) (inc (:qd st)) -1) (:fd st) (:mh st))]
+    (assoc st
+           :calm (and (< (:imp st) 0) (< (:fw st) 0) (not (:isrc st)) (= "" (:after st)) (not (:bh st))
+                      (every? (fn [e] (= "" (val e))) (:mk st)))
+           :lim (if (< m 0) -1 (inc m)))))
+
+(def ^:private words
+  "The tokens without a class's shape that flush-tok or flush-rest answers for."
+  (into interop-words
+        ["ns" "import" ":import" "quote" "catch" "thrown?" "thrown-with-msg?" "extend-type" "extend-protocol" "deftype"
+         "defrecord" "reify" "slurp" "spit" ":append" ":encoding" "memfn" "#inst"]))
+
+(def ^:private word-lengths
+  "The lengths `words` has for each first byte: most tokens are told from them without a copy of their text."
+  (reduce (fn [m w] (update m (.charCodeAt w 0) (fnil conj #{}) (.-length w))) {} words))
+
+(defn- word? [src c i j]
+  (and (contains? (get word-lengths c #{}) (- j i)) (contains? words (.slice src i j))))
+
+(defn- dot? [s i j] (loop [k i] (cond (>= k j) false (= (.charCodeAt s k) 46) true :else (recur (inc k)))))
+
+(defn- plain?
+  "Can the token at [i, j) of `src`, its first byte `c`, hold no finding in a calm state? A finding is one of `words`, a
+   token led by a capital or a dot, or one led by a small letter or _ with a dot in it."
+  [src c i j]
+  (cond
+    (and (>= c 97) (<= c 122)) (not (or (word? src c i j) (dot? src i j)))
+    (= c 95) (not (dot? src i j))
+    (or (= c 58) (= c 35)) (not (word? src c i j))
+    :else (not (or (= c 46) (and (>= c 65) (<= c 90))))))
+
+(defn- string-end
+  "The place of the quote that ends the string whose text starts at i, or n."
+  [s i n]
+  (loop [j i]
+    (if (< j n)
+      (let [c (.charCodeAt s j)] (cond (= c 34) j (= c 92) (recur (+ j 2)) :else (recur (inc j))))
+      n)))
+
+(defn- class-dot?
+  "Has [i, j) a dot before a capital, as every class token has?"
+  [s i j]
+  (loop [k i]
+    (cond (>= (inc k) j) false
+          (and (= (.charCodeAt s k) 46) (let [c (.charCodeAt s (inc k))] (and (>= c 65) (<= c 90)))) true
+          :else (recur (inc k)))))
+
+(defn- reader-mark? [c] (or (= c 40) (= c 34) (= c 123) (= c 95) (= c 39) (= c 63)))
 
 (defn java-scan
   "The Java spellings in the source `src`, one finding a line, in order — vs-wasm-leg java_scan's awk, kind for kind:
@@ -228,41 +294,61 @@
    · K <word> · I <fqcn> (an import spec) · R <ns> (a lowercase-dotted namespace of ns/name) · D <T> (a deftype /
    defrecord name) · G <f> (one of its fields) · P <x> (instance?'s first operand) · O <slurp|spit|:append|:encoding|lit>
    · B <m> (a method a deftype / defrecord / reify of the file defines). Lines are awk's records: a string's state
-   carries across them, an escape and a character literal never do."
+   carries across them, an escape and a character literal never do.
+
+   Every library a program requires is read here at every compile, so the common bytes go past the state map: a token
+   that can hold no finding (plain?), a bracket, a string, a blank. The map is asked where one of its rules can apply:
+   `calm` says that none of its open forms takes the next token (settle), and at a depth over `lim` no form of it ends."
   [src]
   (let [n (.-length src)]
-    (loop [i 0
-           st {:ins false :depth 0 :imp -1 :tok "" :pre "" :head false :sbuf "" :qd -1 :after "" :fd -1 :fw -1
-               :ep -1 :bd -1 :bh false :isrc false :mh -1 :mk {} :mc {} :gpkg {} :gq {} :out []}]
+    (loop [i 0 depth 0 head false pre "" calm true lim -1 st start]
       (if (>= i n)
-        (:out (flush-tok (if (and (pos? n) (not= 10 (.charCodeAt src (dec n)))) (end-of-line st) st)))
-        (let [c (.charCodeAt src i)
-              nx (if (< (inc i) n) (.charCodeAt src (inc i)) 10)]
+        (:out st)
+        (let [c (.charCodeAt src i)]
           (cond
-            (= c 10) (recur (inc i) (end-of-line st))
-            (:ins st)
-            (cond
-              (= c 92) (if (= nx 10)
-                         (recur (inc i) (update st :sbuf str "\\"))
-                         (recur (+ i 2) (update st :sbuf str (.slice src i (+ i 2)))))
-              (= c 34) (recur (inc i) (assoc st :ins false :sbuf "" :out (emit-str (:sbuf st) (:out st))))
-              :else (let [j (string-run-end src i n)] (recur j (update st :sbuf str (.slice src i j)))))
-            (and (= c 92) (= "" (:tok st)))
-            (let [st (assoc (flush-tok st) :isrc false)
-                  st (count-operand st (:depth st))
-                  j (if (= nx 10) i (inc i))
+            (or (= c 32) (= c 9) (= c 13) (= c 44)) (recur (inc i) depth false "" calm lim st)
+            (= c 10) (recur (inc i) depth false pre calm lim st)
+            (= c 59) (recur (newline-at src i n) depth false pre calm lim st)
+
+            (or (= c 40) (= c 91) (= c 123))
+            (if (and calm (> depth lim) (not= pre "'"))
+              (recur (inc i) (inc depth) (= c 40) "" calm lim st)
+              (let [st (settle (open-bracket (at st depth head pre) (cond (= c 40) "(" (= c 91) "[" :else "{")))]
+                (recur (inc i) (:depth st) (:head st) (:pre st) (:calm st) (:lim st) st)))
+
+            (or (= c 41) (= c 93) (= c 125))
+            (if (and calm (> depth lim))
+              (recur (inc i) (dec depth) false "" calm lim st)
+              (let [st (settle (close-bracket (at st depth head pre)))]
+                (recur (inc i) (:depth st) (:head st) (:pre st) (:calm st) (:lim st) st)))
+
+            (= c 34)
+            (let [st (if calm st (settle (count-operand (assoc (at st depth false pre) :isrc false) depth)))
+                  a (inc i)
+                  j (string-end src a n)]
+              (if (>= j n)
+                (:out st)
+                (recur (inc j) depth false pre (:calm st) (:lim st)
+                       (if (class-dot? src a j) (assoc st :out (emit-str (.slice src a j) (:out st))) st))))
+
+            (= c 92)
+            (let [st (if calm st (settle (count-operand (assoc (at st depth false pre) :isrc false) depth)))
+                  j (if (or (>= (inc i) n) (= 10 (.charCodeAt src (inc i)))) i (inc i))
                   j (loop [j j] (if (and (< (inc j) n) (alnum? (.charCodeAt src (inc j)))) (recur (inc j)) j))]
-              (recur (inc j) (assoc st :pre "" :head false)))
-            (= c 59) (recur (newline-at src i n) (flush-tok st))
-            (= c 34) (let [st (assoc (flush-tok st) :isrc false :ins true :sbuf "")]
-                       (recur (inc i) (count-operand st (:depth st))))
-            (or (= c 32) (= c 9) (= c 13) (= c 44)) (recur (inc i) (assoc (flush-tok st) :pre ""))
-            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (open-bracket st (cond (= c 40) "(" (= c 91) "[" :else "{")))
-            (or (= c 41) (= c 93) (= c 125)) (recur (inc i) (close-bracket st))
-            (and (= "" (:tok st)) (contains? #{39 96 126 64 94} c)) (recur (inc i) (assoc st :pre (.slice src i (inc i))))
-            (and (= "" (:tok st)) (= c 35) (contains? #{40 34 123 95 39 63 35} nx))
-            (if (= nx 35) (recur (+ i 2) (assoc st :tok "##")) (recur (inc i) st))
-            :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
+              (recur (inc j) depth false "" (:calm st) (:lim st) st))
+
+            (or (= c 39) (= c 96) (= c 126) (= c 64) (= c 94))
+            (recur (inc i) depth head (.slice src i (inc i)) calm lim st)
+
+            (and (= c 35) (< (inc i) n) (reader-mark? (.charCodeAt src (inc i))))
+            (recur (inc i) depth head pre calm lim st)
+
+            :else
+            (let [j (run-end src (if (and (= c 35) (< (inc i) n) (= 35 (.charCodeAt src (inc i)))) (+ i 2) (inc i)) n)]
+              (if (and calm (> depth lim) (plain? src c i j))
+                (recur j depth false "" calm lim st)
+                (let [st (settle (flush-tok (assoc (at st depth head pre) :tok (.slice src i j))))]
+                  (recur j (:depth st) (:head st) (:pre st) (:calm st) (:lim st) st))))))))))
 
 ;; ── cached reads ─────────────────────────────────────────────────────────────────────────────────────────────────────
 

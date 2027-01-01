@@ -2,8 +2,7 @@ vs-record 1
 name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
-order 1
-module fn fn.wasm sha256:54054d93effc60ace79d1724ff3a4915f9355d70d74e32e4912a15a048dfbbab 6515 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:3cd9545a21b97255cb57a27fe71b19ecd74016dfe1d86a50fe7a9206af341ad9 7802 kind=1 arity=65 rest=1
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -20,27 +19,29 @@ leaf fn 12 "vs.core/prog-h-c9-loop-src?"
 leaf fn 13 "vs.core/rt-indexed?"
 leaf fn 14 "vs.core/rt-count-raw"
 leaf fn 15 "vs.core/char-count"
-leaf fn 16 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/rt-nth-ix"
 leaf fn 17 "vs.core/prog--nth--2"
 leaf fn 18 "vs.core/num-int?"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "identity"
 leaf fn 21 "vs.core/rt-range-parts"
-leaf fn 22 "vector?"
-leaf fn 23 "nth"
-leaf fn 24 "vs.core/rt-kroot?"
-leaf fn 25 "vs.core/rt-klist?"
-leaf fn 26 "vs.core/rt-lix"
-leaf fn 27 "vs.core/rt-seqkind"
-leaf fn 28 "vs.core/rt-seqat"
-leaf fn 29 "seq"
-leaf fn 30 "first"
-leaf fn 31 "next"
-leaf fn 32 "eve.net.u64/TWO32"
-leaf fn 33 "vs.core/num-mod"
+leaf fn 22 "vs.core/num-float?"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "vector?"
+leaf fn 25 "nth"
+leaf fn 26 "vs.core/rt-kroot?"
+leaf fn 27 "vs.core/rt-klist?"
+leaf fn 28 "vs.core/rt-lix"
+leaf fn 29 "vs.core/rt-seqkind"
+leaf fn 30 "vs.core/rt-seqat"
+leaf fn 31 "seq"
+leaf fn 32 "first"
+leaf fn 33 "next"
+leaf fn 34 "eve.net.u64/TWO32"
+leaf fn 35 "vs.core/num-mod"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t0 :long] [:Arith :add t1 [:or :nil t2] t3] [:Join :long t3 t1] [:Join [:or :nil [:seq t0]] [:or :nil [:seq t2]] [:or :nil t4]] [:Seqable t4 t2]] [:fn [[& t0] [:any [:no-summary "vs.core/prog-h-c9-site-e"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha256/add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068 cutoff=779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30

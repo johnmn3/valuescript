@@ -1,0 +1,43 @@
+vs-record 1
+name clo-d84c81f8158a6549
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
+module clo-d84c81f8158a6549 clo-d84c81f8158a6549.wasm sha256:ee54fdecc3a5f9fe4ba392c5beeab433fca4cc39142af2a7d77cbb62b993199b 4829 kind=1 cid=clo-d84c81f8158a6549 capc=1 argc=1 arity=66
+leaf clo-d84c81f8158a6549 0 "vs.core/rt-scope-open-mark"
+leaf clo-d84c81f8158a6549 1 "vs.core/prog-h-vs-type"
+leaf clo-d84c81f8158a6549 2 "eve.flat.chunk/TypedVal"
+leaf clo-d84c81f8158a6549 3 "lookup-value"
+leaf clo-d84c81f8158a6549 4 "vs.core/prog-h-type-key"
+leaf clo-d84c81f8158a6549 5 "vs.core/num-equals"
+leaf clo-d84c81f8158a6549 6 "\x02:vs-lay--1536169871"
+leaf clo-d84c81f8158a6549 7 "vs.core/rt-slot-ref"
+leaf clo-d84c81f8158a6549 8 "\x02:tkey"
+leaf clo-d84c81f8158a6549 9 "vs.core/rt-field"
+leaf clo-d84c81f8158a6549 10 "\x02:fp"
+leaf clo-d84c81f8158a6549 11 "vs.core/rt-vec-lit"
+leaf clo-d84c81f8158a6549 12 "containsKey"
+leaf clo-d84c81f8158a6549 13 "vs.interop/invoke"
+leaf clo-d84c81f8158a6549 14 "put"
+leaf clo-d84c81f8158a6549 15 "vs.core/prog-h-fieldable?"
+leaf clo-d84c81f8158a6549 16 "\x02:fields"
+leaf clo-d84c81f8158a6549 17 "vs.core/prog-h-dot-get"
+leaf clo-d84c81f8158a6549 18 "fields"
+leaf clo-d84c81f8158a6549 19 "vs.core/rt-kvec?"
+leaf clo-d84c81f8158a6549 20 "vs.core/rt-count-raw"
+leaf clo-d84c81f8158a6549 21 "vs.core/char-count"
+leaf clo-d84c81f8158a6549 22 "seq"
+leaf clo-d84c81f8158a6549 23 "first"
+leaf clo-d84c81f8158a6549 24 "vs.core/rt-nth-ix"
+leaf clo-d84c81f8158a6549 25 "vs.core/rt-lng-bits"
+leaf clo-d84c81f8158a6549 26 "vs.core/prog--nth--2"
+leaf clo-d84c81f8158a6549 27 "nth"
+leaf clo-d84c81f8158a6549 28 "clo-d84c81f8158a6549"
+leaf clo-d84c81f8158a6549 29 "next"
+leaf clo-d84c81f8158a6549 30 "eve.flat.chunk/MetaVal"
+leaf clo-d84c81f8158a6549 31 "\x02:vs-lay--249236041"
+leaf clo-d84c81f8158a6549 32 "\x02:inner"
+leaf clo-d84c81f8158a6549 33 "eve.flat.chunk/BytesVal"
+leaf clo-d84c81f8158a6549 34 "coll?"
+leaf clo-d84c81f8158a6549 35 "map?"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

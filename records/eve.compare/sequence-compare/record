@@ -1,0 +1,37 @@
+vs-record 1
+name eve.compare/sequence-compare
+source vendor/eve/src/eve/compare.cljc
+span sha256:2e56a5c116281057eabed6dca8d5a12874efdaa66ba24c261c88485426091d3d 276
+module meta meta.wasm sha256:79973f285cf399c099825838aefb215eab6509c6ff2d155756de67aafd3bb3bf 804 kind=0
+module fn fn.wasm sha256:1666041c4ddcfb379ec8a017fffa3613b52bec4f3e7e65d97bd2320e8d037f4a 1149 kind=1 arity=66
+leaf meta 0 "eve.compare/sequence-compare"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.compare"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sequence-compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "compare"
+leaf fn 2 "vs.core/num-zero?"
+leaf fn 3 "seq"
+leaf fn 4 "eve.compare/compare"
+leaf fn 5 "lookup-value"
+leaf fn 6 "first"
+leaf fn 7 "next"
+type 1 [:fn [[[:tuple :long [:any [:no-summary "vs.core/rt-text-subs3"]] :long [:any [:no-summary "vs.core/rt-text-subs2"]]] [:tuple :long [:any [:no-summary "vs.core/rt-text-subs3"]] :long [:any [:no-summary "vs.core/rt-text-subs2"]]]] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.compare/sequence-compare" ["a" "b"] [1 :let "n" [2 :any "no-axiom clojure.core/compare"] [3 :if [4 :any "no-axiom vs.core/num-zero?"] [5 :loop [["a'1" [6 :any "no-axiom seq"]] ["b'1" [7 :any "no-axiom seq"]]] [8 :if [9 :any "no-axiom nil?"] [10 :const 0] [11 :let "n'1" [12 :call "eve.compare/compare" [13 :any "no-axiom first"] [14 :any "no-axiom first"]] [15 :if [16 :any "no-axiom vs.core/num-zero?"] [17 :recur [18 :any "no-axiom next"] [19 :any "no-axiom next"]] [20 :var "n'1"]]]]] [21 :var "n"]]]]
+cost none :any 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

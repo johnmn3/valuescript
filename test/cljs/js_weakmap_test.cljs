@@ -2,7 +2,10 @@
     "js.WeakMap (vs/src/js/WeakMap.vs) — JavaScript's WeakMap as replicant.dom (replicant 2026.07.1) uses it for a rendered
    node's life-cycle memory: (def memories (js/WeakMap.)), (.set memories node memory), (.get memories node). Keys are
    objects: a DOM node's handle names its node, a box is itself; a primitive key is JavaScript's TypeError."
-    (:require [clojure.test :refer [deftest is]]))
+    (:require [clojure.test :refer [deftest is]]
+              [vs.dom :as dom]))
+
+(dom/headless!)   ; the nodes used as keys are the headless document's: a program with no page has no other
 
 (deftest get-set-has-delete
          (let [m (js/WeakMap.)

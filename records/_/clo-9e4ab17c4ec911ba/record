@@ -1,0 +1,43 @@
+vs-record 1
+name clo-9e4ab17c4ec911ba
+source src/java/util/Collections.vs
+span sha256:0fb1d5840a5b97a6f75b8b349110dd9988e0a808447fa95f357c2e0912a958e4 745
+module clo-9e4ab17c4ec911ba clo-9e4ab17c4ec911ba.wasm sha256:0726149333988f43f1b49dc5c46299382dace43a5c2da9ecf500643b21e4dc24 2890 kind=1 cid=clo-9e4ab17c4ec911ba capc=0 argc=1 arity=65
+leaf clo-9e4ab17c4ec911ba 0 "\x02:backing"
+leaf clo-9e4ab17c4ec911ba 1 "vs.core/-c2-get3"
+leaf clo-9e4ab17c4ec911ba 2 "map?"
+leaf clo-9e4ab17c4ec911ba 3 "\x02:vs-type"
+leaf clo-9e4ab17c4ec911ba 4 "get"
+leaf clo-9e4ab17c4ec911ba 5 "string?"
+leaf clo-9e4ab17c4ec911ba 6 "vs.core/rt-typed-kind"
+leaf clo-9e4ab17c4ec911ba 7 "less-than"
+leaf clo-9e4ab17c4ec911ba 8 "vs.interop/class-name-of"
+leaf clo-9e4ab17c4ec911ba 9 "#"
+leaf clo-9e4ab17c4ec911ba 10 "toArray"
+leaf clo-9e4ab17c4ec911ba 11 "str"
+leaf clo-9e4ab17c4ec911ba 12 "vs.interop/-methods"
+leaf clo-9e4ab17c4ec911ba 13 "lookup-value"
+leaf clo-9e4ab17c4ec911ba 14 "deref"
+leaf clo-9e4ab17c4ec911ba 15 "contains?"
+leaf clo-9e4ab17c4ec911ba 16 "vs.interop/find-method*"
+leaf clo-9e4ab17c4ec911ba 17 "vs.core/rt-win-open"
+leaf clo-9e4ab17c4ec911ba 18 "vs.core/rt-win-q1"
+leaf clo-9e4ab17c4ec911ba 19 "vs.core/rt-win-q2"
+leaf clo-9e4ab17c4ec911ba 20 "assoc"
+leaf clo-9e4ab17c4ec911ba 21 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-9e4ab17c4ec911ba 22 "vs.interop/invoke"
+leaf clo-9e4ab17c4ec911ba 23 "vec"
+leaf clo-9e4ab17c4ec911ba 24 "entrySet"
+leaf clo-9e4ab17c4ec911ba 25 "vector?"
+leaf clo-9e4ab17c4ec911ba 26 "seq"
+leaf clo-9e4ab17c4ec911ba 27 "\x02:items"
+leaf clo-9e4ab17c4ec911ba 28 "\x02:pos"
+leaf clo-9e4ab17c4ec911ba 29 "atom"
+leaf clo-9e4ab17c4ec911ba 30 "\x02:last"
+leaf clo-9e4ab17c4ec911ba 31 "\x02:remove"
+leaf clo-9e4ab17c4ec911ba 32 "vs.core/rt-ds-lit"
+leaf clo-9e4ab17c4ec911ba 33 "vs.core/rt-ds-put"
+leaf clo-9e4ab17c4ec911ba 34 "vs.core/rt-kvmap-ds"
+leaf clo-9e4ab17c4ec911ba 35 "java.util.Iterator"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

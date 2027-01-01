@@ -24,6 +24,7 @@ rem
 vs.core/prog--available-processors--0
 vs.core/prog-h-fold-counted?
 vs.core/prog-h-fold-site
+vs.core/prog-h-split-pays?
 vs.core/prog-h-worker?
 vs.core/rt-indexed?
 vs.core/rt-range-parts

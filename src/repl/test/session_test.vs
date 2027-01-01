@@ -8,7 +8,8 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.repl.session :as rs]
-            [vs.repl.eval :as ev]))
+            [vs.repl.eval :as ev]
+            [vs.memstat :as mem]))
 
 (rs/install! [])
 (def sess (atom (rs/new-session)))
@@ -50,7 +51,7 @@
     (is (= "\"él\"" (run1 "(subs \"héllo\" 1 3)")))
     (is (= "1" (run1 "(clojure.string/index-of \"é-b\" \"-\")")))
     (is (= "\"-b\"" (run1 "(let [s \"é-b\"] (subs s (clojure.string/index-of s \"-\")))")))
-    (is (= "2" (run1 "(.indexOf \"é-b\" \"-\")")) "a host method is the byte view (vs/docs/abi.md, Bytes)")
+    (is (= "1" (run1 "(.indexOf \"é-b\" \"-\")")) "the JDK's index, in chars, as in a compiled program (docs/semantics.md, Strings)")
     (is (= "1" (run1 "(.indexOf \"a-b\" \\-)")) "a char argument is its text")
     (is (= "\\é" (run1 "(nth \"aé\" 1)")))
     (is (= "[1 1 3]" (run1 "(mapv count [\"a\" \"é\" \"日本x\"])")))))
@@ -227,6 +228,33 @@
   (let [e (run1 "(outer)")]
     (is (str/includes? e "at user/inner"))
     (is (str/includes? e "at user/outer"))))
+
+;; A CLOSURE HOLDS ONLY WHAT LIVES. THE TALLY counts every wrong count (`unheld`: a hold of a block already freed, a drop
+;; of a hold never taken). A closure that captures a freed block takes no count of it and gives one back at its end, to
+;; whatever lives there by then, which is freed under its owner: the deftype line below read "Cannot destructure: (2 0)"
+;; or a trap, as its text fell. The block was a fn's name, read from its analyzed node: the kernel writes a one-arity fn's
+;; name there after the node was made and counts nothing (program_runtime.vs $afnfin; vs.repl.eval fn-node-name).
+(defn- wrong-counts [] (nth (:counters (mem/tally)) 6))
+
+(deftest a-session-gives-back-no-count-it-never-took
+  (doseq [l ["(for [x [1 2] y [3 4]] [x y])"
+             "(do (defprotocol P (f [x])) (deftype T [a] P (f [_] a)) (f (T. 7)))"
+             "(do (defprotocol Q (g [x])) (deftype T [a b] Q (g [this] [a b])) (g (->T 7 8)))"
+             "(do (defprotocol Q (q [x])) (defrecord R [a] Q (q [r] (:a r))) (q (->R 7)))"
+             "(do (defprotocol Q (q [this])) (extend-type String Q (q [s] (str s \"!\"))) (q \"a\"))"
+             "(do (defrecord P [x y]) (pr-str (->P 1 2)))"
+             "(let [h (fn half [n] (if (< n 2) n (half (quot n 2))))] (h 9))"
+             "(letfn [(ev? [n] (if (= n 0) true (od? (dec n)))) (od? [n] (if (= n 0) false (ev? (dec n))))] (ev? 10))"
+             "(do (defn two ([x] (two x 1)) ([x y] [x y])) (two 3))"
+             "(do (defmacro unless2 [c & b] (list 'if c nil (cons 'do b))) (unless2 false 1 2))"
+             "(reduce (fn add [a b] (+ a b)) 0 (range 50))"]]
+    (let [n (wrong-counts)]
+      (run-all l)
+      (is (= n (wrong-counts)) l))))
+
+(deftest a-fn-is-named-where-it-is-called-wrongly
+  (is (= "Execution error: Wrong number of args (2) passed to: user/one\n    at user/one" (do (run1 "(defn one [x] x)") (run1 "(one 1 2)"))))
+  (is (= "Execution error: Wrong number of args (1) passed to: lone\n    at lone" (run1 "(letfn [(lone [] 1)] (lone 2))"))))
 
 (deftest fns-closures-recursion
   (is (= "3628800" (do (run1 "(defn fact [n] (if (<= n 1) 1 (* n (fact (dec n)))))") (run1 "(fact 10)"))))

@@ -14,8 +14,8 @@
             [java.util.Iterator :as it]
             [java.util.NoSuchElementException]))
 
-(defn -v [this] (deref (get this :state)))
-(defn -set-v! [this v] (reset! (get this :state) (vec v)) nil)
+(defn -v [this] (deref (i/field this :state)))
+(defn -set-v! [this v] (reset! (i/field this :state) (vec v)) nil)
 
 (defn -oob [index length]
   (i/throw! "java.lang.IndexOutOfBoundsException" (str "Index " index " out of bounds for length " length)))
@@ -33,7 +33,7 @@
 (defn -new
   "a list of class fqcn holding the elements xs"
   [fqcn xs]
-  (i/new-object fqcn {:state (atom (vec xs))}))
+  (i/new-opaque fqcn {:state (atom (vec xs))}))
 
 (defn -from
   "a list of class fqcn holding the elements of the collection c (NullPointerException for nil)"
@@ -123,13 +123,13 @@
    "removeLast"  (fn [this] (let [x (-last-or-throw this)] (-set-v! this (pop (-v this))) x))
    "addFirst"    (fn [this x] (-set-v! this (cons x (-v this))))
    "addLast"     (fn [this x] (-set-v! this (conj (-v this) x)))
-   "reversed"    (fn [this] (-new (get this :vs-type) (reverse (-v this))))
+   "reversed"    (fn [this] (-new (i/class-name-of this) (reverse (-v this))))
    "ensureCapacity" (fn [this n] nil)
    "trimToSize"  (fn [this] nil)
    "equals"      (fn [this o] (-equals this o))
    "hashCode"    (fn [this] (ac/-list-hash (-v this)))
    "toString"    (fn [this] (ac/-to-string this (-v this)))
-   "clone"       (fn [this] (-new (get this :vs-type) (-v this)))})
+   "clone"       (fn [this] (-new (i/class-name-of this) (-v this)))})
 
 (i/register-class! "java.util.AbstractList"
   {:super "java.util.AbstractCollection"

@@ -1,38 +1,39 @@
 vs-record 1
 name java.util.AbstractSet/-add!
 source src/java/util/AbstractSet.vs
-span sha256:eb9a02e3901436d7611175768ca720bdb739506c06b8bd4d7faef91f45c23538 115
-module fn fn.wasm sha256:df93e71684165ec3fb0672ced862f9884417fdc8355ba28124f44d19c5451e01 2843 kind=1 arity=66
+span sha256:361f0d132719b0935e1912a409eb61630186c7bd5ef7d213d5215edb5bf125ad 119
+module fn fn.wasm sha256:f749f13a1f77f645a5d52c3fa2da901ee6b16151ec4d4e79f7b3ab9552892356 2873 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
+leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:sorted"
-leaf fn 4 "true?"
-leaf fn 5 "\x02:es"
-leaf fn 6 "\x02:cmp"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "clo-712b01867a104a7c"
-leaf fn 26 "vs.core/prog-h-state-swap-plain2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t4]]]] [:Get t3 [:key :es] t2] [:Get t3 [:key :m] t5] [:Get t3 [:key :sorted] t6] [:Get t5 [:or :nil t1] t7] [:Join :long t4 t8] [:Join :long t8 t9] [:Join [:tuple [:or :nil t1] t7] :nil t12] [:Join t10 :nil t11] [:Join t11 t12 t13] [:Seqable t10 t1] [:Seqable t2 t10]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+leaf fn 4 "get"
+leaf fn 5 "true?"
+leaf fn 6 "\x02:es"
+leaf fn 7 "\x02:cmp"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.NullPointerException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "count"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "quot"
+leaf fn 17 "nth"
+leaf fn 18 "first"
+leaf fn 19 "compare"
+leaf fn 20 "fn?"
+leaf fn 21 "false?"
+leaf fn 22 "vs.interop/invoke"
+leaf fn 23 "second"
+leaf fn 24 "\x02:m"
+leaf fn 25 "contains?"
+leaf fn 26 "clo-712b01867a104a7c"
+leaf fn 27 "vs.core/prog-h-state-swap-plain2"
+type 1 [:all [t0] [] [:fn [[t0 [:any :ambiguous]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractSet/-add!" ["this" "x"] [1 :if [2 :call "java.util.AbstractSet/-has?" [3 :var "this"] [4 :var "x"]] [5 :const :other] [6 :any "op do"]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

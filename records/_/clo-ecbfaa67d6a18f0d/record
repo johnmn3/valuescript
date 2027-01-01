@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ecbfaa67d6a18f0d
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-ecbfaa67d6a18f0d clo-ecbfaa67d6a18f0d.wasm sha256:403efd9b798a55e65bb0e11eb8425da0e23d0750cabb04e234deceb7bd8d954a 1640 kind=1 cid=clo-ecbfaa67d6a18f0d capc=1 argc=2 arity=67
+leaf clo-ecbfaa67d6a18f0d 0 "vs.core/rt-count-raw"
+leaf clo-ecbfaa67d6a18f0d 1 "vs.core/char-count"
+leaf clo-ecbfaa67d6a18f0d 2 "vs.core/rt-nth-ix"
+leaf clo-ecbfaa67d6a18f0d 3 "vs.core/rt-lng-bits"
+leaf clo-ecbfaa67d6a18f0d 4 "vs.core/prog--nth--2"
+leaf clo-ecbfaa67d6a18f0d 5 "reduced?"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

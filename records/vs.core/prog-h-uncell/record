@@ -1,26 +1,28 @@
 vs-record 1
 name vs.core/prog-h-uncell
 source src/vs/core.vs
-span sha256:23621e15f030ad0e6a55be0791afbac3a34c074bbd4326bb352a73688523332a 395
-module fn fn.wasm sha256:8106138a16d4ec2981e34d3cf5f92b5fb23285c2d0c51064fd45b560899cd315 1209 kind=1
-leaf fn 0 "vs.core/rt-items"
-leaf fn 1 "vs.core/rt-state-fcount"
-leaf fn 2 "vs.core/rt-map0"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/-c2-get3"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "vs.core/-volatile?"
-leaf fn 9 "vs-field-cell"
-leaf fn 10 "vs.core/rt-atom-meta-get"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/rt-atom-peek"
-leaf fn 13 "vs.core/rt-typed"
+span sha256:ea0d1585a229b6f214bc583e3813274296a1db19198b61237136cbdfa6efb070 426
+module fn fn.wasm sha256:d152e8df104cf19f6863f0436ccb64a28d37295cbc4b003cd82093e1654dd0fe 1300 kind=1
+leaf fn 0 "vs.core/rt-map-keys"
+leaf fn 1 "vs.core/rt-map-vals"
+leaf fn 2 "vs.core/rt-seqkind"
+leaf fn 3 "vs.core/rt-seqn"
+leaf fn 4 "vs.core/rt-map0"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 "vs.core/rt-passoc"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/-volatile?"
+leaf fn 11 "vs-field-cell"
+leaf fn 12 "vs.core/rt-atom-meta-get"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "vs.core/rt-atom-peek"
+leaf fn 15 "vs.core/rt-typed"
 inline vs.core/prog-h-field-cell?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-typed"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-uncell" ["x"] [1 :let "it" [2 :any "no-axiom vs.core/rt-items"] [3 :let "n" [4 :any "no-axiom vs.core/rt-state-fcount"] [5 :loop [["i" [6 :const 0]] ["r" [7 :any "no-axiom vs.core/rt-passoc"]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom vs.core/rt-seqat"] [12 :let "k" [13 :any "no-axiom vs.core/rt-seqat"] [14 :let "v" [15 :any "no-axiom vs.core/rt-seqat"] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom vs.core/rt-passoc"]]]]] [19 :any "no-axiom vs.core/rt-typed"]]]]]]
+cost cir [0 :defn "vs.core/prog-h-uncell" ["x"] [1 :let "ks" [2 :any "no-axiom vs.core/rt-map-keys"] [3 :let "vs" [4 :any "no-axiom vs.core/rt-map-vals"] [5 :let "kk" [6 :any "no-axiom vs.core/rt-seqkind"] [7 :let "vk" [8 :any "no-axiom vs.core/rt-seqkind"] [9 :let "n" [10 :any "no-axiom vs.core/rt-seqn"] [11 :loop [["i" [12 :const 0]] ["r" [13 :any "no-axiom vs.core/rt-passoc"]]] [14 :if [15 :any "no-axiom <"] [16 :let "v" [17 :any "no-axiom vs.core/rt-seqat"] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom vs.core/rt-passoc"]]] [21 :any "no-axiom vs.core/rt-typed"]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.String/__form48
+source src/java/lang/String.vs
+span sha256:b67ab73f591a5efcfb8874835ceaa6634f3beb99ccc28887377d651287cd93a7 693
+module meta meta.wasm sha256:a44839212b97f9a6fbb2088dac31e658e287938db8fe87b8e082c7ba3c01a229 1174 kind=0
+leaf meta 0 "java.lang.CharSequence"
+leaf meta 1 "\x02:clj"
+leaf meta 2 "count"
+leaf meta 3 "clo-44f63d0c73da8b01"
+leaf meta 4 "seq"
+leaf meta 5 "clo-1c0910276afe2417"
+leaf meta 6 "nth"
+leaf meta 7 "clo-acb494d88fe362a8"
+leaf meta 8 "clo-68459b71723002a2"
+leaf meta 9 "cons"
+leaf meta 10 "make-arity-fn"
+leaf meta 11 "valAt"
+leaf meta 12 "clo-e0b384f1f4f7b049"
+leaf meta 13 "clo-b4fc959b6c121d78"
+leaf meta 14 "containsKey"
+leaf meta 15 "clo-f3e4d8c394dd929d"
+leaf meta 16 "vs.core/rt-ds-lit"
+leaf meta 17 "vs.core/rt-ds-put"
+leaf meta 18 "vs.core/rt-kvmap-ds"
+leaf meta 19 "zipmap"
+leaf meta 20 "vs.interop/register-class!"
+inline vs.interop/class-key
+inline vs.interop/throw!
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,8 +1,8 @@
 vs-record 1
 name java.nio.charset.Charset/-byte-string
 source src/java/nio/charset/Charset.vs
-span sha256:765a36c9e15b6d07ef7e46a4efaa2f1f48c1c758d98802ef2b0075c57f4d642c 283
-module fn fn.wasm sha256:d327a700dd341b723f0fdf13041eec8ce999b60a9290d5fdba0d4060ad402ec0 936 kind=1 arity=65
+span sha256:234946ce70230852d7019d08bc384fcc2939e3361b15d47bd1322bb4b875ef04 336
+module fn fn.wasm sha256:cefda0a7d2e9f793e5d2693381d20995d659bd4f3bb87d40dae0b514314a7ad6 7580 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -11,14 +11,40 @@ leaf fn 4 "byte array is null"
 leaf fn 5 "\x02:cause"
 leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "throw-error"
-leaf fn 8 "bytes"
-leaf fn 9 "lookup-value"
-leaf fn 10 "byte"
-leaf fn 11 "map"
-leaf fn 12 "apply"
+leaf fn 8 "bytes?"
+leaf fn 9 "alength"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 ""
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "java.nio.charset.arraybytes/__vs-rt-strleaf"
+leaf fn 19 "vs.core/rt-scope-open-mark"
+leaf fn 20 "java.nio.charset.arraybytes/-byte-strs"
+leaf fn 21 "lookup-value"
+leaf fn 22 "aget"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/rt-nth-ix"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn 26 "java.nio.charset.arraybytes/__vs-rt-strput"
+leaf fn 27 "vs.core/rt-strleaf-done"
+leaf fn 28 "transient"
+leaf fn 29 "vs.core/num-min"
+leaf fn 30 "vs.core/num-add"
+leaf fn 31 "vs.core/rt-conj-door"
+leaf fn 32 "vs.core/prog--conj!--2"
+leaf fn 33 "persistent!"
+leaf fn 34 "bytes"
+leaf fn 35 "apply"
+leaf fn 36 "byte"
+leaf fn 37 "map"
+leaf fn 38 "vs.core/num-double"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.nio.charset.Charset/-byte-string" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :var "x"] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :any "no-axiom apply"]]]]
+cost cir [0 :defn "java.nio.charset.Charset/-byte-string" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :var "x"] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :if [10 :any "no-axiom bytes?"] [11 :call "java.nio.charset.arraybytes/-array-bytes" [12 :var "x"] [13 :const 0] [14 :any "no-axiom alength"]] [15 :any "no-axiom apply"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068,779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

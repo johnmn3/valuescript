@@ -55,6 +55,7 @@ src/clojure/lang/APersistentSet.vs
 src/clojure/lang/ASeq.vs
 src/java/nio/charset/UnsupportedCharsetException.vs
 src/java/nio/charset/IllegalCharsetNameException.vs
+src/java/nio/charset/arraybytes.vs
 src/java/nio/charset/cjk.vs
 src/java/nio/charset/Charset.vs
 src/java/lang/String.vs
@@ -145,5 +146,11 @@ vendor/eve/src/eve/thread/future.cljc
 vendor/eve/src/eve/thread/pool.cljc
 vendor/eve/src/eve/thread/fold.cljc
 vendor/eve/src/eve/thread.cljc
+vendor/eve/src/eve/type.cljc
+src/vs/type.vs
+vendor/eve/src/eve/compare.cljc
+src/vs/compare.vs
+src/vs/deftype.vs
+src/vs/thread.vs
 src/java/lang/StrictMath.vs
 src/java/lang/Math.vs

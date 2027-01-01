@@ -1,0 +1,9 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 54 1 75
+b0+17 2 1 32 1 122 vs.core/prog--aset-double--3
+b0+19 2 1 76 1 98 vs.core/prog-h-aset-last
+b0+116 2 1 32 1 122 vs.core/prog--aset-double--3
+b0+118 2 1 99 1 121 vs.core/prog-h-aset-last
+b0+215 2 1 32 1 122 vs.core/prog--aset-double--3
+b0+234 0 0 0 0 0

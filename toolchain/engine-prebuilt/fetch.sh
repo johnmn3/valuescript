@@ -10,19 +10,18 @@ tree="${1:?usage: fetch.sh <tree-root>}"
 pin="$tree/toolchain/engine-prebuilt/pin.h"
 aot="$tree/src/engine/aot"
 out="$aot/out"
-# Seed packed first-run caches (vs-tools, vs-edit, vs-src) so a fresh `bin/vs` never
-# recompiles the REPL, attach-sourcemap, src, etc. Harmless when a directory is absent.
+# Seed what the pack carries into this user's caches, so a fresh `bin/vs` never compiles the REPL, attach-sourcemap, src, … nor
+# makes eve's stream. An entry (a file; for a stream a folder of some 17,000) that is not there is put beside its place and moved
+# in, whole or not at all; a folder is links to the pack's files where the disk has them. An entry that is there stays.
 seed_dir() { # seed_dir <prebuilt-subdir> <cache-subdir>
-  local src="$aot/prebuilt/$1"
-  [ -d "$src" ] || return 0
-  local dest="${XDG_CACHE_HOME:-$HOME/.cache}/$2"
-  local rel ddir
-  # walk the packed tree; skip existing dest files (do not clobber a newer cache)
-  (cd "$src" && find . -type f) | while read -r rel; do
-    rel=${rel#./}
-    ddir="$dest/$(dirname "$rel")"
-    mkdir -p "$ddir"
-    if [ ! -e "$dest/$rel" ]; then cp -a "$src/$rel" "$dest/$rel"; fi
+  local d to
+  for d in "$aot/prebuilt/$1"/*; do
+    to="${XDG_CACHE_HOME:-$HOME/.cache}/$2/${d##*/}"
+    if [ ! -e "$d" ] || [ -e "$to" ]; then continue; fi
+    mkdir -p "${to%/*}"
+    { [ -d "$d" ] && cp -al "$d" "$to.$$" 2>/dev/null; } || { rm -rf "$to.$$"; cp -a "$d" "$to.$$"; }
+    mv -n "$to.$$" "$to" 2>/dev/null || :
+    rm -rf "$to.$$" "$to/${to##*/}.$$"   # another first command was quicker: its entry stays
   done
 }
 seed_tools() {
@@ -33,6 +32,7 @@ seed_tools() {
   seed_dir vs-tools vs-tools
   seed_dir vs-edit vs-edit
   seed_dir vs-src vs-src
+  seed_dir vs-hosts/eve-stream vs-hosts/eve-stream
 }
 
 mode=${2:-}
@@ -163,7 +163,6 @@ if [ "$mode" = check ]; then
     exit 0
   fi
   echo "vs: this checkout's pin names a new $host engine pack (${ENGINE_PREBUILT_SHA256:0:12}…, unpacked ${have:0:12}…); fetching it (no compile)" >&2
-  rm -f "$out/vs" "$out/vs.exe"
 fi
 # ONE FETCH AT A TIME in this clone (two first commands at once): the holder's pid is in the lock; a holder that is
 # gone is taken over. The second waits, then finds out/vs and has nothing to do.
@@ -184,7 +183,8 @@ done
 echo $$ > "$lock/pid"
 unp="$aot/.engine-unpack.$$"
 trap 'rm -rf "$unp" "$lock"' EXIT
-if [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; then seed_tools; exit 0; fi
+# `check`: the engine that stands stays until the new pack is unpacked beside it (a failed download took it away until 2026-12-26)
+if { [ "$mode" != check ] || grep -q "$ENGINE_PREBUILT_SHA256" "$out/pin.unpacked"; } && { [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; }; then seed_tools; exit 0; fi
 # The compressed file is what the pin names (its sha256, checked by get); it is decompressed straight into tar, so
 # no raw tar is written or kept (the full pack is 437 MB raw). ENGINE_PREBUILT_SHA256, the raw tar's digest, is the
 # pack's record; the pack's own gate checks it.
@@ -206,6 +206,7 @@ mkdir -p "$unp"
 if [ "$kind" = zst ]; then zstd -dcq "$arc" | tar -C "$unp" -xf - out prebuilt
 else gzip -dc "$arc" | tar -C "$unp" -xf - out prebuilt; fi
 if [ ! -f "$unp/out/vs" ] && [ ! -f "$unp/out/vs.exe" ]; then echo "vs: the $host engine tarball holds no out/vs" >&2; exit 1; fi
+rm -f "$out/vs" "$out/vs.exe"
 mkdir -p "$aot/prebuilt" "$out"
 for d in "$unp/prebuilt"/*; do
   if [ -e "$d" ]; then

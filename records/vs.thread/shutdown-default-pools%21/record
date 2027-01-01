@@ -1,0 +1,19 @@
+vs-record 1
+name vs.thread/shutdown-default-pools!
+source src/vs/thread.vs
+span sha256:3b03b33cf2c6796874884f2cd4ee06d1f0e5393ce4e62312733324f9ab80c2e9 55
+module value value.wasm sha256:04374108a8a85696d2eba75681094419bbdebdc9f541331f8a4fb234761407a9 531 kind=2
+module meta meta.wasm sha256:8570b4c377b5c2dac8f5295e2c378827159687facf89c19abce444fbbcbf32ca 501 kind=0
+leaf value 0 "vs.thread/shutdown-default-pools!"
+leaf value 1 "eve.thread/shutdown-default-pools!"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "vs.thread/shutdown-default-pools!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/shutdown-default-pools!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

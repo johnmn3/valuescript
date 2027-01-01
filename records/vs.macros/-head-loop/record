@@ -1,0 +1,37 @@
+vs-record 1
+name vs.macros/-head-loop
+source src/vs/macros.vs
+span sha256:3538993fd9662afdbcd10100178ad72b0574421112343ed3b8a36fa43cf699dd 1007
+module fn fn.wasm sha256:8740f154f3524cff4169fbeb29b3ce1b88b45f3ef71b2a457074077b41cbcbc4 6347 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "p__m"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "greater-than"
+leaf fn 11 "identity"
+leaf fn 12 "let"
+leaf fn 13 "vs.macros/-tail-of"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "loop*"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc2
+inline vs.macros/-head-param
+inline vs.macros/-list2
+inline vs.macros/-make-list
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-vec1
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-head-loop" ["ar" "k"] [1 :let "ps" [2 :call "vs.macros/-fnth" [3 :var "ar"] [4 :const 0]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "ps"]] [8 :let "des" [9 :loop [["i" [10 :var "k"]] ["acc" [11 :call "vs.macros/-acc0"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom reader-symbol?"] [18 :var "acc"] [19 :call "vs.macros/-acc-push" [20 :call "vs.macros/-acc-push" [21 :var "acc"] [22 :call "vs.macros/-fnth" [23 :var "ps"] [24 :var "i"]]] [25 :call "vs.macros/-head-param" [26 :var "ps"] [27 :var "i"]]]]] [28 :call "vs.macros/-make-vector" [29 :var "acc"]]]] [30 :let "bnd" [31 :loop [["i'1" [32 :var "k"]] ["acc'1" [33 :call "vs.macros/-acc0"]]] [34 :if [35 :any "no-axiom <"] [36 :let "p" [37 :call "vs.macros/-sym" [38 :any "no-axiom reader-symbol-name"]] [39 :recur [40 :any "no-axiom +"] [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc-push" [43 :var "acc'1"] [44 :var "p"]] [45 :var "p"]]]] [46 :call "vs.macros/-make-vector" [47 :var "acc'1"]]]] [48 :let "d?" [49 :any "no-axiom >"] [50 :let "ps2" [51 :if [52 :var "d?"] [53 :loop [["i'2" [54 :const 0]] ["acc'2" [55 :call "vs.macros/-acc0"]]] [56 :if [57 :any "no-axiom <"] [58 :recur [59 :any "no-axiom +"] [60 :call "vs.macros/-acc-push" [61 :var "acc'2"] [62 :if [63 :any "no-axiom <"] [64 :call "vs.macros/-fnth" [65 :var "ps"] [66 :var "i'2"]] [67 :call "vs.macros/-head-param" [68 :var "ps"] [69 :var "i'2"]]]]] [70 :call "vs.macros/-make-vector" [71 :var "acc'2"]]]] [72 :var "ps"]] [73 :let "bdy" [74 :if [75 :var "d?"] [76 :call "vs.macros/-vec1" [77 :call "vs.macros/-make-list" [78 :call "vs.macros/-acc-into" [79 :call "vs.macros/-acc2" [80 :call "vs.macros/-sym" [81 :const :other]] [82 :var "des"]] [83 :call "vs.macros/-tail-of" [84 :var "ar"] [85 :const 1]]]]] [86 :call "vs.macros/-tail-of" [87 :var "ar"] [88 :const 1]]] [89 :call "vs.macros/-list2" [90 :var "ps2"] [91 :call "vs.macros/-make-list" [92 :call "vs.macros/-acc-into" [93 :call "vs.macros/-acc2" [94 :call "vs.macros/-sym" [95 :const :other]] [96 :var "bnd"]] [97 :var "bdy"]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

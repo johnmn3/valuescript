@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8bd8b831f927f6ca
+source src/java/util/AbstractSet.vs
+span sha256:1b83e321a9d6359a43c8cd3ae6c8b115349a449a4905213173ae4cee1ec34511 1570
+module clo-8bd8b831f927f6ca clo-8bd8b831f927f6ca.wasm sha256:02c6f85a683e3301856122666529231b0d78a9ecc99596ca7310a6d14e0482ab 584 kind=1 cid=clo-8bd8b831f927f6ca capc=0 argc=1 arity=65
+leaf clo-8bd8b831f927f6ca 0 "\x02:state"
+leaf clo-8bd8b831f927f6ca 1 "vs.core/-c2-get3"
+leaf clo-8bd8b831f927f6ca 2 "java.util.AbstractMap/-clear"
+leaf clo-8bd8b831f927f6ca 3 "make-fn-value"
+leaf clo-8bd8b831f927f6ca 4 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

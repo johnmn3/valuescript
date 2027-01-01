@@ -2,7 +2,7 @@ vs-record 1
 name clo-2db0de9d3562e17a
 source src/java/util/HashSet.vs
 span sha256:89519542e982e16d86d93494a21cebb31b6d3f78e39769211ab3d2eeb8e4b74e 307
-module clo-2db0de9d3562e17a clo-2db0de9d3562e17a.wasm sha256:55da3dc6f13ad2068943445a33bb2194e139d17579e86cbc94e38591761fff11 1129 kind=1 cid=clo-2db0de9d3562e17a capc=1 argc=1 arity=66
+module clo-2db0de9d3562e17a clo-2db0de9d3562e17a.wasm sha256:c1cd13c2d3395db53c12a8088dbf541e1c00100a99dcd5588bec9c371efaceb3 1159 kind=1 cid=clo-2db0de9d3562e17a capc=1 argc=1 arity=66
 leaf clo-2db0de9d3562e17a 0 "number?"
 leaf clo-2db0de9d3562e17a 1 "Illegal initial capacity: "
 leaf clo-2db0de9d3562e17a 2 "str"
@@ -22,6 +22,7 @@ leaf clo-2db0de9d3562e17a 15 "zipmap"
 leaf clo-2db0de9d3562e17a 16 "identity"
 leaf clo-2db0de9d3562e17a 17 "atom"
 leaf clo-2db0de9d3562e17a 18 "assoc"
-leaf clo-2db0de9d3562e17a 19 "java.util.AbstractSet/-from"
+leaf clo-2db0de9d3562e17a 19 "vs.core/rt-typed"
+leaf clo-2db0de9d3562e17a 20 "java.util.AbstractSet/-from"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,39 @@
+vs-record 1
+name clo-253177183c8b867c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 1441
+module clo-253177183c8b867c clo-253177183c8b867c.wasm sha256:38d991fc51857814321f12446a8517af25c929a1974972004c757aaa1bd8dc7e 1964 kind=1 cid=clo-253177183c8b867c capc=1 argc=0 arity=65
+leaf clo-253177183c8b867c 0 "nth"
+leaf clo-253177183c8b867c 1 "\x02:vs-lay--1363630886"
+leaf clo-253177183c8b867c 2 "vs.core/rt-slot-ref"
+leaf clo-253177183c8b867c 3 "\x02:vs-lay-910311519"
+leaf clo-253177183c8b867c 4 "\x02:bs"
+leaf clo-253177183c8b867c 5 "vs.core/rt-field2"
+leaf clo-253177183c8b867c 6 "\x02:wide?"
+leaf clo-253177183c8b867c 7 "vs.core/rt-field"
+leaf clo-253177183c8b867c 8 "\x02:b"
+leaf clo-253177183c8b867c 9 "byte-array"
+leaf clo-253177183c8b867c 10 "atom"
+leaf clo-253177183c8b867c 11 "\x02:p"
+leaf clo-253177183c8b867c 12 "\x02:width"
+leaf clo-253177183c8b867c 13 "vs.core/rt-lng-bits"
+leaf clo-253177183c8b867c 14 "vs.core/rt-kvmap-own"
+leaf clo-253177183c8b867c 15 "[B"
+leaf clo-253177183c8b867c 16 "vs.interop/for-name"
+leaf clo-253177183c8b867c 17 "vs.interop/instance-of?"
+leaf clo-253177183c8b867c 18 "alength"
+leaf clo-253177183c8b867c 19 "vs.core/char-count"
+leaf clo-253177183c8b867c 20 "vs.core/num-ulong"
+leaf clo-253177183c8b867c 21 "eve.flat-io/buf-bytes"
+leaf clo-253177183c8b867c 22 "identity"
+leaf clo-253177183c8b867c 23 "eve.flat.chunk/writer-cx-of"
+leaf clo-253177183c8b867c 24 "eve.flat.chunk/write-node!"
+leaf clo-253177183c8b867c 25 "clo-d943ed7945b07863"
+leaf clo-253177183c8b867c 26 "range"
+leaf clo-253177183c8b867c 27 "mapv"
+leaf clo-253177183c8b867c 28 "clo-77a67b2da6ac9e77"
+leaf clo-253177183c8b867c 29 "assoc"
+leaf clo-253177183c8b867c 30 "eve.flat.chunk/write-offsets-node!"
+leaf clo-253177183c8b867c 31 "eve.flat.chunk/finish-append"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

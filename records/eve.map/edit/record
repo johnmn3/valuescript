@@ -4,7 +4,7 @@ source vendor/eve/src/eve/map.cljc
 span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
 module meta meta.wasm sha256:55d73a43eb9f468b2feaaf324fb6aec0fd0548779586563a8172db96078f1e41 1278 kind=0
 module fn fn.wasm sha256:af65502f66b35c5cc8f07b0cedb881ae2417fe515de44cee15fe73cf13efe7d9 572 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:4eade9312a30f35996b0d8a5ff05f3519acdef137a3d486d06bd7465495ce279 5929 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:57b3d7fb38dd2c523d9f07153381ece99ac3edce88089dd56f617a09e3959c0a 5831 kind=1 arity=68
 leaf meta 0 "eve.map/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,8 +48,8 @@ leaf fn.1 15 "vs.core/rt-count-raw"
 leaf fn.1 16 "vs.core/char-count"
 leaf fn.1 17 "seq"
 leaf fn.1 18 "first"
-leaf fn.1 19 "vs.core/rt-lng-bits"
-leaf fn.1 20 "vs.core/rt-nth-door"
+leaf fn.1 19 "vs.core/rt-nth-ix"
+leaf fn.1 20 "vs.core/rt-lng-bits"
 leaf fn.1 21 "vs.core/prog--nth--2"
 leaf fn.1 22 "vs.core/num-long"
 leaf fn.1 23 "contains?"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/edit" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

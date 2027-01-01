@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-c9-whole?
+source src/vs/core.vs
+span sha256:6416a096556e4cdb631dfb1fff1f8013d4c4fc5fcd2d646bef674252671b0287 136
+module fn fn.wasm sha256:72f70a9c96cef10799e191e41909b50d084de869065f05cb68bfc2ccd82251ac 792 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-vec?"
+leaf fn 3 "vs.core/line-view?"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-c9-whole?" ["code" "xf" "coll"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-vec?"] [7 :any "no-axiom not"] [8 :const :other]] [9 :const :other]] [10 :const :other]]]
+cost none :any 2
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rt_utf8_valid_end
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:eb618dfca31c9d70e92e5c7f96bdaa7b39a7ba3f5165e7d0dfa524dcb2117049 1433
+module kbody k1.body sha256:acff1c75f767311e76233b9940a1352038682388e719cc8b87fed2fd5094cdf2 320 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-utf8-valid-end"
+layout kernel
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

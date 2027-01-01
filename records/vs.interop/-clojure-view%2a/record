@@ -1,0 +1,24 @@
+vs-record 1
+name vs.interop/-clojure-view*
+source src/vs/interop.vs
+span sha256:8f6d2b2a237e530edca38f78ba67f1f47dd3d06473ab99bedb9537c185c77ece 240
+module fn fn.wasm sha256:e624c04c5cfb16d7e4ed4808d1cdb2c6b519bd8278370e0c15882997041b891c 1515 kind=1 arity=66
+leaf fn 0 "vs.interop/linearize"
+leaf fn 1 "empty?"
+leaf fn 2 "first"
+leaf fn 3 "vs.interop/-builtin"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.interop/-read-builtin"
+leaf fn 7 "reset!"
+leaf fn 8 "get"
+leaf fn 9 "vs.interop/registry"
+leaf fn 10 "merge"
+leaf fn 11 "\x02:clj"
+leaf fn 12 "rest"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/-clojure-view*" ["cn" "mname"] [1 :loop [["cs" [2 :call "vs.interop/linearize" [3 :var "cn"]]]] [4 :if [5 :any "no-axiom empty?"] [6 :const nil] [7 :let "f" [8 :any "no-axiom get"] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom rest"]] [13 :var "f"]]]]]]
+cost none :callee 2
+layout value
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2 cutoff=4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

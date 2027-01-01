@@ -17,6 +17,11 @@
     (is (= (quote clojure.core/when) `when))
     (is (= (quote clojure.core/let) `let))
     (is (= (quote clojure.core/defmacro) `defmacro)))
+  (testing "clojure.core's values: before (main 5febf4addbf, 2026-12-26) each qualified to this namespace"
+    (is (= (quote clojure.core/print-method) `print-method))
+    (is (= (quote clojure.core/print-dup) `print-dup))
+    (is (= (quote clojure.core/default-data-readers) `default-data-readers))
+    (is (= (quote clojure.core/Inst) `Inst)))
   (testing "a special form and & stay bare; an alias resolves"
     (is (= (quote if) `if))
     (is (= (quote &) `&))
@@ -58,6 +63,14 @@
 ;; var may be named syntax-quote — a backtick in the same namespace is still the reader's. Before (builder f87257fc)
 ;; all three read bare, and (defn syntax-quote …) was refused as a special form's name.
 (defn syntax-quote [a b] [:sq a b])
+
+(deftype Boxed [v])
+(defmacro prints-as [t text] `(defmethod print-method ~t [x# w#] (.write w# ~text)))
+(prints-as Boxed "#boxed")
+
+(deftest a-template-gives-print-method-a-method   ;; before: "defmethod: not a multimethod" as the namespace loaded
+  (is (= "#boxed" (pr-str (->Boxed 1))))
+  (is (= "[#boxed]" (pr-str [(->Boxed 1)]))))
 
 (deftest reader-markers
   (is (= (quote clojure.core/unquote) (first (quote ~x))))

@@ -1,0 +1,9 @@
+ok   a
+ok   b in its place
+ok   both
+ok   the other way round
+ok   a function that names itself put in above
+ok   and taken out
+ok   one file loses the function both have
+ok   one file changes it
+RESULT: PASS

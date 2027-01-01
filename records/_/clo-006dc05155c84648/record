@@ -1,0 +1,24 @@
+vs-record 1
+name clo-006dc05155c84648
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+module clo-006dc05155c84648 clo-006dc05155c84648.wasm sha256:3555ea19a2af199f538b03f32418badf4372a07f7969499cf5ac3dbbba8398a3 6811 kind=1 cid=clo-006dc05155c84648 capc=1 argc=2 arity=67
+leaf clo-006dc05155c84648 0 "nth"
+leaf clo-006dc05155c84648 1 "vs.core/num-int?"
+leaf clo-006dc05155c84648 2 "vs.core/num-long"
+leaf clo-006dc05155c84648 3 "vs.core/rt-lng-bits"
+leaf clo-006dc05155c84648 4 "vs.core/num-zero?"
+leaf clo-006dc05155c84648 5 "vs.core/num-bnot"
+leaf clo-006dc05155c84648 6 "eve.vec/MASK"
+leaf clo-006dc05155c84648 7 "lookup-value"
+leaf clo-006dc05155c84648 8 "eve.deftype-proto.alloc/node-i32"
+leaf clo-006dc05155c84648 9 "eve.vec/SHIFT_STEP"
+leaf clo-006dc05155c84648 10 "vs.core/num-sub"
+leaf clo-006dc05155c84648 11 "identity"
+leaf clo-006dc05155c84648 12 "vs.core/num-float?"
+leaf clo-006dc05155c84648 13 "vs.core/num-double"
+leaf clo-006dc05155c84648 14 "vs.core/num-ushr"
+leaf clo-006dc05155c84648 15 "eve.vec/NODE_SIZE"
+leaf clo-006dc05155c84648 16 "vs.core/num-min"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

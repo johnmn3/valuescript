@@ -1,6 +1,7 @@
 +
 <
 =
+not
 vs.core/flat-promote
 vs.core/prog--conj
 vs.core/prog--first
@@ -8,6 +9,8 @@ vs.core/prog--next
 vs.core/prog--seq
 vs.core/prog--str--2
 vs.core/prog-h-jdt?
+vs.core/prog-h-lin-put
+vs.core/prog-h-lin-seal
 vs.core/prog-h-rec-plain
 vs.core/prog-h-throwable
 vs.core/rt-count
@@ -18,6 +21,7 @@ vs.core/rt-map?
 vs.core/rt-nil?
 vs.core/rt-passoc
 vs.core/rt-seqat
+vs.core/rt-transient?
 vs.core/rt-vcount
 vs.core/rt-vec?
 vs.macros/defn-core

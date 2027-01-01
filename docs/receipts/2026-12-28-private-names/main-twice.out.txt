@@ -1,0 +1,7 @@
+ok   twice, the first launch
+ok   once
+ok   twice, after a launch with one
+ok   twice, no letfn
+ok   once, no letfn, the other deleted
+RESULT: PASS
+exit 0

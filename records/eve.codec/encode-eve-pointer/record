@@ -3,7 +3,7 @@ name eve.codec/encode-eve-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:0a753d1f8f5e3dda7c1c55c7c6ecebf89bfd7d0e9f1c4a8c19104718e33f1894 489
 module meta meta.wasm sha256:4efa72dc376ff742bf7b064d5931089321aa88af0f0e663222d691aa69d062e8 906 kind=0
-module fn fn.wasm sha256:44ab4673d09cffbddf468341b3117ef2300d4f3e8d6c5c18b097913bf4f091de 2620 kind=1 arity=65
+module fn fn.wasm sha256:69aa3a73039566867e938f2e9b8eb057e01567291f7aac7de645cfea52a3e933 2618 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-eve-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/encode-eve-pointer" ["eve-inst"] [1 :let "offset" [2 :call "eve.deftype-proto.data/-direct-serialize" [3 :var "eve-inst"]] [4 :let "tag-kw" [5 :call "eve.deftype-proto.data/-sab-tag" [6 :var "eve-inst"]] [7 :let "fast-tag" [8 :let "c__gdf1683906603_0" [9 :any "no-axiom deref"] [10 :let "k__gdf1683906603_0" [11 :var "tag-kw"] [12 :let "r__gdf1683906603_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1683906603_0"]]]]] [18 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

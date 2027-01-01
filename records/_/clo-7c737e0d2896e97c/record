@@ -1,0 +1,21 @@
+vs-record 1
+name clo-7c737e0d2896e97c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
+module clo-7c737e0d2896e97c clo-7c737e0d2896e97c.wasm sha256:831936884d96458fb669142ce40122013a7c4a4af1d03591393382ec153abbd4 1006 kind=1 cid=clo-7c737e0d2896e97c capc=1 argc=0 arity=65
+leaf clo-7c737e0d2896e97c 0 "nth"
+leaf clo-7c737e0d2896e97c 1 "\x02:vs-lay--1363630886"
+leaf clo-7c737e0d2896e97c 2 "vs.core/rt-slot-ref"
+leaf clo-7c737e0d2896e97c 3 "\x02:shapes"
+leaf clo-7c737e0d2896e97c 4 "vs.core/rt-field"
+leaf clo-7c737e0d2896e97c 5 "vs.core/rt-nth-door"
+leaf clo-7c737e0d2896e97c 6 "vs.core/prog--nth--2"
+leaf clo-7c737e0d2896e97c 7 "clo-351fbadd0bdf1e57"
+leaf clo-7c737e0d2896e97c 8 "\x02:ks"
+leaf clo-7c737e0d2896e97c 9 "vs.core/rt-get-door"
+leaf clo-7c737e0d2896e97c 10 "vs.core/prog--get--2"
+leaf clo-7c737e0d2896e97c 11 "vs.core/char-count"
+leaf clo-7c737e0d2896e97c 12 "range"
+leaf clo-7c737e0d2896e97c 13 "mapv"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

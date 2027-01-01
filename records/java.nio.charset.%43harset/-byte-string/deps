@@ -1,6 +1,9 @@
+alength
 apply
 byte
 bytes
+bytes?
+java.nio.charset.arraybytes/-array-bytes
 map
 nil?
 string?

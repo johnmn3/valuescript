@@ -1,0 +1,10 @@
+vs-record 1
+name clo-49707565206b14b4
+source src/java/lang/String.vs
+span sha256:71ec8ae70ed0c89cad3419c195cb680c3cb85f40dac2259ee0cf7cfdd88d234f 227
+module clo-49707565206b14b4 clo-49707565206b14b4.wasm sha256:c60747c90871ad8350e62c4615073ef093ecf7a11c5d9141a2e9a59fd0eea27e 484 kind=1 cid=clo-49707565206b14b4 capc=0 argc=1 arity=65
+leaf clo-49707565206b14b4 0 "java.lang.Character/lower-cp"
+leaf clo-49707565206b14b4 1 "char"
+leaf clo-49707565206b14b4 2 "str"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

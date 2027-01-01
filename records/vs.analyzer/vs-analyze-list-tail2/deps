@@ -31,8 +31,6 @@ vs.analyzer/accumulator-3
 vs.analyzer/agg-shift-refers!
 vs.analyzer/cljs-call-form
 vs.analyzer/cljs-lowering?
-vs.analyzer/cljs-reify-form
-vs.analyzer/cljs-type-part
 vs.analyzer/ctor-class-name
 vs.analyzer/form-slice
 vs.analyzer/form-vec
@@ -52,7 +50,6 @@ vs.analyzer/java-invoke-node
 vs.analyzer/java-io-call?
 vs.analyzer/java-io-form
 vs.analyzer/java-lowering?
-vs.analyzer/java-reify-form
 vs.analyzer/java-reify-form?
 vs.analyzer/java-served-node
 vs.analyzer/java-sync-form
@@ -79,6 +76,7 @@ vs.analyzer/rd-reset-form
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
+vs.analyzer/reify-form
 vs.analyzer/resolve-auto-kw
 vs.analyzer/scope-local
 vs.analyzer/sd-str-call?

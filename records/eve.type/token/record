@@ -1,0 +1,55 @@
+vs-record 1
+name eve.type/token
+source vendor/eve/src/eve/type.cljc
+span sha256:e0d1a8cbfac293ec9507b0ac0521f38028ef78cd3ef628b00de85e7a97eb374c 488
+module meta meta.wasm sha256:449f7dd05d9b9fb2b2e573c46b6fe5c5ec4bc7417d93ca64ddb58fdde5e6c7de 442 kind=0
+module meta.1 meta.1.wasm sha256:dd465675e9b28ebc7d70f1a0bcc18beead398c5fb521dd41e1ff39b299d0f54f 934 kind=0
+module meta.2 meta.2.wasm sha256:449f7dd05d9b9fb2b2e573c46b6fe5c5ec4bc7417d93ca64ddb58fdde5e6c7de 442 kind=0
+module meta.3 meta.3.wasm sha256:3b338ebe0e2ff27888ed34b6809cc7becf51531bde4d0f7d8f12445260b73520 449 kind=0
+module fn fn.wasm sha256:ad1b41b79278e3982e7eb19c854575c12996a017234e79e3e795a362605ce6b9 1251 kind=1 arity=67
+leaf meta 0 "eve.type/token"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.type/token"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.type"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01token"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01type-name"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "A type's stable token, accepting qualified aliases even where the host\x0a   interns a class rather than a var. Example: (token parser/Variable)."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.type/token"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.type/token"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "namespace"
+leaf fn 1 "vs.core/prog-h-load-ns"
+leaf fn 2 "vs.core/rt-ns-cur"
+leaf fn 3 "ns-aliases"
+leaf fn 4 "\x02:ns"
+leaf fn 5 "\x02:requires"
+leaf fn 6 "symbol"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "get-in"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "str"
+leaf fn 12 "\x02:name"
+leaf fn 13 "ns-name"
+leaf fn 14 "name"
+leaf fn 15 "keyword"
+type 1 [:any :macro]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.type/token" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

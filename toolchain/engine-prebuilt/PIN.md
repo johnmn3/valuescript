@@ -37,6 +37,13 @@ AOT objects, and the zero-compile gate fails on any "compiling the …" line.
 POSIX `-e` after the first of a commit uses the native snapshot (`vs-load --image` over a CoW `snap.img`,
 r8-native-snap; this supersedes the wasmtime dense-image path). Windows keeps wasmtime.
 
+THE C COMPILER IS A SECOND FILE an install fetches, once and only when clang changes: `toolchain/cc-wasm/PIN.md`, "The kit"
+(clang precompiled for the host, pinned by digest in `toolchain/cc-wasm/pin.h`). It is published before the packs are built:
+that pin.h is in their source key and compiled into their `out/cc-wasm-boot`. THE PREPARE fetches it (`aot/vs.c`), so a new
+function's first `-e` compiles that function and nothing else. `check-pin.sh` refuses a kit that is not published or was made
+from another clang than the one pinned; `gate-fresh-clone.sh` runs a new function through it (`aot/test/define-e.c`), from
+the published kit, or from `clang-kit-<host>.tar.*` put beside the pack.
+
 A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
 (REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
 `--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `src/repl/vs-nrepl --help`) is run on a fresh cache with
@@ -107,16 +114,17 @@ build's `src/engine/aot/out` and `prebuilt`, and it recompiled the modules the f
 don't clean between a failed run and its rerun. Not measured: whether keeping those directories alone avoids the
 recompile.
 
-THE NATIVE MODULE COMPILER (since 2026-12-24; John, 2026-12-23: a new function must not need Java). The pack ships
-ModC and ModI as native programs, so `vs-aot` compiles a program it has never seen with no Java on PATH.
-`toolchain/build-modc-native.vs` makes them on a machine with a JDK, for this host and, with `MODC_NATIVE_CROSS_HOST`,
-for the Mac from the same C; it publishes nothing unless every byte this host's pair writes is the JVM's. Its store is
-`~/.cache/vs/modc-native/store`; `build-and-pack.sh` copies this host's pair from it into the pack's `prebuilt`
-(`modc-native/<toolchain id>/<host>/modc`, `modi-native/<translator id>/<host>/modi`) and makes no pack without them; the
-Mac's pair is copied into the cross build's `prebuilt` the same way. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
-Endive patch or the jar. Its heap is 2 GB, the most
-TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
-32.5 MB one does not: `vs-aot` says it needs a JDK, and the next launch says so at once (`<key>.toolarge`).
+THE MODULE TRANSLATOR (operator, 2026-12-25: "this is VS. It's not Java"). A module's C, its register code for the
+interpreter and the interpreter's adapters are written by one program in ValueScript, `src/engine/emit-c/modc-vs`, that the
+engine carries as C: `src/engine/aot/vs-modc-seed.c`, the C that program writes of its own compiled module. `build.c` compiles it into
+`vs-aot`, `vs-embed-native` and `vs-boot`, so no process is started to translate and a C compiler alone builds the engine.
+`toolchain/modc-seed.vs make` writes the file from the sources and `check` compares; `build-and-pack.sh` runs the check, and
+no pack is made on a difference. The file is one of the engine's sources, so a change to the translator changes the engine
+key, and every module's key with it (`vs-aot.c` `toolchain_id`): a new pack. After such an upgrade a program compiled
+before is translated and linked once more, the first time it runs, and none of its C files is compiled again (measured
+2026-12-25 on a loaded Linux box: a 2.6 MB program, 571 of 571 C files reused, 1.2 s to translate and 0.9 s to link; a
+2.4 MB program, 581 of 581, 1.2 s and 0.8 s). The two native programs the pack of
+2026-12-24 carried (`modc-native/`, `modi-native/`, made on a machine with a JDK) are gone, and their size limit with them.
 
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
 source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.
@@ -127,7 +135,28 @@ Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` 
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms, and last `src/engine/aot/test/define-e.c` with compiles allowed: a function the machine has never seen runs
 at native speed on a clean tree, with a doc edited, and with no Java on PATH. Until 2026-12-23 no row defined a
-function, so a line that ran interpreted at every run passed the gate).
+function, so a line that ran interpreted at every run passed the gate). `test/no-java.c` then runs what a new user runs with a
+Java on PATH that only records its starts: none; and `test/session-native.c` compiles a program with a macro whose record is
+called often: it becomes machine code, and no "vsmod.h" stands in the session's err (an engine from a pack was built in
+another folder, which an engine built in place never shows). Last, `test/hosts/native/e_line_answers.vs` asks the installed evaluator
+its table of `vs -e` lines, each with what it prints and its exit code: "<n> passed, 0 failed", or the gate is red.
+
+The pack brings eve's stream and part of eve's machine code. Its own run of `gate/eve.vs` leaves eve's stream (eve's records
+linked as one library, some 17,000 small files) and the machine code of that program; the pack carries both, and `fetch.sh` puts
+the stream into the cache. The stream's key holds the id of `records/`: after a records change a machine makes its own once.
+Another program over eve makes no stream, and does not find all of the machine code: a C file holds positions in the module's
+tables as plain numbers, and they move with the number of a program's definitions. MEASURED 2027-01-01, a five-line program over
+`vs.atom`: of 8,207 C files 5,250 came from the pack and 2,957 were compiled; before that the libraries are compiled from their
+source, at every start. First start 1,206 s, second start of the same file 939 s.
+
+THE MEMORY MAPS. Linux allows a process 65,530 (`vm.max_map_count`), and every loaded module takes about four. The pack of
+958fa00a9e2 has no IR translator without a JVM, so a compile loads each definition as a module of its own: over `vs.atom`
+it ended at 65,437 maps, rc 1, after 4,662 s ("dlopen" is all it says); with the limit raised it reached 80,078, and then
+the link failed on a module of 170 MB. Since 24b4772e7bf a definition runs from its IR. MEASURED at the default limit, empty home, this pack:
+two starts and another program after them, at most 79 maps in any process of the engine.
+
+`src/engine/aot/test/eve-first.c` is the gate's row. It wants at most 64 files compiled and 900 s, and stays red until both are
+mended (below).
 
 ## Known gate failures
 
@@ -135,11 +164,28 @@ A row listed here is red on a pinned pack for the reason given. Any other red ro
 
 | row | packs | why it is not the pack | evidence |
 |---|---|---|---|
-| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd`, `b3c93f15bb`, `971455795a`, `155f137c31c`, `c216dcb263` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
+| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd`, `b3c93f15bb`, `971455795a`, `155f137c31c`, `c216dcb263`, and the one of 2027-01-01 (source key `5c87f6dca50a9b14`) | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
 | `dist-tool` (timed out after 45 s) | linux-x86_64 of `e8153743cd` | on an empty cache `vs dist` first runs the benchmark board once, about 45 s of fixed work, so the 45 s limit measured the machine; nothing is compiled. Accepted by John, 2026-12-23. The limit is 60 s since that day | same box, 2026-12-23: `vs dist` alone 44.9 s (new) and 48.6 s (the shipped pack of `0a30d4ff7b`); inside the gate with the limit raised 46.8 s and 45.8 s, both packs then 31 pass, 1 fail, 1 skip. At 45 s: the new pack failed the row 3 runs of 3, the shipped pack passed its 1 run |
 | `dist-tool` (timed out after 60 s) | linux-x86_64 of `b3c93f15bb`, `971455795a` | the same fixed work on a slower machine: main's pack of `e8153743cd` took as long, minutes apart | same box, 2026-12-24, fresh installs, the board run `vs dist` makes: 69 s (new), 71 s and 69 s (the pack of `e8153743cd`); `vs dist` itself 73 s (new) |
+| `eve-first` (stopped after 900 s) | linux-x86_64 of 2027-01-01 (source key `5c87f6dca50a9b14`) | the row is new and no pack has passed it. The program is compiled for longer than 900 s, as from the pack before; 2,957 of its C files are not in the pack; and it ends at its first read by EVE-ATOM-1 (docs/maintenance.md) | the same program without the time limit: 1,206 s for the first start, 939 s for the second, 1,093 s for another program after them; at most 79 memory maps, each compiled, linked and run, each ended at its first read of the atom's map (2027-01-01, 9:06 to 10:00 AM ET) |
 
 A cross-built `darwin-aarch64` pack has no gate result until the first `vs upgrade` on a Mac.
+
+Whatever the host, a new engine is tried before it is used (`vs.c` `engine_tried`, since 2026-12-26): it translates
+and runs `src/engine/aot/test/tried.wat`, interpreted and, once the C compiler stands ready, compiled. The right answer is
+recorded in `out/worked`. On a wrong one, or a translator that crashes or is refused its memory, the launch stops with
+exit 69 before it prepares anything or runs any code of the user's, says what failed, and names the commit to go back to;
+that version's pack is still in the download cache, so going back needs no network. The check is one small program: it says
+the engine works on that machine, not that every program is right.
+
+It is a part of the preparation and of nothing after it: `vs upgrade`, and the first launch after an unpack, which is the one
+that prepares. When that launch is an install's own (`vs --version`, `vs hydrate`), both halves run there, and the first `-e`
+after it finds `out/worked` written and starts nothing (gate row `first-e`). Somebody who unpacks and runs a line of
+their own at once waits for the preparation in that line, and in it for the interpreted half alone; the compiled half is
+then left to the next `vs upgrade`. Its cost (MEASURED 2026-12-26, a loaded Linux box, median of 11
+launches that prepare and find the evaluator made): 76 ms with the interpreted half, 49 ms without, so 27 ms, beside the one to
+three seconds that making the evaluator takes in the same launch; the compiled half was 82 ms more. A launch after the
+preparation pays nothing.
 
 ## Every pack ships a .zst (2026-12-13)
 

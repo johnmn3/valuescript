@@ -1,0 +1,29 @@
+eve's records by the pair 547cdaf387a7e0b2 (landing #26, 20a504fc741): vs build eve-mint-par <tree> <tree> toolchain/eve-closure.txt records <work> --root <tree> --minter <the pair's sha256> --groups 2 --jobs 2 --weights <the one session's work folder>. Four cores, 16 GB; times US Eastern. The run's own lines.
+
+THE ONE SESSION, 2026-12-26 to 27 (vs build eve-mint): 27,793 pages after its last request, then code 120 while it wrote its result; no record written.
+
+THE SESSIONS, 2026-12-27 (--sessions-only):
+01:27:45 1 s | sessions start 20a504fc741 pair 547cdaf387a7e0b2
+02:58:46 5462 s | sessions rc 0
+EVE-PAR plan g0: owns 134 files · loads 134 · cost 0.804 of the serial · owns ['interop.vs', 'NoSuchElementException.vs', 'Iterator.vs', 'AbstractCollection.vs', 'AbstractMap.vs', 'ConcurrentHashMap.vs']…
+EVE-PAR plan g1: owns 21 files · loads 131 · cost 0.721 of the serial · owns ['Var.vs', 'ExceptionInfo.vs', 'Symbol.vs', 'Keyword.vs', 'APersistentSet.vs', 'ASeq.vs']…
+EVE-PAR plan: 2 groups · critical group 0.804 of the serial · total work 1.53x
+EVE-PAR g1: session rc 0 · 3226 s · 3628 requests · E 0 · dump ok
+EVE-PAR g0: session rc 0 · 5425 s · 3904 requests · E 0 · dump ok
+EVE-PAR: sessions only — 2 dumps (sessions 5431 s); the write is --write-only over it
+
+THE WRITE, 2026-12-28 (--write-only):
+10:25:35 1 s | write start
+10:34:29 535 s | write rc 0
+RECORDS-STAMPS: 61832 stamps over 24283 definitions
+RECORDS-CHECK: definitions 24283 · stale 0 · doubled 0 · layout value 18062 collection 2158 none 2232 · untagged 0 · unpriced 0 · minter 547cdaf387a7e0b2 20294 · diverged 0b0cd587efd67929/547cdaf387a7e0b2 3c962a81719309be/547cdaf387a7e0b2 3d8cfced6b2864da/547cdaf387a7e0b2 547cdaf387a7e0b2/84d
+EVE-PAR: wall 508 s (sessions 2 s, longest 0 s, summed 0 s · writes 426 s) · 11309 records taken
+
+MEMORY, the session's 65,536 B pages after the n-th of the same 900 requests, one session on each pair's dev image, 2026-12-28: released 7b174cfe60108016 | new 547cdaf387a7e0b2
+     1    865 |    801
+   150   1457 |   1393
+   300   2145 |   2081
+   450   2705 |   2641
+   600   3169 |   3121
+   750   3633 |   3569
+   900   4033 |   3969

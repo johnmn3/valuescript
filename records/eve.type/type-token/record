@@ -1,0 +1,31 @@
+vs-record 1
+name eve.type/type-token
+source vendor/eve/src/eve/type.cljc
+span sha256:8b4a3c22a91e2a8491f97f6779a3b5101bf3b6df1a905dbc08bd181f6b27bb81 187
+module meta meta.wasm sha256:22c3b6a6d9a03130630bcdd20dac896033752c08dfbd22262743d641230fa918 865 kind=0
+module fn fn.wasm sha256:f7f88af6f785378881f4a9d8d65db3e271ae85e92a8b00d0acaf73ab43f72bb0 593 kind=1 arity=65
+leaf meta 0 "eve.type/type-token"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.type"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-token"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The existing registry's qualified type key as a keyword, or nil.\x0a   This namespace owns no state."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01value"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype.registry/type-key-of"
+leaf fn 1 "keyword"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :keyword :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.type/type-token" ["value"] [1 :let "when_let__0" [2 :call "eve.deftype.registry/type-key-of" [3 :var "value"]] [4 :if [5 :var "when_let__0"] [6 :let "k" [7 :var "when_let__0"] [8 :any "no-axiom keyword"]] [9 :const nil]]]]
+cost none :callee 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

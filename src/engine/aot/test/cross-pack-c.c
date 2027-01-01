@@ -7,10 +7,9 @@
  * --build that reuses an object still emits the module's C under its key; without it nothing is emitted (a run, a
  * --build of vs-install or the gate, pays nothing).
  *
- *   cc -Wno-format-truncation -o <aot>/out/cross-pack-c-test <aot>/test/cross-pack-c.c && <aot>/out/cross-pack-c-test
+ *   cc -Wno-format-truncation -o <aot>/out/cross-pack-c-test <aot>/test/cross-pack-c.c <aot>/out/vs-modc.o && <aot>/out/cross-pack-c-test
  *
- * Its emitter is itself under the name fake-modc (VS_AOT_MODC, the native module compiler's override): it writes a
- * one-function module.c and its module.h, so no JVM and no Endive run. Its cc is the host's. Each vs-aot verb runs in a
+ * Its modules are the smallest there are: a memory and an empty _start, told apart by a custom section. Its cc is the host's. Each vs-aot verb runs in a
  * child (vs_aot_main exits). It prints PASS or FAIL for each check and exits 0 only when all pass.
  */
 #define main vs_aot_main
@@ -21,26 +20,18 @@
 static int FAILS;
 static char T[PATH_MAX];
 
-static void put(const char *path, const char *text) {
-  FILE *f = fopen(path, "w");
-  if (!f || fputs(text, f) < 0 || fclose(f) != 0) { perror(path); exit(2); }
-}
 static void check(int ok, const char *what) { printf("%s %s\n", ok ? "PASS" : "FAIL", what); if (!ok) FAILS++; }
 
-/* fake-modc <module.wasm> <out module.c> --split <n> [--names <f>]: a module's C, named by the module's bytes */
-static int fake_modc(int argc, char **argv) {
-  char hex[65], text[400], h[PATH_MAX + 16], *sl;
-  if (argc < 3 || !sha_file(argv[1], hex)) return 3;
-  snprintf(text, sizeof text, "#include \"module.h\"\nint vs_cross_pack_c_%.16s(void) { return 7; }\n", hex);
-  put(argv[2], text);
-  snprintf(h, sizeof h, "%s", argv[2]);
-  if ((sl = strrchr(h, '/')) != 0) sl[1] = 0;
-  strcat(h, "module.h");
-  put(h, "/* the fake module's header */\n");
-  return 0;
+/* a module of its own for each text: one memory, an empty _start, and the text in a custom section */
+static void put_module(const char *path, const char *text) {
+  static const unsigned char mod[] = {0, 'a', 's', 'm', 1, 0, 0, 0, 1, 4, 1, 0x60, 0, 0, 3, 2, 1, 0, 5, 3, 1, 0, 1,
+                                      7, 0x13, 2, 6, '_', 's', 't', 'a', 'r', 't', 0, 0, 6, 'm', 'e', 'm', 'o', 'r', 'y',
+                                      2, 0, 0x0a, 4, 1, 2, 0, 0x0b};
+  size_t n = strlen(text);
+  FILE *f = fopen(path, "wb");
+  if (n > 100 || !f || fwrite(mod, 1, sizeof mod, f) != sizeof mod || fprintf(f, "%c%c%c%s%s", 0, (int) (n + 5), 4, "test", text) < 0 ||
+      fclose(f) != 0) { perror(path); exit(2); }
 }
-
-/* one vs-aot verb in a child, its stdout to <out> when out is given: its exit status */
 static int verb(const char *out, const char *a1, const char *a2, const char *a3) {
   fflush(stdout);
   pid_t p = fork();
@@ -98,19 +89,15 @@ static void last_line(const char *file, char *out, size_t n) {
 }
 
 int main(int argc, char **argv) {
-  const char *b = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
+  (void) argc;
   char self[PATH_MAX], aot[PATH_MAX], p[PATH_MAX * 2], q[PATH_MAX * 2], so[PATH_MAX * 2], *sl;
   char ka[65], kb[65], kc[65];
-  if (!strcmp(b, "fake-modc")) return fake_modc(argc, argv);
   if (!realpath(argv[0], self)) { perror(argv[0]); return 2; }
   snprintf(aot, sizeof aot, "%s", self);   /* <aot>/out/cross-pack-c-test */
   if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
   if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
   snprintf(T, sizeof T, "%s/cross-pack-c.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
-  snprintf(p, sizeof p, "%s/fake-modc", T);
-  if (symlink(self, p) != 0) { perror(p); return 2; }
-  setenv("VS_AOT_MODC", p, 1);
   setenv("VS_AOT_DIR", aot, 1);
   snprintf(p, sizeof p, "%s/cache", T);
   setenv("VS_AOT_CACHE", p, 1);
@@ -120,13 +107,13 @@ int main(int argc, char **argv) {
   unsetenv("VS_AOT_NO_COMPILE");
   unsetenv("VS_AOT_KEEP_C");
   unsetenv("VS_AOT_PREBUILT_IN_PLACE");
-  /* three modules, distinct bytes (the fake emitter reads none of them as wasm) */
+  /* three modules, distinct bytes */
   const char *names[] = {"a", "b", "c"};
   for (int i = 0; i < 3; i++) {
     char text[80];
     snprintf(p, sizeof p, "%s/%s.wasm", T, names[i]);
-    snprintf(text, sizeof text, "cross-pack-c module %s %s\n", names[i], T);
-    put(p, text);
+    snprintf(text, sizeof text, "%s %.60s", names[i], T);
+    put_module(p, text);
   }
   snprintf(p, sizeof p, "%s/a.wasm", T); key_of(p, ka);
   snprintf(p, sizeof p, "%s/b.wasm", T); key_of(p, kb);
@@ -159,19 +146,18 @@ int main(int argc, char **argv) {
   unsetenv("VS_AOT_KEEP_C");
 
   /* d, e: modules answered by an IN-PLACE PREBUILT, <aot>/prebuilt/<key>/<HOST>/module.so, which --build returns
-     before the cache is asked. A scratch aot dir: the real one's sources and pins linked in, its prebuilt our own. */
+     before the cache is asked. A scratch aot dir: the real one's header linked in, its prebuilt our own. */
   char kd[65], ke[65], adot[PATH_MAX * 2];
-  snprintf(p, sizeof p, "%s/d.wasm", T); put(p, "cross-pack-c module d\n"); key_of(p, kd);
-  snprintf(p, sizeof p, "%s/e.wasm", T); put(p, "cross-pack-c module e\n"); key_of(p, ke);
-  /* <T>/root/aot stands in for aot/: its parent holds the emitter's sources and pins (linked from the real ones,
-     so the toolchain id, and the keys, are the same), and its prebuilt is ours */
+  snprintf(p, sizeof p, "%s/d.wasm", T); put_module(p, "d"); key_of(p, kd);
+  snprintf(p, sizeof p, "%s/e.wasm", T); put_module(p, "e"); key_of(p, ke);
+  /* <T>/root/aot stands in for aot/: its vsmod.h is the real one's (so the toolchain id, and the keys, are the same),
+     and its prebuilt is ours */
   snprintf(p, sizeof p, "%s/root", T);
   mkdirs(p);
   snprintf(adot, sizeof adot, "%s/root/aot", T);
   mkdirs(adot);
   {
-    static const char *const links[][2] = {{"../emit-c", "../emit-c"}, {"../endive-patches", "../endive-patches"},
-                                           {"../pins.sha256", "../pins.sha256"}, {"vsmod.h", "vsmod.h"}};
+    static const char *const links[][2] = {{"vsmod.h", "vsmod.h"}};
     for (size_t i = 0; i < sizeof links / sizeof *links; i++) {
       char from[PATH_MAX * 2], to[PATH_MAX * 2];
       snprintf(from, sizeof from, "%s/%s", aot, links[i][0]);

@@ -4,24 +4,21 @@
  * the same cases, checks and output). Every case runs under wasmtime and under each tier; stdout is compared byte for
  * byte and the exit code with =:
  *   interp    vs-interp, every function interpreted
- *   native    vs-load + the module's native build (vs-aot --build: Endive + the C emitter + cc, cached by content)
+ *   native    vs-load + the module's native build (vs-aot --build: the translator + cc, cached by content)
  *   mixed     vs-interp with the odd-indexed functions compiled, calls crossing both ways through vs_refs
  *   promoted  vs-interp promoting every function past 2 calls + back-edges into the native build
  * The two-module case (link-lib + link-app) runs every interpreted/compiled pairing, and lib promoted while app,
  * compiled, holds an import slot bound to the promoted function.
  *
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
- *   cases: ops ctl exn atomics flag traps args-exit hot-loop tablecopy multi link pwrite killed (default: all)
- *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
- *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
- *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
+ *   cases: ops ctl exn atomics flag traps args-exit hot-loop tablecopy multi link pwrite straight (default: all)
+ *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), LIMIT (seconds per run, default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
+ *        module built named — a names file beside it, and vs-aot's object cache)
  * The executable finds the tools beside itself (aot/out, made by aot/build.c) and the cases in ../test.
  */
 #define _GNU_SOURCE
-#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <ftw.h>
 #include <limits.h>
 #include <signal.h>
 #include <spawn.h>
@@ -34,8 +31,8 @@
 #include <unistd.h>
 
 extern char **environ;
-static char OUT[PATH_MAX], CASES[PATH_MAX], WORK[PATH_MAX], JAR[PATH_MAX];
-static const char *WASMTIME, *WASM_TOOLS, *JAVA;
+static char OUT[PATH_MAX], CASES[PATH_MAX], WORK[PATH_MAX];
+static const char *WASMTIME, *WASM_TOOLS;
 static int LIMIT = 60, PASS, FAIL, NAMED;
 static char FAILED[8192];
 static char REFUSED[512];
@@ -45,25 +42,15 @@ static void die(const char *a, const char *b) { fprintf(stderr, "run: %s%s\n", a
 
 /* spawn argv with stdout -> out_path, stderr -> err_path (either 0: inherited); the exit code, 124 past LIMIT seconds
  * (the child killed, as timeout(1) does), 127 when it cannot start, 128 + signal when one ended it */
-static int run(char *const argv[], const char *out_path, const char *err_path, int without_java_opts) {
+static int run(char *const argv[], const char *out_path, const char *err_path) {
   posix_spawn_file_actions_t fa;
   pid_t pid;
   int st;
-  char **env = environ;
   posix_spawn_file_actions_init(&fa);
   if (out_path) posix_spawn_file_actions_addopen(&fa, 1, out_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
   if (err_path) posix_spawn_file_actions_addopen(&fa, 2, err_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-  if (without_java_opts) {
-    size_t n = 0, k = 0;
-    while (environ[n]) n++;
-    env = calloc(n + 1, sizeof *env);
-    for (size_t i = 0; i < n; i++)
-      if (strncmp(environ[i], "JAVA_TOOL_OPTIONS=", 18) && strncmp(environ[i], "_JAVA_OPTIONS=", 14)) env[k++] = environ[i];
-  }
-  fflush(stdout);
-  if (posix_spawnp(&pid, argv[0], &fa, 0, argv, env) != 0) { posix_spawn_file_actions_destroy(&fa); return 127; }
+  if (posix_spawnp(&pid, argv[0], &fa, 0, argv, environ) != 0) { posix_spawn_file_actions_destroy(&fa); return 127; }
   posix_spawn_file_actions_destroy(&fa);
-  if (env != environ) free(env);
   struct timespec t0, now, nap = {0, 5000000};
   clock_gettime(CLOCK_MONOTONIC, &t0);
   for (;;) {
@@ -123,16 +110,16 @@ static char *tool(const char *name) {
   return p;
 }
 
-/* the module's three forms: <m>.wasm (wasm-tools parse), <m>.so (vs-aot --build; none, REFUSED set, when the C
- * emitter refuses it), <m>.vsi (ModI, the interpreter's IR) */
+/* the module's three forms: <m>.wasm (wasm-tools parse), <m>.so (vs-aot --build; none, REFUSED set, when the
+ * translator refuses it), <m>.vsi (vs-aot --ir, the interpreter's code) */
 static void prep(const char *m) {
-  char wat[PATH_MAX + 32], wasm[PATH_MAX], so[PATH_MAX], vsi[PATH_MAX], cp[2 * PATH_MAX + 8];
+  char wat[PATH_MAX + 32], wasm[PATH_MAX], so[PATH_MAX], vsi[PATH_MAX];
   snprintf(wat, sizeof wat, "%s/%s.wat", strcmp(m, "straight") ? CASES : WORK, m);   /* straight: written by straight_wat */
   snprintf(wasm, sizeof wasm, "%s.wasm", m);
   snprintf(so, sizeof so, "%s.so", m);
   snprintf(vsi, sizeof vsi, "%s.vsi", m);
-  { char *a[] = {(char *) WASM_TOOLS, "parse", wat, "-o", wasm, 0}; if (run(a, 0, 0, 0) != 0) die(wat, " does not assemble"); }
-  /* VS_TEST_NAMED=1: a names file beside the module, so vs-aot builds it named (ModC --names, the object cache): three
+  { char *a[] = {(char *) WASM_TOOLS, "parse", wat, "-o", wasm, 0}; if (run(a, 0, 0) != 0) die(wat, " does not assemble"); }
+  /* VS_TEST_NAMED=1: a names file beside the module, so vs-aot builds it named (the object cache): three
    * namespaces, each label twice (an ordinal), every fifth index unnamed */
   {
     char names[PATH_MAX + 8];
@@ -150,7 +137,7 @@ static void prep(const char *m) {
   remove(so);
   {
     char *a[] = {tool("vs-aot"), "--build", wasm, 0};
-    int rc = run(a, "native.path", "native.err", 0);
+    int rc = run(a, "native.path", "native.err");
     size_t n;
     if (rc == 0) {
       char *p = slurp("native.path", &n);
@@ -174,10 +161,16 @@ static void prep(const char *m) {
       free(e);
     }
   }
-  snprintf(cp, sizeof cp, "%s/modc:%s", OUT, JAR);
-  { char *a[] = {(char *) JAVA, "-Xss64m", "-cp", cp, "spike.modc.ModI", wasm, vsi, 0};
-    char log[PATH_MAX]; snprintf(log, sizeof log, "%s.modi.log", m);
-    if (run(a, 0, log, 1) != 0) die("ModI failed on ", wasm); }
+  { char *a[] = {tool("vs-aot"), "--ir", wasm, 0};
+    char log[PATH_MAX];
+    size_t n;
+    snprintf(log, sizeof log, "%s.ir.log", m);
+    if (run(a, "ir.path", log) != 0) die("vs-aot --ir failed on ", wasm);
+    char *p = slurp("ir.path", &n);
+    if (!p) die("vs-aot --ir printed no path for ", wasm);
+    p[strcspn(p, "\r\n")] = 0;
+    if (!copy_file(p, vsi)) die("cannot copy ", p);
+    free(p); }
 }
 
 static void expect(const char *p, char *const argv[]) { /* wasmtime's stdout and exit code */
@@ -185,11 +178,11 @@ static void expect(const char *p, char *const argv[]) { /* wasmtime's stdout and
   snprintf(o, sizeof o, "%s.out", p);
   snprintf(e, sizeof e, "%s.err", p);
   snprintf(r, sizeof r, "%s.rc", p);
-  put_int(r, run(argv, o, e, 0));
+  put_int(r, run(argv, o, e));
 }
 static void check(const char *label, const char *exp, char *const argv[]) {
   char o[PATH_MAX], r[PATH_MAX];
-  int rc = run(argv, "got.out", "got.err", 0), want;
+  int rc = run(argv, "got.out", "got.err"), want;
   snprintf(o, sizeof o, "%s.out", exp);
   snprintf(r, sizeof r, "%s.rc", exp);
   want = get_int(r);
@@ -240,87 +233,47 @@ static void tiers(const char *m, const char *l, char *const args[], int nargs) {
 #undef ARGS
 }
 
-static void verdict(const char *label, int ok, const char *why) {
-  if (ok) { PASS++; printf("  pass  %s\n", label); return; }
-  FAIL++;
-  if (strlen(FAILED) + strlen(label) + 2 < sizeof FAILED) { strcat(FAILED, " "); strcat(FAILED, label); }
-  printf("  FAIL  %s: %s\n", label, why);
+/* straight: $long, 6,000 statements and no branch, which the translator writes in parts (modc-vs/emit.vs put-parts): an i32
+ * and an i64 local carried through all of them, a store and a load of what an earlier part stored in each, and halfway a store
+ * at the parameter's address — past memory when the program is given an argument, so the trap comes out of a middle part. It
+ * prints the two locals and the last word, raw.
+ * $door is 1,000 such statements that also read the keystream's flag, word 480 and its mirror, and function 4, which the names
+ * file leaves unnamed: with VS_TEST_NAMED=1 its two versions (flag.wat) are each written in parts. Called with the flag off and
+ * on. The Java translator (ModC) is wrong here: it looks for the function's name to write the version's in its place, finds it
+ * first inside the name of a part, and its C defines the function twice and does not compile */
+static void straight_body(FILE *f, int n, int at, int flag) {
+  for (int i = 0; i < n; i++) {
+    fprintf(f, "  (local.set $x (i32.add (i32.mul (local.get $x) (i32.const 31)) (i32.const %d)))\n", i);
+    fprintf(f, "  (local.set $y (i64.xor (i64.rotl (local.get $y) (i64.const 7)) (i64.extend_i32_u (local.get $x))))\n");
+    fprintf(f, "  (i32.store (i32.const %d) (i32.add (local.get $x) (i32.load (i32.const %d))))\n", at + 4 * i, at + 4 * (i > 900 ? i - 900 : i));
+    if (i == n / 2) fputs("  (i32.store (local.get $p) (local.get $x))\n", f);
+    if (flag && i % 100 == 0) fprintf(f, "  (local.set $x (i32.add (local.get $x) (%s)))\n", i % 200 ? "global.get $mirror" : "i32.load (i32.const 480)");
+  }
+  fprintf(f, "  (i32.store (i32.const 100) (local.get $x)) (i64.store (i32.const 104) (local.get $y))\n"
+             "  (i32.store (i32.const 112) (i32.load (i32.const %d))) (i32.load (local.get $p)))\n", at + 4 * (n - 1));
 }
-static int rm_one(const char *p, const struct stat *sb, int f, struct FTW *w) { (void) sb; (void) f; (void) w; return remove(p); }
-static void rm_tree(const char *p) { nftw(p, rm_one, 16, FTW_DEPTH | FTW_PHYS); }
-static int entry_ending(const char *dir, const char *suffix) { /* does dir hold an entry whose name ends in suffix */
-  DIR *d = opendir(dir);
-  struct dirent *e;
-  int hit = 0;
-  size_t k = strlen(suffix);
-  if (!d) return 0;
-  while (!hit && (e = readdir(d)) != 0) { size_t L = strlen(e->d_name); hit = L > k && !strcmp(e->d_name + L - k, suffix); }
-  closedir(d);
-  return hit;
-}
-
-/* straight: one function of 6,000 statements and no branch, which ModC writes in parts (ModC.java parts): an i32 and an
- * i64 local carried through all of them, a store and a load of what an earlier part stored in each, and halfway a store at
- * the parameter's address — past memory when the program is given an argument, so the trap comes out of a middle part. It
- * prints the two locals and the last word, raw */
 static void straight_wat(void) {
   FILE *f = fopen("straight.wat", "w");
+  const char *print = "  (i32.store (i32.const 8) (i32.const 100)) (i32.store (i32.const 12) (i32.const 20))\n"
+                      "  (drop (call $w (i32.const 1) (i32.const 8) (i32.const 1) (i32.const 16)))\n";
   if (!f) die("cannot write ", "straight.wat");
   fputs("(module\n (import \"wasi_snapshot_preview1\" \"fd_write\" (func $w (param i32 i32 i32 i32) (result i32)))\n"
         " (import \"wasi_snapshot_preview1\" \"args_sizes_get\" (func $a (param i32 i32) (result i32)))\n"
-        " (memory (export \"memory\") 1)\n (func $long (param $p i32) (result i32) (local $x i32) (local $y i64)\n", f);
-  for (int i = 0; i < 6000; i++) {
-    fprintf(f, "  (local.set $x (i32.add (i32.mul (local.get $x) (i32.const 31)) (i32.const %d)))\n", i);
-    fprintf(f, "  (local.set $y (i64.xor (i64.rotl (local.get $y) (i64.const 7)) (i64.extend_i32_u (local.get $x))))\n");
-    fprintf(f, "  (i32.store (i32.const %d) (i32.add (local.get $x) (i32.load (i32.const %d))))\n", 1024 + 4 * i, 1024 + 4 * (i > 900 ? i - 900 : i));
-    if (i == 3000) fputs("  (i32.store (local.get $p) (local.get $x))\n", f);
-  }
-  fprintf(f, "  (i32.store (i32.const 100) (local.get $x)) (i64.store (i32.const 104) (local.get $y))\n"
-             "  (i32.store (i32.const 112) (i32.load (i32.const %d))) (i32.load (local.get $p)))\n", 1024 + 4 * 5999);
+        " (memory (export \"memory\") 1)\n (global $mirror (mut i32) (i32.const 0))\n"
+        " (func $long (param $p i32) (result i32) (local $x i32) (local $y i64)\n", f);
+  straight_body(f, 6000, 1024, 0);
+  fputs(" (func $sync (global.set $mirror (i32.atomic.load (i32.const 480))))\n"
+        " (func $door (param $p i32) (result i32) (local $x i32) (local $y i64)\n", f);
+  straight_body(f, 1000, 32768, 1);
   fputs(" (func (export \"_start\") (drop (call $a (i32.const 0) (i32.const 4)))\n"
-        "  (i32.store (i32.const 116) (call $long (select (i32.const -64) (i32.const 60000) (i32.gt_u (i32.load (i32.const 0)) (i32.const 1)))))\n"
-        "  (i32.store (i32.const 8) (i32.const 100)) (i32.store (i32.const 12) (i32.const 20))\n"
-        "  (drop (call $w (i32.const 1) (i32.const 8) (i32.const 1) (i32.const 16)))))\n", f);
+        "  (i32.store (i32.const 116) (call $long (select (i32.const -64) (i32.const 60000) (i32.gt_u (i32.load (i32.const 0)) (i32.const 1)))))\n", f);
+  fputs(print, f);
+  fputs("  (i32.store (i32.const 116) (call $door (i32.const 60000)))\n", f);
+  fputs(print, f);
+  fputs("  (i32.atomic.store (i32.const 480) (i32.const 1)) (call $sync) (i32.store (i32.const 116) (call $door (i32.const 60000)))\n", f);
+  fputs(print, f);
+  fputs(" ))\n", f);
   fclose(f);
-}
-
-/* killed: vs-aot's emit step ended by a signal (JAVA is this executable under the name fake-java-killed, which
- * SIGKILLs itself, as the kernel's OOM killer does to a JVM on a memory-starved machine) names the signal, keeps its
- * log at <key>.killed, NOT at <key>.failed, so the next launch (the real java) builds the module without VS_AOT_RETRY */
-static void killed_case(void) {
-  /* the smallest module the build takes: one memory, an empty _start (written here: no wasm-tools needed) */
-  static const unsigned char mod[] = {0, 'a', 's', 'm', 1, 0, 0, 0, 1, 4, 1, 0x60, 0, 0, 3, 2, 1, 0, 5, 3, 1, 0, 1,
-                                      7, 0x13, 2, 6, '_', 's', 't', 'a', 'r', 't', 0, 0, 6, 'm', 'e', 'm', 'o', 'r', 'y',
-                                      2, 0, 0x0a, 4, 1, 2, 0, 0x0b};
-  char fake[PATH_MAX + 32], cache[PATH_MAX + 32], self[PATH_MAX + 32];
-  { FILE *f = fopen("killed.wasm", "wb"); if (!f || fwrite(mod, 1, sizeof mod, f) != sizeof mod) die("cannot write ", "killed.wasm"); fclose(f); }
-  snprintf(self, sizeof self, "%s/test-run", OUT);
-  snprintf(fake, sizeof fake, "%s/fake-java-killed", WORK);
-  remove(fake);
-  if (symlink(self, fake) != 0) die("cannot link ", fake);
-  snprintf(cache, sizeof cache, "%s/killed-cache", WORK);
-  rm_tree(cache);
-  mkdir(cache, 0755);
-  setenv("VS_AOT_CACHE", cache, 1);
-  setenv("VS_AOT_ENDIVE_JAR", JAR, 1);
-  setenv("JAVA", fake, 1);
-  int rc;
-  { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
-  size_t n;
-  char *e = slurp("killed.err", &n);
-  verdict("killed: exit 72", rc == 72, e ? e : "");
-  verdict("killed: names the signal", e && strstr(e, "killed by signal 9"), e ? e : "");
-  verdict("killed: kept as .killed, not .failed", !entry_ending(cache, ".failed") && entry_ending(cache, ".killed"), cache);
-  free(e);
-  setenv("JAVA", JAVA, 1);
-  { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
-  e = slurp("killed.err", &n);
-  verdict("killed: next launch builds", rc == 0, e ? e : "");
-  free(e);
-  unsetenv("VS_AOT_CACHE");
-  unsetenv("VS_AOT_ENDIVE_JAR");
-  rm_tree(cache);
-  remove(fake);
 }
 
 static void grep_print(const char *path, const char *a, const char *b) { /* the swap/promotion lines, indented */
@@ -334,7 +287,6 @@ static void grep_print(const char *path, const char *a, const char *b) { /* the 
 
 int main(int argc, char **argv) {
   char self[PATH_MAX];
-  { const char *b = strrchr(argv[0], '/'); if (!strcmp(b ? b + 1 : argv[0], "fake-java-killed")) raise(SIGKILL); }
   ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1);
   if (r <= 0) die("cannot find this executable", "");
   self[r] = 0;
@@ -345,21 +297,10 @@ int main(int argc, char **argv) {
   WASMTIME = env_or("WASMTIME", "wasmtime");
   NAMED = !strcmp(env_or("VS_TEST_NAMED", "0"), "1");
   WASM_TOOLS = env_or("WASM_TOOLS", "wasm-tools");
-  JAVA = env_or("JAVA", "java");
   LIMIT = atoi(env_or("LIMIT", "60"));
-  {
-    char jp[PATH_MAX + 16];
-    size_t n;
-    snprintf(jp, sizeof jp, "%s/jar.path", OUT);
-    char *j = slurp(jp, &n);
-    if (!j) die("no ", "jar.path (aot/build.c writes it)");
-    j[strcspn(j, "\r\n")] = 0;
-    snprintf(JAR, sizeof JAR, "%s", j);
-    free(j);
-  }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "flag", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "straight", "killed"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "flag", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "straight"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];
@@ -396,8 +337,6 @@ int main(int argc, char **argv) {
       tiers("straight", "straight", 0, 0);
       char *x[] = {"t"};
       tiers("straight", "straight-trap", x, 1);
-    } else if (!strcmp(cs, "killed")) {
-      killed_case();
     } else if (!strcmp(cs, "args-exit")) {
       prep("args-exit");
       char *x[] = {"a", "b"};

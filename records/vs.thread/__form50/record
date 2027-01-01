@@ -1,0 +1,11 @@
+vs-record 1
+name vs.thread/__form50
+source src/vs/thread.vs
+span sha256:bc3eef48fa1bc1e553570eeb6e0bb56167e05dbcb6f5d0ddf43422700c858e00 110
+order 1
+module meta meta.wasm sha256:a124620df273948421e61c3a08ca59079497b20c4dac449bab0940f66b5d1fd0 482 kind=0
+leaf meta 0 "vs.thread/thread-future"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

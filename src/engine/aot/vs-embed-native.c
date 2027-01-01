@@ -20,13 +20,12 @@
  *
  * A record (a session module m<k>.wasm, or a kernel record): the bytes' sha256 and the toolchain id give vs-aot's cache
  * key, and a record whose native object is there is dlopen'd. One that is not — a record THE SESSION just emitted —
- * runs at once on the interpreter tier (VS_RECORD_TIER=interp, the default): its IR is ModI's translation by the
- * resident emitter (a child process of this binary, `--emitd`, hosting Endive's parser, ModI and ModC in one JVM
- * through JNI — no JVM start per record), read and run by vs-interp.c; a function of it that gets hot (VS_PROMOTE calls
- * + back-edges, default 1000) starts its native build in the background, and is swapped to native code when the
- * object is loaded (rec_add_interp, below). The native build — at the load under VS_RECORD_TIER=native, or for a
- * record not interpretable — is the resident emitter's C, compiled by cc with vs-aot's flags into
- * <cache>/<key>/<host>.<recipe8>/module.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
+ * runs at once on the interpreter tier (VS_RECORD_TIER=interp, the default): its register code is the module
+ * translator's, called here as a function (vs-modc.h: no process, no Java; 0.2-0.4 ms a record), read and run by
+ * vs-interp.c; a function of it that gets hot (VS_PROMOTE calls + back-edges, default 1000) starts its native build in
+ * the background, and is swapped to native code when the object is loaded (rec_add_interp, below). The native build — at
+ * the load under VS_RECORD_TIER=native, or for a record not interpretable — is vs-aot's (`vs-aot --build`), so its
+ * compiler, its flags and its cache are the ones every module has, then dlopen'd. Each import resolves by ABI §3's rule, in order:
  * env.memory the image's memory; `c.<name>` the image's export <name>; any other `<mod>.<name>` the image's export of
  * that whole name, else its leg row in the sealed symtab → the image's `f<index>`; a leaf global `l.<leaf>` through the
  * image's ThreadUnsafeLoadScratch and vs.load.intern when it has them; a function nothing supplies a named trap stub
@@ -49,29 +48,14 @@
 #ifndef VS_PATH_LIST_SEP
 #define VS_PATH_LIST_SEP ':'            /* PATH's separator (win32/vs_platform.h: ';') */
 #endif
-#if !defined(VS_LIBJVM) && defined(__APPLE__)
-#define VS_LIBJVM "lib/server/libjvm.dylib" /* a macOS JDK */
-#endif
-#ifndef VS_LIBJVM
-#define VS_LIBJVM "lib/server/libjvm.so" /* the JVM under its home (win32/vs_platform.h: bin/server/jvm.dll) */
-#endif
-#ifndef VS_CP_SEP
-#define VS_CP_SEP ":"
-#endif
-#ifndef VS_DEFAULT_CC
-#define VS_DEFAULT_CC "cc"
-#endif
 #undef vs_trap
-#include <jni.h>
+#include "vs-modc.h"
 #include <poll.h>
 #include <spawn.h>
 #include <stdarg.h>
 #include <sys/resource.h>
 #include <sys/wait.h>
 
-#ifndef VSEN_AOT_DIR
-#define VSEN_AOT_DIR ""   /* none compiled in (bazel/rules_vs/engine): this executable's directory's parent (toolchain_init) */
-#endif
 /* the records a session may load: a `vs.thread` program's session over the 146-source eve stream loads 13,221 (MEASURED
  * 2026-11-27, CP31's pair), so 16,384 left a quarter of headroom; the per-thread arrays are calloc'd or static (bss) */
 #define MAXREC 65536
@@ -133,7 +117,7 @@ static long long now_ns(void) {
   clock_gettime(CLOCK_MONOTONIC, &t);
   return (long long) t.tv_sec * 1000000000LL + t.tv_nsec;
 }
-static void die(const char *what) {
+_Noreturn static void die(const char *what) {
   fprintf(stderr, "vs-embed-native: %s\n", what);
   exit(1);
 }
@@ -202,17 +186,12 @@ static void sha_hex(sha256_t *s, char out[65]) {
   out[64] = 0;
 }
 
-/* ── the toolchain: vs-aot's cache law (`vs-aot --law`) and the module compiler, kept resident ─────────────────── */
+/* ── the toolchain: vs-aot's cache law (`vs-aot --law`) ─────────────────── */
 static char engine_path[4096];            /* vs-aot (default: beside this executable; aot/build.c makes both) */
-static char self_dir[4096];               /* this executable's directory: vs-aot, modc/, jar.path (aot/build.c) */
-static char aot_dir[4096];                /* the sources: vsmod.h, for cc -I (VSEN_AOT_DIR) */
+static char self_dir[4096];               /* this executable's directory: vs-aot (aot/build.c) */
 static char cache_dir[4096];              /* vs-aot's cache */
 static char hostrecipe[160];              /* <host>.<recipe8>: where an object lives under its key */
 static char tid[80];                      /* the toolchain id */
-static const char *cc_bin;
-static pid_t emitd_pid;
-static FILE *emitd_in, *emitd_out;
-static int rec_tier_interp;   /* defined below; toolchain_init sets it 0 when there is no resident emitter */
 static pthread_mutex_t emit_mu = PTHREAD_MUTEX_INITIALIZER;
 static long build_seq;
 
@@ -240,33 +219,7 @@ static int run_capture(char *const argv[], char *out, size_t cap) {
   while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
   return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
 }
-static int find_on_path(const char *name, char *out, size_t cap) {
-  const char *p = getenv("PATH");
-  if (!p) return 0;
-  char dir[4096];
-  while (*p) {
-    const char *e = strchr(p, VS_PATH_LIST_SEP);
-    size_t l = e ? (size_t) (e - p) : strlen(p);
-    snprintf(dir, sizeof dir, "%.*s/%s", (int) l, p, name);
-    if (access(dir, X_OK) == 0) { snprintf(out, cap, "%s", dir); return 1; }
-    p += l + (e ? 1 : 0);
-  }
-  return 0;
-}
-static int libjvm_path(char *out, size_t cap) {
-  char j[4096], *rp;
-  const char *jh = getenv("JAVA_HOME");
-  if (jh) { snprintf(out, cap, "%s/" VS_LIBJVM, jh); if (access(out, R_OK) == 0) return 1; }
-  if (!find_on_path("java", j, sizeof j) || !(rp = realpath(j, NULL))) return 0;
-  char *s = strrchr(rp, '/');
-  if (s) *s = 0;                          /* …/bin */
-  s = strrchr(rp, '/');
-  if (s) *s = 0;                          /* the JDK home */
-  snprintf(out, cap, "%s/" VS_LIBJVM, rp);
-  free(rp);
-  return access(out, R_OK) == 0;
-}
-static void toolchain_init(const char *self) {
+static void toolchain_init(void) {
   {
     ssize_t k = vs_self_exe(self_dir, sizeof self_dir);
     if (k <= 0) die("cannot find this executable's directory");
@@ -275,13 +228,6 @@ static void toolchain_init(const char *self) {
     if (sl) *sl = 0;
   }
   if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-aot", self_dir);
-  if (*VSEN_AOT_DIR) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
-  else {   /* <aot>/out/vs-embed-native -> <aot>: the outputs carry no checkout path, so they are cached by content */
-    snprintf(aot_dir, sizeof aot_dir, "%s", self_dir);
-    char *up = strrchr(aot_dir, '/');
-    if (up) *up = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
-  }
-  cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : VS_DEFAULT_CC;
   /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */
   char law[8400], *a1, *a2;
   char *lav[] = {engine_path, "--law", NULL};
@@ -293,51 +239,17 @@ static void toolchain_init(const char *self) {
   snprintf(cache_dir, sizeof cache_dir, "%s", a1 + 1);
   snprintf(hostrecipe, sizeof hostrecipe, "%s", a2 + 1);
   if (strlen(tid) != 64) die("vs-aot --law gave no toolchain id");
-  /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI; the
-   * module compiler's classes and the pinned jar are aot/build.c's, beside this executable */
-  /* NO RESIDENT EMITTER (an engine pack: toolchain/engine-prebuilt ships this executable without aot/build.c's jar.path
-   * and modc/ classes, and a user's machine may have no JVM): every record is built natively by vs-aot itself,
-   * `vs-aot --build <m.wasm>`, under the same cache law (rb_begin), so a record is built once per its bytes and found by
-   * every later session. MEASURED before (2026-12-08, the linux-x86_64 pack of ac7c97f02af): THE SESSION on the pack's
-   * embedder died at start, `no jar.path beside this executable`, so no `vs run` could take it. */
-  char cp[16384], jvm[4096], jarp[4200], jar[4096] = "", modcd[4300];
-  snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
-  snprintf(modcd, sizeof modcd, "%s/modc", self_dir);
-  FILE *jf = fopen(jarp, "r");
-  int have = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0 && libjvm_path(jvm, sizeof jvm);
-  if (jf) fclose(jf);
-  if (!have) { rec_tier_interp = 0; return; }
-  jar[strcspn(jar, "\r\n")] = 0;
-  snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
-  int pin[2], pout[2];
-  if (pipe(pin) || pipe(pout)) die("pipe");
-  posix_spawn_file_actions_t fa;
-  posix_spawn_file_actions_init(&fa);
-  posix_spawn_file_actions_adddup2(&fa, pin[0], 0);
-  posix_spawn_file_actions_adddup2(&fa, pout[1], 1);
-  posix_spawn_file_actions_addclose(&fa, pin[1]);
-  posix_spawn_file_actions_addclose(&fa, pout[0]);
-  char *av[] = {(char *) self, "--emitd", cp, jvm, NULL};
-  char selfexe[PATH_MAX];
-  if (vs_self_exe(selfexe, sizeof selfexe) <= 0) die("cannot find this executable (the resident emitter)");
-  if (posix_spawn(&emitd_pid, selfexe, &fa, NULL, av, environ)) die("cannot start the resident emitter");
-  posix_spawn_file_actions_destroy(&fa);
-  close(pin[0]);
-  close(pout[1]);
-  emitd_in = fdopen(pin[1], "w");
-  emitd_out = fdopen(pout[0], "r");
 }
 
 /* A record's native build, in two halves so a request's records compile side by side: the begin hashes the bytes
- * (the cache key: sha256("toolchain:<id>\nmodule:<sha256>\n"), vs-aot's), and on a miss emits the C through the
- * resident emitter and starts cc; the end waits for cc and publishes <cache>/<key>/<host>.<recipe8>/module.so — the
- * object vs-aot would build and find — by one rename. (The C is one file here, split 8 in vs-aot: the object's
- * behaviour is the same; the universal C directory <key>/c is vs-aot's alone.) Times in ns. */
+ * (the cache key: sha256("toolchain:<id>\nmodule:<sha256>\n"), vs-aot's) and on a miss starts `vs-aot --build` on them;
+ * the end waits for it and takes the object's path from it. Times in ns. */
 typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
 typedef struct {
   build_t bt;
-  char so[4500], tmp[4400], dir[4400], tso[4500];
-  pid_t pid;                   /* cc, while it runs */
+  char so[4500], tmp[4400];    /* the object; the directory that holds the module while it is built */
+  pid_t pid;                   /* vs-aot, while it runs */
+  int out;                     /* its stdout: the object's path */
   long long t_cc;
   char *why;
 } bjob_t;
@@ -353,95 +265,59 @@ static void rb_key(const uint8_t *b, size_t n, bjob_t *j, char key[65]) {
   sha_init(&s);
   sha_add(&s, key_in, strlen(key_in));
   sha_hex(&s, key);
-  snprintf(j->dir, sizeof j->dir, "%s/%s/%s", cache_dir, key, hostrecipe);
-  snprintf(j->so, sizeof j->so, "%s/module.so", j->dir);
+  snprintf(j->so, sizeof j->so, "%s/%s/%s/module.so", cache_dir, key, hostrecipe);
   j->bt.hit = access(j->so, R_OK) == 0;
 }
 static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
-  char key[65], in[4500], cfile[4500];
+  char key[65], in[4500];
+  int p[2];
   rb_key(b, n, j, key);
   if (j->bt.hit) return;
-  if (!emitd_in) {   /* no resident emitter (toolchain_init): vs-aot builds the record and publishes it where rb_key looks */
-    char tmpd[4400], in[4500], got[4600];
-    pthread_mutex_lock(&emit_mu);
-    snprintf(tmpd, sizeof tmpd, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
-    pthread_mutex_unlock(&emit_mu);
-    mkdir(cache_dir, 0777);
-    if (mkdir(tmpd, 0777) && errno != EEXIST) { j->why = strdup("build: cannot make its directory"); return; }
-    snprintf(in, sizeof in, "%s/m.wasm", tmpd);
-    FILE *f = fopen(in, "wb");
-    if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); j->why = strdup("build: cannot write the module"); return; }
-    fclose(f);
-    long long t0 = now_ns();
-    char *bav[] = {engine_path, "--build", in, NULL};
-    int rc = run_capture(bav, got, sizeof got);
-    j->bt.cc_ns = now_ns() - t0;
-    unlink(in);
-    rmdir(tmpd);
-    if (rc != 0 || access(got, R_OK)) { j->why = strdup("build: vs-aot --build failed"); return; }
-    snprintf(j->so, sizeof j->so, "%s", got);
-    j->bt.hit = 1;   /* rb_end has nothing to wait for */
-    return;
-  }
   pthread_mutex_lock(&emit_mu);
   snprintf(j->tmp, sizeof j->tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
   pthread_mutex_unlock(&emit_mu);
   mkdir(cache_dir, 0777);
   if (mkdir(j->tmp, 0777) && errno != EEXIST) { j->why = strdup("build: cannot make its directory"); return; }
   snprintf(in, sizeof in, "%s/m.wasm", j->tmp);
-  snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
-  snprintf(j->tso, sizeof j->tso, "%s/module.so", j->tmp);
   FILE *f = fopen(in, "wb");
-  if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); j->why = strdup("build: cannot write the module"); return; }
-  fclose(f);
-  /* the emitter: one line out, one line back (`ok …` / `refused <why>` / `failed <why>`) */
-  char ans[2048];
-  long long t0 = now_ns();
-  pthread_mutex_lock(&emit_mu);
-  int okw = fprintf(emitd_in, "%s %s\n", in, cfile) > 0 && fflush(emitd_in) == 0;
-  char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
-  pthread_mutex_unlock(&emit_mu);
+  if (!f || fwrite(b, 1, n, f) != n || fclose(f)) { j->why = strdup("build: cannot write the module"); return; }
+  if (pipe(p)) { j->why = strdup("build: no pipe"); return; }
+  fcntl(p[0], F_SETFD, FD_CLOEXEC);   /* another build's vs-aot must not hold this one's */
+  fcntl(p[1], F_SETFD, FD_CLOEXEC);
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, p[1], 1);
+  char *av[] = {engine_path, "--build", in, NULL};
   j->t_cc = now_ns();
-  j->bt.emit_ns = j->t_cc - t0;
-  if (!got) { j->why = strdup("build: the resident emitter is gone"); return; }
-  for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
-  if (strncmp(ans, "ok", 2)) { if (asprintf(&j->why, "emit: %s", ans) < 0) j->why = strdup("emit"); return; }
-  unlink(in);
-  /* cc, vs-aot's recipe (its compile flags, -shared, -lm) in one invocation: compile and link */
-  char inc[4200];
-  snprintf(inc, sizeof inc, "-I%s", aot_dir);
-#ifdef _WIN32
-  char shim[4300];   /* a PE DLL forwards vs_* to this executable (win32/vsmod_win32_shim.c; vs-aot's Windows recipe) */
-  snprintf(shim, sizeof shim, "%s/win32/vsmod_win32_shim.c", aot_dir);
-  char def[4300];    /* its exports: vsmod_describe and the shim's binder (win32/vsmod.def) */
-  snprintf(def, sizeof def, "%s/win32/vsmod.def", aot_dir);
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-Wl,--exclude-all-symbols", "-o", j->tso, cfile, shim, def, "-lm", NULL};
-#elif defined(__APPLE__)   /* a Mach-O dylib leaves vs_* to the loader, as vs-aot's LINK_FLAGS */
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-undefined", "dynamic_lookup", "-o", j->tso, cfile, "-lm", NULL};
-#else
-  char *av[] = {(char *) cc_bin, "-O2", "-fPIC", "-fvisibility=hidden", "-w", "-DVS_GUARD", inc, "-shared", "-o", j->tso, cfile, "-lm", NULL};
-#endif
-  if (posix_spawnp(&j->pid, cc_bin, NULL, NULL, av, environ)) { j->pid = 0; j->why = strdup("build: cannot run cc"); }
+  if (posix_spawnp(&j->pid, engine_path, &fa, NULL, av, environ)) { j->pid = 0; j->why = strdup("build: vs-aot does not start"); }
+  posix_spawn_file_actions_destroy(&fa);
+  close(p[1]);
+  if (j->pid) j->out = p[0]; else close(p[0]);
 }
 static char *rb_end(bjob_t *j) {
-  if (j->why) { char *w = j->why; j->why = NULL; return w; }
-  if (j->bt.hit) return NULL;
-  int st = -1;
-  while (waitpid(j->pid, &st, 0) < 0 && errno == EINTR) {}
-  j->pid = 0;
-  j->bt.cc_ns = now_ns() - j->t_cc;
-  if (!WIFEXITED(st) || WEXITSTATUS(st)) return strdup("build: cc failed");
-  char cfile[4500];
-  snprintf(cfile, sizeof cfile, "%s/m.c", j->tmp);
-  unlink(cfile);
-  {
-    char kd[4500];
-    snprintf(kd, sizeof kd, "%s", j->dir);
-    char *sl = strrchr(kd, '/');
-    if (sl) { *sl = 0; mkdir(kd, 0777); }   /* <cache>/<key> */
+  if (j->pid) {
+    size_t n = 0;
+    ssize_t r;
+    int st = -1;
+    while (n < sizeof j->so - 1 && ((r = read(j->out, j->so + n, sizeof j->so - 1 - n)) > 0 || (r < 0 && errno == EINTR))) if (r > 0) n += (size_t) r;
+    close(j->out);
+    while (waitpid(j->pid, &st, 0) < 0 && errno == EINTR) {}
+    j->pid = 0;
+    j->bt.cc_ns = now_ns() - j->t_cc;
+    j->so[n] = 0;
+    j->so[strcspn(j->so, "\r\n")] = 0;
+    if (!WIFEXITED(st) || WEXITSTATUS(st) || access(j->so, R_OK)) j->why = strdup("build: vs-aot --build failed");
   }
-  if (rename(j->tmp, j->dir)) { unlink(j->tso); rmdir(j->tmp); }   /* another build published first: the same .so */
-  return access(j->so, R_OK) == 0 ? NULL : strdup("build: no shared object");
+  if (j->tmp[0]) {
+    char in[4500];
+    snprintf(in, sizeof in, "%s/m.wasm", j->tmp);
+    unlink(in);
+    rmdir(j->tmp);
+    j->tmp[0] = 0;
+  }
+  char *w = j->why;
+  j->why = NULL;
+  return w;
 }
 /* the builds a request started ahead of its loads (prebuild), by the bytes' sha: their own costs for the L rows */
 typedef struct { char sha[65]; build_t bt; } done_t;
@@ -457,252 +333,35 @@ static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build
     if (!strcmp(prebuilt[i].sha, bt->sha)) { *bt = prebuilt[i].bt; prebuilt[i].sha[0] = 0; break; }
   return w;
 }
-/* A record's IR (the interpreter tier's, ModI's — exactly vs-aot --ir's translation) from the resident emitter:
- * `ir <in.wasm>` out, `ok <parse us> <translate us> <n>` + n bytes back (`refused <why>` / `failed <why>`). The bytes
- * are the caller's (malloc'd); 0 and the reason in *why when there are none. */
-static uint8_t *ir_emit(const char *in, size_t *n, long long *ns, char **why) {
-  char ans[2048];
-  uint8_t *b = NULL;
+/* a record's register code (the interpreter tier's, exactly vs-aot --ir's), translated here: the bytes are the
+ * caller's (malloc'd); 0 and the reason in *why when there are none */
+typedef struct { uint8_t *b; size_t n, cap; } bytes_t;
+static int bytes_open(void *to, const char *name) { (void) to; (void) name; return 1; }
+static int bytes_write(void *to, const void *b, size_t n) {
+  bytes_t *t = to;
+  if (t->cap - t->n < n) {
+    size_t cap = t->n + n + t->cap;
+    uint8_t *p = realloc(t->b, cap);
+    if (!p) return 0;
+    t->b = p;
+    t->cap = cap;
+  }
+  memcpy(t->b + t->n, b, n);
+  t->n += n;
+  return 1;
+}
+static uint8_t *ir_emit(const uint8_t *b, size_t n, size_t *irn, long long *ns, char **why) {
+  bytes_t t = {0};
+  vs_modc_sink to = {bytes_open, bytes_write, &t};
+  char w[512];
   long long t0 = now_ns();
-  pthread_mutex_lock(&emit_mu);
-  int okw = fprintf(emitd_in, "ir %s\n", in) > 0 && fflush(emitd_in) == 0;
-  char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
-  long long pu, tu;
-  size_t len = 0;
-  if (got && sscanf(ans, "ok %lld %lld %zu", &pu, &tu, &len) == 3) {
-    b = malloc(len ? len : 1);
-    if (fread(b, 1, len, emitd_out) != len) { free(b); b = NULL; got = NULL; }
-  }
-  pthread_mutex_unlock(&emit_mu);
+  int rc = vs_modc(VS_MODC_IR, b, n, NULL, 0, "record", 1, &to, w, sizeof w);
   *ns = now_ns() - t0;
-  *n = len;
-  if (b) return b;
-  if (!got) *why = strdup("ir: the resident emitter is gone");
-  else {
-    for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
-    if (asprintf(why, "ir: %s", ans) < 0) *why = strdup("ir");
-  }
+  *irn = t.n;
+  if (rc == VS_MODC_OK) return t.b;
+  free(t.b);
+  if (asprintf(why, "ir: %s", w) < 0) *why = strdup("ir");
   return NULL;
-}
-
-/* ── the resident emitter (`--emitd <classpath> <libjvm>`): Endive's parser + ModC in one JVM, driven through JNI.
- * Each request `<in.wasm> <out.c>` is exactly ModC.main's work — parse, a fresh ModC (split 1), emit(), write() — so a
- * record's C is byte-identical to `ModC <in> <out>`'s. Its own process: the JVM's signal handlers never meet the
- * embedder's guard-page handler. ── */
-typedef jint (JNICALL *create_vm_fn)(JavaVM **, void **, void *);
-typedef struct { const char *cp, *jvm; int rc; } emitd_args;
-/* The warm-up module, shaped like a session record so the emitter's paths a record takes are compiled before the first
- * one arrives: imports of a shared env.memory, c.tbl, the tag c.t0, a mutable global c.g0 and functions of four
- * signatures (i32 and i64); $entry with a loop, loads and stores at offsets, i64 arithmetic, try_table catching the
- * imported tag around call and call_indirect, an atomic rmw, global get/set, select; invoke.d0/d1 with br_table, if and
- * throw (test/embed's warm.wat, assembled by wasm-tools 1.263.0 and validated with --features all). */
-static const uint8_t WARM[] = {
-  0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, 0x01, 0x1e, 0x05, 0x60, 0x01, 0x7f, 0x01, 0x7f, 0x60, 0x01, 0x7f,
-  0x00, 0x60, 0x02, 0x7f, 0x7f, 0x01, 0x7f, 0x60, 0x04, 0x7f, 0x7f, 0x7f, 0x7f, 0x01, 0x7f, 0x60, 0x02, 0x7e, 0x7f,
-  0x01, 0x7e, 0x02, 0x48, 0x08, 0x03, 0x65, 0x6e, 0x76, 0x06, 0x6d, 0x65, 0x6d, 0x6f, 0x72, 0x79, 0x02, 0x03, 0x01,
-  0x80, 0x80, 0x02, 0x01, 0x63, 0x03, 0x74, 0x62, 0x6c, 0x01, 0x70, 0x00, 0x01, 0x01, 0x63, 0x02, 0x74, 0x30, 0x04,
-  0x00, 0x01, 0x01, 0x63, 0x02, 0x67, 0x30, 0x03, 0x7f, 0x01, 0x01, 0x72, 0x02, 0x62, 0x69, 0x00, 0x02, 0x01, 0x75,
-  0x02, 0x64, 0x31, 0x00, 0x02, 0x01, 0x75, 0x02, 0x64, 0x33, 0x00, 0x03, 0x01, 0x6b, 0x02, 0x76, 0x6a, 0x00, 0x04,
-  0x03, 0x04, 0x03, 0x02, 0x02, 0x00, 0x07, 0x22, 0x03, 0x06, 0x24, 0x65, 0x6e, 0x74, 0x72, 0x79, 0x00, 0x04, 0x09,
-  0x69, 0x6e, 0x76, 0x6f, 0x6b, 0x65, 0x2e, 0x64, 0x30, 0x00, 0x05, 0x09, 0x69, 0x6e, 0x76, 0x6f, 0x6b, 0x65, 0x2e,
-  0x64, 0x31, 0x00, 0x06, 0x0a, 0xb0, 0x01, 0x03, 0x7d, 0x02, 0x01, 0x7f, 0x01, 0x7e, 0x41, 0x00, 0x21, 0x02, 0x02,
-  0x40, 0x03, 0x40, 0x20, 0x02, 0x20, 0x01, 0x4f, 0x0d, 0x01, 0x20, 0x00, 0x20, 0x00, 0x28, 0x02, 0x04, 0x20, 0x02,
-  0x6a, 0x36, 0x02, 0x08, 0x20, 0x00, 0x20, 0x00, 0x29, 0x03, 0x00, 0x42, 0x03, 0x7e, 0x37, 0x03, 0x00, 0x20, 0x02,
-  0x41, 0x01, 0x6a, 0x21, 0x02, 0x0c, 0x00, 0x0b, 0x0b, 0x02, 0x7f, 0x1f, 0x7f, 0x01, 0x00, 0x00, 0x00, 0x20, 0x00,
-  0x20, 0x01, 0x41, 0x00, 0x11, 0x00, 0x00, 0x10, 0x01, 0x0b, 0x0f, 0x0b, 0x1a, 0x41, 0x98, 0x05, 0x41, 0x01, 0xfe,
-  0x1e, 0x02, 0x00, 0x1a, 0x20, 0x00, 0xad, 0x23, 0x00, 0x10, 0x03, 0x21, 0x03, 0x20, 0x03, 0xa7, 0x24, 0x00, 0x20,
-  0x00, 0x20, 0x01, 0x10, 0x00, 0x20, 0x00, 0x20, 0x01, 0x41, 0x01, 0x41, 0x02, 0x10, 0x02, 0x20, 0x00, 0x45, 0x1b,
-  0x0b, 0x08, 0x00, 0x20, 0x00, 0x20, 0x01, 0x10, 0x04, 0x0b, 0x27, 0x00, 0x02, 0x40, 0x02, 0x40, 0x02, 0x40, 0x20,
-  0x00, 0x0e, 0x02, 0x00, 0x01, 0x02, 0x0b, 0x41, 0x0a, 0x0f, 0x0b, 0x41, 0x14, 0x0f, 0x0b, 0x20, 0x00, 0x41, 0x00,
-  0x48, 0x04, 0x7f, 0x20, 0x00, 0x08, 0x00, 0x05, 0x41, 0x1e, 0x0b, 0x0b, 0x00, 0x62, 0x04, 0x6e, 0x61, 0x6d, 0x65,
-  0x01, 0x18, 0x05, 0x00, 0x02, 0x62, 0x69, 0x01, 0x02, 0x64, 0x31, 0x02, 0x02, 0x64, 0x33, 0x03, 0x02, 0x76, 0x6a,
-  0x04, 0x05, 0x65, 0x6e, 0x74, 0x72, 0x79, 0x02, 0x0f, 0x01, 0x04, 0x04, 0x00, 0x01, 0x61, 0x01, 0x01, 0x62, 0x02,
-  0x01, 0x69, 0x03, 0x01, 0x78, 0x03, 0x1c, 0x02, 0x04, 0x03, 0x00, 0x03, 0x6f, 0x75, 0x74, 0x01, 0x01, 0x6c, 0x02,
-  0x01, 0x68, 0x06, 0x03, 0x00, 0x02, 0x62, 0x32, 0x01, 0x02, 0x62, 0x31, 0x02, 0x02, 0x62, 0x30, 0x04, 0x05, 0x01,
-  0x00, 0x02, 0x74, 0x31, 0x07, 0x04, 0x01, 0x00, 0x01, 0x67, 0x0b, 0x05, 0x01, 0x00, 0x02, 0x74, 0x30};
-static char *jexc(JNIEnv *e, jclass unsupported, int *refused) {
-  jthrowable x = (*e)->ExceptionOccurred(e);
-  (*e)->ExceptionClear(e);
-  *refused = unsupported && (*e)->IsInstanceOf(e, x, unsupported);
-  jclass tc = (*e)->FindClass(e, "java/lang/Throwable");
-  jmethodID ts = (*e)->GetMethodID(e, tc, "toString", "()Ljava/lang/String;");
-  jstring s = (jstring) (*e)->CallObjectMethod(e, x, ts);
-  char *out = NULL;
-  if (s) {
-    const char *u = (*e)->GetStringUTFChars(e, s, NULL);
-    out = strdup(u);
-    (*e)->ReleaseStringUTFChars(e, s, u);
-  } else out = strdup("exception");
-  (*e)->ExceptionClear(e);
-  for (char *p = out; *p; p++) if (*p == '\n') *p = ' ';
-  return out;
-}
-static void *emitd_thread(void *arg) {
-  emitd_args *A = arg;
-  void *h = dlopen(A->jvm, RTLD_NOW | RTLD_GLOBAL);
-  if (!h) { fprintf(stderr, "vs-embed-native emitd: %s\n", dlerror()); A->rc = 70; return NULL; }
-  create_vm_fn create = (create_vm_fn) dlsym(h, "JNI_CreateJavaVM");
-  char cpo[16500];
-  snprintf(cpo, sizeof cpo, "-Djava.class.path=%s", A->cp);
-  /* the VM's own messages to stderr: stdout is the reply pipe */
-  JavaVMOption o[4] = {{.optionString = cpo}, {.optionString = "-Xmx2g"}, {.optionString = "-XX:+UseSerialGC"},
-                       {.optionString = "-XX:+DisplayVMOutputToStderr"}};
-  JavaVMInitArgs va = {.version = JNI_VERSION_1_8, .nOptions = 4, .options = o, .ignoreUnrecognized = JNI_FALSE};
-  JavaVM *vm;
-  JNIEnv *e;
-  long long tj0 = now_ns();
-  if (!create || create(&vm, (void **) &e, &va) != JNI_OK) { fprintf(stderr, "vs-embed-native emitd: no JVM\n"); A->rc = 70; return NULL; }
-  long long tj1 = now_ns();
-  jclass parser = (*e)->FindClass(e, "run/endive/wasm/Parser");
-  jclass modc = (*e)->FindClass(e, "spike/modc/ModC");
-  jclass uns = (*e)->FindClass(e, "spike/modc/ModC$Unsupported");
-  jclass paths = (*e)->FindClass(e, "java/nio/file/Paths");
-  jclass str = (*e)->FindClass(e, "java/lang/String");
-  if (!parser || !modc || !uns || !paths || !str) { fprintf(stderr, "vs-embed-native emitd: classes missing (%s)\n", A->cp); A->rc = 70; return NULL; }
-  parser = (*e)->NewGlobalRef(e, parser); modc = (*e)->NewGlobalRef(e, modc); uns = (*e)->NewGlobalRef(e, uns);
-  paths = (*e)->NewGlobalRef(e, paths); str = (*e)->NewGlobalRef(e, str);
-  jmethodID parse = (*e)->GetStaticMethodID(e, parser, "parse", "([B)Lrun/endive/wasm/WasmModule;");
-  jmethodID ctor = (*e)->GetMethodID(e, modc, "<init>", "(Lrun/endive/wasm/WasmModule;)V");
-  jfieldID split = (*e)->GetFieldID(e, modc, "split", "I");
-  jmethodID emit = (*e)->GetMethodID(e, modc, "emit", "()Ljava/lang/String;");
-  jmethodID write = (*e)->GetMethodID(e, modc, "write", "(Ljava/nio/file/Path;)J");
-  jmethodID get = (*e)->GetStaticMethodID(e, paths, "get", "(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;");
-  if (!parse || !ctor || !split || !emit || !write || !get) { fprintf(stderr, "vs-embed-native emitd: methods missing\n"); A->rc = 70; return NULL; }
-  /* the interpreter tier's translator, ModI (the same classes vs-aot --ir compiles: every .java of the module compiler) */
-  jclass modi = (*e)->FindClass(e, "spike/modc/ModI");
-  jclass unsi = modi ? (*e)->FindClass(e, "spike/modc/ModI$Unsupported") : NULL;
-  if (!modi || !unsi) { fprintf(stderr, "vs-embed-native emitd: classes missing (%s)\n", A->cp); A->rc = 70; return NULL; }
-  modi = (*e)->NewGlobalRef(e, modi);
-  unsi = (*e)->NewGlobalRef(e, unsi);
-  jmethodID ictor = (*e)->GetMethodID(e, modi, "<init>", "(Lrun/endive/wasm/WasmModule;)V");
-  jmethodID iemit = (*e)->GetMethodID(e, modi, "emit", "()[B");
-  if (!ictor || !iemit) { fprintf(stderr, "vs-embed-native emitd: ModI's methods missing\n"); A->rc = 70; return NULL; }
-  /* warm-up: the parser's and the translators' first runs pay class loading and the JIT's first tiers. The tier's
-   * own translator first, before the first request (the interpreter tier's ModI; ModC under VS_RECORD_TIER=native);
-   * the other one between requests, one module at a time while no request waits (a promotion's C is not on the
-   * session's path) */
-  const char *wn = getenv("VS_EMBED_NATIVE_WARM"), *tier = getenv("VS_RECORD_TIER");
-  int nwarm = wn ? atoi(wn) : 20, ir_first = !(tier && !strcmp(tier, "native"));
-  jclass wc[2] = {ir_first ? modi : modc, ir_first ? modc : modi};
-  jmethodID wctor[2] = {ir_first ? ictor : ctor, ir_first ? ctor : ictor}, wemit[2] = {ir_first ? iemit : emit, ir_first ? emit : iemit};
-#define WARM_ONE(t) do { \
-    (*e)->PushLocalFrame(e, 16); \
-    jbyteArray a_ = (*e)->NewByteArray(e, sizeof WARM); \
-    (*e)->SetByteArrayRegion(e, a_, 0, sizeof WARM, (const jbyte *) WARM); \
-    jobject wm_ = (*e)->CallStaticObjectMethod(e, parser, parse, a_); \
-    jobject m_ = wm_ ? (*e)->NewObject(e, wc[t], wctor[t], wm_) : NULL; \
-    if (m_) (*e)->CallObjectMethod(e, m_, wemit[t]); \
-    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e); \
-    (*e)->PopLocalFrame(e, NULL); \
-  } while (0)
-  for (int w = 0; w < nwarm; w++) WARM_ONE(0);
-  fprintf(stderr, "vs-embed-native: emitter ready: JVM %lld ms, warm-up %d × %zu B %lld ms (%s)\n", (tj1 - tj0) / 1000000,
-          nwarm, sizeof WARM, (now_ns() - tj1) / 1000000, ir_first ? "ModI" : "ModC");
-  int idle_warm = nwarm;
-  char line[9000], in[4500], outc[4500];
-  for (;;) {
-    while (idle_warm > 0) {
-      struct pollfd pf = {.fd = 0, .events = POLLIN};
-      if (poll(&pf, 1, 0) != 0) break;
-      WARM_ONE(1);
-      idle_warm--;
-    }
-    if (!fgets(line, sizeof line, stdin)) break;
-    if (!strncmp(line, "ir ", 3)) {   /* the interpreter tier: ModI's IR, the bytes back on the reply pipe */
-      if (sscanf(line + 3, "%4499s", in) != 1) { printf("failed bad-request\n"); fflush(stdout); continue; }
-      size_t n;
-      uint8_t *b = read_file(in, &n);
-      if (!b) { printf("failed cannot-read %s\n", in); fflush(stdout); continue; }
-      (*e)->PushLocalFrame(e, 32);
-      long long t0 = now_ns(), t1 = 0;
-      jbyteArray a = (*e)->NewByteArray(e, (jsize) n);
-      (*e)->SetByteArrayRegion(e, a, 0, (jsize) n, (const jbyte *) b);
-      free(b);
-      int refused = 0;
-      char *why = NULL;
-      jbyteArray ir = NULL;
-      jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
-      if ((*e)->ExceptionCheck(e)) why = jexc(e, unsi, &refused);
-      else {
-        t1 = now_ns();
-        jobject mi = (*e)->NewObject(e, modi, ictor, wm);
-        if (!(*e)->ExceptionCheck(e)) ir = (jbyteArray) (*e)->CallObjectMethod(e, mi, iemit);
-        if ((*e)->ExceptionCheck(e)) why = jexc(e, unsi, &refused);
-      }
-      long long t2 = now_ns();
-      if (why) printf("%s %s\n", refused ? "refused" : "failed", why);
-      else {
-        jsize L = (*e)->GetArrayLength(e, ir);
-        jbyte *p = (*e)->GetByteArrayElements(e, ir, NULL);
-        printf("ok %lld %lld %ld\n", (t1 - t0) / 1000, (t2 - t1) / 1000, (long) L);
-        fwrite(p, 1, (size_t) L, stdout);
-        (*e)->ReleaseByteArrayElements(e, ir, p, JNI_ABORT);
-      }
-      (*e)->PopLocalFrame(e, NULL);
-      fflush(stdout);
-      free(why);
-      continue;
-    }
-    if (sscanf(line, "%4499s %4499s", in, outc) != 2) { printf("failed bad-request\n"); fflush(stdout); continue; }
-    size_t n;
-    uint8_t *b = read_file(in, &n);
-    if (!b) { printf("failed cannot-read %s\n", in); fflush(stdout); continue; }
-    (*e)->PushLocalFrame(e, 32);
-    long long t0 = now_ns();
-    jbyteArray a = (*e)->NewByteArray(e, (jsize) n);
-    (*e)->SetByteArrayRegion(e, a, 0, (jsize) n, (const jbyte *) b);
-    free(b);
-    int refused = 0;
-    char *why = NULL;
-    long long t1 = 0, t2 = 0, t3 = 0;
-    jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
-    if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
-    else {
-      t1 = now_ns();
-      jobject mc = (*e)->NewObject(e, modc, ctor, wm);
-      if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
-      else {
-        (*e)->SetIntField(e, mc, split, 1);
-        (*e)->CallObjectMethod(e, mc, emit);
-        if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
-        else {
-          t2 = now_ns();
-          jstring ps = (*e)->NewStringUTF(e, outc);
-          jobjectArray none = (*e)->NewObjectArray(e, 0, str, NULL);
-          jobject p = (*e)->CallStaticObjectMethod(e, paths, get, ps, none);
-          if (!(*e)->ExceptionCheck(e)) (*e)->CallLongMethod(e, mc, write, p);
-          if ((*e)->ExceptionCheck(e)) why = jexc(e, uns, &refused);
-          t3 = now_ns();
-        }
-      }
-    }
-    (*e)->PopLocalFrame(e, NULL);
-    if (why) printf("%s %s\n", refused ? "refused" : "failed", why);
-    else printf("ok %lld %lld %lld\n", (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000);
-    fflush(stdout);
-    free(why);
-  }
-#undef WARM_ONE
-  (*vm)->DestroyJavaVM(vm);
-  A->rc = 0;
-  return NULL;
-}
-static int emitd_main(const char *cp, const char *jvm) {
-  /* the session's JVM options are the session's (proxy settings, diagnostics): ModC is run as vs-aot runs it */
-  unsetenv("JAVA_TOOL_OPTIONS");
-  unsetenv("_JAVA_OPTIONS");
-  unsetenv("JDK_JAVA_OPTIONS");
-  /* below the session's priority (nice 10, inherited by the JVM's threads): its warm-up must not slow the session's
-   * own first requests; a record's emit runs while the session waits at its read point */
-  if (setpriority(PRIO_PROCESS, 0, 10)) {}
-  emitd_args A = {cp, jvm, 70};
-  pthread_attr_t at;
-  pthread_attr_init(&at);
-  pthread_attr_setstacksize(&at, 64u << 20);
-  pthread_t t;
-  if (pthread_create(&t, &at, emitd_thread, &A)) return 70;
-  pthread_join(t, NULL);
-  return A.rc;
 }
 
 /* ── signatures: a vs_sigcode of up to 20 letters is exact (3 bits each after a leading 1) and decodes back ────── */
@@ -997,13 +656,12 @@ static int rec_params(const module *m, int kernel, int *np, char **why) {
 
 /* ── the interpreter tier for records (VS_RECORD_TIER=interp, the default; =native compiles every new record at its
  * load, as before). A record whose native object is in the cache loads it (dlopen, microseconds). One that is not —
- * a record THE SESSION just emitted — runs from its IR at once: ModI's translation by the resident emitter (the
- * same JVM as the C emitter's), read by vs-interp.c's reader, instantiated over this embedder's ABI §3 binder. Its
+ * a record THE SESSION just emitted — runs from its IR at once: the translator's (ir_emit), read by vs-interp.c's reader, instantiated over this embedder's ABI §3 binder. Its
  * calls and loop back-edges are counted (vs-interp's promotion, VS_PROMOTE, default 1000 as `vs`'s run engine): a
- * function that crosses the threshold starts the record's native build in the background — this embedder's own build,
- * the resident emitter + cc into vs-aot's cache — and is swapped to native code when the object is loaded, one word per
+ * function that crosses the threshold starts the record's native build in the background — vs-aot's, into its cache —
+ * and is swapped to native code when the object is loaded, one word per
  * ref (its frefs entry, which the table row holds), never a restart. A record not interpretable (a signature with no
- * adapter, a function ModI refuses) is built at its load, named on stderr. ── */
+ * adapter, a function the translator refuses) is built at its load, named on stderr. ── */
 static int rec_tier_interp = 1;
 static uint32_t rec_promote = 1000;
 static pthread_mutex_t bg_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -1045,9 +703,9 @@ static imod *rec_imod(int ri, char **why) {
 }
 /* -> the record's slot, -1 refused (why), -2 not interpretable: the caller builds it natively */
 /* THE IR CACHE: a record's IR beside its native object's place, <cache>/<key>/ir (the key is the toolchain's id and
- * the module's sha, rb_key's), so a record is translated by the resident emitter once per box, not once per session.
+ * the module's sha, rb_key's), so a record is translated once per box, not once per session.
  * MEASURED before (CP30/CP31): a session installing eve's stream on this tier loaded 4-5 records a second, each one
- * an `ir` request to the emitter's JVM; the stream's records are the same every compile. Written whole and renamed in. */
+ * a request to the JVM the translator then was; the stream's records are the same every compile. Written whole and renamed in. */
 static uint8_t *ir_cache_read(const char *key, size_t *n) {
   char p[4500];
   snprintf(p, sizeof p, "%s/%s/ir", cache_dir, key);
@@ -1086,7 +744,7 @@ static int rec_add_interp(int k, const char *path, const uint8_t *b, size_t n, i
   char *w = NULL;
   uint8_t *ir = ir_cache_read(ckey, &irn);
   if (!ir) {
-    ir = ir_emit(path, &irn, &ens, &w);
+    ir = ir_emit(b, n, &irn, &ens, &w);
     if (ir) ir_cache_write(ckey, ir, irn);
   }
   if (!ir) {
@@ -1170,7 +828,7 @@ static int rec_compile(int k, char **why) {
   free(b);
   return i;
 }
-/* a request's records built ahead of their loads: emitted one after another (one emitter), compiled side by side;
+/* a request's records built ahead of their loads: built side by side;
  * the loads that follow find them in the cache, in the request's order, and report each build's own costs. On the
  * interpreter tier nothing is built ahead: a new record runs from its IR, its build waits for it to get hot. */
 static void prebuild(const int *ks, int cnt) {
@@ -2062,7 +1720,7 @@ int main(int argc, char **argv) {
 #endif
   if (argc > 1 && !strcmp(argv[1], "mesh")) return mesh_main(argc - 1, argv + 1);   /* its own argument shape */
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
-  if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
+
   {
     const char *t = getenv("VS_RECORD_TIER"), *p = getenv("VS_PROMOTE");
     if (t && *t) {
@@ -2092,7 +1750,7 @@ int main(int argc, char **argv) {
   }
   const char *image = argv[i];
   long long t0 = now_ns();
-  toolchain_init(argv[0]);
+  toolchain_init();
   /* the image's native build: --so, else vs-aot --build <image.wasm> (found, or built: the builder's is 204 s) */
   char sop[4500];
   if (!so) {
@@ -2195,7 +1853,6 @@ int main(int argc, char **argv) {
                     "functions swapped; tier %s, promote at %u)\n", nrecs, hit, built, interp, promoted, swapped,
             rec_tier_interp ? "interp" : "native", rec_promote);
   }
-  if (emitd_in) fclose(emitd_in);
-  if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
+
   return image_exit < 0 ? 0 : image_exit;
 }

@@ -1,0 +1,37 @@
+vs-record 1
+name eve.type/instance-of?
+source vendor/eve/src/eve/type.cljc
+span sha256:4c5d4bc11997b2a2d80865e3100b114391e27a53cbc66ab857efaf2872bee270 242
+module meta meta.wasm sha256:5a9b62115d9bfa52c107eff9dabf2e342031c667e04f30ccbd2f2fa0cf721268 866 kind=0
+module fn fn.wasm sha256:a66e70b1b96fbab66af12b4658580617c3892e51cdb5c272d83a2af58096a955 1010 kind=1 arity=66
+leaf meta 0 "eve.type/instance-of?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.type"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01instance-of?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Test an Eve token or exact native type token. Eve tokens work on every target."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01token"
+leaf meta 12 "\x01value"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "keyword?"
+leaf fn 1 "some?"
+leaf fn 2 "eve.deftype.registry/type-key-of"
+leaf fn 3 "keyword"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.interop/type-of"
+inline eve.type/type-token
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.type/instance-of?" ["token" "value"] [1 :if [2 :any "no-axiom keyword?"] [3 :let "and__0" [4 :any "no-axiom some?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom vs.core/num-equals"] [8 :var "and__0"]]] [9 :let "and__0'1" [10 :any "no-axiom some?"] [11 :if [12 :var "and__0'1"] [13 :any "no-axiom vs.core/num-equals"] [14 :var "and__0'1"]]]]]
+cost none :any 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

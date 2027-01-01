@@ -754,9 +754,12 @@
     (or (vector? v) (sequential? v) (seq? v))
     (flat-vec->eve-bytes v)
 
-    ;; no eve bytes: by reference, in this process only (§9)
+    ;; a flat value the predicates above do not name (one stored in an atom; on babashka any flat vector or set): its
+    ;; content's bytes. By reference it had a new number each call, a digest no equal value has. Anything else has no
+    ;; eve bytes: by reference, in this process only (§9)
     :else
-    (ref->eve-bytes v)))
+    (or (ser/flat-content-bytes v)
+        (ref->eve-bytes v))))
 
 ;; --- Collections into the slab ---
 

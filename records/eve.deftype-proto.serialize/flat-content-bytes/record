@@ -1,0 +1,34 @@
+vs-record 1
+name eve.deftype-proto.serialize/flat-content-bytes
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:ee9e8698671b689177f1a45872083600ede8455fb51c82316e6e29d5d8e36844 145
+module meta meta.wasm sha256:f7e9b50083c144d3531626f9baadfac09f7bae62ed53bc9ae7bfbcf54c2a4854 881 kind=0
+module fn fn.wasm sha256:caaf67a218cfd4af2a2552aefef6a83ffac9a6afe5c10e0e34971e1f2943439d 739 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.serialize/flat-content-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-content-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The EVE bytes of flat value v's content; nil when v is not one."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/stored-flat"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.deftype-proto.serialize/flat-content-bytes" ["v"] [1 :let "when_let__0" [2 :any "no-axiom deref"] [3 :if [4 :var "when_let__0"] [5 :let "fs" [6 :var "when_let__0"] [7 :any "op call"]] [8 :const nil]]]]
+cost none :any 2
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,4 @@
+vs.analyzer/le-arith?
+vs.analyzer/zl-long-lit?
+vs.analyzer/zl-plain?
+vs.macros/defn-core

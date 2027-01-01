@@ -20,7 +20,7 @@
  * An exception no handler catches ends the run with 1, as wasmtime 45 ends it (vs-load's own default is 134); a
  * trap ends it with 134.
  *
- * A module runs at once from its IR (emit-c/spike/modc/ModI.java: Endive's parser + a register-machine bytecode),
+ * A module runs at once from its IR (emit-c/modc-vs/ir.vs writes it: a register-machine bytecode),
  * under the runtime of vs-load.c (memories, tables, exceptions, wait/notify, WASI, instantiation — included with
  * VSRT_NO_MAIN). Every function is reached through a vs_ref (vsmod.h, ABI 3), interpreted or compiled alike: an
  * interpreted function's ref is {sig, the ENTRY adapter of its signature, its context}, and its context begins with
@@ -61,7 +61,7 @@ typedef struct { const char *sig; void *entry; callout_fn out; calloutn_fn outn;
 static void interp_entry(ifn *F, const val *A, val *ret);
 #include "vs-interp-adapters.h"
 
-/* ---- the ISA: ModI.ISA's order exactly (the loader compares the IR's list with this one, named) ---- */
+/* ---- the ISA: ir.vs's ISA exactly, in its order (the loader compares the IR's list with this one, named) ---- */
 #define ISA_OTHER(X) X(UNREACHABLE) X(BR) X(BRIF) X(BRIFNOT) X(BRTABLE) X(BROUT) X(RET) X(RET0) X(LOOP) X(TRY) \
   X(THROW) X(THROWREF) X(CALL) X(CALLI) X(MOV) X(CONST32) X(CONST64) X(SELECT) X(GGET) X(GSET) X(REFFUNC) \
   X(LD32) X(LD64) X(LD8S32) X(LD8U) X(LD16S32) X(LD16U) X(LD8S64) X(LD16S64) X(LD32S64) X(LD32U) X(ST8) X(ST16) \
@@ -307,7 +307,7 @@ static const vsmod_desc *so_open(imod *M, const char *path) {
   return d;
 }
 
-/* the background build: vs-aot --build <module.wasm> (Endive + the C emitter + cc, cached by content; it prints the
+/* the background build: vs-aot --build <module.wasm> (its C, then cc; cached by content; it prints the
  * native object's path), then dlopen, then every function waiting for it is swapped in. Its stderr (vs-aot's progress
  * lines) goes to a log of its own, $TMPDIR/vs-interp-build.<module's file name>.log — one per module name, overwritten by
  * the next build of it (a build outlives a short program, so its log cannot always be removed) and named by a failed

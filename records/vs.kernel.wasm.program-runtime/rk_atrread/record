@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_atrread
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:70d7d3fea8b196ca5a16279994900ecea1f81ec86283ca37ed2d55190306a91f 251
-module kbody k1.body sha256:6e26b5079a2680332f74e286223a824a57815a6b1d1588b4b2811e87e213dc53 30 mode=k1
+module kbody k1.body sha256:c9defc23e478153b933ac8be66d5c8a8c4b6627252cd867183209e404357dcd2 30 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-trace-read"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2

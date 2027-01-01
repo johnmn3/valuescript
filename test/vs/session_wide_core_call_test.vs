@@ -32,3 +32,40 @@
   (is (= 10 (max 1 2 3 4 5 6 7 8 9 10)))
   (is (= [1 2 3 4 5 6 7 8 9 10] (vector 1 2 3 4 5 6 7 8 9 10)))
   (is (= {1 2 3 4 5 6 7 8 9 10} (hash-map 1 2 3 4 5 6 7 8 9 10))))
+
+;; core.vs prog-h-hof-applyrest names the core fns whose any-count row is their only arm past three args. MEASURED before
+;; (main 5febf4addbf, 2026-12-25, a program with a macro): each of the four threw "Wrong number of args (9 or 10) passed to
+;; a fn", `apply` with eight args answering
+(def one 1)   ;; read at run time, so no call below is folded
+
+(deftest wide-apply
+  (is (= [1 2 3 4 5 6 7 8] (apply list one 2 3 4 5 6 [7 8])))
+  (is (= [1 2 3 4 5 6 7 8 9] (apply list one 2 3 4 5 6 7 [8 9])))
+  (is (= 78 (apply + one 2 3 4 5 6 7 8 9 10 [11 12])))
+  (is (= [1 2 3 4 5 6 7 8] (apply list one 2 3 4 5 6 7 8 nil))))
+
+(deftest wide-every-pred-and-some-fn
+  (let [p (every-pred int? int? int? int? int? int? int? int? odd?)]
+    (is (= [true false] [(p one) (p (inc one))])))
+  (let [p (some-fn string? string? string? string? string? string? string? string? odd?)]
+    (is (= [true false] [(p one) (boolean (p (inc one)))]))))
+
+(deftest wide-vary-meta
+  (is (= {:a 1 :b 2 :c 3 :d 4} (meta (vary-meta [] assoc :a one :b 2 :c 3 :d 4)))))
+
+(deftest as-values-past-three-args
+  (let [ap (if (= one 1) apply map)
+        ev (if (= one 1) every-pred some-fn)
+        so (if (= one 1) some-fn every-pred)
+        vm (if (= one 1) vary-meta with-meta)]
+    (is (= 15 (ap + one 2 3 [4 5])))
+    (is (= [true false] [((ev int? int? int? odd?) one) ((ev int? int? int? odd?) 2)]))
+    (is (= [true false] [((so string? string? string? odd?) one) (boolean ((so string? string? string? odd?) 2))]))
+    (is (= {:a 1 :b 2} (meta (vm [] assoc :a one :b 2))))))
+
+;; the same call while a macro runs, as eve.deftype's macro ends: the form it builds has nine parts
+(defn nine-parts [a b] (apply list 'do a b 3 4 5 6 (concat [7] [8])))
+(defmacro built-of-nine [] (nine-parts 1 2))
+
+(deftest a-macro-builds-its-form-by-a-wide-apply
+  (is (= 8 (built-of-nine))))

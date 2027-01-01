@@ -1,6 +1,7 @@
 <
 vs.core/prog-h-hof-applyall
 vs.core/prog-h-hof-pushn
+vs.core/prog-h-hof-str?
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-call0
@@ -8,4 +9,6 @@ vs.core/rt-call1
 vs.core/rt-call2
 vs.core/rt-call3
 vs.core/rt-hof-at
+vs.core/rt-seqkind
+vs.core/rt-str-all
 vs.macros/defn-core

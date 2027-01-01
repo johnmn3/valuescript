@@ -1,0 +1,4 @@
+vs.core/num-integer?
+vs.core/num-uint
+vs.core/prog-h-throwable
+vs.macros/defn-core

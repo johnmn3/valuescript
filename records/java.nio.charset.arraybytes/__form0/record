@@ -1,0 +1,11 @@
+vs-record 1
+name java.nio.charset.arraybytes/__form0
+source src/java/nio/charset/arraybytes.vs
+span sha256:66f9484093842154c61bb355ee4111980278ad8e31308a5906568517ac12c943 416
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:289e86212256e725f598b2b56ae9483853b77021b8b4e0090bf03e166ee3241d 479 kind=0
+leaf meta.1 0 "java.nio.charset.arraybytes"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

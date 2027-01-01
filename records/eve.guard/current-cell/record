@@ -3,7 +3,7 @@ name eve.guard/current-cell
 source vendor/eve/src/eve/guard.clj
 span sha256:86250dd4153b257056efcc8088de890e13f8c02927e731a74c0c897a51bfe911 46
 module meta meta.wasm sha256:842c260a66263e3b4c7943c16fd3b4a79032a8406c9d5ab44471e522da00b15b 704 kind=0
-module fn fn.wasm sha256:0b5035677026187aa1f00d79ec178a532d5b58c23237c1b15aed0a9746e85d9a 706 kind=1 arity=64
+module fn fn.wasm sha256:e5c5662cbe5dadd2ddf1d62a04718ce5b894740edd5efd2329bf5b7ac68d4212 704 kind=1 arity=64
 leaf meta 0 "eve.guard/current-cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/current-cell" [] [1 :let "some__0" [2 :any "op var"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "r__gdf2124425190_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf2124425190_0"]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

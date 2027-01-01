@@ -1,0 +1,7 @@
+#!/bin/bash
+# rp.sh <label> <home> <test file> [VS_CLI_SESSION_IMAGE=…]: a test that starts programs, on main 958fa00a9: compiled, then run with the host bridge on (main's `vs run` serves no processes); installed home, no other VS_* switch
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$S/bench/main; W=/dev/shm/rp-$1; mkdir -p $W/p/bin $S/rp; cp -al $2 $W/home; printf '#!/bin/bash\nexec %s/bin/vs "$@"\n' $T > $W/p/bin/vs; chmod +x $W/p/bin/vs; cp /dev/shm/bk/test/hosts/private-names/$3 $W/p/; cd $W/p
+E=(env -i HOME=$W/home PWD=$W/p $4 PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt)
+"${E[@]}" bin/vs compile $3 -o t.wasm > $S/rp/$1.cout 2>&1; echo "compile exit $?" >> $S/rp/$1.cout
+timeout 900 "${E[@]}" $T/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $W/p/t.wasm > $S/rp/$1.out 2> $S/rp/$1.err; echo "exit $?" >> $S/rp/$1.out
+rm -rf "/dev/shm/rp-${1:?}"

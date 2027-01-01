@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/entries-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fa82f622c981b73990db68df96aa2b57bc055fa5f76e05acdce202e7fac5db60 369
+span sha256:288b3290b8fad576afdd8aaab5f5f678e703f323ea4ca1feb99ef2670d18aca1 410
 module meta meta.wasm sha256:1fd4f5d81bbf33b9e8e01aab0daa121e85590468feda8dc64c411d6196a68c9f 1008 kind=0
-module fn fn.wasm sha256:d5f6b9c8ef2f99099dc088a9eb839f0ed77cc5fa6aa34d8a798deae42d427b3d 815 kind=1 arity=66
+module fn fn.wasm sha256:1a945d50d3d84ca1c8f44be219ad4df4550edcf8dfcac05516abb1ccf30aab3b 1246 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/entries-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,14 +23,22 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "map?"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "=="
-leaf fn 3 "clo-b22c90a4752bd4f8"
-leaf fn 4 "every?"
-type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Get t1 :nil [:or :nil :ratio]] [:Seqable t0 t2] [:Seqable t2 t3]] [:fn [[t0 t1] :boolean]]]
+leaf fn 0 "eve.deftype-proto.serialize/stored-flat"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "some?"
+leaf fn 6 "identity"
+leaf fn 7 "map?"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "=="
+leaf fn 10 "clo-3d1009de551e8eeb"
+leaf fn 11 "every?"
+inline eve.flat.chunk/compared
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 t3]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/entries-equiv" ["entries" "other"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom =="] [7 :if [8 :var "and__1"] [9 :any "no-axiom every?"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
-cost none :any 2
+cost cir [0 :defn "eve.flat.chunk/entries-equiv" ["entries" "other"] [1 :let "other'1" [2 :call "eve.flat.chunk/compared" [3 :var "other"]] [4 :let "and__0" [5 :any "no-axiom map?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom =="] [10 :if [11 :var "and__1"] [12 :any "no-axiom every?"] [13 :var "and__1"]]] [14 :var "and__0"]]]]]
+cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

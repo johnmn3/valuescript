@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--merge--2
 source src/vs/core.vs
-span sha256:1b0c7ff085accf6ed24265ca6aeb9b7baf70a7d03cca81212487934088ee31b5 1465
-module fn fn.wasm sha256:145413cb7ee4d0053fcae1d06436409b86a05633dd4f2e4148d6f9f9d55e62a5 3977 kind=1
+span sha256:35d8a442af755440bb2762a49d45596bccfa122b2def26dfcba0ae32d61c94ca 1888
+module fn fn.wasm sha256:ca7a7af819cdc6623da6d3468e7becff4956713d48ec468521f81a5df15f6317 4816 kind=1
 leaf fn 0 "vs.core/prog-h-struct?"
 leaf fn 1 "vs.core/flat-map?"
 leaf fn 2 "vs.core/rt-rec-struct?"
@@ -22,22 +22,28 @@ leaf fn 15 "vs.core/prog-h-rec-plain"
 leaf fn 16 "vs.core/rt-map-keys"
 leaf fn 17 "vs.core/rt-map-vals"
 leaf fn 18 "vs.core/rt-count"
-leaf fn 19 "vs.core/rt-seqat"
-leaf fn 20 "vs.core/rt-passoc"
-leaf fn 21 "vs.core/rt-vec?"
-leaf fn 22 "vs.core/rt-vcount"
-leaf fn 23 "values-equal"
-leaf fn 24 "java.lang.IllegalArgumentException"
-leaf fn 25 "Vector arg to map conj must be a pair"
-leaf fn 26 "vs.core/prog-h-throwable"
-leaf fn 27 "throw-error"
-leaf fn 28 "Don't know how to create ISeq from: "
-leaf fn 29 "vs.core/rt-jstype"
-leaf fn 30 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/rt-transient?"
+leaf fn 20 "vs.core/rt-seqat"
+leaf fn 21 "vs.core/prog-h-lin-put"
+leaf fn 22 "vs.core/prog--persistent!--1"
+leaf fn 23 "vs.core/prog--meta--1"
+leaf fn 24 "vs.core/prog--with-meta--2"
+leaf fn 25 "vs.core/rt-passoc"
+leaf fn 26 "vs.core/rt-vec?"
+leaf fn 27 "vs.core/rt-vcount"
+leaf fn 28 "values-equal"
+leaf fn 29 "java.lang.IllegalArgumentException"
+leaf fn 30 "Vector arg to map conj must be a pair"
+leaf fn 31 "vs.core/prog-h-throwable"
+leaf fn 32 "throw-error"
+leaf fn 33 "Don't know how to create ISeq from: "
+leaf fn 34 "vs.core/rt-jstype"
+leaf fn 35 "vs.core/prog--str--2"
 inline vs.core/prog-h-jdt?
+inline vs.core/prog-h-lin-seal
 type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--merge--2" ["a" "b0"] [1 :if [2 :if [3 :any "no-axiom vs.core/prog-h-jdt?"] [4 :const :other] [5 :any "no-axiom vs.core/prog-h-jdt?"]] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "b0"] [9 :loop [["s" [10 :any "no-axiom vs.core/prog--seq"]] ["m" [11 :var "a"]]] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :var "m"] [15 :recur [16 :any "no-axiom vs.core/prog--next"] [17 :any "no-axiom vs.core/prog--conj"]]]]] [18 :let "a'1" [19 :if [20 :any "no-axiom vs.core/rt-map?"] [21 :var "a"] [22 :any "no-axiom vs.core/flat-promote"]] [23 :let "b" [24 :any "no-axiom vs.core/prog-h-rec-plain"] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :var "a'1"] [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :var "b"] [31 :if [32 :any "no-axiom vs.core/rt-map?"] [33 :let "ks" [34 :any "no-axiom vs.core/rt-map-keys"] [35 :let "vl" [36 :any "no-axiom vs.core/rt-map-vals"] [37 :let "n" [38 :any "no-axiom vs.core/rt-count"] [39 :loop [["i" [40 :const 0]] ["m'1" [41 :var "a'1"]]] [42 :if [43 :any "no-axiom <"] [44 :recur [45 :any "no-axiom +"] [46 :any "no-axiom vs.core/rt-passoc"]] [47 :var "m'1"]]]]]] [48 :if [49 :any "no-axiom vs.core/rt-vec?"] [50 :if [51 :any "no-axiom ="] [52 :any "no-axiom vs.core/rt-passoc"] [53 :any "op throw"]] [54 :any "op throw"]]]]]]]]]
+cost cir [0 :defn "vs.core/prog--merge--2" ["a" "b0"] [1 :if [2 :if [3 :any "no-axiom vs.core/prog-h-jdt?"] [4 :const :other] [5 :any "no-axiom vs.core/prog-h-jdt?"]] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "b0"] [9 :loop [["s" [10 :any "no-axiom vs.core/prog--seq"]] ["m" [11 :var "a"]]] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :var "m"] [15 :recur [16 :any "no-axiom vs.core/prog--next"] [17 :any "no-axiom vs.core/prog--conj"]]]]] [18 :let "a'1" [19 :if [20 :any "no-axiom vs.core/rt-map?"] [21 :var "a"] [22 :any "no-axiom vs.core/flat-promote"]] [23 :let "b" [24 :any "no-axiom vs.core/prog-h-rec-plain"] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :var "a'1"] [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :var "b"] [31 :if [32 :any "no-axiom vs.core/rt-map?"] [33 :let "ks" [34 :any "no-axiom vs.core/rt-map-keys"] [35 :let "vl" [36 :any "no-axiom vs.core/rt-map-vals"] [37 :let "n" [38 :any "no-axiom vs.core/rt-count"] [39 :if [40 :if [41 :any "no-axiom <"] [42 :any "no-axiom not"] [43 :const :other]] [44 :loop [["i" [45 :const 0]] ["m'1" [46 :var "a'1"]]] [47 :if [48 :any "no-axiom <"] [49 :recur [50 :any "no-axiom +"] [51 :any "no-axiom vs.core/prog-h-lin-put"]] [52 :any "no-axiom vs.core/prog-h-lin-seal"]]] [53 :loop [["i'1" [54 :const 0]] ["m'2" [55 :var "a'1"]]] [56 :if [57 :any "no-axiom <"] [58 :recur [59 :any "no-axiom +"] [60 :any "no-axiom vs.core/rt-passoc"]] [61 :var "m'2"]]]]]]] [62 :if [63 :any "no-axiom vs.core/rt-vec?"] [64 :if [65 :any "no-axiom ="] [66 :any "no-axiom vs.core/rt-passoc"] [67 :any "op throw"]] [68 :any "op throw"]]]]]]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,6 @@
+contains?
+deref
+get
+vs.interop/builtin
+vs.interop/registry
+vs.macros/defn-core

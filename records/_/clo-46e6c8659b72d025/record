@@ -1,0 +1,28 @@
+vs-record 1
+name clo-46e6c8659b72d025
+source src/java/util/AbstractCollection.vs
+span sha256:108df869698db0e31921b3aff26dc014b6ee20b0827b9e26f5f95d26ce5e061f 1363
+module clo-46e6c8659b72d025 clo-46e6c8659b72d025.wasm sha256:a663c2a371bd87bb44e479def7708f7426833e5205483bf3623602385ab4d391 1261 kind=1 cid=clo-46e6c8659b72d025 capc=0 argc=3 arity=67
+leaf clo-46e6c8659b72d025 0 "java.util.RandomAccess"
+leaf clo-46e6c8659b72d025 1 "vs.interop/instance-of?"
+leaf clo-46e6c8659b72d025 2 "greater-or-equal"
+leaf clo-46e6c8659b72d025 3 "size"
+leaf clo-46e6c8659b72d025 4 "vs.interop/invoke"
+leaf clo-46e6c8659b72d025 5 "less-than"
+leaf clo-46e6c8659b72d025 6 "get"
+leaf clo-46e6c8659b72d025 7 "nth"
+leaf clo-46e6c8659b72d025 8 " not supported on this type: "
+leaf clo-46e6c8659b72d025 9 "vs.interop/class-name-of"
+leaf clo-46e6c8659b72d025 10 "[.$]"
+leaf clo-46e6c8659b72d025 11 "vs--regex"
+leaf clo-46e6c8659b72d025 12 "clojure.string/split"
+leaf clo-46e6c8659b72d025 13 "last"
+leaf clo-46e6c8659b72d025 14 "str"
+leaf clo-46e6c8659b72d025 15 "\x02:vs-type"
+leaf clo-46e6c8659b72d025 16 "java.lang.UnsupportedOperationException"
+leaf clo-46e6c8659b72d025 17 "\x02:message"
+leaf clo-46e6c8659b72d025 18 "\x02:cause"
+leaf clo-46e6c8659b72d025 19 "vs.core/rt-kvmap-own"
+leaf clo-46e6c8659b72d025 20 "throw-error"
+layout value collection
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

@@ -89,7 +89,7 @@
          (wasm/when (wasm/< n 0) (wasm/return n))
          (tally_reg_settle n (wasm/atomic-rmw-cas :i32 (wasm/global-get KI_SLOT) 0 n))))
      (wasm/defn tkr [abs]
-       (wasm/let [tmp :- :i32 (alloc_block (size_to_class (wasm/global-get EXTCID_CORE)))   ;; one 64-B slot: the image @32..63
+       (wasm/let [tmp :- :i32 0   ;; one 64-B slot: the image @32..63
                sha :- :i32 0
                b :- :i32 0
                a :- :i32 0
@@ -99,9 +99,20 @@
                flag :- :i32 0
                r :- :i32 0
                g :- :i32 -1]
-         (wasm/when (wasm/< tmp 0) (wasm/return tmp))
-         ;; the key image, computed here: a slot written under the defer flag carries zeros (L14 C5), a key never does
-         (wasm/drop (_slot_image tmp abs))
+         ;; the key image, computed here: a slot written under the defer flag carries zeros (L14 C5), a key never does —
+         ;; and one whose digest needs a page this slab does not hold (eve.vs THE SEAL MISS) is no key: the page is faulted
+         ;; in, tmp released first, and the image made again (program_runtime.vs pg_tkr is the guard). Before (2026-12-25)
+         ;; the key was then the digest over 32 zero bytes, one key for every value alike but for the absent page
+         (wasm/block done
+           (wasm/loop again
+             (wasm/set! tmp (alloc_block (size_to_class (wasm/global-get EXTCID_CORE))))
+             (wasm/when (wasm/< tmp 0) (wasm/return tmp))
+             (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+             (wasm/drop (_slot_image tmp abs))
+             (wasm/br-if done (wasm/zero? (wasm/global-get ThreadUnsafe_EVE_SER_MISS)))
+             (wasm/drop (free_block_off tmp))
+             (wasm/drop (_ser_miss_serve))
+             (wasm/br again)))
          (wasm/set! sha (wasm/+ tmp (wasm/global-get EXTCID_SHA_OFF)))
          (wasm/set! b (km_alloc_sized (wasm/+ 1 (wasm/global-get EXTCID_SHA_SIZE))))   ;; the canon [4][sha]
          (wasm/i32-store8 b 4)

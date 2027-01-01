@@ -1,0 +1,14 @@
+=
+vs.core/file-slice-desc?
+vs.core/prog--vector--1
+vs.core/prog-h-coll-map0
+vs.core/prog-h-file-slice-fold
+vs.core/prog-h-fold-reduce
+vs.core/prog-h-freq-step
+vs.core/prog-h-group-done
+vs.core/prog-h-group-step
+vs.core/rt-accnew
+vs.core/rt-call1
+vs.core/rt-nil?
+vs.core/rt-transient
+vs.macros/defn-core

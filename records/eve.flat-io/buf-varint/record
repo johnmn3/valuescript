@@ -3,7 +3,7 @@ name eve.flat-io/buf-varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:efb79fa8a1406ce0a4b7b30359ae6b7d95a221b894b2591759a4cd3dbd6b1029 166
 module meta meta.wasm sha256:68b53bcaa2ab355171926bd6901fd3d4c49dec4d56ccd8207862049bda461f49 732 kind=0
-module fn fn.wasm sha256:2581b3c884dd71d6c03d8ff3915a31e0eb558fc9f854b6cdf946b86c74fad10f 8046 kind=1 arity=66
+module fn fn.wasm sha256:9848930584408573ad084ced3b53b608cadac1dd7bbebe0745a96b02e92c62ba 23370 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,21 +30,26 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
-leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 11 "binary?"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
+leaf fn 13 "vs.core/rt-nth-ix"
+leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/rt-drop-own"
-leaf fn 18 "vs.core/rt-reset-door"
-leaf fn 19 "vs.core/prog--reset!--2"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/num-bnot"
+leaf fn 17 "vs.core/rt-scope-open-mark"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+leaf fn 23 "vs.core/num-ubyte"
+leaf fn 24 "vs.core/num-int?"
+leaf fn 25 "vs.core/num-long"
+leaf fn 26 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :p] [:atom :long]] [:Join t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :b] [:atom t9]] [:Get t0 [:key :p] [:atom :long]] [:Join t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :loop [["v'1" [2 :var "v"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "v'1"] [6 :const 128]] [7 :call "eve.flat-io/buf-u8" [8 :var "w"] [9 :var "v'1"]] [10 :any "op do"]]]]
-cost none :callee 7
+cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :if [2 :any "no-axiom vs.core/num-int?"] [3 :let "v'1" [4 :any "no-axiom vs.core/num-long"] [5 :loop [["v'2" [6 :var "v'1"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "v'2"] [10 :const 128]] [11 :call "eve.flat-io/buf-u8" [12 :var "w"] [13 :var "v'2"]] [14 :any "op do"]]]] [15 :loop [["v'3" [16 :var "v"]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "v'3"] [20 :const 128]] [21 :call "eve.flat-io/buf-u8" [22 :var "w"] [23 :var "v'3"]] [24 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

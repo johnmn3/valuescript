@@ -675,6 +675,10 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
     itself still takes a manifest as given, and is kept for that test. Only the `:vs` leg is recomputed. Measured:
     `bin/vs test -v test/vs/u4_dependency_test.vs test/vs/jar_consumer_caps_test.vs` printed `files=2 pass=2 fail=0` (17/0, 22/0;
     `a-checked-leaf-is-the-jars-leaf-and-a-lying-jar-is-never-a-leaf` is the new deftest). Not done: `vs-lib`'s inferred row needs step 3.
+    **Corrected 2026-12-25.** Release gate G8 made `jar-leaf` take only a jar's proof (`vs.toolchain.release/prove-jar`), and
+    `jar-leaf-checked` still handed it the `caps.edn`, which G8 refuses: it could answer for no jar. It now takes the proof as
+    a third argument, `[jar-bytes budget proof]`, and refuses a proof of other bytes. `toolchain/build-lock.vs` is `jar-leaf`'s
+    production caller and hands it proofs; `jar-leaf-checked` itself has no caller but its test.
 11. **The example.** `docs/examples/caps/src/caps/main.vs` declares its grant as `^{:vs/grant …}`, and its README
     shows `vs compile` refusing a variant that names the HTTP client. `toolchain/check-examples.vs` runs it. Green:
     `u4_static_test.vs` `the-caps-example-is-refused-at-compile-time`.

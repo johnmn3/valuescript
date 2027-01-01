@@ -9,6 +9,7 @@ not
 vs.analyzer/f1-local?
 vs.analyzer/f1-step-pure?
 vs.analyzer/f6-c9-chain
+vs.analyzer/f6-c9-conj?
 vs.analyzer/f6-c9-core?
 vs.analyzer/f6-c9-eduction-form
 vs.analyzer/f6-c9-emit

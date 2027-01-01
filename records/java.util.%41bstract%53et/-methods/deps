@@ -9,7 +9,6 @@ clojure.core/next
 clojure.core/nth
 clojure.core/seq
 every?
-get
 java.util.AbstractCollection/-contains?
 java.util.AbstractCollection/-fn1
 java.util.AbstractCollection/-items
@@ -29,7 +28,9 @@ true?
 vs.core/prog-h-state-swap-plain2
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
-vs.interop/new-object
+vs.interop/class-name-of
+vs.interop/field
+vs.interop/new-opaque
 vs.macros/doseq-core
 vs.macros/or-core
 vs.macros/when-core

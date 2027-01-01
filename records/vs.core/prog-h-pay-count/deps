@@ -1,0 +1,5 @@
+vs.core/frame-slot-int
+vs.core/num-long
+vs.core/rt-vcount
+vs.core/rt-vec?
+vs.macros/defn-core

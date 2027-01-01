@@ -23,7 +23,7 @@ vs.analyzer/ksr-rewrite-loop-site
 vs.analyzer/ksr-rewrite-rec-site
 vs.analyzer/ksr-rewrite-site
 vs.analyzer/ksr-sites
-vs.analyzer/ksr-template
+vs.analyzer/ksr-template-of
 vs.analyzer/ksr-vec-has-sym?
 vs.analyzer/ksr-walk-generic
 vs.analyzer/make-list

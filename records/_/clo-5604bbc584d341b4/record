@@ -1,0 +1,10 @@
+vs-record 1
+name clo-5604bbc584d341b4
+source src/java/util/AbstractCollection.vs
+span sha256:b6ade674ac7adc4455f0dc1be15c5d6512c8d3d79ba18f58d54db5f1d7225a77 991
+module clo-5604bbc584d341b4 clo-5604bbc584d341b4.wasm sha256:a4e9ab5a6b69b3bd2ca613d01cc8befc2034f2429b0c3f5c52e10b991c923928 509 kind=1 cid=clo-5604bbc584d341b4 capc=0 argc=2 arity=66
+leaf clo-5604bbc584d341b4 0 "containsKey"
+leaf clo-5604bbc584d341b4 1 "vs.interop/invoke"
+leaf clo-5604bbc584d341b4 2 "true?"
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=12eacccabeb68a1981c172d275dff3a7015866e7cf0af48c935b47de41e9cd92,547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -529,10 +529,6 @@ static char *envblock(char *const envp[]) {
 /* the executable a path names: as given, else with .exe */
 static int exe_of(const char *path, char *out, size_t n) {
   char b[PATH_MAX];
-  if (!strcmp(path, "/proc/self/exe")) {   /* this executable again (vs-embed-native's resident emitter) */
-    DWORD k = GetModuleFileNameA(0, out, (DWORD) n);
-    return k > 0 && k < n;
-  }
   const char *w = wpath(path, b, sizeof b);
   DWORD a = GetFileAttributesA(w);
   if (a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY)) { snprintf(out, n, "%s", w); return 1; }

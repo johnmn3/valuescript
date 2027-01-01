@@ -1007,9 +1007,10 @@
                   (if (= ca 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)
                   (if (= cb 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 y) y))))
 (defn d-rung-todbl
-  "w5-emit-rung-todbl (unit N, THE DOUBLE EDGE, op 77): (double x) — a long converted (f64.convert_i64_s), a Double itself"
+  "w5-emit-rung-todbl (unit N, THE DOUBLE EDGE, op 77): (double x) — a long converted (f64.convert_i64_s), a Double itself, an
+   operand the rung does not class through THE DOUBLE DOOR"
   [cx node env]
-  (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (d-emit-rung cx a env c)]
+  (let [a (jw/call-arg node 0) c (jw/w5-rung-mt a env) x (if (< c 0) (d-rung-dbl-door cx a env) (d-emit-rung cx a env c))]
     (if (= c 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 x) x)))
 (defn d-rung-int-long
   "w5-emit-rung-int-long: the int casts (32 long · 33 unchecked-int · 34 unchecked-multiply-int) — a long itself; its low 32 bits

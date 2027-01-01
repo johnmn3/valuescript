@@ -2,7 +2,7 @@ vs-record 1
 name clo-466eb8cf7fbf8de2
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
-module clo-466eb8cf7fbf8de2 clo-466eb8cf7fbf8de2.wasm sha256:8a368563b59378e13db3e1f2619e6cfaa674190cef2c52722a88938054b89b32 2336 kind=1 cid=clo-466eb8cf7fbf8de2 capc=0 argc=1 arity=65
+module clo-466eb8cf7fbf8de2 clo-466eb8cf7fbf8de2.wasm sha256:f6c96e5b4d9e96d81f4ea1fd49606096349ee1f4e8bece6aafd76e85d9a07921 2328 kind=1 cid=clo-466eb8cf7fbf8de2 capc=0 argc=1 arity=65
 leaf clo-466eb8cf7fbf8de2 0 "\x02:protocol"
 leaf clo-466eb8cf7fbf8de2 1 "vs.core/rt-get-door"
 leaf clo-466eb8cf7fbf8de2 2 "vs.core/prog--get--2"
@@ -30,4 +30,4 @@ leaf clo-466eb8cf7fbf8de2 23 "eve.types/eve-core-protocols"
 leaf clo-466eb8cf7fbf8de2 24 "eve.core"
 leaf clo-466eb8cf7fbf8de2 25 "assoc"
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30 cutoff=57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

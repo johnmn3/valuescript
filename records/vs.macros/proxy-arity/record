@@ -1,27 +1,33 @@
 vs-record 1
 name vs.macros/proxy-arity
 source src/vs/macros.vs
-span sha256:078eae482f0550044382e317e7f1c17a63bf249e0a065566e44d846765584c8e 146
-module fn fn.wasm sha256:0cfe4241b08c5297c7cecd96cd069dd0231949206f4882d63f4c0af8704b70ff 1884 kind=1
-leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.kernel-collections/reader_accum_push"
-leaf fn 2 "this"
-leaf fn 3 "vs.reader-host/sym"
+span sha256:9bb4e8c51a598efa61db275c75a8a1edc24b47da9c73301e83f8b5d80f948b55 287
+module fn fn.wasm sha256:b013b18439d0dda2312797f1a9b3471503979e083e0f5a3b538194750db5e6a9 2837 kind=1
+module clo-00c4f195f3f4de68 clo-00c4f195f3f4de68.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1 cid=clo-00c4f195f3f4de68 capc=0 argc=1
+leaf fn 0 "this"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
 leaf fn 4 "vs.form-runtime/formCount"
 leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.form-runtime/isList"
 leaf fn 8 "vs.form-runtime/makeVector"
-leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 9 "vs.macros/-list-cons"
+leaf fn 10 "values-equal"
+leaf fn 11 "&"
+leaf fn 12 "vs.macros/-strict-eq"
+leaf fn 13 "clo-00c4f195f3f4de68"
+leaf fn 14 "vs.macros/-needs-head-loop?"
+leaf fn 15 "vs.macros/-head-loop"
 inline vs.macros/-acc-into
-inline vs.macros/-acc-push
 inline vs.macros/-acc1
-inline vs.macros/-make-list
+inline vs.macros/-fixed-params?
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.macros/proxy-arity" ["nm" "params" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-into" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc1" [5 :var "nm"]] [6 :call "vs.macros/-make-vector" [7 :call "vs.macros/-acc-into" [8 :call "vs.macros/-acc1" [9 :call "vs.macros/-sym" [10 :const :other]]] [11 :var "params"]]]] [12 :var "body"]]]]
-cost none :callee 4
+cost cir [0 :defn "vs.macros/proxy-arity" ["nm" "params" "body"] [1 :let "ar" [2 :call "vs.macros/-list-cons" [3 :call "vs.macros/-make-vector" [4 :call "vs.macros/-acc-into" [5 :call "vs.macros/-acc1" [6 :call "vs.macros/-sym" [7 :const :other]]] [8 :var "params"]]] [9 :var "body"]] [10 :call "vs.macros/-list-cons" [11 :var "nm"] [12 :if [13 :if [14 :call "vs.macros/-fixed-params?" [15 :call "vs.macros/-fnth" [16 :var "ar"] [17 :const 0]]] [18 :call "vs.macros/-needs-head-loop?" [19 :var "ar"] [20 :call "vs.form-runtime/formCount" [21 :call "vs.macros/-fnth" [22 :var "ar"] [23 :const 0]]] [24 :fn []]] [25 :const :other]] [26 :call "vs.macros/-head-loop" [27 :var "ar"] [28 :const 0]] [29 :var "ar"]]]]]
+cost none :callee 6
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -1,0 +1,33 @@
+vs-record 1
+name vs.thread/join-settled
+source src/vs/thread.vs
+span sha256:582e67cdc2d8866e4be3cd7b86e320feb74e57db5e714d1840b1c4d16fdc4402 42
+module meta meta.wasm sha256:fb5cf5f4d4613a677b363a9e4af7329c1ff99af09e0571681dc30baf462ab148 720 kind=0
+module fn fn.wasm sha256:dd5768aae1b21c73acf7ed38f130999fbe9195aafa791a80d2fc76994712d756 805 kind=1 arity=65
+leaf meta 0 "vs.thread/join-settled"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01join-settled"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "throw-error"
+leaf fn 3 "java.util.concurrent.CancellationException"
+leaf fn 4 "future was cancelled"
+leaf fn 5 "vs.core/prog-h-throwable"
+inline vs.base.thread/join-settled
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.thread/join-settled" ["c"] [1 :call "vs.base.thread/join-settled" [2 :var "c"]]]
+cost none :callee 1
+layout value
+minter 0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec cutoff=547cdaf387a7e0b2f448861c9358cf441efb7b5cb3116588def74d92d54eeb30,57db61fece0e8b3a7a29633753b14e1af00a7830c9cc7cf0ef4cb438b704250c,a6564d81a53a08e6ef170cbc0a2af9a5ff668a510d3a8803520ab56ae7bf24d2,4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

@@ -2,7 +2,8 @@
 (ns image-jar-verdict-test
   "Release gate G7 (docs/release-model-PLAN.md §11.2): an image jar must never claim an EMPTY verdict.
    The image-runner spike (docs/image-runner/image_jar.vs) wrote `{:vs #{}}` into every caps.edn it packed —
-   a set nothing proved, which build-model/jar-leaf accepts as a leaf fact of 'reaches no capability'.
+   a set nothing proved, which build-model/jar-leaf then took as a leaf fact of 'reaches no capability'. Since release
+   gate G8 jar-leaf takes a jar's proof and no caps.edn at all.
    Three holds:
    1. the spike no longer writes an empty (or any) proven set: its jars say :caps :unproven, which jar-leaf refuses;
    2. no shipped path (bin, scripts, src, toolchain, release, bazel, build, .github, the root config files)
@@ -76,13 +77,18 @@
       (is (= :unproven (:caps back)))
       (is (not (contains? back :aggregate-world)))
       (is (= "//image:delta" (:label back))))
-    (testing "build-model/jar-leaf refuses it, with the bad-jar-caps type"
-      (let [e (thrown #(model/jar-leaf back "00"))]
+    (testing "build-model/jar-leaf takes no caps.edn as a leaf fact (G8): not this one, and not the old empty claim"
+      (doseq [m0 [back (jar/caps-manifest "//image:delta" "vs.image" {:vs #{}})]]
+        (let [e (thrown #(model/jar-leaf m0 "00"))]
+          (is (some? e))
+          (is (= :build-model/unproven-jar (:type (ex-data e))))
+          (is (has-sub (ex-message e) "is not a leaf fact")))))
+    (testing "a proof that carries :unproven for its sets is refused with the bad-jar-caps type"
+      (let [e (thrown #(model/jar-leaf {:label "//image:delta" :caps (:caps back) :sha256 (apply str (repeat 64 "0"))
+                                        :cap-verdict {:ok true :records 0 :modules 0}}))]
         (is (some? e))
         (is (= :build-model/bad-jar-caps (:type (ex-data e))))
-        (is (has-sub (ex-message e) "carries no per-sister :caps map"))))
-    (testing "the old empty claim is what jar-leaf took as a leaf of nothing"
-      (is (= {:vs #{}} (:caps (model/jar-leaf (jar/caps-manifest "//image:delta" "vs.image" {:vs #{}}) "00")))))))
+        (is (has-sub (ex-message e) "carries no per-sister :caps map"))))))
 
 (deftest no-shipped-path-reaches-the-spike
   (is (> (count shipped-files) 200))

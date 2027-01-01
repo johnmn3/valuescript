@@ -2,11 +2,12 @@ vs-record 1
 name eve.flat.chunk/FlatTagged
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 14
 module value value.wasm sha256:6f82ffa47d020a94b395846361905e089fa41f310ec604a4e43dfcc4efcb5a35 495 kind=2
 module meta meta.wasm sha256:a37ba1c1d1964726406ca1846ecf7b5fcedf9f504d45430f496704c7d91762e6 490 kind=0
 module meta.1 meta.1.wasm sha256:805790e658aaf76b4a00d79c440c4c81bdd2b180b1b3673941c493489118963c 964 kind=0
 module meta.2 meta.2.wasm sha256:52ed2a47d23d90c1120359ab48e136f04a9b7d125723cf8721bd8a1312738306 952 kind=0
-module meta.3 meta.3.wasm sha256:ca93b412db8c4914f3bee60550454aee8760749f5134c5ae5df5009a9195d127 4528 kind=0
+module meta.3 meta.3.wasm sha256:4d9c6a34e1887a8b7562ce70dfa0a4f1d86b5a6e853052b39150dd44a4672829 4528 kind=0
 leaf value 0 "eve.flat.chunk/FlatTagged"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -169,7 +170,7 @@ leaf meta.3 106 "clo-db70b1d198f51c65"
 leaf meta.3 107 "keySet"
 leaf meta.3 108 "clo-30482e90c526a357"
 leaf meta.3 109 "values"
-leaf meta.3 110 "clo-6766253abbda197a"
+leaf meta.3 110 "clo-e948e16326138663"
 leaf meta.3 111 "entrySet"
 leaf meta.3 112 "clo-b10ba1ffdfc6d349"
 leaf meta.3 113 "vs.core/rt-kvmap-own"
@@ -190,4 +191,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/FlatTagged" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8 diverged=0b0cd587efd67929b265d91ec036f34d27f5a0246e50f9d0cf23d7c8a4a830ec

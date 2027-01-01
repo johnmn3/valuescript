@@ -4,6 +4,6 @@ first
 java.util.Arrays/-arr?
 java.util.Arrays/-array-of
 vs.core/rt-kvmap-own
-vs.interop/new-object
+vs.interop/new-opaque
 vs.macros/and-core
 vs.macros/defn-core

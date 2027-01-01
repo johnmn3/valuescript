@@ -1,0 +1,11 @@
+vs.core/prog-h-assoc!
+vs.core/prog-h-group-all
+vs.core/prog-h-group-at
+vs.core/prog-h-lin-get
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-hof-len
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-num?
+vs.macros/defn-core

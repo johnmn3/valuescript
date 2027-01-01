@@ -30,7 +30,51 @@
     (is (= "bc" (.slice "abc" 1)))
     (is (= \c (.charAt "abc" 2)))
     (is (= 2 (.lastIndexOf "aba" "a")))
-    (is (= "baa" (.replace "aaa" "a" "b")))))
+    (is (= "bbb" (.replace "aaa" "a" "b")))))
+
+;; String.replace is Java's in a program of the language: every occurrence, literally. Until release B it was the host
+;; leg's, JavaScript's: the first occurrence, `$&` read as the match (.replace "aba" "a" "c" -> "cba"). Every value
+;; below but the two that take a string and a char together is what Clojure 1.12.0 answered, 2026-12-25; a .cljs program
+;; keeps JavaScript's (test/cljs/js_string_test.cljs).
+(defn- threw [g] (try (g) (catch Throwable e [(:vs-type e) (ex-message e)])))
+(deftest hi-g3-04-replace-is-javas
+  (testing "every occurrence, strings and chars"
+    (is (= "cbc" (.replace "aba" "a" "c")))
+    (is (= "cbc" (.replace "aba" \a \c)))
+    (is (= "ba" (.replace "aaa" "aa" "b")))
+    (is (= "a/b/c" (.replace "a.b.c" "." "/")))
+    (is (= "aba" (.replace "aba" "x" "c")))
+    (is (= "aöa" (.replace "äöä" "ä" "a")))
+    (is (= ["" "b"] (mapv (fn [s] (.replace s "a" "")) ["aa" "ba"]))))
+  (testing "a compound receiver and nested calls"
+    (is (= "W-K-W" (.replace (.replace (str "w-" "k-w") "w" "W") "k" "K")))
+    (is (= "xbx" (.replace "aba" (.replace "b" "b" "a") (.replace "yy" "yy" "x")))))
+  (testing "the replacement is literal"
+    (is (= "$1&$&b$1&$&" (.replace "aba" "a" "$1&$&")))
+    (is (= "$$" (.replace "aa" "a" "$"))))
+  (testing "an empty target stands at every char and at both ends"
+    (is (= "-a-b-a-" (.replace "aba" "" "-")))
+    (is (= "-" (.replace "" "" "-"))))
+  (testing "a string and a char together, which Clojure refuses, are taken as before"
+    (is (= "cbc" (.replace "aba" \a "c")))
+    (is (= "cbc" (.replace "aba" "a" \c))))
+  (testing "what is no text is refused by name"
+    (is (= ["java.lang.NullPointerException"
+            "Cannot invoke \"java.lang.CharSequence.toString()\" because \"target\" is null"]
+           (threw (fn [] (.replace "aba" nil "b")))))
+    (is (= ["java.lang.NullPointerException"
+            "Cannot invoke \"java.lang.CharSequence.toString()\" because \"replacement\" is null"]
+           (threw (fn [] (.replace "aba" "a" nil)))))
+    (is (= ["java.lang.NullPointerException" "Cannot invoke \"Object.getClass()\" because \"target\" is null"]
+           (threw (fn [] (.replace nil "a" "b")))))
+    (is (= ["java.lang.IllegalArgumentException"
+            "No matching method replace found taking 2 args for class java.lang.String"]
+           (threw (fn [] (.replace "aba" #"a" "b")))
+           (threw (fn [] (.replace "aba" :a "b")))
+           (threw (fn [] (.replace "aba" 97 98)))))
+    (is (= ["java.lang.IllegalArgumentException"
+            "No matching method replace found taking 2 args for class clojure.lang.Keyword"]
+           (threw (fn [] (.replace :k "a" "b")))))))
 
 (deftest hi-g3-02-method-3-args-named-throw
   (testing "a 3-arg method call is refused with a named throw (not silent nil, not a trap)"

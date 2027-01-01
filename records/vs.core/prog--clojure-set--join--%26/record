@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--join--&
 source src/vs/core.vs
 span sha256:7ecadea55d21df547f89e73703a7bf2ab179bc4e00848e66317ac233b2859a83 1487
-module fn fn.wasm sha256:eed8e0294e84ec99f2eaa0ed51feb2066c3de71de7f96a6c6d3edd13f7b0b908 5076 kind=1
+module fn fn.wasm sha256:8c3638ff4f52fd6f781881e87187935c7fb35ff0f13c3cb34d9adfbfff7d56c5 4391 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--nth--3"
 leaf fn 2 "vs.core/rt-nil?"
@@ -23,29 +23,26 @@ leaf fn 16 "vs.core/prog--assoc--3"
 leaf fn 17 "identity"
 leaf fn 18 "vs.core/rt-map-vals"
 leaf fn 19 "vs.core/rt-map-keys"
-leaf fn 20 "vs.core/prog-h-jview"
-leaf fn 21 "vs.core/rt-hof-len"
-leaf fn 22 "vs.core/rt-hof-at"
-leaf fn 23 "vs.core/prog--conj"
-leaf fn 24 "vs.core/prog-h-cset-filter"
-leaf fn 25 "vs.core/prog--clojure-set--index"
-leaf fn 26 "vs.core/flat-promote"
-leaf fn 27 "vs.core/prog-h-coll-select-keys"
-leaf fn 28 "vs.core/rt-meta-carry"
-leaf fn 29 "vs.core/prog--clojure-set--rename-keys"
-leaf fn 30 "vs.core/rt-get-door"
-leaf fn 31 "vs.core/rt-text?"
-leaf fn 32 "vs.core/rt-str-char-at"
-leaf fn 33 "clojure.lang.ILookup"
-leaf fn 34 "valAt"
-leaf fn 35 "vs.core/prog-h-iface-method"
-leaf fn 36 "vs.core/-c2-get3"
-leaf fn 37 "vs.core/rt-call3"
-leaf fn 38 "vs.core/prog--merge--2"
+leaf fn 20 "vs.core/prog--into"
+leaf fn 21 "vs.core/prog-h-cset-filter"
+leaf fn 22 "vs.core/prog--clojure-set--index"
+leaf fn 23 "vs.core/flat-promote"
+leaf fn 24 "vs.core/prog-h-coll-select-keys"
+leaf fn 25 "vs.core/rt-meta-carry"
+leaf fn 26 "vs.core/prog--clojure-set--rename-keys"
+leaf fn 27 "vs.core/rt-get-door"
+leaf fn 28 "vs.core/rt-text?"
+leaf fn 29 "vs.core/rt-str-char-at"
+leaf fn 30 "clojure.lang.ILookup"
+leaf fn 31 "valAt"
+leaf fn 32 "vs.core/prog-h-iface-method"
+leaf fn 33 "vs.core/-c2-get3"
+leaf fn 34 "vs.core/rt-call3"
+leaf fn 35 "vs.core/prog--merge--2"
+leaf fn 36 "vs.core/prog--conj"
 inline vs.core/prog--clojure-set--map-invert
 inline vs.core/prog--get--3
 inline vs.core/prog--hash-set--0
-inline vs.core/prog--into
 inline vs.core/prog--select-keys--2
 inline vs.core/prog-h-cset-count
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-setof"]]]]
@@ -53,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-set--join--&" ["v"] [1 :let "xrel" [2 :any "no-axiom vs.core/prog--nth--3"] [3 :let "yrel" [4 :any "no-axiom vs.core/prog--nth--3"] [5 :let "km?" [6 :any "no-axiom ="] [7 :let "sw" [8 :any "no-axiom <="] [9 :let "r" [10 :if [11 :var "sw"] [12 :var "xrel"] [13 :var "yrel"]] [14 :let "s" [15 :if [16 :var "sw"] [17 :var "yrel"] [18 :var "xrel"]] [19 :if [20 :if [21 :var "km?"] [22 :const :other] [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :const :other] [26 :any "no-axiom vs.core/rt-nil?"]]] [27 :any "no-axiom vs.core/prog--hash-set--0"] [28 :let "k" [29 :if [30 :var "km?"] [31 :if [32 :var "sw"] [33 :any "no-axiom vs.core/prog--clojure-set--map-invert"] [34 :any "no-axiom vs.core/prog--nth--3"]] [35 :any "no-axiom vs.core/rt-nil"]] [36 :let "ks" [37 :if [38 :var "km?"] [39 :any "no-axiom vs.core/rt-map-vals"] [40 :any "no-axiom vs.core/prog-h-cset-filter"]] [41 :let "idx" [42 :any "no-axiom vs.core/prog--clojure-set--index"] [43 :loop [["q" [44 :any "no-axiom vs.core/prog--seq"]] ["ret" [45 :any "no-axiom vs.core/prog--hash-set--0"]]] [46 :if [47 :any "no-axiom vs.core/rt-nil?"] [48 :var "ret"] [49 :let "x" [50 :any "no-axiom vs.core/prog--first"] [51 :let "found" [52 :any "no-axiom vs.core/prog--get--3"] [53 :recur [54 :any "no-axiom vs.core/prog--next"] [55 :loop [["f" [56 :any "no-axiom vs.core/prog--seq"]] ["acc" [57 :var "ret"]]] [58 :if [59 :any "no-axiom vs.core/rt-nil?"] [60 :var "acc"] [61 :recur [62 :any "no-axiom vs.core/prog--next"] [63 :any "no-axiom vs.core/prog--conj"]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 4f507b7cbcde4f69ab3606e28777c9f6fbf435787114cbcab260552223a82ee8

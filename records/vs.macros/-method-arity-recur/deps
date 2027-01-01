@@ -1,0 +1,12 @@
+-
+=
+not
+str
+vs.form-runtime/formCount
+vs.macros/-fixed-params?
+vs.macros/-fnth
+vs.macros/-head-loop
+vs.macros/-head-recur-in?
+vs.macros/-needs-head-loop?
+vs.macros/cond-core
+vs.macros/defn-core
