@@ -556,13 +556,63 @@
 (defn- sum-colls [ms list?]
   (for [m ms e [(fn [i] i) (fn [i] (+ 0.5 i)) (fn [_] 2305843009213693952)]]
     (let [v (mapv e (range m))] (if list? (apply list v) v))))
+;; W5 (2027-01-01): the sum pins over a 1,000-element vector read windows that do not agree on the whole d:
+;; the freed class-3 counts fluctuate (deferred retire/flush frees; classes 4, 5, 7, 8-12 vary with them) and the
+;; transient class-4/5 blocks a call's scopes allocate and free in-window (the tally's keep blocks) vary by 1-3
+;; between readings, while the allocation classes 0-3 and 6-14 and class 15's grown bytes are the same every
+;; reading. pin/measure requires the whole d (alloc + freed) to agree and throws :vs.cost.unsteady. These read the
+;; window the same way (two windows, the thunk's less an empty one's, the thunk called once before) and agree on
+;; the stable allocation classes; the transient blocks only add, so the agreeing readings' least :blocks is the
+;; call's.
+(defn- aw-settle []
+  (loop [k 0 last nil]
+    (let [l (memstat/lap!)]
+      (cond (and (>= k 3) (= l last) (= 0 (nth l 32)) (= 0 (nth l 33))) nil
+            (>= k 32) (throw (ex-info "vs.cost.pin: the laps do not settle" {:vs.cost/unsteady {:lap l :before last}}))
+            :else (recur (inc k) l)))))
+(defn- aw-window [thunk] (aw-settle) (let [v (thunk) l (memstat/lap!)] [v l]))
+(defn- alloc-window-reading
+  "one reading: the thunk's window less an empty window's, as pin/measure reads it (the thunk's value dropped)"
+  [thunk]
+  (let [nothing (fn [] nil)
+        dropped (fn [] (thunk) nil)
+        e (nth (aw-window nothing) 1)
+        r (nth (aw-window dropped) 1)]
+    (mapv - r e)))
+(defn- agree-alloc
+  "two readings agree on the stable allocation classes: 0-3 and 6-14 (indices) and class 15's grown bytes (32);
+   the transient class-4/5 blocks (a call's scopes' keep blocks) and the freed counts are not required to agree"
+  [a b]
+  (and (= (subvec a 0 4) (subvec b 0 4))
+       (= (subvec a 6 15) (subvec b 6 15))
+       (= (nth a 32) (nth b 32))))
+(defn- alloc-window-reads
+  "six readings; the largest group that agrees on agree-alloc (at least two, else :vs.cost.unsteady); answers the
+   least :blocks of that group (the transient blocks only add) with the group's :c15-grown"
+  [thunk]
+  (let [_ (thunk)
+        rs (loop [k 0 acc []] (if (< k 6) (recur (inc k) (conj acc (alloc-window-reading thunk))) acc))
+        grp-of (fn [r] (filter (fn [x] (agree-alloc x r)) rs))
+        best (reduce (fn [a b] (if (>= (count (grp-of b)) (count (grp-of a))) b a)) (nth rs 0) rs)
+        grp (grp-of best)
+        sum (fn [d from to] (reduce + 0 (subvec d from to)))]
+    (if (< (count grp) 2)
+      (throw (ex-info "vs.cost.pin: the allocation windows do not agree" {:vs.cost/unsteady {:readings rs}}))
+      (let [d (reduce (fn [a b] (if (< (sum b 0 15) (sum a 0 15)) b a)) (nth grp 0) grp)]
+        {:blocks (sum d 0 15)
+         :freed (sum d 16 31)
+         :c15-grown (max 0 (nth d 32))
+         :c15-shrunk (max 0 (nth d 33))}))))
+(defn- alloc-more-2
+  "one more trip of (f t) over the allocation window, and the class-15 bytes one trip grows"
+  [f n]
+  (let [a (alloc-window-reads (fn [] (f n)))
+        b (alloc-window-reads (fn [] (f (* 2 n))))]
+    {:blocks (- (:blocks b) (:blocks a)) :c15 (:c15-grown a)}))
 (defn- trip-more
   "one more trip of (f c t), and the class-15 bytes one trip grows"
   [f c]
-  (let [ts [1 2]
-        a (pin/measure (fn [] (f c (nth ts 0))))
-        b (pin/measure (fn [] (f c (nth ts 1))))]
-    {:blocks (- (:blocks b) (:blocks a)) :c15 (:c15-grown a)}))
+  (alloc-more-2 (fn [t] (f c t)) 1))
 (defn- sum-pin [row fs colls]
   (doseq [c colls f fs]
     (let [m (trip-more f c)
