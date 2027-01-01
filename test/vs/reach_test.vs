@@ -128,6 +128,20 @@
     (is (= {"a/pick" "a.clj"} (plan/dependents parts ["a/Box--vs-shape"] false)))
     (is (= {} (plan/dependents parts ["a/Box"] true)))))
 
+;; asked for thousands of names at once (a first launch over a partly filled store), a part is read once for all of them
+(deftest many-names-at-once-answer-as-each-alone
+  (let [nms (mapv (fn [i] (str "m/n" i)) (range 40))
+        one (str "\n" (str/join (map (fn [i] (d "f" (str "a/u" i) (if (even? i) ["x/y" (str "m/n" i)] ["x/y"]) [])) (range 40))) (d "f" "m/n3" ["m/n4"] []) (d "f" "a/late" ["a/u2"] []))
+        two (str "\n" (d "vrh" "b/T") "N\tvrs\tdig\tsha\tb/T\tb/T--vs-shape\nR b/->T\n" (d "f" "b/mk" ["b/->T"] []) (d "f" "b/last" ["z" "m/n39"] []))
+        parts [["a.clj" one] ["b.clj" two] ["c.clj" "\n"]]
+        asked (conj nms "b/T--vs-shape")
+        each (fn [deep?] (reduce (fn [m n] (into m (plan/dependents parts [n] deep?))) {} asked))
+        bare (fn [m] (reduce dissoc m asked))]
+    (is (= 22 (count (plan/dependents parts asked false))))
+    (is (= (bare (each false)) (plan/dependents parts asked false)))
+    (is (= (bare (each true)) (plan/dependents parts asked true)))
+    (is (= "a.clj" (get (plan/dependents parts asked true) "a/late")))))
+
 (deftest a-form-put-in-above-turns-its-callers
   (testing "b/h took a/f in whole (its code does not name it): with a function above a/f its number is past b/h's"
     (is (= {"b/h" "b.clj"} (turned #{"a.clj"} {"a.clj" (str "(defn z [] 0)\n" f-text)}))))

@@ -185,18 +185,38 @@
             e (records/find-bytes t "\n" (inc p)) e (if (< e 0) (.-length t) e)]
         (recur (records/find-bytes t "\nR " (inc p)) n (update out nm (fnil into []) (str/split (.slice t (+ p 3) e) "\t" -1)))))))
 
+(defn- built-on-any
+  "built-on for many names at once (names: a set), the part read once"
+  [t names]
+  (loop [n (records/find-bytes t "\nN\t" 0) out []]
+    (if (< n 0)
+      out
+      (let [m (records/find-bytes t "\nN\t" (inc n)) end (if (< m 0) (.-length t) m)
+            hit? (loop [p (records/find-bytes t "\nD " n)]
+                   (if (or (< p 0) (>= p end))
+                     false
+                     (let [e (records/find-bytes t "\n" (inc p))]
+                       (or (contains? names (.slice t (+ p 3) e)) (recur (if (= 68 (.charCodeAt t (inc e))) e end))))))]
+        (recur m (if hit? (conj out (nth (str/split (.slice t (inc n) (records/find-bytes t "\n" (inc n))) #"\t" 6) 5)) out))))))
+
+(def ^:private many "from so many names on, a part is read once for all of them" 16)
+
 (defn dependents
   "the definitions built against one of names, and those built against these, over parts ([[logical deps-part] …])
    -> {name logical}; deep? false: the first step alone. One that names a type's constructor was built against the type.
    MEASURED before (2026-12-30): a type's method was edited, a macro of a second file called the function that makes one, and
-   the third file, compiled through that macro, stood: `[2 :first]`, a first launch of the same text `[3 :first]`"
+   the third file, compiled through that macro, stood: `[2 :first]`, a first launch of the same text `[3 :first]`.
+   Step by step, the names of a step together: MEASURED before (2027-01-01, usermanager's first launch with 49 of its 150 files
+   stored), each of 4,000 names looked for in every part, 40 s of the launch"
   [parts names deep?]
-  (loop [work (vec names) seen (set names) out {} besides (apply merge-with into {} (map (fn [[_ t]] (names-besides t)) parts))]
-    (if (empty? work)
-      out
-      (let [n (peek work)
-            hits (vec (mapcat (fn [[l t]] (map (fn [x] [x l]) (remove seen (distinct (mapcat (fn [m] (built-on t m)) (cons n (get besides n))))))) parts))]
-        (recur (if deep? (into (pop work) (map first hits)) (pop work)) (into seen (map first hits)) (into out hits) besides)))))
+  (let [besides (apply merge-with into {} (map (fn [[_ t]] (names-besides t)) parts))]
+    (loop [work (set names) seen (set names) out {}]
+      (let [asked (into work (mapcat (fn [n] (get besides n)) work))
+            hits (if (empty? work)
+                   []
+                   (vec (mapcat (fn [[l t]] (map (fn [x] [x l]) (remove seen (if (< (count asked) many) (distinct (mapcat (fn [m] (built-on t m)) asked)) (built-on-any t asked))))) parts)))
+            out (into out hits)]
+        (if (and deep? (seq hits)) (recur (set (map first hits)) (into seen (map first hits)) out) out)))))
 
 ;; ── THE REACH: what a session that loads a file is given of the files before it ────────────────────────────
 ;; A compile reads of a definition before it what an install says of one (boot.vs ses_install): that it is a macro, how many
