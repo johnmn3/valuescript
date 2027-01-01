@@ -762,7 +762,7 @@
                              :let [[co cn] (get (at p) c)] :when (and co (not= (<= fo co) (<= fz cn)))]
                          [f c p (<= fo co)])
                        (for [p edited :let [t (get of p) mine (at p)] :when (some moves? (vals mine))
-                             d (:defs (index [[p t]])) :let [[co cn] (get mine (:name d))] :when (and co (not= co cn))
+                             d (part-defs (index [[p t]]) 0) :let [[co cn] (get mine (:name d))] :when (and co (not= co cn))
                              f (:deps d) l (map first parts) :when (and (not= l p) (contains? (at l) f))
                              :let [[fo fz] (get (at l) f)] :when (not= (<= fo co) (<= fz cn))]
                          [f (:name d) p (<= fo co)])))]

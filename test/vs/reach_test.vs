@@ -136,7 +136,12 @@
     (is (= {} (turned #{"a.clj"} {})))
     (is (= {} (turned #{} {}))))
   (testing "nor one above the callers alone: they stand after a/f as before"
-    (is (= {} (turned #{"b.clj"} {"b.clj" (str "(ns b)\n(defn z [] 0)\n" h-text "\n" i-text)})))))
+    (is (= {} (turned #{"b.clj"} {"b.clj" (str "(ns b)\n(defn z [] 0)\n" h-text "\n" i-text)}))))
+  (testing "a caller that stood after a/f and, its own file edited, stands before it, was built with a/f in it and is not now"
+    (let [a (str "(defn y [] 0)\n(defn z [] 0)\n" f-text) below (str "(ns b)\n(defn y [] 0)\n(defn z [] 0)\n(defn x [] 0)\n" h-text) above (str "(ns b)\n" h-text)
+          b (fn [was now] (plan/turned two-files #{"b.clj"} {"a.clj" a "b.clj" was} {"a.clj" a "b.clj" now}))]
+      (is (= {"b/h" "b.clj"} (b below above)))
+      (is (= {} (b below below))))))
 
 (deftest an-ns-form-names-namespaces
   (let [nsf "(ns b (:require [a :refer [plain rest-fn]]))"]
