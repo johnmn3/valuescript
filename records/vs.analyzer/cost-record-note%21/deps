@@ -8,6 +8,7 @@ vs.analyzer/cost-minting?
 vs.analyzer/cost-note-cert!
 vs.analyzer/cost-pending
 vs.analyzer/cost-record-wanted?
+vs.analyzer/cost-user-ns?
 vs.analyzer/ty-def-seq
 vs.analyzer/ty-memo
 vs.analyzer/ty-on?

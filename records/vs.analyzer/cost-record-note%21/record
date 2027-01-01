@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/cost-record-note!
 source src/vs/analyzer.vs
-span sha256:b307b79f1eadbaad121244151557246b6fa37057e73bac7ebcea6abdd5dfe8af 1167
-module fn fn.wasm sha256:3b5df4c70f479505daa2016bab8a0a467dfffc23a9f4d25e93c2e2c49bacb97e 4306 kind=1
+span sha256:f6cd78b34eb42396d57e22dee4e3b6cf3b02d645defc6753a13168e1fad3074b 1166
+module fn fn.wasm sha256:27a8524d30280050e10c76374e0914ad6da1bc60c16b3126f4beb250e22b2b5e 4544 kind=1
 module clo-4e961ebff638cbc8 clo-4e961ebff638cbc8.wasm sha256:5e5c957967c1b0bfb9bb140836cb23af4c24224d0c76d364515d7d5ad79f84ab 357 kind=1 cid=clo-4e961ebff638cbc8 capc=2 argc=0
 module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
@@ -15,27 +15,28 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.analyzer/ty-armed"
 leaf fn 8 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 9 "true?"
-leaf fn 10 "string?"
-leaf fn 11 "vs.analyzer/cost-cert-mint"
-leaf fn 12 "some?"
-leaf fn 13 "vs.cost.infer/cert-rows"
-leaf fn 14 "vs.analyzer/cost-cert-rows"
-leaf fn 15 "vs.core/rt-count-raw"
-leaf fn 16 "vs.core/char-count"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "nth"
-leaf fn 19 "conj"
-leaf fn 20 "vs.analyzer/ty-mode"
-leaf fn 21 "vs.core/num-equals"
-leaf fn 22 "VS_TYPES"
-leaf fn 23 "System/getenv"
-leaf fn 24 "0"
-leaf fn 25 "vs.analyzer/cost-pending"
-leaf fn 26 "vs.core/rt-vec-lit"
-leaf fn 27 "clo-4e961ebff638cbc8"
-leaf fn 28 "clo-08ddaa6fcba25d63"
-leaf fn 29 "try-runtime"
-leaf fn 30 "vs.cost.infer/record-certificate"
+leaf fn 10 "vs."
+leaf fn 11 "string?"
+leaf fn 12 "vs.analyzer/cost-cert-mint"
+leaf fn 13 "some?"
+leaf fn 14 "vs.cost.infer/cert-rows"
+leaf fn 15 "vs.analyzer/cost-cert-rows"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "nth"
+leaf fn 20 "conj"
+leaf fn 21 "vs.analyzer/ty-mode"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "VS_TYPES"
+leaf fn 24 "System/getenv"
+leaf fn 25 "0"
+leaf fn 26 "vs.analyzer/cost-pending"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "clo-4e961ebff638cbc8"
+leaf fn 29 "clo-08ddaa6fcba25d63"
+leaf fn 30 "try-runtime"
+leaf fn 31 "vs.cost.infer/record-certificate"
 leaf clo-4e961ebff638cbc8 0 "vs.analyzer/cost-core-of"
 leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
 leaf clo-08ddaa6fcba25d63 1 "vs.core/prog-h-catch?"
@@ -43,6 +44,7 @@ leaf clo-08ddaa6fcba25d63 2 "throw-error"
 inline vs.analyzer/cost-minting?
 inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/cost-record-wanted?
+inline vs.analyzer/cost-user-ns?
 inline vs.analyzer/ty-on?
 inline vs.analyzer/user-def-meta?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t3] [:Counted t4] [:Join :string t4 t5] [:Join [:tuple t3] [:vec :string] t6] [:Seqable t6 t4]] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil t3]] :nil]]]
@@ -52,4 +54,4 @@ cons alloc
 effect 5 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/cost-cert-mint r:g:vs.analyzer/cost-cert-rows r:g:vs.analyzer/cost-pending r:g:vs.analyzer/ty-armed r:g:vs.analyzer/ty-def-seq r:g:vs.analyzer/ty-frames r:g:vs.analyzer/ty-mode w:g:vs.analyzer/cost-cert-rows w:g:vs.analyzer/cost-pending w:g:vs.analyzer/ty-def-seq w:g:vs.analyzer/ty-memo w:g:vs.analyzer/ty-mode
 own 5 s,b,s,s,s -> scalar
 layout value
-minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0
+minter c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb

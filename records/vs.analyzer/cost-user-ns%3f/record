@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/cost-user-ns?
+source src/vs/analyzer.vs
+span sha256:c7f4c2726ff22cd883c109899ea627305e02a2724ee7ea64cd647043ce43b52c 234
+module fn fn.wasm sha256:db45f822fd1d886ae0cc942f5632d23ef104459a050d8e03c16717660b28016e 837 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+inline vs.analyzer/user-def-meta?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+effect 1 any
+own 1 s -> scalar
+layout value
+minter c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb
