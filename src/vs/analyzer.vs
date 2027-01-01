@@ -35925,6 +35925,8 @@
             (cost-note-cert! q (vs.cost.infer/record-certificate q (try (cost-core-of q (nth (nth ps i) 1)) (catch Throwable e nil))))))
         (recur (+ i 1))))
     nil))
+(defn cost-user-ns? [ns]   ;; U7 §3 step 6: a USER namespace — named and outside the language's own vs.* (vs.* is a lang namespace)
+  (if (user-def-meta? ns) (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")) false))
 (defn cost-record-wanted? [user? cert]   ;; -> does a minting session note this definition's record certificate? (§3 step 6)
   (if (string? cert) true (if user? (true? (deref cost-cert-mint)) true)))   ;; claimed: its proof, no inference · lang: always
 (defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-core-of's try)
@@ -35934,7 +35936,7 @@
   (when (not (user-def-meta? ns))
     (reset! ty-memo nil)
     (reset! ty-def-seq (+ (deref ty-def-seq) 1)))
-  (when (if (cost-minting?) (cost-record-wanted? (user-def-meta? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
+  (when (if (cost-minting?) (cost-record-wanted? (cost-user-ns? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
     (cond (string? cert) (cost-note-cert! qualified cert)
           ;; inference on: the definition is inferred once, by its root's own inference after stage 2 (ty-infer-root!),
           ;; and its certificate is taken there (cost-pending-flush!) — not inferred here as well (fix 2)

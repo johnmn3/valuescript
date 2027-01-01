@@ -10,6 +10,7 @@
 
    Green on the probe pairs pmt4 (ts/unit-7 cc6e40182ee) and pmt5 (8b9dca7a614), 9 passed each (2026-12-16)."
   (:require [vs.analyzer :as an]
+            [vs.analyzer-scope :as sc]
             [clojure.test :refer [deftest is]]))
 
 (def claimed "cost v1 a claimed definition's certificate text")
@@ -30,3 +31,13 @@
   (is (true? (an/cost-record-wanted? false claimed)))
   (an/ty-arm! false)
   (is (false? (an/cost-record-wanted? true nil)) "arming again without `certs` clears it"))
+
+(deftest a-lang-namespace-is-not-a-user-namespace
+  (an/ty-arm! 1)
+  (is (false? (an/cost-user-ns? (sc/nsc-new "vs.core"))))
+  (is (true? (an/cost-user-ns? (sc/nsc-new "eve.core"))))
+  (is (true? (an/cost-record-wanted? (an/cost-user-ns? (sc/nsc-new "vs.core")) nil)))
+  (is (false? (an/cost-record-wanted? (an/cost-user-ns? (sc/nsc-new "eve.core")) nil)))
+  (an/ty-arm! 2)
+  (is (true? (an/cost-record-wanted? (an/cost-user-ns? (sc/nsc-new "eve.core")) nil)))
+  (an/ty-arm! false))
