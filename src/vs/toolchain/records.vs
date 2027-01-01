@@ -1549,6 +1549,16 @@
 
 ;; ── THE RUN LIST: what the native engine starts a program from ──────────────────────────────────────────────
 
+(defn object-lines
+  "the lines aot/vs-aot.c --records needs of a definition to build its objects and no more (run-lines' path and sha256): rel its
+   directory under the records root, raw its record"
+  [rel raw]
+  (loop [p (find-bytes raw "\nmodule " 0) out []]
+    (if (< p 0)
+      out
+      (let [e (line-end raw (inc p) (count raw)) f (fields (subs raw (inc p) e))]
+        (recur (find-bytes raw "\nmodule " e) (conj out (cat* (cat* rel "/" (nth f 2) " ") (after-colon (nth f 3)) " -\n")))))))
+
 (defn run-lines
   "a definition's lines of a run list (aot/vs-aot.c --records), one a module in the record's order: `<path> <sha256>
    <kind> <arity> <captures> <name>`, the path of its canonical module under the records root, rel its definition's
@@ -2709,6 +2719,7 @@
       (doseq [m mods]
         (let [wp (join-path d (cat* (:role m) ".wasm"))]
           (when (not= (read-bytes wp) (:canon m)) (write-bytes! wp (:canon m)))))
+      (when-let [f (:wrote ctx)] (f (def-rel name) rec))
       (pm :w-write)
       ;; THE TYPED ENTRY (U2 §2.2 (c)): every callee a typed-call line names is a dependency, so the caller's built/ stamp
       ;; covers the callee's record — whose typed lines and span (its summary's source) sit inside its digest — and the
@@ -3480,7 +3491,8 @@
    form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
    that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
    installed records after the first mapped one. had: (heads root) of the tree as it is, or nil;
-   under :prec it may hold the session's p.rec as it is read already (parse-prec)"
+   under :prec it may hold the session's p.rec as it is read already (parse-prec), and under :wrote what is told of each
+   definition once its record and modules are written: its directory under the root and the record"
   ([vsdir sdir out root pairs vanames-file] (write vsdir sdir out root pairs vanames-file nil))
   ([vsdir sdir out root pairs vanames-file had]
   (reset! vs-dir vsdir)
@@ -3525,7 +3537,7 @@
                                 (if (contains? m src) m
                                     (let [t (read-bytes (join-path vsdir src))] (assoc m src (or (when t (ns-of t)) (basename-noext src))))))
                               {} (om-entries reqsrc)))
-        ctx {:arity arity :vanames vanames :minter minter :overflow overflow :load load? :forms forms :stmt-ns stmt-ns :nl (atom {})
+        ctx {:wrote (:wrote had) :arity arity :vanames vanames :minter minter :overflow overflow :load load? :forms forms :stmt-ns stmt-ns :nl (atom {})
              :touch (fn [d] (snapshot-dir! snap touched d))
              ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
              ;; 1,362-unit write rebuilt a 2,835-entry map per unit)

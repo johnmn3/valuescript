@@ -94,11 +94,14 @@
 ;; first launch of 662,598 ms): told from the times of the files it left, 96 s of it stood between two steps nobody could name
 (def ^:private steps-ended (atom []))
 
+(declare build-next!)
+
 (defn- step!
   "the step `nm` of this launch ends now; said in the tree rd once there is one (rd nil: not yet)"
   [rd nm]
   (swap! steps-ended conj (str (System/currentTimeMillis) " " nm "\n"))
   (when rd (fs/write-file (str rd "/steps") (str/join @steps-ended)))
+  (build-next!)
   nil)
 
 (def ^:private beside "work that waits for nothing, done while the next session runs: a function, or nil" (atom nil))
@@ -398,15 +401,39 @@
     (try (h/proc-wait id) (catch :default _ nil))
     (doseq [x ["" ".list"]] (fs/unlink (str tmp x)))))
 
+(def ^:private waiting "the objects to build once no build runs: {:ctx :rd :rec :lines}, or nil" (atom nil))
+(defn- building? "does the build started last still run (it writes its run list as it ends)" [] (boolean (when-let [[_ tmp] @building] (not (fs/file? tmp)))))
+
+(defn- build-next!
+  "starts the build that waits, unless one runs: two at a time would compile a definition both lack twice. A build that ended with
+   nothing written lets none follow it: run-list! makes what is missing, or says why not"
+  []
+  (when (and @waiting (not (building?)))
+    (built!)
+    (let [{:keys [ctx rd rec lines]} @waiting tmp (str rd "/ahead." (fs/unique))]
+      (reset! waiting nil)
+      (when (fs/write-file (str tmp ".list") (str "root " rec "\n" lines))
+        (reset! building [(h/proc-spawn [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :null :err :null}) tmp])))))
+
 (defn- ahead!
-  "starts the build of the native objects of units (each {:clos :run}, records/file-unit), whose records are under rec. They are
-   kept by content, so the program's run list (run-list!, which waits for this) finds them. One build at a time: two would
-   compile a definition both lack twice. How it ends is not asked: what it did not make run-list! makes, or says why not"
-  [ctx rd rec units]
-  (built!)
-  (let [tmp (str rd "/ahead." (fs/unique))]
-    (when (fs/write-file (str tmp ".list") (str "root " rec "\n" (records/run-order units (atom #{}))))
-      (reset! building [(h/proc-spawn [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :null :err :null}) tmp]))))
+  "the native objects of lines (a text of run-lines or object-lines), whose records are under rec, are built beside what follows. They
+   are kept by content, so the program's run list (run-list!, which waits for this) finds them"
+  [ctx rd rec lines]
+  (reset! waiting {:ctx ctx :rd rd :rec rec :lines lines})
+  (build-next!))
+
+(def ^:private batch "the modules a build is started for while the records after them are still written" 800)
+
+(defn- as-written!
+  "what records/write is to tell of each definition it has written (its :wrote): their objects are built while it writes the others.
+   MEASURED before (2027-01-01, usermanager's first launch, 4 cores): three stood idle for the 48 s of the write, and the program
+   waited 25 s for its objects at the end"
+  [ctx rd rec]
+  (let [lines (atom [])]
+    (fn [rel raw]
+      (swap! lines into (records/object-lines rel raw))
+      (when (and (>= (count @lines) batch) (not (building?)) (b/run-core ctx))
+        (let [ls @lines] (reset! lines []) (ahead! ctx rd rec (str/join ls)))))))
 
 (defn- writing "the file that names the callers (plan/callers) a harvest writes anew; it is there while it writes" [rd] (str rd "/writing"))
 (defn- cut-off "what a run that was ended while it wrote had left to be written anew: names with their namespace, since every file has a __form0" [rd] (vec (remove str/blank? (str/split-lines (or (fs/read-text (writing rd)) "")))))
@@ -540,7 +567,7 @@
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
-                                                        nil (assoc (or @heads {}) :prec @prec)))
+                                                        nil (assoc (or @heads {}) :prec @prec :wrote (as-written! ctx rd rec))))
                     _ (step! rd "records written")
                     lost (lost-lines report)
                     gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
@@ -633,6 +660,7 @@
                                   (when stream (str "root " (:vsroot ctx) "/records\n" (or (fs/read-text stream) "") "\n"))
                                   "root " rec "\n" libs "program\n" own))
       (die (str "run: cannot write " tmp ".list") 74))
+    (reset! waiting nil)
     (built!)
     (let [r (h/proc-run [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :capture :err :capture})]
       (fs/unlink (str tmp ".list"))
@@ -1058,8 +1086,8 @@
                 shared (let [ds (when (seq loaded) (mine ctx))]
                          (filterv (fn [u] (and (contains? loaded (:logical u)) (not= own (:logical u)) (str/starts-with? (:path u) "/")
                                                (not-any? (fn [d] (fs/under? (:path u) d)) ds))) units))
-                _ (when ahead? (ahead! ctx rd rec (keep (fn [u] (first (get redone (:logical u)))) units)))
-                _ (doseq [[l [u at]] redone] (plan/keep-unit! rd rec l u at (fn [_] nil) lim (not (contains? loaded l))))
+                _ (when ahead? (ahead! ctx rd rec (records/run-order (keep (fn [u] (first (get redone (:logical u)))) units) (atom #{}))))
+                _ (doseq [[l [u at]] redone] (build-next!) (plan/keep-unit! rd rec l u at (fn [_] nil) lim (not (contains? loaded l))))
                 _ (step! rd "parts of the files kept")
                 keep? (seat?)
                 run-units (mapv (fn [u] (or (first (get redone (:logical u))) (plan/run-part rd (:logical u)))) units)
@@ -1328,7 +1356,7 @@
                                 sha-of (fn [n] (:record-sha (get (:infos p) n)))
                                 made-of (fn [unit] (let [shas (mapv sha-of (:names unit))]
                                                      (when (every? some? shas) [(:names unit) shas (mapv (fn [[c _]] [c (:raw (second (at c)))]) (:clos unit))])))]
-                            (every? (fn [u] (let [l (:logical u) unit (get (:units h) l) now (made-of unit)]
+                            (every? (fn [u] (build-next!) (let [l (:logical u) unit (get (:units h) l) now (made-of unit)]
                                               (or (and (some? now) (= now (get @kept-of l)))
                                                   (when (plan/keep-unit! rd rec l unit at sha-of lim true) (swap! kept-of assoc l now) true))))
                                     units)))
@@ -1443,7 +1471,7 @@
                out? (fs/file? unfit)
                h1 (when (and hv core (not out?)) (held @stamped))
                _ (reset! stamped nil)
-               _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced")))) (ahead! ctx rd rec (keep (fn [u] (get (:units h1) (:logical u))) units)))
+               _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced")))) (ahead! ctx rd rec (records/run-order (keep (fn [u] (get (:units h1) (:logical u))) units) (atom #{}))))
                _ (step! rd "records read again")
                p (when-not out? (if hv (part) p0))
                _ (step! rd "stale ones looked for")

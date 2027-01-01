@@ -2,7 +2,8 @@
 ;; a record parsed as offsets into its bytes). The expected maps are written out here, not made by a second parser, so the
 ;; file passes on the parse by lines and on the parse by offsets alike: it is the guard the change is held to.
 (ns records-read-record-test
-  (:require [clojure.test :refer [deftest is testing]]
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
             [vs.toolchain.records :as rec]))
 
 (def head
@@ -70,3 +71,12 @@
     (is (= [2 "sha256:99"] [(:load r) (:of r)]))
     (is (= [["fn" "fn.wasm"]] (mapv (fn [m] [(get m "role") (get m "file")]) (:mods r)))))
   (is (not (some (fn [k] (contains? (rec/read-record text) k)) [:load :of])) "no key without the line"))
+
+;; the objects of a definition are built from its record's text alone, before the rest is written: the same modules, by the same
+;; content, as the run list names later
+(deftest object-lines-name-what-run-lines-do
+  (let [of (fn [ls] (mapv (fn [l] (vec (take 2 (str/split l #" ")))) ls))
+        ls (rec/object-lines "a/b" text)]
+    (is (= [["a/b/fn.wasm" "0997"] ["a/b/inv.wasm" "11"]] (of ls)))
+    (is (every? (fn [l] (str/ends-with? l " -\n")) ls))
+    (is (= (of ls) (of (map (fn [x] (nth x 3)) (rec/run-lines "a/b" (rec/read-record text))))))))
