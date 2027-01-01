@@ -1839,7 +1839,8 @@
           [] (text-lines t)))
 
 (defn parse-prec
-  "records.py parse_prec: a session's p.rec -> [[{:form :kind :name :leaves [[address bytes] …]} …] [[cid capc argc] …]]"
+  "records.py parse_prec: a session's p.rec -> [[{:form :kind :name :leaves [[address bytes] …]} …] [[cid capc argc] …]]; a record
+   that names lifted closures has those leaves under :clos (closure-owners asks each record of a session for them)"
   [b]
   (let [n (count b)]
     (loop [p 0 recs [] clos []]
@@ -1850,11 +1851,12 @@
             (= t 0) (recur p recs clos)
             (= t 1)
             (let [form (wasm/uleb b p) p (wasm/leb-end b p) kind (wasm/uleb b p) p (wasm/leb-end b p) nl (wasm/uleb b p) p (wasm/leb-end b p) name (subs b p (+ p nl)) p (+ p nl) lc (wasm/uleb b p) p (wasm/leb-end b p)
-                  [lv p] (loop [k 0 p p lv []]
-                           (if (= k lc) [lv p]
-                               (let [a (wasm/uleb b p) p (wasm/leb-end b p) ll (wasm/uleb b p) p (wasm/leb-end b p)] (recur (inc k) (+ p ll) (conj lv [a (subs b p (+ p ll))])))))
-                  ml (wasm/uleb b p) p (wasm/leb-end b p)]
-              (recur p (conj recs {:form form :kind kind :name name :leaves lv :modlen ml}) clos))
+                  [lv cl p] (loop [k 0 p p lv [] cl nil]
+                              (if (= k lc) [lv cl p]
+                                  (let [a (wasm/uleb b p) p (wasm/leb-end b p) ll (wasm/uleb b p) p (wasm/leb-end b p) t (subs b p (+ p ll))]
+                                    (recur (inc k) (+ p ll) (conj lv [a t]) (if (and (> ll 4) (= 99 (.charCodeAt b p)) (starts? t "clo-")) (conj (or cl []) t) cl)))))
+                  ml (wasm/uleb b p) p (wasm/leb-end b p) r {:form form :kind kind :name name :leaves lv :modlen ml}]
+              (recur p (conj recs (if cl (assoc r :clos cl) r)) clos))
             (= t 2)
             (let [cnt (wasm/uleb b p) p (wasm/leb-end b p)
                   [clos p] (loop [k 0 p p clos clos]
@@ -2146,7 +2148,7 @@
     (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0)) (cat* (first (split-name name)) "/" h) name)))
 
 (defn closure-owners
-  "how the record a lifted closure's record is of is found, over a session's recs ({:form :name :leaves}, in order; win: a
+  "how the record a lifted closure's record is of is found, over a session's recs ({:form :name :clos}, in order; win: a
    record's request, in-req?: is a request one of this write's): (f i) -> the index of a record that names record i's
    closure, or nil. load?: the first in its request and of its form's number, else the last before it in a request of this
    write and of its form's number, else the first in its own, else the first of the session. MEASURED before (2026-12-27,
@@ -2161,12 +2163,12 @@
         at (reduce (fn [m [i r]]
                      (let [w (when load? (win i)) f (:form r)
                            add (fn [m k] (if (contains? m k) m (assoc m k i)))]
-                       (reduce (fn [m [_ t]]
-                                 (if (and (starts? t "clo-") (not= t (:name r)))
+                       (reduce (fn [m t]
+                                 (if (not= t (:name r))
                                    (let [m (add m t) m (if load? (add m [w f t]) m)] (if (mine? w) (assoc m [f t] (conj (get m [f t] []) i)) m))
                                    m))
-                               m (:leaves r))))
-                   {} (map-indexed vector recs))]
+                               m (:clos r))))
+                   {} (keep-indexed (fn [i r] (when (:clos r) [i r])) recs))]
     (fn [i] (let [r (nth recs i) t (:name r) f (:form r) w (when load? (win i)) here (get at [w f t])]
               (or (when (mine? w) here) (last (take-while (fn [j] (< j i)) (get at [f t]))) here (get at t))))))
 
@@ -2180,8 +2182,8 @@
    combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none; and the
    28 functions camel-snake-kebab.core's `(defconversion …)`s define were records of the `(declare …)` before them: a
    defconversion edited, no caller of what it defines was known to be"
-  [sdir rows reqsrc every insts load? theirs]
-  (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
+  [sdir rows reqsrc every insts load? theirs prec]
+  (let [[recs clos] (or prec (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec")))))
         rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
         in-req? (fn [rid] (om-has? reqsrc rid))
@@ -3177,11 +3179,10 @@
     (mapcat (fn [[c _]] (concat ["K " c] (mapcat (fn [n] ["\t" n]) (concat (leaf-names (second (at c)) #{c}) (class-leaves (leaf-values (second (at c)))))) ["\n"])) (:clos unit)))))
 
 (defn names-made
-  "the names the code of a session's mapped requests (rids) names: the leaves of the records each brought (f: its p.rec, rows:
-   its rows), a symbol's less its mark"
-  [f rows rids]
-  (let [[recs _] (parse-prec (or (read-bytes f) (die 1 (cat* "records: cannot read " f))))
-        ;; an install has no D row: its I row counts what it brought (units-of)
+  "the names the code of a session's mapped requests (rids) names: the leaves of the records each brought (prec: parse-prec's of
+   its p.rec, rows: its rows), a symbol's less its mark"
+  [[recs _] rows rids]
+  (let [;; an install has no D row: its I row counts what it brought (units-of)
         [ranges _] (reduce (fn [[m at] l]
                              (let [w (fields l) t (first w)]
                                (cond (= t "I") [m (+ at (to-int (nth w 2)))]
@@ -3478,7 +3479,8 @@
    with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
    form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
    that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
-   installed records after the first mapped one. had: (heads root) of the tree as it is, or nil"
+   installed records after the first mapped one. had: (heads root) of the tree as it is, or nil;
+   under :prec it may hold the session's p.rec as it is read already (parse-prec)"
   ([vsdir sdir out root pairs vanames-file] (write vsdir sdir out root pairs vanames-file nil))
   ([vsdir sdir out root pairs vanames-file had]
   (reset! vs-dir vsdir)
@@ -3500,7 +3502,7 @@
                 [(om) nil false nil] pairs)
         minter (if (and (some? minter) (not= minter "")) minter (System/getenv "VS_RECORDS_MINTER"))
         ;; each definition directory's record source as this write knows it (the deletion pass reads no record twice)
-        had (or had (heads root))
+        had (if (:home had) had (merge had (heads root)))
         src-of (atom (:src had))
         home-of (:home had)
         _ (trace "write: home-of")
@@ -3513,7 +3515,7 @@
         theirs (if load? (let [mine (set (map (fn [[_ [src _]]] src) (om-entries reqsrc)))]
                            (set (keep (fn [[nm [src]]] (when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
                    #{})
-        [units recs clos] (units-of sdir rows reqsrc forms insts load? theirs)
+        [units recs clos] (units-of sdir rows reqsrc forms insts load? theirs (:prec had))
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
         vanames (into (set (filter va? (map :name recs)))

@@ -603,6 +603,15 @@
     (is (= ["a.vs"] (moved ctx [(assoc-in a [:forms 0] "(ns a)
 ")] ctx [(assoc a :forms ["(ns a)
 " "(require '[libb :refer [f]])" g])])) "a top-level require")
+    ;; the names of a namespace count for a text that takes all of one it may mean, and for no other. MEASURED before (2026-12-31):
+    ;; [hiccup.util] required besides, and selmer's files, which take all of selmer.util, were compiled again
+    (let [more (unit "u.vs" "hiccup.util" "(ns hiccup.util)" "(defn esc [x] x)")
+          with (fn [nsf] (let [b (unit "b.vs" "b" nsf "(defn g [x] (dec x))")] (filterv (fn [l] (= l "b.vs")) (moved ctx [b] ctx [b more]))))]
+      (is (= [] (with "(ns b (:require [selmer.util :refer :all]))")))
+      (is (= [] (with "(ns b \"hiccup.util's reader (usermanager's)\" (:require [hiccup.util :as u]))")) "`(use` is a word")
+      (is (= ["b.vs"] (with "(ns b (:require [hiccup.util :refer :all]))")))
+      (is (= ["b.vs"] (with "(ns b (:use hiccup.util))")))
+      (is (= ["b.vs"] (with "(ns b (:require (hiccup [util :refer :all])))")) "by a prefix list"))
     (let [all (unit "b.vs" "b" "(ns b (:require [c :refer :all]))" "(defn g [x] (dec x))")
           c1 (unit "c.vs" "c" "(ns c)" "(defn other [] 1)")]
       (is (= ["b.vs"] (moved ctx [c1 all] ctx [(update c1 :forms conj "(defn dec [x] x)") all])) "a name more in a namespace taken whole")
@@ -777,7 +786,7 @@
         steps (fn [text more]
                 (fs/write-file (str lay "/p.vs") text)
                 (#'run/inc-steps rd lay (str rd "/records") nil files #{"p.vs"} {} {} eve [] more))
-        given (fn [text more] (subs (or (:stream (steps text more)) "     no part of it") 5))
+        given (fn [text more] (subs (or (some-> (:stream (steps text more)) deref) "     no part of it") 5))
         deps (str "\n" (n "f" "lib/used" "5-11") "L lib/helper\n" (n "f" "lib/helper" "11-19") (n "f" "lib/other" "19-26") (n "vrh" "lib/table" "26-33"))]
     (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
     (fs/write-file eve (str "VSRB" (char 1) "<used><helper><other><table>" (char 0)))
@@ -791,3 +800,15 @@
         (is (= ["lib/mac"] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" [])) ["lib/mac"])))
         (is (= [] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" ["lib/mac"])) ["lib/mac"])))))
     (fs/rm-rf root)))
+
+(deftest what-a-session-was-given-is-kept-for-the-last-few
+  ;; MEASURED before (2027-01-01): the fifth set of libraries used ended the launch, `RUN-TRIP … vs.main.fs/dir?`
+  (let [top "/.ahead-scratch" keep! (fn [n] (run/ahead-keep! (str top "/" n) "eve" "takes" [[:inst "u.vsrb" n]] nil))]
+    (fs/rm-rf top)
+    (doseq [n ["a" "b" "c" "d"]] (keep! n))
+    (keep! "b")
+    (is (= ["a" "b" "c" "d"] (vec (sort (fs/list-names top)))) "one kept again is no more")
+    (keep! "e")
+    (is (= ["e"] (vec (fs/list-names top))) "a fifth starts over")
+    (is (= ["e" "inst u.vsrb\n"] [(fs/read-text (str top "/e/u.vsrb")) (fs/read-text (str top "/e/steps"))]))
+    (fs/rm-rf top)))

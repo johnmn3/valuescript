@@ -220,3 +220,30 @@
     (testing "one said then is to run: it starts its own" (is (nil? (plan/takes-lacking had "sig" [[9 20 true]]))))
     (testing "another stream's" (is (nil? (plan/takes-lacking had "other" [[5 9 true]]))))
     (testing "none were given" (is (= [[5 9 true]] (plan/takes-lacking (plan/takes-text "sig" []) "sig" [[5 9 true]]))))))
+
+(deftest what-a-new-programs-session-is-still-given-of-the-libraries
+  (testing "of a file's records"
+    (let [had (plan/asked-text [["lib/a" "aaaa" true] ["lib/b" "bbbb" false] ["clo-1" "clo" true]])]
+      (is (= [] (plan/asked-lacking had [["clo-1" "clo" true] ["lib/a" "aaaa" false]])) "fewer, or one said now and run then: nothing")
+      (is (= [["lib/c" "cccc" true]] (plan/asked-lacking had [["lib/a" "aaaa" true] ["lib/c" "cccc" true]])) "more: those alone")
+      (is (nil? (plan/asked-lacking had [["lib/b" "bbbb" true]])) "one said then is to run: it starts its own")
+      (is (nil? (plan/asked-lacking had [["lib/a" "dddd" true]])) "another record under the name")
+      (is (= [["lib/a" "aaaa" true]] (plan/asked-lacking "" [["lib/a" "aaaa" true]])) "none were given")))
+  (testing "of the texts analysed again"
+    (let [had "#vs/dialect\n\"clj\"\n(ns a (:require [b :refer [x]]))\nnil\n(declare p)\n(defn f [y] (x y))\nnil\nnil\n(defprotocol P (m [z]))\n"]
+      (is (= "" (plan/facts-lacking had "#vs/dialect\n\"clj\"\n(ns a (:require [b :refer [x w]]))\nnil\n(declare p)\n(defn f [y] (x y))\n")) "fewer, under another ns form: nothing")
+      (is (= "#vs/dialect\n\"clj\"\n(ns a (:require [b :refer [x]]))\nnil\nnil\nnil\nnil\n(defn g [] 1)\nnil\n"
+             (plan/facts-lacking had "#vs/dialect\n\"clj\"\n(ns a (:require [b :refer [x]]))\nnil\n(declare p)\n(defn f [y] (x y))\n(defn g [] 1)\n(defprotocol P (m [z]))\n"))
+          "more: those alone, each at its own number")))
+  (testing "of a file's values"
+    (let [had "(ns a)\n(declare f)\n(def v 1)\n(def w f)\n"]
+      (is (= "" (plan/values-lacking had nil "(ns a (:require [b]))\n(declare f g)\n(def v 1)\n")))
+      (is (= "(ns a)\n(declare h)\n(def u h)\n" (plan/values-lacking had "(ns a)\n(defn g [] 1)\n" "(ns a)\n(declare f g h)\n(def v 1)\n(def u h)\n"))
+          "a function it has is not declared again")
+      (is (= "(ns a)\n(def u g)\n" (plan/values-lacking nil "(ns a)\n(defn g [] 1)\n" "(ns a)\n(declare g)\n(def u g)\n")) "no value was given")))
+  (testing "of a library it does not read"
+    (let [f "lib%home%x%hiccup-2.0.0%hiccup%page_util.clj" says? (fn [t] (plan/names-file? t f))]
+      (is (says? "(ns q (:require [hiccup.page-util :as u]))"))
+      (is (says? "(ns q (:require (hiccup [page-util :as u])))"))
+      (is (says? "(hiccup.page-util/esc 1)"))
+      (is (not (says? "(ns q (:require [ring.page-util :as u] [hiccup.page-util.more] [my-page-util]))"))))))

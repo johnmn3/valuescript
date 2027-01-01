@@ -259,6 +259,13 @@
   [ctx ns]
   (contains? (:carried ctx) ns))
 
+(defn- served-names "every x of a `prog--x--` in the table t, x without a `--`" [t]
+  (loop [p 0 out #{}]
+    (let [i (str/index-of t "prog--" p)]
+      (if (nil? i) out
+          (let [a (+ i 6) e (str/index-of t "--" a)]
+            (if (nil? e) out (recur a (conj out (.slice t a e)))))))))
+
 (defn core-serves-ns?
   "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
    vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
@@ -268,8 +275,11 @@
   ;; on an untabled context, `clojure.string` was memoized unserved, resolved to Clojure's distribution under
   ;; vendor/cohost/, and the front's compile linked eve's whole stream — a 49 MB front whose start tripped form 9137
   (if-let [t (:table ctx)]
-    (memo ctx [:core-serves ns]
-          (fn [] (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))
+    ;; the table is read once for all: MEASURED before (2026-12-31, a new program over 144 libraries), once a namespace, 1.2 s
+    (let [nm (str/replace ns "." "-")]
+      (if (or (str/includes? nm "--") (str/ends-with? nm "-"))
+        (memo ctx [:core-serves ns] (fn [] (not (neg? (.indexOf t (str "prog--" nm "--"))))))
+        (contains? (memo ctx [:core-serves] (fn [] (served-names t))) nm)))
     false))
 
 (defn eve-stream-has-ns?

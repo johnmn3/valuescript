@@ -7,6 +7,8 @@
    copy under a path of its own, so no earlier run has compiled it.
    - a's first launch compiles the library and itself; b's compiles b alone, and answers the same (shelf/local.vs has a
      letfn, whose functions are named by their form, so another program's are never taken for them);
+   - j asks for the same functions of the library and has one of its own: the session that compiles it was started before its plan was
+     made, with what b's was given of the library; c, over an edited library, starts its own;
    - one function of the library edited: c compiles that one form of it, and answers with the edit; b, launched again, which
      was started from what the store keeps of the library's files, compiles that form too;
    - the library as it was before: i takes the versions of its files that were built against each other, and compiles i alone;
@@ -60,6 +62,8 @@
 (defn laid-out? "was n's last launch started from what the store keeps of the library's files, none of their records read"
   [n] (str/includes? (kept n "steps") "library files laid out"))
 
+(defn early? "was n's last compile done by the session started before its plan was made" [n] (str/includes? (kept n "steps") "to the one started ahead"))
+
 (defn compiled
   "{file forms} of n's last harvest"
   [n]
@@ -70,6 +74,7 @@
 (def edited "[[A? A?] [B? B?] [C? C?]] 6 true")
 
 (doseq [n ["a" "b" "c" "d" "e" "f" "i"]] (program! n))
+(put! (str dir "/j/j.vs") "(ns j (:require [shelf.top :as t] [shelf.local :as l]))\n(defn- more [x] (inc (* 2 x)))\n(println (t/all-pairs) (t/size) (l/evens 4) (more 3))\n")
 (library! "one" identity)
 (let [o (launch "a" "one") c (compiled "a")]
   (check! "a answers" (= o right) o)
@@ -79,10 +84,15 @@
   (check! "b compiles b alone" (= (set (keys c)) #{"b.vs"}) c)
   (check! "b starts from the library's kept parts" (laid-out? "b") (kept "b" "steps"))
   (check! "the store keeps the install entries b made" (pos? (entries-kept)) (entries-kept)))
+(let [o (launch "j" "one") c (compiled "j")]
+  (check! "j answers" (= o "[[A! A!] [B! B!] [C! C!]] 6 true 7") o)
+  (check! "j compiles j alone" (= (set (keys c)) #{"j.vs"}) c)
+  (check! "j's session was started before its plan was made" (and (early? "j") (not (early? "b"))) (kept "j" "steps")))
 (library! "one" (fn [t] (str/replace t "\"!\"" "\"?\"")))
 (let [o (launch "c" "one") c (compiled "c")]
   (check! "c answers with the edit" (= o edited) o)
   (check! "c compiles one form of the edited file" (= 1 (get c "util.vs")) c)
+  (check! "c's session is its own" (not (early? "c")) (kept "c" "steps"))
   (check! "c compiles no form of the other for its text" (= 0 (get c "top.vs" 0)) c))
 (let [o (launch "b" "one") c (compiled "b")]
   (check! "b answers with the edit" (= o edited) o)

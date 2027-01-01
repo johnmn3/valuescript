@@ -1033,10 +1033,75 @@
                 (and run? (not h)) nil
                 :else (recur (inc i) out)))))))
 
+(defn unit-bundle-of "the takes of a file that stands ([record's name, its text's head, run?] each) as one bundle" [rd rec takes]
+  (records/install-bundle (mapcat (fn [k [n head run?]] (records/entry-parts (entry-text rd rec n head) k run?)) (range) takes)))
+
+;; what a session that a NEW program starts before its plan was given of the libraries, by the last program over them (run.vs
+;; ahead-start!), said apart from its bytes, and what this one's plan asks for besides. More than it asks for changes no record
+(defn asked-text "the takes of a file that stands, a line each" [takes]
+  (str/join (map (fn [[n head run?]] (str (if run? "run " "fact ") head " " n "\n")) takes)))
+
+(defn asked-lacking
+  "the takes that are not in the text t (asked-text), or nil when one of them was given as a fact that is to run, or was given
+   under its name as another record"
+  [t takes]
+  (let [cut (fn [l] (let [i (.indexOf l " ")] [(.slice l 0 i) (.slice l (inc i) (.-length l))]))
+        had (reduce (fn [m l] (if (= l "") m (let [[w l] (cut l) [head n] (cut l)] (update m n (fn [v] (assoc (or v {}) head (= w "run"))))))) {} (str/split-lines t))]
+    (loop [i 0 out []]
+      (if (>= i (count takes)) out
+          (let [[n head run? :as x] (nth takes i) v (get had n)]
+            (cond (nil? v) (recur (inc i) (conj out x))
+                  (not (contains? v head)) nil
+                  (and run? (not (get v head))) nil
+                  :else (recur (inc i) out)))))))
+
+(defn facts-lacking
+  "of the text t of facts (needs :facts, the functions' one), what a session given the text had of the same file lacks, every form
+   at its own root number; \"\" when nothing, nil when t holds no ns form"
+  [had t]
+  (let [fs (map first (records/form-texts t)) has (set (map first (records/form-texts had)))
+        head (take-while (complement ns-form?) fs) [n & gs] (drop (count head) fs) lacks? (fn [f] (not (contains? has f)))]
+    (when n
+      (if (not-any? lacks? gs) ""
+          (str (str/join "\n" (concat head [n] (mapcat (fn [f] (if (lacks? f) [f] (repeat (roots-of f 1) "nil"))) gs))) "\n")))))
+
+(defn- declared "the names the declare forms of fs declare" [fs]
+  (mapcat (fn [f] (remove (fn [w] (or (= w "") (str/starts-with? w "(") (= w "declare"))) (str/split (str/replace f ")" " ") #"\s+"))) (filter (fn [f] (opens? f declare-word)) fs)))
+
+(defn values-lacking
+  "of the text t of a file's values (needs :facts, the first), what a session given the texts had of the file, its values' (or nil)
+   and its functions' (hadf, or nil), lacks; \"\" when nothing, nil when t holds no ns form. A function t declares that the session
+   has is not declared again: that would drop what the session knows of it"
+  [had hadf t]
+  (let [fs (map first (records/form-texts t)) hs (map first (records/form-texts (or had ""))) has (set hs)
+        head (take-while (complement ns-form?) fs) [n & gs] (drop (count head) fs)
+        more (remove (fn [f] (or (contains? has f) (opens? f declare-word))) gs)]
+    (when n
+      (if (empty? more) ""
+          (let [known (into (set (declared hs)) (keep (fn [f] (when (opens? f made-words) (ses/def-head f))) (map first (records/form-texts (or hadf "")))))
+                new (remove known (declared gs))]
+            (str (str/join "\n" (concat head [n] (when (seq new) [(str "(declare " (str/join " " new) ")")]) more)) "\n"))))))
+
+(defn names-file?
+  "may the text t name the namespace of the file `logical` (run.vs lib%<path>)? Its last word stands in t alone, as in an import or a
+   prefix list, or after the folder it is in"
+  [t logical]
+  (let [ps (str/split (str/replace logical "_" "-") #"%") end (peek ps) dot (.lastIndexOf end ".")
+        w (if (pos? dot) (.slice end 0 dot) end) under (if (> (count ps) 1) (str (peek (pop ps)) ".") "")
+        in-word? (fn [c] (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (contains? #{33 36 37 38 42 43 45 46 60 61 62 63 95} c)))]   ;; ! $ % & * + - . < = > ? _
+    (loop [p 0]
+      (let [i (records/find-bytes t w p) z (+ i (.-length w))]
+        (cond (neg? i) false
+              (and (< z (.-length t)) (in-word? (.charCodeAt t z))) (recur (inc i))
+              (or (= i 0) (not (in-word? (.charCodeAt t (dec i))))) true
+              (and (>= i (.-length under)) (= under (.slice t (- i (.-length under)) i))) true
+              :else (recur (inc i)))))))
+
 (defn install-parts
   "what a session installs of the files before those it loads: {part its bundle's bytes}, for the parts of ix that stand
-   (stand?), in load order. r: reach's; stream: the served stream's bundle, part 0, or nil. A definition that is run does what its
-   own compile did, a fact runs nothing. Of the stream it says besides, under :takes, which entries those are (stream-bundle-of)"
+   (stand?) but the stream's, in load order. r: reach's; stream: the served stream's bundle, part 0, or nil. A definition that is run does what its
+   own compile did, a fact runs nothing. Of the stream it says besides, under :takes, which entries those are (stream-bundle-of), and of
+   the files, under :units, which records ({part takes}, unit-bundle-of)"
   [rd rec ix r stand? stream]
   (let [clos (reduce (fn [m c] (let [i (loop [i (:part (clo-of ix c))] (if (or (stand? i) (>= i (count (:parts ix)))) i (recur (inc i))))]
                                  (update m i (fn [v] (conj (or v []) c)))))
@@ -1044,16 +1109,13 @@
         at (fn [d] (if (and stream (= 0 (:part d))) (parse-long (first (str/split (:sha d) "-"))) (:pos d)))   ;; the stream's own order is that of its entries
         by-part (reduce (fn [m n] (reduce (fn [m d] (if (stand? (:part d)) (update m (:part d) (fn [v] (conj (or v []) d))) m)) m (defs-of ix n))) {} (into (set (:run r)) (:fact r)))
         by-part (into {} (map (fn [[i ds]] [i (sort-by at ds)]) by-part))
-        takes (when stream (mapv (fn [d] (let [[a z] (str/split (:sha d) #"-")] [(parse-long a) (parse-long z) (contains? (:run r) (:name d))])) (get by-part 0 [])))]
-    (into {:takes takes} (map (fn [i]
-                    [i (if (and stream (= i 0))
-                        (stream-bundle-of stream takes)
-                        (records/install-bundle
-                          (let [cs (get clos i [])]
-                            (concat (mapcat (fn [k c] (records/entry-parts (entry-text rd rec c "clo") k true)) (range) cs)
-                                    (mapcat (fn [k d] (records/entry-parts (entry-text rd rec (:rec d) (:sha d)) (+ k (count cs)) (contains? (:run r) (:name d))))
-                                            (range) (get by-part i))))))])
-                  (sort (distinct (concat (keys by-part) (filter stand? (keys clos)))))))))
+        takes (when stream (mapv (fn [d] (let [[a z] (str/split (:sha d) #"-")] [(parse-long a) (parse-long z) (contains? (:run r) (:name d))])) (get by-part 0 [])))
+        is (sort (distinct (concat (keys by-part) (filter stand? (keys clos)))))
+        units (into {} (keep (fn [i] (when-not (and stream (= i 0))
+                                       [i (into (mapv (fn [c] [c "clo" true]) (get clos i []))
+                                                (map (fn [d] [(:rec d) (:sha d) (contains? (:run r) (:name d))]) (get by-part i)))])) is))]
+    (into {:takes takes :units units}
+          (map (fn [[i u]] [i (unit-bundle-of rd rec u)]) units))))
 
 (defn stream-part "the served stream's bundle f as a deps-part, by namespace (grouped): made once and kept beside it" [f bytes]
   (let [k (str f ".names")]

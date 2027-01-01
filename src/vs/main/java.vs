@@ -468,7 +468,7 @@
   "the file `rel` under the Java root, else under a VS_JAVA_ROOTS folder, or nil"
   [ctx rel]
   (some (fn [r] (let [p (str r "/" rel)] (when (c/file? ctx p) p)))
-        (cons (jsrc ctx) (remove (fn [d] (= d "")) (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))))
+        (let [v (or (c/env ctx "VS_JAVA_ROOTS") "")] (c/memo ctx [:jfile-roots (jsrc ctx) v] (fn [] (vec (cons (jsrc ctx) (fs/colon-fields v))))))))
 
 (defn- own-scan
   "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."

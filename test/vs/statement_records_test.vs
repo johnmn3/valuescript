@@ -45,7 +45,7 @@
 ;; closure (4), a second file's statement (5), and in a request of no file (9, `emit`) the closures it still held: the first
 ;; statement's (6, 7) and the second's (8)
 (deftest a-closure-is-of-the-form-that-made-it
-  (let [r (fn [form name & leaves] {:form form :name name :leaves (vec (map-indexed vector leaves))})
+  (let [r (fn [form name & leaves] {:form form :name name :leaves (vec (map-indexed vector leaves)) :clos (seq (filter (fn [l] (= "clo-" (subs l 0 (min 4 (count l))))) leaves))})
         recs [(r 1 "cohost.core/with-bindings*" "clo-pop") (r 1 "clo-pop" "cohost.core/pop")
               (r 2 "" "p/*x*" "clo-body" "clo-pop") (r 3 "p/f" "clo-pop") (r 3 "clo-pop" "cohost.core/pop")
               (r 4 "" "clo-pop")
