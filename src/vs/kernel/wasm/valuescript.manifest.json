@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 46422147,
-  "sha256": "4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e",
+  "bytes": 46419531,
+  "sha256": "f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 40101
+    "published": 40061
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "a81e6e556b0b1fd6fccb556e1ab5f34842eeb2afe8419e3877bdda22340fab98",
-    "rows": 12616,
-    "bytes": 659536,
+    "sha256": "943c2dffab0df64e85e5c066c70e0ad027934ec94755ce773932db13cf6e70c6",
+    "rows": 12609,
+    "bytes": 659280,
     "sigSourceDefault": 8651
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "4b269044794ba8b991e58a63c721ed7b2c58ed12d12a13a8d35f3b48cbed2f69"
+    "sha256": "a03c76b6b5325edb4b1f226c6bcaac8b9bb96227d38fb626b25bddb6f838916c"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -8948,7 +8948,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "c344984fcbe6c8c3bafbd0da71e6fc003da5dc43",
+    "sourceCommit": "00f7a55217f4e59abec289062b58ce5247cd75c7",
     "corpus": {
       "vs/src/vs/reader.vs": "f7c31bec0fa1b645c477b6660a7ba3cd2fc1d954483b5bc7828f5901d9f90066",
       "vs/src/vs/ir.vs": "95235afdb5df5a3d0da430141d1dcba6295f41a8fa5498a930e795727b60d244",
@@ -8973,7 +8973,7 @@
       "sha256": "c19284265accf2695539a437abe88f2ea5cd7ef290957b39dca262c80402af39",
       "bytes": 2067642,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "c7fdfd1c3dbfa03689dc7e04a4b5525694143d010f9ddad4ed6676a8cc61dbcb"
+      "wasSha256": "4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e"
     },
     "method": "by-form",
     "records": 10187,
