@@ -290,6 +290,13 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
     ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
     ;; java.lang.Number"; Clojure 1.12.0 answers false
+    ;; a record in the map representation (typed-kind 1, no fixed-layout struct: a record with extension keys, e.g.
+    ;; (map->R {:a 1 :b 2 :c 3})); asked before (map? x), whose (sorted? x) routes a typed map through the
+    ;; vs-implements? hook, which asks this fn again: MEASURED 2027-01-01 on pair E4 4745d0837cbbcf4d, (class-name-of
+    ;; (map->Ext {:a 1 :b 2 :c 3})) recursed class-name-of -> map? -> sorted? -> prog-h-implements? -> the hook ->
+    ;; class-name-of until "call stack exhausted" (W4 fin_u5_records_test)
+    (and (vs.core/rt-map? x) (< 0 (vs.core/rt-typed-kind x)) (string? (vs.core/-c2-get3 x :vs-type nil)))
+    (type-key->class-name (vs.core/-c2-get3 x :vs-type nil))
     (map? x)
     (if (sorted? x)
       "clojure.lang.PersistentTreeMap"
