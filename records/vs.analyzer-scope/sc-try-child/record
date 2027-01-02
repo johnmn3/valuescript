@@ -23,4 +23,4 @@ cons alloc
 effect 2 alloc,read-cell,write-cell,throw,any
 own 2 s,s -> shared
 layout value
-minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

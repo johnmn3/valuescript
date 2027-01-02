@@ -22,4 +22,4 @@ caps-path wasi:cli/environment vs.analyzer/ty-stat? System/getenv
 effect 0 read-cell,write-cell,any r:g:vs.analyzer/ty-stat-mode w:g:vs.analyzer/ty-stat-mode
 own 0 - -> scalar
 layout value
-minter 4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
