@@ -402,12 +402,33 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       (throw! "java.lang.ClassNotFoundException" (str nm)))))
 
 ;; ── the hierarchy ────────────────────────────────────────────────────────────────────────────────────
+(def record-interfaces
+  "the interfaces a Clojure record implements (clojure.core's defrecord); core.vs prog-h-proto-supers's record list"
+  ["clojure.lang.IRecord" "clojure.lang.IPersistentMap" "clojure.lang.Associative" "clojure.lang.ILookup"
+   "clojure.lang.IPersistentCollection" "clojure.lang.Seqable" "clojure.lang.Counted" "clojure.lang.IHashEq"
+   "clojure.lang.IObj" "clojure.lang.IMeta" "clojure.lang.IKeywordLookup" "java.util.Map" "java.lang.Iterable"])
+
+(defn- record-class?
+  "is the class `fqcn` a defrecord's: the defrecord expansion registers the record's fields in vs.core's var registry
+   under \" vs-record <ns>/<T>\" (macros.vs defrecord-core), the class name's last dot being the type's slash.
+   MEASURED 2027-01-02 (E5 f5f2fc0ff74fc1a8): a fixed-layout record (->R 1) was no IPersistentMap here — (map? (->R 1))
+   false — and (extend-protocol P clojure.lang.IRecord …) found no impl for it"
+  [fqcn]
+  (if (if (nil? fqcn) true (not (string? fqcn)))
+    false
+    (let [n (count fqcn)
+          i (loop [j (- n 1)] (if (< j 0) -1 (if (= (subs fqcn j (+ j 1)) ".") j (recur (- j 1)))))]
+      (if (< i 0)
+        false
+        (not (nil? (vs.core/rt-var-find (str " vs-record " (subs fqcn 0 i) "/" (subs fqcn (+ i 1) n)))))))))
+
 (defn direct-supers
-  "the superclass and interfaces `fqcn` declares, superclass first; [\"java.lang.Object\"] for an undeclared class"
+  "the superclass and interfaces `fqcn` declares, superclass first; [\"java.lang.Object\"] for an undeclared class — a
+   defrecord's class (undeclared here) carries Clojure's record interfaces beside java.lang.Object"
   [fqcn]
   (let [info (class-info fqcn)]
     (cond
-      (nil? info) (if (= fqcn "java.lang.Object") [] ["java.lang.Object"])
+      (nil? info) (if (= fqcn "java.lang.Object") [] (if (record-class? fqcn) (into ["java.lang.Object"] record-interfaces) ["java.lang.Object"]))
       (nil? (get info :super)) (vec (get info :interfaces))
       :else (vec (cons (get info :super) (get info :interfaces))))))
 
