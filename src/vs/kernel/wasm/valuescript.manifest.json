@@ -8948,7 +8948,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "00f7a55217f4e59abec289062b58ce5247cd75c7",
+    "sourceCommit": "d2cd18c9a6e36617d66fd333aa797f64c482a77d",
     "corpus": {
       "vs/src/vs/reader.vs": "f7c31bec0fa1b645c477b6660a7ba3cd2fc1d954483b5bc7828f5901d9f90066",
       "vs/src/vs/ir.vs": "95235afdb5df5a3d0da430141d1dcba6295f41a8fa5498a930e795727b60d244",
@@ -8973,7 +8973,7 @@
       "sha256": "c19284265accf2695539a437abe88f2ea5cd7ef290957b39dca262c80402af39",
       "bytes": 2067642,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e"
+      "wasSha256": "f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c"
     },
     "method": "by-form",
     "records": 10187,

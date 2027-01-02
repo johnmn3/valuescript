@@ -40,7 +40,7 @@
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
     "bytes": 46419531,
-    "sourceCommit": "00f7a55217f4e59abec289062b58ce5247cd75c7"
+    "sourceCommit": "d2cd18c9a6e36617d66fd333aa797f64c482a77d"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
   "functions": 8878,
