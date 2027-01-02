@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/scan
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-module fn fn.wasm sha256:b07df6a4271267f576ae9a59dbb48f5489e71c1956c9e97f977657f617866b88 1522 kind=1 arity=65
+module fn fn.wasm sha256:d36fcd0eb2e5950915eb377fb841b21afa2cc288807f2089a464a2e179b7f39f 1522 kind=1 arity=65
 leaf fn 0 "java.util.HashMap"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "identity"
@@ -20,7 +20,7 @@ leaf fn 13 "clo-4bf0cb209d3f1cb1"
 leaf fn 14 "map"
 leaf fn 15 "clo-61d0647af65c7a6f"
 leaf fn 16 "clo-86adaa70eab78ece"
-leaf fn 17 "clo-08712a2bcfe2a330"
+leaf fn 17 "clo-26a0e85c5fd7f6bf"
 leaf fn 18 "\x02:sym"
 leaf fn 19 "range"
 leaf fn 20 "zipmap"
@@ -39,4 +39,4 @@ cost cir [0 :defn "eve.flat.chunk/scan" ["rep"] [1 :let "counts" [2 :call "vs.in
 cost none :callee 2
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

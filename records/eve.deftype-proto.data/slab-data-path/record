@@ -6,7 +6,7 @@ module fn fn.wasm sha256:681423eab9c6050e6b8ea066bf88cc36cba6897d572353908826c4d
 leaf fn 0 ".slab"
 leaf fn 1 "str"
 type 1 [:fn [[:string :string] :string]]
-pipeline abi modules 171 stream
+pipeline abi modules 170 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.data/slab-data-path" ["base-path" "class-idx"] [1 :any "no-axiom str"]]
 cost none :any 1
@@ -15,4 +15,4 @@ cons alloc
 effect 2 alloc
 own 2 b,b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

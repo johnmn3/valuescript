@@ -11,7 +11,7 @@ leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any [:interop "persistent!"]] [:any [:interop "persistent!"]] [:any [:interop "persistent!"]] [:any [:interop "persistent!"]]]]]]
-pipeline abi modules 447 stream
+pipeline abi modules 446 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.ed25519/padd" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "p0" [4 :any "no-axiom clojure.core/nth"] [5 :let "p1" [6 :any "no-axiom clojure.core/nth"] [7 :let "p2" [8 :any "no-axiom clojure.core/nth"] [9 :let "p3" [10 :any "no-axiom clojure.core/nth"] [11 :let "vec__0'1" [12 :var "p__1"] [13 :let "q0" [14 :any "no-axiom clojure.core/nth"] [15 :let "q1" [16 :any "no-axiom clojure.core/nth"] [17 :let "q2" [18 :any "no-axiom clojure.core/nth"] [19 :let "q3" [20 :any "no-axiom clojure.core/nth"] [21 :let "a" [22 :call "eve.net.ed25519/fmul" [23 :call "eve.net.ed25519/fsub" [24 :var "p1"] [25 :var "p0"]] [26 :call "eve.net.ed25519/fsub" [27 :var "q1"] [28 :var "q0"]]] [29 :let "b" [30 :call "eve.net.ed25519/fmul" [31 :call "eve.net.ed25519/fadd" [32 :var "p0"] [33 :var "p1"]] [34 :call "eve.net.ed25519/fadd" [35 :var "q0"] [36 :var "q1"]]] [37 :let "c" [38 :call "eve.net.ed25519/fmul" [39 :call "eve.net.ed25519/fmul" [40 :var "p3"] [41 :var "q3"]] [42 :const "#'eve.net.ed25519/D2"]] [43 :let "d" [44 :let "d'1" [45 :call "eve.net.ed25519/fmul" [46 :var "p2"] [47 :var "q2"]] [48 :call "eve.net.ed25519/fadd" [49 :var "d'1"] [50 :var "d'1"]]] [51 :let "e" [52 :call "eve.net.ed25519/fsub" [53 :var "b"] [54 :var "a"]] [55 :let "f" [56 :call "eve.net.ed25519/fsub" [57 :var "d"] [58 :var "c"]] [59 :let "g" [60 :call "eve.net.ed25519/fadd" [61 :var "d"] [62 :var "c"]] [63 :let "h" [64 :call "eve.net.ed25519/fadd" [65 :var "b"] [66 :var "a"]] [67 :any "vector-items"]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
@@ -20,4 +20,4 @@ cons alloc
 effect 2 alloc,any
 own 2 s,s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

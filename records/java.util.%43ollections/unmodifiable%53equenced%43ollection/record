@@ -17,7 +17,7 @@ leaf fn 10 "\x02:backing"
 leaf fn 11 "java.util.Collections$UnmodifiableList"
 leaf fn 12 "assoc"
 type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 110 stream
+pipeline abi modules 119 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/unmodifiableSequencedCollection" ["c"] [1 :call "java.util.Collections/-view" [2 :const :other] [3 :var "c"]]]
 cost none :callee 1
@@ -26,4 +26,4 @@ cons alloc
 effect 1 alloc,throw
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

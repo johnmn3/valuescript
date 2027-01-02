@@ -34,7 +34,7 @@ leaf fn 27 "atom"
 leaf fn 28 "vs.core/rt-kvmap-own"
 leaf fn 29 "java.util.Enumeration"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join [:or :nil t0] [:vec t2] t3] [:Join [:tuple] t4 t5] [:Join [:vec [:any :apply-unknown]] t3 t6] [:Join [:vec [:any :apply-unknown]] t6 t4] [:Seqable [:or :nil t0] t2] [:Seqable t5 t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 112 stream
+pipeline abi modules 111 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/enumeration" ["c"] [1 :call "java.util.Enumeration/-over" [2 :call "java.util.AbstractCollection/-items" [3 :var "c"]]]]
 cost none :callee 2
@@ -43,4 +43,4 @@ cons alloc
 effect 1 alloc,read-cell,write-cell,throw,any r:g:vs.interop/-arity-ok r:g:vs.interop/-builtin r:g:vs.interop/-calls r:g:vs.interop/-chains r:g:vs.interop/-methods r:g:vs.interop/registry w:g:vs.interop/-arity-ok w:g:vs.interop/-builtin w:g:vs.interop/-calls w:g:vs.interop/-chains w:g:vs.interop/-methods w:g:vs.interop/-object-ids
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

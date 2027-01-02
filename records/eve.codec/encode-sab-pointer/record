@@ -11,7 +11,7 @@ leaf fn 4 "aset"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-long"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:array :long]]]]
-pipeline abi modules 395 stream
+pipeline abi modules 399 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.codec/encode-sab-pointer" ["tag" "offset"] [1 :let "b" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "off" [4 :op "long" ["raw"] [5 :var "offset"]] [6 :let "_" [7 :any "no-axiom clojure.core/aset"] [8 :let "_'1" [9 :any "no-axiom clojure.core/aset"] [10 :let "_'2" [11 :any "no-axiom clojure.core/aset"] [12 :let "_'3" [13 :any "no-axiom clojure.core/aset"] [14 :let "_'4" [15 :any "no-axiom clojure.core/aset"] [16 :let "_'5" [17 :any "no-axiom clojure.core/aset"] [18 :let "_'6" [19 :any "no-axiom clojure.core/aset"] [20 :var "b"]]]]]]]]]]]
 cost none :any 2
@@ -19,4 +19,4 @@ caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

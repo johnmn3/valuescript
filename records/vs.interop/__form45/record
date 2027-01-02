@@ -1,11 +1,11 @@
 vs-record 1
 name vs.interop/__form45
 source src/vs/interop.vs
-span sha256:34d637313a530ee32f3ff57faa0203f9b777368ad1f1fd22f30805d97337acdd 234
-module meta meta.wasm sha256:130364031cc45ac6f836ee89fa529577e817759c68182b1cd363e9a8c7088aee 474 kind=0
-leaf meta 0 "vs.interop/-hex"
+span sha256:584b9e87a4734c1b06cef6f3a06de7a7b1cc5b8d521b643ce75ccddb25118ffe 172
+module meta meta.wasm sha256:b98d0287b338904c7f9005520a3675e9431a7453531659b49c126dd990b68d08 481 kind=0
+leaf meta 0 "vs.interop/find-method"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 1 stream
+pipeline abi modules 3 stream
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f,ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b,4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

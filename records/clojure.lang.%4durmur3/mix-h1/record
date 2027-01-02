@@ -6,7 +6,7 @@ module fn fn.wasm sha256:f0f7cbd6be5581df88a168a5ea93779510ec4eedaf0bee4e636f8f8
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 type 1 [:fn [[:long :long] :long]]
-pipeline abi modules 103 stream
+pipeline abi modules 104 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "clojure.lang.Murmur3/mix-h1" ["h1" "k1"] [1 :call "clojure.lang.Murmur3/int32" [2 :op "+" ["box" "box"] [3 :call "clojure.lang.Murmur3/imul" [4 :call "clojure.lang.Murmur3/rotl" [5 :op "bit-xor" ["box" "box"] [6 :var "h1"] [7 :var "k1"]] [8 :const 13]] [9 :const 5]] [10 :const -430675100]]]]
 cost none :callee 4
@@ -14,4 +14,4 @@ caps
 effect 2 any
 own 2 b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

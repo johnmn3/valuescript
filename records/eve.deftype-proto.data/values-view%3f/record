@@ -7,7 +7,7 @@ leaf fn 0 "eve.deftype-proto.data/values-view-pred"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
-pipeline abi modules 227 stream
+pipeline abi modules 228 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.data/values-view?" ["x"] [1 :any "op call"]]
 cost none :any 1
@@ -15,4 +15,4 @@ caps
 effect 1 read-cell,any r:g:eve.deftype-proto.data/values-view-pred
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

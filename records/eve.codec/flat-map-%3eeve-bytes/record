@@ -28,10 +28,10 @@ leaf fn 21 "identity"
 leaf fn 22 "mapcat"
 leaf fn 23 "eve.codec/put-flat-elements!"
 type 1 [:fn [[[:or :nil :ratio]] [:array :long]]]
-pipeline abi modules 416 stream
+pipeline abi modules 417 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.codec/flat-map->eve-bytes" ["m"] [1 :let "count" [2 :any "count-receiver"] [3 :let "encoded" [4 :any "no-axiom sort-by"] [5 :let "body" [6 :any "no-axiom reduce"] [7 :let "b" [8 :any "no-axiom clojure.core/byte-array"] [9 :let "_" [10 :any "no-axiom clojure.core/aset"] [11 :let "_'1" [12 :any "no-axiom clojure.core/aset"] [13 :let "_'2" [14 :any "no-axiom clojure.core/aset"] [15 :let "_'3" [16 :call "eve.codec/put-i32-le!" [17 :var "b"] [18 :const 3] [19 :var "count"]] [20 :let "_'4" [21 :call "eve.codec/put-flat-elements!" [22 :var "b"] [23 :const 7] [24 :any "no-axiom mapcat"]] [25 :var "b"]]]]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

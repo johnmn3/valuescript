@@ -1,0 +1,28 @@
+vs-record 1
+name clo-bd178d684d01a6cd
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-bd178d684d01a6cd clo-bd178d684d01a6cd.wasm sha256:42385c8acaf6b06394dc54eddfcf26ee813867d12846054b714eef296d6e55ee 2511 kind=1 cid=clo-bd178d684d01a6cd capc=2 argc=0 arity=66
+leaf clo-bd178d684d01a6cd 0 "vs.core/rt-lng-bits"
+leaf clo-bd178d684d01a6cd 1 "seq"
+leaf clo-bd178d684d01a6cd 2 "chunked-seq?"
+leaf clo-bd178d684d01a6cd 3 "chunk-first"
+leaf clo-bd178d684d01a6cd 4 "vs.core/rt-count-raw"
+leaf clo-bd178d684d01a6cd 5 "vs.core/char-count"
+leaf clo-bd178d684d01a6cd 6 "chunk-buffer"
+leaf clo-bd178d684d01a6cd 7 "nth"
+leaf clo-bd178d684d01a6cd 8 "vs.core/num-quot"
+leaf clo-bd178d684d01a6cd 9 "vs.core/num-inc"
+leaf clo-bd178d684d01a6cd 10 "vs.core/rt-text-subs3"
+leaf clo-bd178d684d01a6cd 11 "vs.core/num-mod"
+leaf clo-bd178d684d01a6cd 12 "str"
+leaf clo-bd178d684d01a6cd 13 "chunk-append"
+leaf clo-bd178d684d01a6cd 14 "chunk"
+leaf clo-bd178d684d01a6cd 15 "chunk-rest"
+leaf clo-bd178d684d01a6cd 16 "clo-fbf8370aac012081"
+leaf clo-bd178d684d01a6cd 17 "chunk-cons"
+leaf clo-bd178d684d01a6cd 18 "first"
+leaf clo-bd178d684d01a6cd 19 "rest"
+leaf clo-bd178d684d01a6cd 20 "cons"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

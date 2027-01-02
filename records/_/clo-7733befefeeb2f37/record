@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7733befefeeb2f37
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module clo-7733befefeeb2f37 clo-7733befefeeb2f37.wasm sha256:1ea4e73344f33e5bb83687e0b3a930a1582b508014783fa81d580785380ce4c9 541 kind=1 cid=clo-7733befefeeb2f37 capc=0 argc=1 arity=65
+leaf clo-7733befefeeb2f37 0 "clo-4acdb8d8f93a1401"
+leaf clo-7733befefeeb2f37 1 "lazy-seq*"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

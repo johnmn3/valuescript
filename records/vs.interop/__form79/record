@@ -1,11 +1,12 @@
 vs-record 1
 name vs.interop/__form79
 source src/vs/interop.vs
-span sha256:5cb1a4b835d387e6656f5baa2b141195610dcfa0de88cd19a61c2f1e2c0768c4 74
-module meta meta.wasm sha256:6e696300c91959df65ddad7ac3cb03cf7483066ac1975585e00b3b404e6e5ba0 482 kind=0
-leaf meta 0 "vs.interop/register-io!"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 2 stream
+span sha256:9c1e59fe1bbb42049f533941ca2ed12bb84d9da6b9f84462aa27ab5fe152d1d9 45
+module meta meta.wasm sha256:3209500449fcb8f1231c05ca70b993f18e1f4f762d6d58d99b1a871cbb7a81c5 496 kind=0
+leaf meta 0 " vs-line-seq"
+leaf meta 1 "vs.interop/line-seq"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+pipeline abi modules 18 stream
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f,ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b,4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

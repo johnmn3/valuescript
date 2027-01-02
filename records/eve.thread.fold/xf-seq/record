@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/xf-seq
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
-module fn fn.wasm sha256:f43aa7bfa5470037e2cf61b3b57b1d513e3fd37499aa40c31e9747fea523f605 852 kind=1 arity=66
+module fn fn.wasm sha256:b6322e43b066b5c131233315f6903026fcd5f24daff299f96b9cdedce93b3bb3 852 kind=1 arity=66
 leaf fn 0 "atom"
 leaf fn 1 "identity"
 leaf fn 2 "clo-b0d925d18cf94b61"
@@ -10,11 +10,11 @@ leaf fn 3 "clo-ff9a34ec4187b6c6"
 leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
 leaf fn 6 "clo-935b959e203ca17a"
-leaf fn 7 "clo-0555d60aead3eb38"
+leaf fn 7 "clo-8a00eca725221af4"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:fn [[[:fn [[t0] t0] [[t1 t2] t1]]] [:fn [[:nil [:or :nil t3]] t4]]]] [:seq t3]] [:any [:no-summary "lazy-seq*"]]]]]
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.fold/xf-seq" ["xf" "coll"] [1 :let "buf" [2 :any "no-axiom atom"] [3 :let "rf" [4 :call "@xf" [5 :fn []]] [6 :let "drain" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "lcall"]]]]]]
 cost none :any 2
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

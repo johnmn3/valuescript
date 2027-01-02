@@ -6,7 +6,6 @@ module fn fn.wasm sha256:042f482ff89afb8643589acaa01a64577ca6a0f63f29be8221c94c9
 leaf fn 0 "vs.core/prog--thread-pmap--2"
 leaf fn 1 "vec"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "vs.core/prog--thread-pmap--2"]]]]]]
-pipeline abi modules 151 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "vs.base.thread/thread-pmap-chunked" ["f" "coll" "_chunk-size"] [1 :any "no-axiom vec"]]
 cost none :any 1
@@ -15,4 +14,4 @@ cons alloc
 effect 3 alloc,any
 own 3 s,s,b -> fresh
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

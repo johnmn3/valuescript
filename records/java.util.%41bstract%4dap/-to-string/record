@@ -18,10 +18,10 @@ leaf fn 11 "clojure.string/join"
 leaf fn 12 "}"
 leaf fn 13 "str"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2]] [:fn [[t0] :string]]]
-pipeline abi modules 7 stream
+pipeline abi modules 6 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.AbstractMap/-to-string" ["this"] [1 :let "s" [2 :fn []] [3 :any "no-axiom str"]]]
 cost none :any 3
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

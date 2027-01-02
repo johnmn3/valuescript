@@ -1,0 +1,18 @@
+vs-record 1
+name clo-7e6f9a22a95b510a
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-7e6f9a22a95b510a clo-7e6f9a22a95b510a.wasm sha256:5fda52ff1cf6925e3bfcb8e47fe8e03e344f684db09d77282f02b521159a1a5c 1181 kind=1 cid=clo-7e6f9a22a95b510a capc=1 argc=0 arity=65
+leaf clo-7e6f9a22a95b510a 0 "seq"
+leaf clo-7e6f9a22a95b510a 1 "first"
+leaf clo-7e6f9a22a95b510a 2 "seq?"
+leaf clo-7e6f9a22a95b510a 3 "seq-to-map-for-destructuring"
+leaf clo-7e6f9a22a95b510a 4 "\x02:methods"
+leaf clo-7e6f9a22a95b510a 5 "vs.core/rt-get-door"
+leaf clo-7e6f9a22a95b510a 6 "vs.core/prog--get--2"
+leaf clo-7e6f9a22a95b510a 7 "clo-dc4dbc50af18a826"
+leaf clo-7e6f9a22a95b510a 8 "rest"
+leaf clo-7e6f9a22a95b510a 9 "clo-7fa2492378421fde"
+leaf clo-7e6f9a22a95b510a 10 "concat"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

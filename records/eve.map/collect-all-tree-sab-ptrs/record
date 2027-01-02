@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/collect-all-tree-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
-module fn fn.wasm sha256:e2f54c9fdd0e7230abd0fd9c7ed5526cacc30f1a6b4e6e1903f8fcd200be80ec 1644 kind=1 arity=66
+module fn fn.wasm sha256:42b67f94de00713eeda59d5ca22ae9048a8a9b0406c5d889069c5c40d0c11d87 1644 kind=1 arity=66
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "eve.map/NIL_OFFSET"
@@ -11,7 +11,7 @@ leaf fn 4 "=="
 leaf fn 5 "vs.core/rt-setof-own"
 leaf fn 6 "transient"
 leaf fn 7 "volatile!"
-leaf fn 8 "clo-c894f8cd69a8130f"
+leaf fn 8 "clo-d2cfd285802ae579"
 leaf fn 9 "deref"
 leaf fn 10 "persistent!"
 leaf fn 11 "vs.core/num-long"
@@ -24,4 +24,4 @@ cons alloc raw-memory
 effect 2 alloc,any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.interop/record-interfaces
+source src/vs/interop.vs
+span sha256:6c4916ae73fc91f8bafe1a8f5068929c86e39bd6d51a25d815b0a0554acf3df4 467
+module value value.wasm sha256:79d75f0539b43d6a79edc76d18332f5405147fb13f6c6b4de4dbf3b31ce412e8 872 kind=2
+leaf value 0 "vs.interop/record-interfaces"
+leaf value 1 "clojure.lang.IRecord"
+leaf value 2 "clojure.lang.IPersistentMap"
+leaf value 3 "clojure.lang.Associative"
+leaf value 4 "clojure.lang.ILookup"
+leaf value 5 "clojure.lang.IPersistentCollection"
+leaf value 6 "clojure.lang.Seqable"
+leaf value 7 "clojure.lang.Counted"
+leaf value 8 "clojure.lang.IHashEq"
+leaf value 9 "clojure.lang.IObj"
+leaf value 10 "clojure.lang.IMeta"
+leaf value 11 "clojure.lang.IKeywordLookup"
+leaf value 12 "java.util.Map"
+leaf value 13 "java.lang.Iterable"
+leaf value 14 "vs.core/rt-def-set!"
+type 1 [:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.interop/record-interfaces" [] [1 :any "no typed core"]]
+cost none :any 1
+caps
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

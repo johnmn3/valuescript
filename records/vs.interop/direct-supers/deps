@@ -1,8 +1,11 @@
 cons
 get
+into
 nil?
 vec
 vs.core/num-equals
 vs.interop/class-info
+vs.interop/record-class?
+vs.interop/record-interfaces
 vs.macros/cond-core
 vs.macros/defn-core

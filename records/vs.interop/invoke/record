@@ -38,7 +38,7 @@ leaf fn.3 7 "apply"
 leaf fn.4 0 "vs.core/rt-vec-lit"
 leaf fn.4 1 "vs.interop/invoke*"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t22] [:Get [:or :nil t10] :keyword :keyword] [:Get [:or :nil t10] [:key :vs-type] t23] [:Get [:or :nil t15] :keyword :keyword] [:Get [:or :nil t15] [:key :vs-type] t24] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t25] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t26] [:Get [:or :nil t6] :keyword :keyword] [:Get [:or :nil t6] [:key :vs-type] t27]] [:fn [[[:or :nil t0] :string] [:any :apply-unknown]] [[[:or :nil t1] :string t2] [:any :apply-unknown]] [[[:or :nil t3] :string t4 t5] [:any :apply-unknown]] [[[:or :nil t6] :string t7 t8 t9] [:any :apply-unknown]] [[[:or :nil t10] :string t11 t12 t13 t14] [:any :apply-unknown]] [[[:or :nil t15] :string t16 t17 t18 t19 t20 & t21] [:any :apply-unknown]]]]
-pipeline abi modules 9 stream
+pipeline abi modules 2 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "vs.interop/invoke" [] [1 :any "no typed core"]]
 cost none :any 1
@@ -57,4 +57,4 @@ own 6 s,s,s,s,s,s -> shared
 effect 7+ alloc,read-cell,write-cell,throw,any r:g:vs.interop/-arity-ok r:g:vs.interop/-builtin r:g:vs.interop/-chains r:g:vs.interop/-methods r:g:vs.interop/registry w:g:vs.interop/-arity-ok w:g:vs.interop/-builtin w:g:vs.interop/-calls w:g:vs.interop/-chains w:g:vs.interop/-methods w:g:vs.interop/-object-ids
 own 7+ s,s,s,s,s,s,s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

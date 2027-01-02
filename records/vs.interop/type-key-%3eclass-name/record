@@ -11,7 +11,7 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/rt-text-subs2"
 leaf fn 6 "str"
 type 1 [:all [t0 t1] [[:Join t0 :string t1]] [:fn [[t0] t1]]]
-pipeline abi modules 2 stream
+pipeline abi modules 1 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "vs.interop/type-key->class-name" ["k"] [1 :let "i" [2 :any "no-axiom vs.core/char-last-index-of"] [3 :if [4 :any "no-axiom nil?"] [5 :var "k"] [6 :any "no-axiom str"]]]]
 cost none :any 2
@@ -20,4 +20,4 @@ cons alloc
 effect 1 alloc
 own 1 c -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

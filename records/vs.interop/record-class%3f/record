@@ -1,0 +1,27 @@
+vs-record 1
+name vs.interop/record-class?
+source src/vs/interop.vs
+span sha256:ddc4714291ddd5efa5b8a51fdf0ec3bfb9f5dd4b3391352a9469b66156aae7b0 790
+module fn fn.wasm sha256:f81325d8a3448f1b65fb3589f50e9cba470fd19aafda5dfc337bfab7838c7631 1613 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "."
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 " vs-record "
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.core/rt-var-find"
+type 1 [:all [t0] [[:Counted [:or :nil t0]]] [:fn [[[:or :nil t0]] :boolean]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "vs.interop/record-class?" ["fqcn"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :const :true] [5 :any "no-axiom not"]] [6 :const :false] [7 :let "n" [8 :any "count-receiver"] [9 :let "i" [10 :loop [["j" [11 :op "-" ["raw" "raw"] [12 :var "n"] [13 :const 1]]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "j"] [17 :const 0]] [18 :const -1] [19 :if [20 :any "= of other than numbers and chars"] [21 :var "j"] [22 :recur [23 :op "-" ["raw" "raw"] [24 :var "j"] [25 :const 1]]]]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :const 0]] [30 :const :false] [31 :any "no-axiom not"]]]]]]
+cost none :any 3
+caps
+cons alloc
+effect 1 alloc,any
+own 1 b -> scalar
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

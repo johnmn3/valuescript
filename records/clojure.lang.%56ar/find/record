@@ -5,7 +5,7 @@ span sha256:1690aa5face9938b45dc5c77605b7a896454300f087b37c81f22f407384572bb 150
 module fn fn.wasm sha256:433dae8850c9f017be68e709d1b8e6d5e179c576a5f74a763eab067848e8544e 437 kind=1 arity=65
 leaf fn 0 "find-var"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "find-var"]]]]]
-pipeline abi modules 32 stream
+pipeline abi modules 31 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "clojure.lang.Var/find" ["sym"] [1 :any "no-axiom find-var"]]
 cost none :any 1
@@ -13,4 +13,4 @@ caps
 effect 1 any
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

@@ -1,0 +1,33 @@
+vs-record 1
+name clo-4acdb8d8f93a1401
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module clo-4acdb8d8f93a1401 clo-4acdb8d8f93a1401.wasm sha256:e34d6de042716daed8b1d46187a7b47e9692124840298da45d1074c018e4c5e9 7115 kind=1 cid=clo-4acdb8d8f93a1401 capc=1 argc=0 arity=65
+leaf clo-4acdb8d8f93a1401 0 "vs.core/rt-lng-bits"
+leaf clo-4acdb8d8f93a1401 1 "seq"
+leaf clo-4acdb8d8f93a1401 2 "chunked-seq?"
+leaf clo-4acdb8d8f93a1401 3 "chunk-first"
+leaf clo-4acdb8d8f93a1401 4 "vs.core/rt-count-raw"
+leaf clo-4acdb8d8f93a1401 5 "vs.core/char-count"
+leaf clo-4acdb8d8f93a1401 6 "chunk-buffer"
+leaf clo-4acdb8d8f93a1401 7 "vs.core/rt-nth-door"
+leaf clo-4acdb8d8f93a1401 8 "vs.core/prog--nth--2"
+leaf clo-4acdb8d8f93a1401 9 "vs.core/num-mod"
+leaf clo-4acdb8d8f93a1401 10 "vs.core/num-equals"
+leaf clo-4acdb8d8f93a1401 11 "vs.core/num-quot"
+leaf clo-4acdb8d8f93a1401 12 "java.util.zip.CRC32/-p32"
+leaf clo-4acdb8d8f93a1401 13 "lookup-value"
+leaf clo-4acdb8d8f93a1401 14 "vs.core/num-sub"
+leaf clo-4acdb8d8f93a1401 15 "vs.core/num-bnot"
+leaf clo-4acdb8d8f93a1401 16 "vs.core/num-ge"
+leaf clo-4acdb8d8f93a1401 17 "vs.core/num-add"
+leaf clo-4acdb8d8f93a1401 18 "chunk-append"
+leaf clo-4acdb8d8f93a1401 19 "chunk"
+leaf clo-4acdb8d8f93a1401 20 "chunk-rest"
+leaf clo-4acdb8d8f93a1401 21 "clo-7733befefeeb2f37"
+leaf clo-4acdb8d8f93a1401 22 "chunk-cons"
+leaf clo-4acdb8d8f93a1401 23 "first"
+leaf clo-4acdb8d8f93a1401 24 "rest"
+leaf clo-4acdb8d8f93a1401 25 "cons"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

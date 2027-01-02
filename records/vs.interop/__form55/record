@@ -1,15 +1,11 @@
 vs-record 1
 name vs.interop/__form55
 source src/vs/interop.vs
-span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
-module meta meta.wasm sha256:b57a9ce4dd6a9015c40c3d51057dd2760a6282a17b59cf3821ca54d846b15363 687 kind=0
-leaf meta 0 "vs.interop/invoke"
+span sha256:2c86059e4f0e751eeae8703c1073707245c9f12c02dbfebd8b536949402ad9e8 111
+module meta meta.wasm sha256:9821ce1ebd7f5a4250e541ad342713272eaba4d90378d7a613017015bd430b6c 477 kind=0
+leaf meta 0 "vs.interop/-call-f"
 leaf meta 1 "make-fn-value"
-leaf meta 2 "\x01vavs.interop/invoke"
-leaf meta 3 "make-variadic-fn"
-leaf meta 4 "cons"
-leaf meta 5 "make-arity-fn"
-leaf meta 6 "vs.core/rt-var-set!"
-pipeline abi modules 9 stream
+leaf meta 2 "vs.core/rt-var-set!"
+pipeline abi modules 3 stream
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f,ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b,4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

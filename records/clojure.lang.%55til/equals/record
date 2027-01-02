@@ -5,7 +5,7 @@ span sha256:0e380f58240eb41e18f9f54bafd2762bbf6065018a64b23f0e5b4d11e4320a03 50
 module fn fn.wasm sha256:a88f0acca3b73a3e8d72766f27f693744af2a71f23ca6482a9a50d900ca5e4ab 706 kind=1 arity=66
 leaf fn 0 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-pipeline abi modules 124 stream
+pipeline abi modules 121 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "clojure.lang.Util/equals" ["a" "b"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom nil?"] [4 :any "= of other than numbers and chars"]]]
 cost none :any 2
@@ -13,4 +13,4 @@ caps
 effect 2 -
 own 2 b,b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

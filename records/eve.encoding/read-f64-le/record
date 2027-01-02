@@ -19,7 +19,7 @@ leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/u8!"
 leaf fn 14 "mmap/f64"
 type 1 [:all [t0 t1] [[:Arith :add t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "mmap/f64"]]]]]
-pipeline abi modules 389 stream
+pipeline abi modules 390 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.encoding/read-f64-le" ["b" "off"] [1 :call "mmap/f64" [2 :call "eve.encoding/bytes->cell" [3 :var "b"] [4 :var "off"] [5 :const 8]]]]
 cost none :callee 2
@@ -28,4 +28,4 @@ cons raw-memory
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

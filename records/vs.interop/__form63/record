@@ -1,11 +1,12 @@
 vs-record 1
 name vs.interop/__form63
 source src/vs/interop.vs
-span sha256:bfe81f32fc640255cbd5ed329924c05d2f72dfc41e6109d84d8d501ca803b33a 189
-module meta meta.wasm sha256:ca4598813d1cd3e430a50b2fe1cd7d8a24607ea5c3d075dbb2453c17c4392a62 547 kind=0
-leaf meta 0 " vs-jequiv"
-leaf meta 1 "clo-afc5e1239637ca95"
+span sha256:6a1f3735978ebd8f98d3d37e85044e89c131830549d29c1b21cc1d49bdff8fca 128
+module meta meta.wasm sha256:ff8734e8835ec6523340e0647b10cb93f61e33e2c18615b7a32fe55c3fc28ad4 575 kind=0
+leaf meta 0 " vs-jcount"
+leaf meta 1 "clo-cd5e4289c1a3f6f8"
 leaf meta 2 "vs.core/rt-var-set!"
+inline vs.interop/-iface-method
 pipeline abi modules 3 stream
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f,ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b,4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

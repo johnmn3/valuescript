@@ -17,10 +17,10 @@ leaf fn 10 "persistent!"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "assoc"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "persistent!"]]]]]
-pipeline abi modules 458 stream
+pipeline abi modules 456 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.ed25519/car" ["o"] [1 :loop [["i" [2 :const 0]] ["c" [3 :const 1]] ["out" [4 :op "vector" []]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 16]] [9 :let "v" [10 :op "+" ["raw" "raw" "raw"] [11 :any "dom nth"] [12 :var "c"] [13 :const 65535]] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]] [17 :call "eve.net.ed25519/fdiv" [18 :var "v"] [19 :const 65536]] [20 :let "t__tdf554609389_1" [21 :var "out"] [22 :let "x__tdf554609389_1" [23 :any "no-axiom vs.core/num-mod"] [24 :op "conj" ["any" "box"] [25 :var "t__tdf554609389_1"] [26 :var "x__tdf554609389_1"]]]]]] [27 :any "no-axiom assoc"]]]]
 cost none :any 11
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

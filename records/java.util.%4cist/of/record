@@ -27,6 +27,7 @@ leaf fn.1 19 "next"
 leaf fn.1 20 "vec"
 leaf fn.1 21 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Counted t0] [:Join [:lazy [:or t2 t3]] :nil t18] [:Join [:or :nil [:seq t20]] t5 t11] [:Join [:or :nil [:seq t21]] t7 t13] [:Join [:or :nil [:seq t22]] t9 t15] [:Join [:tuple t0] :nil t19] [:Join [:vec t17] [:vec t0] t1] [:Join t0 :nil t16] [:Join t10 t11 [:or :nil t4]] [:Join t12 t13 [:or :nil t6]] [:Join t14 t15 [:or :nil t8]] [:Join t16 [:or :nil [:seq t17]] t14] [:Join t18 [:or :nil [:seq [:or t2 t3]]] t12] [:Join t19 [:or :nil [:seq t0]] t10] [:Join t4 :nil t5] [:Join t6 :nil t7] [:Join t8 :nil t9] [:Seqable t0 t17] [:Seqable t4 t20] [:Seqable t6 t21] [:Seqable t8 t22]] [:fn [[] [:tuple]] [[t0] t1] [[t2 t3 & [:or t2 t3]] [:vec [:or t2 t3]]]]]
+pipeline abi modules 103 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.List/of" [] [1 :any "no typed core"]]
 cost none :any 1
@@ -39,4 +40,4 @@ own 1 c -> fresh
 effect 2+ alloc,throw
 own 2+ c,c -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

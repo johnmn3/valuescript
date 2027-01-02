@@ -5,7 +5,7 @@ span sha256:c16a03f51fb2661945a7dcb2da4a31ad8f2907d7d811862798dd794d30b94df4 28
 module fn fn.wasm sha256:910194c483f829dc4fbbdf67b04eaa27a50337d72b18ab071e7654afc8c89b43 445 kind=1 arity=64
 leaf fn 0 "vs.core/rt-setof-own"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-setof-own"]]]]
-pipeline abi modules 111 stream
+pipeline abi modules 113 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/emptySortedSet" [] [1 :any "no-axiom vs.core/rt-setof-own"]]
 cost none :any 1
@@ -13,4 +13,4 @@ caps
 effect 0 -
 own 0 - -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

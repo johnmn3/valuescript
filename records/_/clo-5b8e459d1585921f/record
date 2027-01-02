@@ -1,0 +1,29 @@
+vs-record 1
+name clo-5b8e459d1585921f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-5b8e459d1585921f clo-5b8e459d1585921f.wasm sha256:5572d865ac99bf652086aab828cc6972571e8b9ddfbdc519f4c4b83eab7a2a2f 2724 kind=1 cid=clo-5b8e459d1585921f capc=1 argc=0 arity=65
+leaf clo-5b8e459d1585921f 0 "vs.core/rt-lng-bits"
+leaf clo-5b8e459d1585921f 1 "seq"
+leaf clo-5b8e459d1585921f 2 "chunked-seq?"
+leaf clo-5b8e459d1585921f 3 "chunk-first"
+leaf clo-5b8e459d1585921f 4 "vs.core/rt-count-raw"
+leaf clo-5b8e459d1585921f 5 "vs.core/char-count"
+leaf clo-5b8e459d1585921f 6 "chunk-buffer"
+leaf clo-5b8e459d1585921f 7 "vs.core/rt-nth-door"
+leaf clo-5b8e459d1585921f 8 "vs.core/prog--nth--2"
+leaf clo-5b8e459d1585921f 9 "first"
+leaf clo-5b8e459d1585921f 10 "next"
+leaf clo-5b8e459d1585921f 11 "\x02:name"
+leaf clo-5b8e459d1585921f 12 "\x02:args"
+leaf clo-5b8e459d1585921f 13 "\x02:body"
+leaf clo-5b8e459d1585921f 14 "vs.core/rt-kvmap-own"
+leaf clo-5b8e459d1585921f 15 "chunk-append"
+leaf clo-5b8e459d1585921f 16 "chunk"
+leaf clo-5b8e459d1585921f 17 "chunk-rest"
+leaf clo-5b8e459d1585921f 18 "clo-ee5c884a29188cb6"
+leaf clo-5b8e459d1585921f 19 "chunk-cons"
+leaf clo-5b8e459d1585921f 20 "rest"
+leaf clo-5b8e459d1585921f 21 "cons"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

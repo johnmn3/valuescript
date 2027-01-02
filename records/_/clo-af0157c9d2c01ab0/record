@@ -1,0 +1,29 @@
+vs-record 1
+name clo-af0157c9d2c01ab0
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-af0157c9d2c01ab0 clo-af0157c9d2c01ab0.wasm sha256:2817cd2573fe55d09121f8fb99c7ac5b5a4346cc9003b36ba7155fa8b3890d3a 2810 kind=1 cid=clo-af0157c9d2c01ab0 capc=1 argc=0 arity=65
+leaf clo-af0157c9d2c01ab0 0 "vs.core/rt-lng-bits"
+leaf clo-af0157c9d2c01ab0 1 "seq"
+leaf clo-af0157c9d2c01ab0 2 "chunked-seq?"
+leaf clo-af0157c9d2c01ab0 3 "chunk-first"
+leaf clo-af0157c9d2c01ab0 4 "vs.core/rt-count-raw"
+leaf clo-af0157c9d2c01ab0 5 "vs.core/char-count"
+leaf clo-af0157c9d2c01ab0 6 "chunk-buffer"
+leaf clo-af0157c9d2c01ab0 7 "vs.core/rt-nth-door"
+leaf clo-af0157c9d2c01ab0 8 "vs.core/prog--nth--2"
+leaf clo-af0157c9d2c01ab0 9 "\x02:name"
+leaf clo-af0157c9d2c01ab0 10 "vs.core/rt-get-door"
+leaf clo-af0157c9d2c01ab0 11 "vs.core/prog--get--2"
+leaf clo-af0157c9d2c01ab0 12 "identity"
+leaf clo-af0157c9d2c01ab0 13 "\x02:args"
+leaf clo-af0157c9d2c01ab0 14 "chunk-append"
+leaf clo-af0157c9d2c01ab0 15 "chunk"
+leaf clo-af0157c9d2c01ab0 16 "chunk-rest"
+leaf clo-af0157c9d2c01ab0 17 "clo-dc4dbc50af18a826"
+leaf clo-af0157c9d2c01ab0 18 "chunk-cons"
+leaf clo-af0157c9d2c01ab0 19 "first"
+leaf clo-af0157c9d2c01ab0 20 "rest"
+leaf clo-af0157c9d2c01ab0 21 "cons"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

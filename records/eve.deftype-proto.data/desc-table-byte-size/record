@@ -11,7 +11,7 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-quot"
 leaf fn 6 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t3] [:Arith :mul t0 :long t2] [:Arith :mul t4 :long t1] [:Arith :quot t3 :long t4]] [:fn [[t0] t1]]]
-pipeline abi modules 168 stream
+pipeline abi modules 185 stream
 cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.data/desc-table-byte-size" ["total-blocks"] [1 :let "raw" [2 :op "*" ["raw" "raw"] [3 :var "total-blocks"] [4 :const 12]] [5 :op "*" ["raw" "raw"] [6 :op "quot" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "raw"] [9 :op "dec" ["raw"] [10 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]]] [11 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]] [12 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]]]]
 cost lp c.1 0
@@ -58,4 +58,4 @@ caps
 effect 1 -
 own 1 b -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

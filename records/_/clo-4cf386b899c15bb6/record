@@ -1,0 +1,17 @@
+vs-record 1
+name clo-4cf386b899c15bb6
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
+module clo-4cf386b899c15bb6 clo-4cf386b899c15bb6.wasm sha256:87aee9baf15c291586eef27e9de43b839b9b841805b2160c2f65de62fbcdeb87 910 kind=1 cid=clo-4cf386b899c15bb6 capc=0 argc=1 arity=65
+leaf clo-4cf386b899c15bb6 0 "symbol?"
+leaf clo-4cf386b899c15bb6 1 "vs.core/rt-vec-lit"
+leaf clo-4cf386b899c15bb6 2 "sequential?"
+leaf clo-4cf386b899c15bb6 3 "clo-4cf386b899c15bb6"
+leaf clo-4cf386b899c15bb6 4 "vs--closure"
+leaf clo-4cf386b899c15bb6 5 "mapcat"
+leaf clo-4cf386b899c15bb6 6 "map?"
+leaf clo-4cf386b899c15bb6 7 "keys"
+leaf clo-4cf386b899c15bb6 8 "vals"
+leaf clo-4cf386b899c15bb6 9 "concat"
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

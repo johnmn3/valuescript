@@ -2,11 +2,11 @@ vs-record 1
 name eve.net.bignum/from-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
-module fn fn.wasm sha256:4ea82799982056e7c362e4bc98b88080e0ec0ab41de74df5803ec6aecbfc80e7 1126 kind=1 arity=65
+module fn fn.wasm sha256:8e5952651295f8bc431ea0e1b3dd826c678fb68d5a9ee2641f06b7c3ff6bcc75 1126 kind=1 arity=65
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "clo-f243db4d5147a092"
+leaf fn 3 "clo-4a72a080ce86eea1"
 leaf fn 4 "range"
 leaf fn 5 "vector?"
 leaf fn 6 "into"
@@ -21,4 +21,4 @@ cost cir [0 :defn "eve.net.bignum/from-bytes-be" ["bs"] [1 :let "bs'1" [2 :any "
 cost none :any 2
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

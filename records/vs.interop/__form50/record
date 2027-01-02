@@ -1,11 +1,11 @@
 vs-record 1
 name vs.interop/__form50
 source src/vs/interop.vs
-span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
-module meta meta.wasm sha256:bed9dd6a7244523cccc6a7461cfc9ff5d2c563af82c8dd7601b5f432e845365a 482 kind=0
-leaf meta 0 "vs.interop/-call-method"
+span sha256:72a0a5e04acb21467f938ff5465541986c7d5455ab623dad3c5c4eda78dc70d3 315
+module meta meta.wasm sha256:9dab8b876f523ee0c7af65e1269b91970ab064a4b6ee819adf9226321c554fbd 481 kind=0
+leaf meta 0 "vs.interop/-no-method!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 pipeline abi modules 2 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c cutoff=a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f,dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f,ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b,4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

@@ -12,7 +12,7 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "=="
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :div :double t0 t3] [:Join t0 t4 t5] [:Join t0 t6 t2] [:Join t1 t0 t7] [:Join t1 t5 t6] [:Join t1 t7 t4]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 84 stream
+pipeline abi modules 85 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Double/max" ["a" "b"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "a"] [4 :if [5 :any "no-axiom NaN?"] [6 :var "b"] [7 :if [8 :op ">" ["raw" "raw"] [9 :var "a"] [10 :var "b"]] [11 :var "a"] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "a"] [15 :var "b"]] [16 :var "b"] [17 :if [18 :call "java.lang.Double/neg-zero?" [19 :var "a"]] [20 :var "b"] [21 :var "a"]]]]]]]
 cost none :any 2
@@ -20,4 +20,4 @@ caps
 effect 2 any
 own 2 s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

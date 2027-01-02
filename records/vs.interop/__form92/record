@@ -1,0 +1,12 @@
+vs-record 1
+name vs.interop/__form92
+source src/vs/interop.vs
+span sha256:aa4cb7e0d86bae93e0e0314ff7520507d21752a4532a43752853e411951b935e 48
+module meta meta.wasm sha256:595e7fdb34f5f0030982c13fe911999a1340c721d8c5c498287d26cab6298576 499 kind=0
+leaf meta 0 " vs-pm-writer"
+leaf meta 1 "vs.interop/-pm-writer"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+pipeline abi modules 3 stream
+layout value
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

@@ -11,10 +11,10 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t3 t4 t5] [:Arith :add t6 [:any [:arity "vs.core/num-mul" 3]] t3] [:Arith :mul :long t1 t7] [:Arith :mul [:or :nil t8 t9] [:or :nil t8 t9] t4] [:Arith :mul t1 t1 t10] [:Arith :sub t0 t10 t12] [:Arith :sub t1 t8 t9] [:Arith :sub t12 t5 t2] [:Arith :sub t4 t10 t6] [:Arith :sub t7 t1 t11] [:Arith :sub t7 t11 t8]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 17 stream
+pipeline abi modules 20 stream
 cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Random/-sq-residual" ["x" "y"] [1 :let "p" [2 :op "*" ["raw" "raw"] [3 :var "y"] [4 :var "y"]] [5 :let "sp" [6 :call "java.util.Random/-split" [7 :var "y"]] [8 :let "yh" [9 :any "no-axiom first"] [10 :let "yl" [11 :any "no-axiom second"] [12 :let "e" [13 :op "+" ["raw" "raw"] [14 :op "+" ["raw" "raw"] [15 :op "-" ["raw" "raw"] [16 :any "op * on a non-number"] [17 :var "p"]] [18 :any "op * on a non-number"]] [19 :any "op * on a non-number"]] [20 :let "lu__retf917993945_0" [21 :op "-" ["raw" "raw"] [22 :op "-" ["raw" "raw"] [23 :var "x"] [24 :var "p"]] [25 :var "e"]] [26 :let "_" [27 :any "no-axiom vs.core/rt-drop-own"] [28 :var "lu__retf917993945_0"]]]]]]]]]
 cost none :callee 6
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

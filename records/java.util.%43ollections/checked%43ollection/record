@@ -4,7 +4,7 @@ source src/java/util/Collections.vs
 span sha256:e4345323ba6caeb49ae3e65a7f04a088e0e4f8b092540957c0a88927750a2d89 32
 module fn fn.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 arity=66
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
-pipeline abi modules 111 stream
+pipeline abi modules 110 stream
 cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/checkedCollection" ["c" "t"] [1 :var "c"]]
 cost lp c.1 0
@@ -18,4 +18,4 @@ caps
 effect 2 -
 own 2 c,b -> alias:0
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c

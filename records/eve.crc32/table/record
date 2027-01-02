@@ -2,9 +2,9 @@ vs-record 1
 name eve.crc32/table
 source vendor/eve/src/eve/crc32.cljc
 span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
-module value value.wasm sha256:229bd40b866aec390dc6d401211e960fe5041afa8b4800302cedda35688e15ea 615 kind=2
+module value value.wasm sha256:76b63790978a1151fd88b6dbe66b1c2612b1d39b6642eaf062bc63cf6e1395cc 615 kind=2
 leaf value 0 "eve.crc32/table"
-leaf value 1 "clo-039cf3b5297511a4"
+leaf value 1 "clo-f5133e6c36634a09"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
@@ -14,4 +14,4 @@ cost cir [0 :defn "eve.crc32/table" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=4745d0837cbbcf4d407d3ae3ccd150286159f7ee533e6fe36daba9a400b3c86e,f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
+minter f5f2fc0ff74fc1a8564d8cd6e0808dfb59ddf0f54d6d0e7ec0c14f839cf5c10c
